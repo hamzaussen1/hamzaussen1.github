@@ -1,0 +1,22 @@
+{
+  "name": "echo-loop",
+  "productName": "Эхо Петли",
+  "version": "0.1.0",
+  "description": "Roguelite-сурвайвор, где твоё прошлое сражается вместе с тобой",
+  "main": "desktop/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js",
+    "start": "node tools/build.js && electron .",
+    "dist": "node tools/build.js && electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.echoloop.game",
+    "files": ["desktop/**/*"],
+    "directories": { "output": "release" }
+  }
+}
