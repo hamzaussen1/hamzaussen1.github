@@ -183,6 +183,60 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
   .arc{padding-left:24px}
 }
 
+/* ---------- new main menu ---------- */
+#menu{background:linear-gradient(#020b0fb3,transparent 28%,transparent 58%,#020b0fd9);overflow:hidden}
+.menuWrap{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:100%;gap:12px}
+.logo{display:flex;flex-direction:column;align-items:center;padding-top:clamp(8px,4vh,48px)}
+.logoT{position:relative;margin:0;font:300 clamp(66px,23vw,128px)/1 var(--display);letter-spacing:.14em;padding-left:.14em}
+.logoT .main{position:relative;color:#effffb;text-shadow:0 0 30px #8ff5e366}
+.logoT .g{position:absolute;left:.14em;top:0;color:var(--spirit);filter:blur(1px)}
+.logoT .g1{animation:echo1 4s ease-in-out infinite;opacity:.22}
+.logoT .g2{animation:echo2 4s ease-in-out infinite;opacity:.09}
+@keyframes echo1{0%,100%{transform:translate(.06em,.02em)}50%{transform:translate(.16em,.05em)}}
+@keyframes echo2{0%,100%{transform:translate(.12em,.04em)}50%{transform:translate(.32em,.1em)}}
+.logoSub{margin-top:10px;font:600 13px/1 var(--body);letter-spacing:1.1em;padding-left:1.1em;color:var(--spirit);display:flex;align-items:center;gap:14px}
+.logoSub::before,.logoSub::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--spirit))}
+.logoSub::after{transform:scaleX(-1)}
+.stage{flex:1;min-height:30vh}
+.menuBottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:18px;padding-bottom:clamp(4px,2vh,24px)}
+.bestLine{margin:0;font-size:12px;letter-spacing:.08em;color:var(--dim);font-variant-numeric:tabular-nums}
+.bestLine b{color:var(--ember);font-weight:600}
+.playBtn{position:relative;width:min(100%,340px);padding:20px 0;font:700 19px/1 var(--display);letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:#04161c;
+  background:linear-gradient(180deg,#c7fff4,#8ff5e3 45%,#4fc9b8);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);
+  filter:drop-shadow(0 0 18px #8ff5e388);animation:pulse 2.6s ease-in-out infinite;transition:transform .12s}
+.playBtn:active{transform:scale(.96)}
+@keyframes pulse{50%{filter:drop-shadow(0 0 30px #8ff5e3cc)}}
+.menuRow{display:flex;gap:clamp(18px,7vw,40px);justify-content:center}
+.mBtn{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#c3e2de;transition:transform .12s}
+.mBtn .medal{width:52px;height:52px}
+.mBtn:active{transform:scale(.94)}
+.mBtn:hover .medal{box-shadow:0 0 0 1px var(--ring),0 0 0 4px #04121a,0 0 0 5px var(--ring),0 0 22px -2px var(--ring)}
+.sheet{background:rgba(2,11,15,.93)}
+.sheet .panel{gap:16px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.legend li{display:flex;gap:14px;align-items:flex-start}
+.legend .medal{width:40px;height:40px}.legend .medal svg{width:20px;height:20px}
+.legend b{font-size:14px}.legend p{margin:3px 0 0;font-size:13px;line-height:1.45;color:#a9cfcc}
+.pickups{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px 14px}
+.pickups div{display:flex;align-items:center;gap:10px;font-size:12px;color:#c3e2de}
+.pk{width:26px;height:26px;flex:none;position:relative;display:block}
+.pk.crystal{background:#ffc24a;clip-path:polygon(50% 5%,85% 50%,50% 95%,15% 50%);transform:scale(.7)}
+.pk.fly{border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #7ee06a}
+.pk.fly::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#3c9a2c}
+.pk.dew{border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #ff6b8a}
+.pk.dew::after{content:"";position:absolute;left:9px;top:7px;width:8px;height:11px;background:#e0365a;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.pk.chest{background:linear-gradient(#a8661a 40%,#7a4a12 40%);border:2px solid #ffd77a;border-radius:6px 6px 2px 2px;height:20px;margin-top:3px}
+.pk.altar{border-radius:50%;border:2px dashed #8ff5e3;box-shadow:inset 0 0 0 5px #103a40,inset 0 0 0 7px #ffd77a}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chap{display:flex;flex-direction:column;gap:7px;align-items:center;text-align:center}
+.chap .tab{width:100%;display:flex;justify-content:space-between;align-items:center;padding:9px 10px;font:600 11px/1 var(--body);letter-spacing:.14em;box-shadow:0 0 0 1px var(--line);background:#06202a99}
+.chap.open .tab{box-shadow:0 0 0 1px var(--spirit),0 0 16px -6px var(--spirit);background:linear-gradient(90deg,#0d3b42,#145a5f)}
+.chap .tab svg{width:12px;height:12px;stroke:var(--dim);fill:none;stroke-width:1.6}
+.chap small{font-size:10px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.chap.open small{color:var(--mist)}
+.newRec{align-self:flex-start;font:700 11px/1 var(--body);letter-spacing:.2em;color:#04161c;background:var(--ember);padding:7px 12px;box-shadow:0 0 18px #f4a64088}
+@media (prefers-reduced-motion:reduce){.logoT .g1,.logoT .g2,.playBtn{animation:none}}
+
 /* level up: a memory branch */
 #levelup{background:radial-gradient(ellipse at 50% 45%,#04121acc,#020a0ef5 80%)}
 .branch{position:relative;display:flex;flex-direction:column;gap:14px;padding-left:4px}
@@ -234,58 +288,62 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 <div id="banner"></div>
 
 <div class="overlay" id="menu">
-  <div class="menuGrid">
-    <header class="brand">
-      <div class="left">
-        <svg class="mark" viewBox="0 0 34 20" aria-hidden="true"><path d="M1 10 Q14 2 33 1 Q20 7 18 10 Q20 13 33 19 Q14 18 1 10Z" fill="#8ff5e3"/></svg>
-        <span class="lbl" data-echo="ЭХО ПЕТЛИ">ЭХО ПЕТЛИ</span>
+  <div class="menuWrap">
+    <div class="logo">
+      <h1 class="logoT" aria-label="Эхо Петли"><span class="g g2" aria-hidden="true">ЭХО</span><span class="g g1" aria-hidden="true">ЭХО</span><span class="main">ЭХО</span></h1>
+      <div class="logoSub">ПЕТЛИ</div>
+    </div>
+    <div class="stage" aria-hidden="true"></div>
+    <div class="menuBottom">
+      <p class="bestLine" id="bestLine"></p>
+      <button class="playBtn" id="playBtn">Играть</button>
+      <div class="menuRow">
+        <button class="mBtn" id="howBtn"><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17.5v.01"/></svg></span><span>Как играть</span></button>
+        <button class="mBtn" id="recBtn"><span class="medal" style="--ring:#f4a640"><svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0zM7 6H4c0 3 1.5 4.5 3.5 4.5M17 6h3c0 3-1.5 4.5-3.5 4.5M12 13v4M8 20h8M10 17h4v3h-4z"/></svg></span><span>Рекорды</span></button>
+        <button class="mBtn" id="sndBtn"><span class="medal" style="--ring:#a6dd7e"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg></span><span id="sndLbl">Звук вкл</span></button>
       </div>
-      <div class="res" aria-label="Рекорды">
-        <span title="Лучшая петля"><i style="--c:#8ff5e3"></i><b id="resLoop">0</b></span>
-        <span title="Больше всего убито"><i style="--c:#f4a640"></i><b id="resKills">0</b></span>
-      </div>
-    </header>
+    </div>
+  </div>
+</div>
 
-    <section class="lore">
-      <h1 class="title"><span class="vine v1"></span><span class="vine v2"></span><span class="vine v3"></span>ЭХ<span class="o">О</span><small>ПЕТЛИ</small></h1>
-      <div class="underline"></div>
-      <p class="lead">Ты застрял в двадцати секундах ночного леса. Время повторяется, а твоё прошлое остаётся рядом и сражается вместе с тобой.</p>
-    </section>
+<div class="overlay sheet" id="how" hidden>
+  <div class="panel">
+    <span class="lbl" data-echo="ПРАВИЛА">ПРАВИЛА</span>
+    <h2>Как играть</h2>
+    <div class="rule"></div>
+    <ul class="legend">
+      <li><span class="medal" style="--ring:#d6ece8"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><div><b>Двигайся</b><p>Веди пальцем по экрану или жми WASD. Стрельба автоматическая. Рывок: кнопка справа или пробел.</p></div></li>
+      <li><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5" stroke-dasharray="2 2"/></svg></span><div><b>Эхо</b><p>Каждые 20 секунд твой путь становится копией, которая повторяет его и стреляет вместе с тобой.</p></div></li>
+      <li><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></span><div><b>Стиратели</b><p>Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита.</p></div></li>
+      <li><span class="medal" style="--ring:#f4a640"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>События петли</b><p>Каждая петля меняет правила: звездопад, рой, золотая петля и другие.</p></div></li>
+    </ul>
+    <span class="lbl" data-echo="ЧТО ПОДБИРАТЬ">ЧТО ПОДБИРАТЬ</span>
+    <div class="pickups">
+      <div><i class="pk crystal"></i><span>Опыт</span></div>
+      <div><i class="pk fly"></i><span>Притянуть весь опыт</span></div>
+      <div><i class="pk dew"></i><span>Лечение</span></div>
+      <div><i class="pk chest"></i><span>Редкое улучшение</span></div>
+      <div><i class="pk altar"></i><span>Алтарь: стой внутри</span></div>
+    </div>
+    <button class="strip" data-back>Понятно</button>
+  </div>
+</div>
 
-    <button class="dial" id="playBtn" aria-label="Начать забег">
-      <svg class="rings" viewBox="0 0 300 300" aria-hidden="true">
-        <circle cx="150" cy="150" r="146" stroke-width="1" opacity=".5"/>
-        <g id="dialTicks"></g>
-        <g class="spin"><circle cx="150" cy="150" r="122" stroke-width="1" stroke-dasharray="2 7"/>
-          <circle cx="150" cy="28" r="5" class="glow" stroke-width="1"/><circle cx="150" cy="272" r="5" stroke-width="1"/></g>
-        <g class="spinRev"><circle cx="150" cy="150" r="104" stroke-width="1.5" stroke-dasharray="54 16" opacity=".8"/>
-          <circle cx="46" cy="150" r="3.5" class="glow"/><circle cx="254" cy="150" r="3.5" class="glow"/></g>
-        <circle cx="150" cy="150" r="88" stroke-width="1" opacity=".7"/>
-      </svg>
-      <span class="orb"><svg viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M60 100V58M60 74L42 60M60 68L80 52M60 82L36 74M60 80L86 68M42 60L38 46M42 60L30 56M80 52L84 38M80 52L94 50M60 58L54 40M60 58L68 36M60 100L46 108M60 100L74 108M60 100L60 110"/>
-      </svg></span>
-      <span class="dialTag">ЛЕС ЭХА</span>
-      <span class="lbl dialLbl" data-echo="ИГРАТЬ">ИГРАТЬ</span>
-    </button>
-
-    <aside class="arc" aria-label="Как играть">
-      <svg class="arcLine" viewBox="0 0 60 300" preserveAspectRatio="none" aria-hidden="true"><path d="M54 0 Q-26 150 54 300" fill="none" stroke="#2c6a6e" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-      <span class="lbl arcHead" data-echo="КАК ИГРАТЬ">КАК ИГРАТЬ</span>
-      <div class="node"><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5" stroke-dasharray="2 2"/></svg></span>
-        <div><h3>Эхо</h3><p>Каждые <b>20 с</b> твой путь становится копией, которая повторяет движения и стреляет.</p></div></div>
-      <div class="node"><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></span>
-        <div><h3>Стиратели</h3><p>Охотятся за эхом. У каждой копии <b>3 щита</b>, береги своё прошлое.</p></div></div>
-      <div class="node"><span class="medal" style="--ring:#f4a640"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg></span>
-        <div><h3>Сердце Петли</h3><p>Разбей его на <b>15-й петле</b> и вырвись из леса.</p></div></div>
-    </aside>
-
+<div class="overlay sheet" id="rec" hidden>
+  <div class="panel">
+    <span class="lbl" data-echo="ТВОЙ ПУТЬ">ТВОЙ ПУТЬ</span>
+    <h2>Рекорды</h2>
+    <div class="rule"></div>
+    <div class="stats">
+      <div><span>Лучшая петля</span><b id="resLoop">0</b></div>
+      <div><span>Больше всего убито</span><b id="resKills">0</b></div>
+    </div>
     <nav class="chapters" aria-label="Главы">
       <div class="chap" id="ch1"><span class="tab">ГЛАВА I<svg viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="5.5"/><path d="M4 5.5V4a2 2 0 014 0v1.5"/></svg></span><small>Петли 1–5</small></div>
       <div class="chap" id="ch2"><span class="tab">ГЛАВА II<svg viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="5.5"/><path d="M4 5.5V4a2 2 0 014 0v1.5"/></svg></span><small>Не открыта</small></div>
       <div class="chap" id="ch3"><span class="tab">ГЛАВА III<svg viewBox="0 0 12 12"><rect x="2" y="5.5" width="8" height="5.5"/><path d="M4 5.5V4a2 2 0 014 0v1.5"/></svg></span><small>Не открыта</small></div>
     </nav>
-    <p class="hint">Телефон: веди пальцем по экрану · ПК: WASD или стрелки, P пауза, M звук</p>
+    <button class="strip" data-back>Назад</button>
   </div>
 </div>
 
@@ -313,6 +371,7 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 <div class="overlay" id="over" hidden>
   <div class="panel">
     <span class="lbl" id="overEyebrow" data-echo="ЗАБЕГ ОКОНЧЕН">ЗАБЕГ ОКОНЧЕН</span>
+    <span class="newRec" id="newRec" hidden>НОВЫЙ РЕКОРД</span>
     <h2 id="overTitle">Петля оборвалась</h2>
     <div class="rule"></div>
     <p class="lead" id="overText"></p>
@@ -433,11 +492,11 @@ function newGame(){
     tipsSeen:{},lastTick:0,event:null,lastEvent:'',altars:[],thorns:[],zaps:[],meteors:[],rare:{},metCd:1,boltCd:1.5,starCd:2,thornAcc:0,dashReq:false,chestOpen:0};
   S.p.dash=0;S.p.dashCd=0;S.p.dx=1;S.p.dy=0;
   cam.x=0;cam.y=0;joy=null;
-  showOnly(null);$('hud').hidden=false;$('xpWrap').hidden=false;$('dashBtn').hidden=false;$('dashKey').textContent=isTouch?'РЫВОК':'ПРОБЕЛ';buildDots();
+  showOnly(null);$('hud').hidden=false;$('xpWrap').hidden=false;$('dashBtn').hidden=!isTouch;$('dashKey').textContent=isTouch?'РЫВОК':'ПРОБЕЛ';buildDots();
   banner('ПЕТЛЯ 1');
   tip('move',isTouch?'Веди пальцем по экрану, чтобы бегать. Стрельба автоматическая.':'WASD или стрелки: бег. Стрельба автоматическая.');
 }
-function showOnly(id){for(const o of ['menu','levelup','pause','over'])$(o).hidden=(o!==id);}
+function showOnly(id){for(const o of ['menu','levelup','pause','over','how','rec'])$(o).hidden=(o!==id);}
 
 /* ---------- tips for new players ---------- */
 let tipTimer=0;
@@ -743,13 +802,29 @@ function openLevelUp(){
 function banner(txt,warn){if(!txt)return;const b=$('banner');b.textContent=txt;b.classList.toggle('warn',!!warn);b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
 function pauseGame(){if(!S||S.mode!=='play')return;S.mode='pause';joy=null;showOnly('pause')}
 function resume(){if(!S||S.mode!=='pause')return;S.mode='play';showOnly(null)}
-function toggleMute(){muted=!muted;$('muteBtn').textContent='Звук: '+(muted?'выкл':'вкл')}
+function toggleMute(){muted=!muted;$('muteBtn').textContent='Звук: '+(muted?'выкл':'вкл');$('sndLbl').textContent=muted?'Звук выкл':'Звук вкл';$('sndWave').style.opacity=muted?.15:1;
+  if(music)music.master.gain.setTargetAtTime(muted?0:.055,AC.currentTime,.2)}
+/* ambient music: soft pads and a pentatonic pluck, generated live */
+let music=null;
+function startMusic(){
+  if(!AC||music)return;const master=AC.createGain();master.gain.value=muted?0:.055;master.connect(AC.destination);
+  const chords=[[110,164.81,220],[98,146.83,196],[87.31,130.81,174.61],[98,146.83,196]];let step=0;
+  const tone=(f,t,d,type,vol,att)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
+  music={master,timer:setInterval(()=>{if(document.hidden)return;const t=AC.currentTime+.05,ch=chords[Math.floor(step/16)%4];
+    if(step%16===0)for(const f of ch)tone(f,t,4.4,'triangle',.35,1.4);
+    const busy=S&&S.mode==='play'?(S.boss?1:.6):.35;
+    if(step%2===0&&Math.random()<busy+.3){const pool=[ch[0]*2,ch[1]*2,ch[2]*2,ch[0]*3,ch[1]*3,ch[0]*4];tone(pool[(step*7+Math.floor(step/4))%pool.length],t,.9,'sine',.22,.01)}
+    if(S&&S.boss&&step%4===0)tone(ch[0]/2,t,.4,'sawtooth',.12,.01);
+    step++},250)};
+}
+document.addEventListener('pointerdown',()=>{initAudio();startMusic()},{once:false,passive:true});
 function fmtTime(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')}
 function setLbl(id,t){const e=$(id);e.textContent=t;e.dataset.echo=t}
 function hideHud(){$('dashBtn').hidden=true;$('hud').hidden=true;$('xpWrap').hidden=true;$('bossWrap').hidden=true;$('tip').hidden=true}
 function finish(win){
   S.mode='over';joy=null;hideHud();
   const best=loadBest()||{loop:0,kills:0,win:false};
+  $('newRec').hidden=!(runs>1&&(S.loop>best.loop||S.kills>best.kills||(win&&!best.win)));
   saveBest({loop:Math.max(best.loop,S.loop),kills:Math.max(best.kills,S.kills),win:best.win||win});
   setLbl('overEyebrow',win?'ПОБЕДА':'ЗАБЕГ ОКОНЧЕН');
   $('overTitle').textContent=win?'Ты вырвался из петли':'Петля оборвалась';
@@ -760,6 +835,7 @@ function finish(win){
 }
 function refreshBest(){
   const b=loadBest()||{loop:0,kills:0,win:false};
+  $('bestLine').innerHTML=b.loop?`Рекорд: петля <b>${b.loop}</b> · убито <b>${b.kills}</b>${b.win?' · <b>пройдено</b>':''}`:'Первый забег. Удачи в лесу.';
   $('resLoop').textContent=b.loop;$('resKills').textContent=b.kills;
   for(const [a,z,id] of [[1,5,'ch1'],[6,10,'ch2'],[11,15,'ch3']]){const el=$(id),open=a===1||b.loop>=a,done=b.win||b.loop>z;el.classList.toggle('open',open);
     el.querySelector('svg').style.visibility=open?'hidden':'visible';
@@ -770,10 +846,12 @@ $('playBtn').onclick=()=>{initAudio();newGame()};
 $('againBtn').onclick=()=>{initAudio();newGame()};
 $('menuBtn').onclick=toMenu;$('quitBtn').onclick=toMenu;
 $('resumeBtn').onclick=resume;$('pauseBtn').onclick=()=>{initAudio();pauseGame()};
-$('muteBtn').onclick=toggleMute;
+$('muteBtn').onclick=toggleMute;$('sndBtn').onclick=()=>{initAudio();toggleMute()};
+$('howBtn').onclick=()=>showOnly('how');$('recBtn').onclick=()=>showOnly('rec');
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showOnly('menu'));
 (function ticks(){
   const NS='http://www.w3.org/2000/svg';
-  const d=$('dialTicks');for(let i=0;i<60;i++){const a=i/60*TAU,l=i%5?4:9,r=138;const ln=document.createElementNS(NS,'line');
+  const d=$('dialTicks');if(d)for(let i=0;i<60;i++){const a=i/60*TAU,l=i%5?4:9,r=138;const ln=document.createElementNS(NS,'line');
     ln.setAttribute('x1',150+Math.cos(a)*r);ln.setAttribute('y1',150+Math.sin(a)*r);ln.setAttribute('x2',150+Math.cos(a)*(r-l));ln.setAttribute('y2',150+Math.sin(a)*(r-l));
     ln.setAttribute('stroke-width',i%5?1:1.5);if(i%15===0)ln.setAttribute('class','glow');d.appendChild(ln)}
   const t=$('loopTicks');for(let i=0;i<20;i++){const a=i/20*TAU,r=27;const ln=document.createElementNS(NS,'line');
@@ -934,11 +1012,34 @@ function drawForest(t){
   cx.globalCompositeOperation='lighter';
   for(const m of forest.shrooms){const s=m.s*(1+.15*Math.sin(t*2+m.x));cx.globalAlpha=.5;cx.drawImage(glow(m.col),m.x-s*4,m.y-s*4,s*8,s*8);
     cx.globalAlpha=.9;cx.fillStyle=m.col;cx.beginPath();cx.ellipse(m.x,m.y,s*.8,s*.5,0,Math.PI,0);cx.fill();cx.fillRect(m.x-s*.12,m.y,s*.24,s*.7)}
+  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  drawHeroStage(t);
+  cx.globalCompositeOperation='lighter';
   for(const f of forest.flies){const x=f.x+Math.sin(t*f.sp+f.ph)*30,y=f.y+Math.cos(t*f.sp*.7+f.ph)*22,a=.5+.5*Math.sin(t*3*f.sp+f.ph);
     cx.globalAlpha=a*.7;cx.drawImage(glow('rgba(170,255,220,1)'),x-11,y-11,22,22);cx.globalAlpha=a;cx.fillStyle='#effff8';cx.fillRect(x-f.r/2,y-f.r/2,f.r,f.r)}
   cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
 }
 
+function drawHeroStage(t){
+  const st=document.querySelector('.stage');let cyy=H*.52;
+  if(st){const r=st.getBoundingClientRect();if(r.height>40)cyy=r.top+r.height*.58}
+  const R=clamp(Math.min(W*.13,H*.075),30,62),cxx=W/2;
+  // rune circle on the ground
+  cx.save();cx.translate(cxx,cyy+R*1.05);cx.scale(1,.3);
+  cx.globalCompositeOperation='lighter';cx.globalAlpha=.55;cx.drawImage(glow('rgba(143,245,227,1)'),-R*3.4,-R*3.4,R*6.8,R*6.8);cx.globalAlpha=1;
+  cx.strokeStyle='rgba(143,245,227,.7)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,R*2.2,0,TAU);cx.stroke();
+  cx.save();cx.rotate(t*.3);cx.setLineDash([R*.25,R*.35]);cx.lineWidth=3;cx.beginPath();cx.arc(0,0,R*2.7,0,TAU);cx.stroke();cx.restore();
+  cx.setLineDash([]);cx.strokeStyle='rgba(244,166,64,.6)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,R*1.6,-Math.PI/2,-Math.PI/2+TAU*((t*.25)%1));cx.stroke();
+  cx.restore();cx.globalCompositeOperation='source-over';
+  // three echoes tracing a figure-eight behind and in front of the hero
+  const ghosts=[];for(let k=0;k<3;k++){const ph=t*.55-k*1.1,x=cxx+Math.sin(ph)*R*2.5,y=cyy+R*.55+Math.sin(ph*2)*R*.35;ghosts.push({x,y,face:Math.cos(ph)>=0?1:-1,h:155+k*20,k})}
+  const draw=g=>{cx.save();cx.translate(g.x,g.y);cx.scale(g.face,1);cx.globalAlpha=.55-g.k*.1;drawSpirit(cx,R*.5,echoPal(g.h),t+g.k,.6);cx.restore();cx.globalAlpha=1};
+  ghosts.filter(g=>g.y<cyy+R*.55).forEach(draw);
+  cx.globalCompositeOperation='lighter';cx.globalAlpha=.6;cx.drawImage(glow('rgba(143,245,227,1)'),cxx-R*2.6,cyy-R*2.6,R*5.2,R*5.2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  cx.fillStyle='rgba(0,0,0,.3)';cx.beginPath();cx.ellipse(cxx,cyy+R*1.02,R*.9,R*.22,0,0,TAU);cx.fill();
+  cx.save();cx.translate(cxx,cyy);drawSpirit(cx,R,PLAYER_PAL,t*.6,0);cx.restore();
+  ghosts.filter(g=>g.y>=cyy+R*.55).forEach(draw);
+}
 /* ---------- arena: a round forest clearing ---------- */
 const moss=Array.from({length:200},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*ARENA;return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(16,48),c:Math.random()<.6?'rgba(60,200,180,1)':'rgba(130,210,95,1)',a:rnd(.06,.16),ph:rnd(0,TAU)}});
 const stones=Array.from({length:26},()=>{const a=rnd(0,TAU),d=rnd(120,ARENA-80);return{x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(5,12),sh:rnd(.6,1)}});
