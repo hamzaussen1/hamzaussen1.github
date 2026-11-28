@@ -420,6 +420,20 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 @keyframes pulseDp{50%{filter:drop-shadow(0 0 30px #6fffe0cc)}}
 #banner.dp:not(.warn){color:#c8fff0;text-shadow:0 0 16px #6fffe099}
 #tip.dp{background:linear-gradient(90deg,transparent,#0a2428f0 12%,#0a2428f0 88%,transparent);box-shadow:inset 0 1px 0 #b0643a,inset 0 -1px 0 #b0643a;color:#d8fff6}
+.setList{display:flex;flex-direction:column;gap:12px}
+.setRow{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.seg{display:flex;box-shadow:0 0 0 1px var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:7px 12px;border-radius:999px;font-size:12px;font-weight:600;color:#a9cfcc}
+.seg button.on{background:var(--spirit);color:#04161c}
+.tgl{width:54px;height:28px;border-radius:999px;position:relative;background:#1a3a3e;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#a9cfcc;transition:transform .15s}
+.tgl.on{background:var(--spirit)}.tgl.on::after{transform:translateX(26px);background:#04161c}
+.mini{align-self:flex-start;padding:9px 14px;font-size:12px;font-weight:600;color:var(--mist);box-shadow:0 0 0 1px var(--line);border-radius:999px}
+.mini.danger{color:#ff9a8a;box-shadow:0 0 0 1px #8a3a3a}
+.strip.danger{background:linear-gradient(90deg,transparent,#6a1a1a 25%,#a83a3a 50%,#6a1a1a 75%,transparent)}
+.confirm{display:flex;flex-direction:column;gap:10px}.confirm p{margin:0;font-size:13px;color:#ffb0a0}
+.privacy summary{cursor:pointer;font-size:13px;color:var(--dim)}.privacy p{font-size:12px;line-height:1.5;color:#a9cfcc;margin:8px 0 0}
+.ver{margin:0;font-size:11px;color:var(--dim)}
 .newRec{align-self:flex-start;font:700 11px/1 var(--body);letter-spacing:.2em;color:#04161c;background:var(--ember);padding:7px 12px;box-shadow:0 0 18px #f4a64088}
 @media (prefers-reduced-motion:reduce){.logoT .g1,.logoT .g2,.playBtn{animation:none}}
 
@@ -468,15 +482,15 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
     <button id="pauseBtn" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button>
   </div>
   <div class="hpRow" title="Здоровье"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11.5A4.5 4.5 0 0112 6.6a4.5 4.5 0 018 2.9C20 16 12 21 12 21z"/></svg><div class="line" id="hpLine"><i></i></div><span id="hpNum">100</span></div>
-  <div id="bossWrap" hidden><span class="lbl" id="bossName" data-echo="ХРАНИТЕЛЬ ПЕТЛИ">ХРАНИТЕЛЬ ПЕТЛИ</span><div class="line" id="bossLine"><i></i></div></div>
+  <div id="bossWrap" hidden><span class="lbl" id="bossName" data-echo="СТРАЖ ЛЕСА">СТРАЖ ЛЕСА</span><div class="line" id="bossLine"><i></i></div></div>
   <div class="evChip" id="evChip" hidden><i id="evDot"></i><b id="evName"></b><span id="evDesc"></span></div>
 </div>
 <button id="dashBtn" hidden aria-label="Рывок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h9M2 8h7M4 16h7M13 6l7 6-7 6"/></svg><span id="dashKey">РЫВОК</span></button>
 <div id="imHud" hidden>
   <div class="imTop">
     <div class="imStat"><span>ВОЛНА</span><b id="imWave">0 / 20</b></div>
-    <div class="imStat heart"><span>ТИМУС</span><b id="imLives">150 / 150</b></div>
-    <div class="imStat atp"><span>ЭНЕРГИЯ АТФ</span><b id="imAtp">150</b></div>
+    <div class="imStat heart"><span>ЯДРО</span><b id="imLives">150 / 150</b></div>
+    <div class="imStat atp"><span>ЭНЕРГИЯ</span><b id="imAtp">150</b></div>
     <button id="imPause" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button>
   </div>
   <button class="imWaveBtn" id="imWaveBtn">Волна 1</button>
@@ -527,9 +541,10 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
       <button class="playBtn" id="playBtn">Играть</button>
       <div class="menuRow">
         <button class="mBtn" id="howBtn"><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.5M12 17.5v.01"/></svg></span><span>Как играть</span></button>
-        <button class="mBtn" id="treeBtn"><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11l-5-4M12 11l5-4M12 15l-4-2M12 15l4-2"/><circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="12" cy="4" r="2"/></svg></span><span>Древо</span></button>
+        <button class="mBtn" id="treeBtn"><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11l-5-4M12 11l5-4M12 15l-4-2M12 15l4-2"/><circle cx="7" cy="6" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="12" cy="4" r="2"/></svg></span><span>Прокачка</span></button>
         <button class="mBtn" id="recBtn"><span class="medal" style="--ring:#f4a640"><svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0zM7 6H4c0 3 1.5 4.5 3.5 4.5M17 6h3c0 3-1.5 4.5-3.5 4.5M12 13v4M8 20h8M10 17h4v3h-4z"/></svg></span><span>Рекорды</span></button>
-        <button class="mBtn" id="sndBtn"><span class="medal" style="--ring:#a6dd7e"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg></span><span id="sndLbl">Звук вкл</span></button>
+        <button class="mBtn" id="setBtn"><span class="medal" style="--ring:#a6dd7e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span>Настройки</span></button>
+        <button class="mBtn" id="sndBtn" hidden><span class="medal" style="--ring:#a6dd7e"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndWave" d="M16 9a4 4 0 010 6M18.5 6.5a7.5 7.5 0 010 11"/></svg></span><span id="sndLbl">Звук вкл</span></button>
       </div>
     </div>
   </div>
@@ -543,10 +558,10 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
     <ul class="legend">
       <li><span class="medal" style="--ring:#d6ece8"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><div><b>Двигайся</b><p>Веди пальцем по экрану или жми WASD. Стрельба автоматическая. Рывок: кнопка справа или пробел.</p></div></li>
       <li><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5" stroke-dasharray="2 2"/></svg></span><div><b>Эхо</b><p>Каждые 20 секунд твой путь становится копией, которая повторяет его и стреляет вместе с тобой.</p></div></li>
-      <li><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></span><div><b>Стиратели</b><p>Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита.</p></div></li>
+      <li><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></span><div><b>Охотники</b><p>Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита.</p></div></li>
       <li><span class="medal" style="--ring:#ffb347"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 14l7 7 7-7"/></svg></span><div><b>Режим «Глубина»</b><p>Веди батискаф вниз по каньону, собирай кристаллы, жемчуг и артефакты, вскрывай сундуки затонувших кораблей. Клешни бьют тварей (оглушённых сонаром вдвое сильнее). Кислород пополняют столбы пузырей. Выполняй контракты из дока и ищи записи пропавшей экспедиции «Аврора». «Всплыть» сохраняет груз, гибель отнимает 60%.</p></div></li>
-      <li><span class="medal" style="--ring:#ff6b8a"><svg viewBox="0 0 24 24"><path d="M12 3v10M9 16a3 3 0 106 0c0-1.2-.7-2.2-1.5-2.7V5a1.5 1.5 0 00-3 0v8.3C9.7 13.8 9 14.8 9 16z"/></svg></span><div><b>Режим «Иммунитет»</b><p>Тимус в центре, микробы лезут из ран по краям. Нажми на клетку поля: стены-мембраны (их можно рисовать пальцем) направляют и держат микробов, B-клетки стреляют, лимфоузлы выпускают Т-клетки, макрофаги глотают, тучные клетки замедляют, митохондрии дают энергию (на глюкозе вдвое). Выстой 25 волн.</p></div></li>
-      <li><span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 9v6"/></svg></span><div><b>Слияния</b><p>Прокачай оружие до максимума и возьми парное улучшение. Оно станет супер-версией. Карточки подсказывают пары.</p></div></li>
+      <li><span class="medal" style="--ring:#ff6b8a"><svg viewBox="0 0 24 24"><path d="M12 3v10M9 16a3 3 0 106 0c0-1.2-.7-2.2-1.5-2.7V5a1.5 1.5 0 00-3 0v8.3C9.7 13.8 9 14.8 9 16z"/></svg></span><div><b>Режим «Иммунитет»</b><p>Ядро в центре, микробы лезут из ран по краям. Нажми на клетку поля: стены (их можно рисовать пальцем) направляют и держат микробов, стрелки стреляют, казармы выпускают бойцов, пожиратели глотают, замедлители тормозят, генераторы дают энергию (на сахаре вдвое). Выстой 25 волн.</p></div></li>
+      <li><span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 9v6"/></svg></span><div><b>Комбо</b><p>Прокачай оружие до максимума и возьми парное улучшение. Оно станет супер-версией. Карточки подсказывают пары.</p></div></li>
       <li><span class="medal" style="--ring:#f4a640"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>События петли</b><p>Каждая петля меняет правила: звездопад, рой, золотая петля и другие.</p></div></li>
     </ul>
     <span class="lbl" data-echo="ЧТО ПОДБИРАТЬ">ЧТО ПОДБИРАТЬ</span>
@@ -576,13 +591,36 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
   </div>
 </div>
 
+<div class="overlay sheet" id="settings" hidden>
+  <div class="panel">
+    <span class="lbl" data-echo="ПАРАМЕТРЫ">ПАРАМЕТРЫ</span>
+    <h2>Настройки</h2>
+    <div class="rule"></div>
+    <div class="setList">
+      <div class="setRow"><span>Язык</span><div class="seg" id="setLang"><button data-v="ru">Русский</button><button data-v="en">English</button></div></div>
+      <div class="setRow"><span>Музыка</span><button class="tgl" id="setMusic" data-k="music"></button></div>
+      <div class="setRow"><span>Звуки</span><button class="tgl" id="setSfx" data-k="sfx"></button></div>
+      <div class="setRow"><span>Вибрация</span><button class="tgl" id="setVibe" data-k="vibe"></button></div>
+      <div class="setRow"><span>Тряска экрана</span><button class="tgl" id="setShake" data-k="shake"></button></div>
+      <div class="setRow"><span>Графика</span><div class="seg" id="setGfx"><button data-v="hi">Красивая</button><button data-v="lo">Экономная</button></div></div>
+      <div class="setRow"><span>Подсказки</span><button class="mini" id="setTips">Показать снова</button></div>
+    </div>
+    <div class="rule"></div>
+    <button class="mini danger" id="setReset">Сбросить весь прогресс</button>
+    <div class="confirm" id="resetConfirm" hidden><p>Удалить рекорды, монеты, прокачку и героев? Это нельзя отменить.</p><div class="btnrow"><button class="strip quiet" id="resetNo">Отмена</button><button class="strip danger" id="resetYes">Удалить</button></div></div>
+    <details class="privacy"><summary>Политика конфиденциальности</summary><p>Игра не собирает и не передаёт личные данные. Весь прогресс хранится только на твоём устройстве. В игре нет рекламы, аналитики и покупок.</p></details>
+    <p class="ver">Версия 1.0</p>
+    <button class="strip" id="setDone">Готово</button>
+  </div>
+</div>
+
 <div class="overlay sheet" id="tree" hidden>
   <div class="panel">
-    <span class="lbl" data-echo="ОСКОЛКИ ВРЕМЕНИ">ОСКОЛКИ ВРЕМЕНИ</span>
-    <h2>Древо</h2>
+    <span class="lbl" data-echo="МОНЕТЫ">МОНЕТЫ</span>
+    <h2>Прокачка</h2>
     <div class="rule"></div>
-    <p class="lead">За каждый забег ты получаешь осколки времени. Здесь они превращаются в улучшения, которые действуют во всех следующих забегах.</p>
-    <div class="shardBal">◆ <b id="shardBal">0</b> осколков</div>
+    <p class="lead">За каждый забег ты получаешь монеты. Здесь их можно потратить на улучшения, которые действуют во всех следующих забегах.</p>
+    <div class="shardBal">◆ <b id="shardBal">0</b> монет</div>
     <div class="perks" id="perks"></div>
     <button class="strip" data-back>Назад</button>
   </div>
@@ -612,7 +650,7 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 <div class="overlay" id="levelup" hidden>
   <div class="panel">
     <span class="lbl" id="luEyebrow" data-echo="УРОВЕНЬ 2">УРОВЕНЬ 2</span>
-    <h2 id="luTitle">Ветвь памяти</h2>
+    <h2 id="luTitle">Выбери улучшение</h2>
     <div class="branch" id="cards"></div>
     <div class="btnrow" id="luActions"><button class="strip quiet" id="rerollBtn">Перебросить</button><button class="strip quiet" id="skipBtn">Пропустить · +20 ♥</button></div>
   </div>
@@ -627,8 +665,9 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
     <div class="build" id="buildP"></div>
     <button class="strip" id="resumeBtn">Дальше</button>
     <div class="btnrow">
-      <button class="strip quiet" id="muteBtn">Звук: вкл</button>
-      <button class="strip quiet" id="shakeBtn">Тряска: вкл</button>
+      <button class="strip quiet" id="setFromPause">Настройки</button>
+      <button class="strip quiet" id="muteBtn" hidden>Звук: вкл</button>
+      <button class="strip quiet" id="shakeBtn" hidden>Тряска: вкл</button>
       <button class="strip quiet" id="quitBtn">В меню</button>
     </div>
   </div>
@@ -637,9 +676,9 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 <div class="overlay" id="victory" hidden>
   <div class="panel">
     <span class="lbl" data-echo="ПОБЕДА">ПОБЕДА</span>
-    <h2>Сердце Петли разбито</h2>
+    <h2>Сердце леса разбито</h2>
     <div class="rule"></div>
-    <p class="lead">Победа уже записана. Ты можешь выйти из леса или остаться в бесконечной петле: враги будут всё сильнее, каждые 5 петель добавляется порча, а рекорд петли считается дальше.</p>
+    <p class="lead">Победа уже записана. Ты можешь выйти из леса или остаться в бесконечной петле: враги будут всё сильнее, каждые 5 петель добавляется проклятие, а рекорд петли считается дальше.</p>
     <button class="strip" id="endlessBtn">Остаться в петле</button>
     <button class="strip quiet" id="exitWinBtn">Выйти и завершить</button>
   </div>
@@ -661,6 +700,7 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
     <p class="shardLine" id="shardLine"></p>
     <div class="build" id="buildO"></div>
     <button class="strip" id="againBtn">Ещё раз</button>
+    <button class="strip quiet" id="shareBtn">Поделиться</button>
     <button class="strip quiet" id="menuBtn">В меню</button>
   </div>
 </div>
@@ -672,7 +712,7 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),cx=cv.getContext('2d');
 const STEP=1/60,ARENA=820,FINAL_LOOP=15,CELL=64,TAU=Math.PI*2;
 let W=0,H=0,DPR=1,ZOOM=1;
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ZOOM=Math.max(.5,Math.min(1.1,Math.min(W,H)/720));}
+function resize(){DPR=Math.min((typeof LOWFX!=='undefined'&&LOWFX)?1:2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ZOOM=Math.max(.5,Math.min(1.1,Math.min(W,H)/720));}
 addEventListener('resize',resize);resize();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -682,6 +722,31 @@ const isTouch=matchMedia('(pointer:coarse)').matches;
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const loadBest=()=>load('echoloop_best',null),saveBest=b=>save('echoloop_best',b);
+/* ---------- settings & language ---------- */
+var SET=Object.assign({lang:/^(ru|uk|be|kk)/i.test(navigator.language||'')?'ru':'en',music:true,sfx:true,vibe:true,shake:true,gfx:'hi'},load('echoloop_settings',{}));
+var LOWFX=SET.gfx==='lo';
+function saveSet(){save('echoloop_settings',SET)}
+function vibe(ms){try{if(SET.vibe&&navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
+const EN_DICT={"м": "m", "с": "s", "УР": "LV", "из": "of", "кр": "cr", "м.": "m", "Все": "All", "Док": "Dock", "Дух": "Spirit", "ЖАР": "FEVER", "Жар": "Fever", "Рой": "Swarm", "ЭХО": "ECHO", "Эхо": "Echo", "вкл": "on", "лес": "the forest", "45 с": "45 s", "Веер": "Spread", "ГРУЗ": "CARGO", "Гнев": "Wrath", "Груз": "Cargo", "МАКС": "MAX", "Мира": "Mira", "Моль": "Moth", "Опыт": "XP", "Орда": "Horde", "Сила": "Power", "Топь": "Swamp", "ЯДРО": "CORE", "выкл": "off", "груз": "cargo", "угря": "an eel", "Босс:": "Boss:", "Броня": "Armor", "В док": "To the dock", "ВОЛНА": "WAVE", "Вирус": "Virus", "Волна": "Wave", "Время": "Time", "ГЕРОИ": "HEROES", "ГЛАВА": "CHAPTER", "ГЛАВЫ": "CHAPTERS", "Главы": "Chapters", "Гроза": "Storm", "Желоб": "Trench", "Залпы": "Volleys", "Звук:": "Sound:", "Кабан": "Boar", "Комбо": "Combo", "Назад": "Back", "Охота": "Hunt", "ПЕТЛИ": "LOOP", "ПЕТЛЯ": "LOOP", "Пауза": "Pause", "Петли": "Loops", "Петля": "Loop", "РЫВОК": "DASH", "Режим": "Mode", "Руины": "Ruins", "Рывок": "Dash", "СОНАР": "SONAR", "Сонар": "Sonar", "Стена": "Wall", "Страж": "Warden", "Убито": "Kills", "Угорь": "Eel", "Удача": "Luck", "ЭХО #": "ECHO #", "комбо": "combo", "монет": "coins", "новое": "new", "через": "in", "· РАН:": "· WOUNDS:", "· урон": "· damage", "АЛТАРЬ": "ALTAR", "Бездна": "Abyss", "В меню": "Menu", "Готово": "Done", "Грибок": "Fungus", "Дальше": "Continue", "Играть": "Play", "КЛЕШНИ": "CLAWS", "КОМБО:": "COMBO:", "КОРПУС": "HULL", "Клешни": "Claws", "Корень": "Root", "Корпус": "Hull", "МОНЕТЫ": "COINS", "Магнит": "Magnet", "Медуза": "Jellyfish", "Молния": "Lightning", "Оружие": "Weapon", "ПОБЕДА": "VICTORY", "ПРОБЕЛ": "SPACE", "Память": "Memory", "Редкое": "Rare", "СТЁРТО": "ERASED", "СУНДУК": "CHEST", "Снаряд": "Projectile", "Спешка": "Haste", "Спорыш": "Sporeling", "ЯДРО ·": "CORE ·", "Ярость": "Frenzy", "авария": "an accident", "медузу": "a jellyfish", "медузы": "jellyfish", "петель": "loops", "редкое": "rare", "I · ЛЕС": "I · FOREST", "· сахар": "· sugar", "Баллоны": "Tanks", "Волна 1": "Wave 1", "ГЛУБИНА": "DEPTHS", "Глубина": "Depths", "Ещё раз": "Again", "Закрыть": "Close", "Затишье": "Calm", "Золотой": "Golden", "КРЕДИТЫ": "CREDITS", "Казарма": "Barracks", "Кальмар": "Squid", "Комбо «": "Combo «", "Комбо ·": "Combo ·", "Лес Эха": "Echo Forest", "Лечение": "Healing", "ОБОРОНА": "DEFENSE", "Огнёвка": "Firefly", "Охотник": "Hunter", "ПЕТЛЯ 1": "LOOP 1", "ПРАВИЛА": "RULES", "Паразит": "Parasite", "Подними": "Collect", "Понятно": "Got it", "Рекорд:": "Best:", "Рекорды": "Records", "Спасено": "Saved", "Стрелок": "Shooter", "Тряска:": "Shake:", "УРОВЕНЬ": "LEVEL", "Уровень": "Level", "ЭНЕРГИЯ": "ENERGY", "глубина": "depth", "»: нужно": "»: needs", "АЛТАРЬ ×": "ALTAR ×", "Бактерия": "Bacterium", "ВСПЛЫТИЕ": "SURFACED", "Двигайся": "Move", "Звук вкл": "Sound on", "Здоровье": "Health", "Лёгкость": "Agility", "Максимум": "Maxed", "Мощность": "Damage", "Охотники": "Hunters", "Причина:": "Cause:", "Пройдена": "Cleared", "Прокачка": "Upgrades", "Сундук +": "Chest +", "Удильщик": "Anglerfish", "кальмара": "a squid", "кредитов": "credits", "пройдено": "cleared", "с · урон": "s · damage", "-й петли.": "th loop.", "II · ТОПЬ": "II · SWAMP", "· кредиты": "· credits", "Бойцов до": "Fighters up to", "Выживание": "Survival", "Генератор": "Generator", "Дальность": "Range", "Двигатель": "Engine", "Живучесть": "Vitality", "Звездопад": "Starfall", "Звук выкл": "Sound off", "Звук: вкл": "Sound: on", "ИММУНИТЕТ": "IMMUNITY", "Иммунитет": "Immunity", "Петли 1–5": "Loops 1–5", "Построено": "Built", "Построить": "Build", "Продать ·": "Sell ·", "Прожектор": "Spotlight", "Прочность": "Durability", "РЕКОРД, М": "BEST, M", "Рекорд, м": "Best, m", "ТВОЙ ПУТЬ": "YOUR JOURNEY", "УРОВЕНЬ 2": "LEVEL 2", "Эхо Петли": "Echo Loop", "ЯДРО ПАЛО": "CORE DESTROYED", "жемчужины": "pearls", "прочность": "durability", "удильщика": "an anglerfish", "(сахар ×2)": "(sugar ×2)", "· кислород": "· oxygen", "· пройдено": "· cleared", "АНТИБИОТИК": "ANTIBIOTIC", "Антибиотик": "Antibiotic", "Глаз-спора": "Spore Eye", "Глубина, м": "Depth, m", "Как играть": "How to play", "Контракты:": "Contracts:", "Лесной дух": "Forest spirit", "Не открыта": "Locked", "ПОГРУЖЕНИЕ": "DIVE", "ПРОКЛЯТИЕ:": "CURSE:", "Пень-голем": "Stump Golem", "Поднято на": "Recovered", "Пожиратель": "Devourer", "Притяжение": "Attraction", "Пробивание": "Piercing", "Редкий дар": "Rare gift", "СТРАЖ ЛЕСА": "FOREST WARDEN", "Сеть лучей": "Ray Web", "Сила копий": "Copy Power", "Спороносец": "Sporecap", "Супервирус": "Supervirus", "Уничтожено": "Destroyed", "начинается": "is starting", "построено:": "built:", "% в радиусе": "% within", "， потеряно:": ", lost:", ", потеряно:": ", lost:", "III · РУИНЫ": "III · RUINS", "Взрыв копий": "Copy Blast", "Волн отбито": "Waves held", "Замедлитель": "Slower", "Лучи-связки": "Link Beams", "Опустись до": "Dive to", "Перебросить": "Reroll", "Погрузиться": "Dive", "СЕРДЦЕ ЛЕСА": "FOREST HEART", "Сердце леса": "Forest Heart", "ТВОЯ СБОРКА": "YOUR BUILD", "Тряска: вкл": "Shake: on", "· СУПЕРВИРУС": "· SUPERVIRUS", "АРТЕФАКТ · +": "ARTIFACT · +", "Больше копий": "More Copies", "Вихрь лезвий": "Blade Storm", "Замедляет на": "Slows by", "Игровое поле": "Game field", "Колючий путь": "Thorn Road", "Лишняя копия": "Extra Copy", "Лучшая петля": "Best loop", "НОВЫЙ РЕКОРД": "NEW RECORD", "Обратный ход": "Rewind", "Отбито волн:": "Waves held:", "Сова времени": "Owl of time", "Тебя одолел:": "Defeated by:", "Удар о скалу": "Hit a rock", "Шипы на пути": "Thorn Trail", "двойной опыт": "double XP", "ещё не играл": "not played yet", "ещё не нырял": "no dives yet", "с · раньше +": "s · early +", "+12% скорости": "+12% speed", "· удар клешни": "· claw hit", "Бесконечность": "Endless", "ГЛУБИНА · ДОК": "DEPTHS · DOCK", "До записи эха": "Until echo", "Древний олень": "Ancient deer", "ЗАБЕГ ОКОНЧЕН": "RUN OVER", "Золотая петля": "Golden loop", "Крепкие копии": "Tough Copies", "Ледяная волна": "Frost Wave", "Перебросить ·": "Reroll ·", "Рекорд: волна": "Best: wave", "Рекорд: петля": "Best: loop", "События петли": "Loop events", "Усиливает эхо": "Boosts echoes", "Цепная молния": "Chain Lightning", "ЧТО ПОДБИРАТЬ": "WHAT TO PICK UP", "с · прожектор": "s · spotlight", "· новый каждые": "· new every", "» прямо сейчас": "» right now", "Бесконечность:": "Endless:", "Взрывная волна": "Shockwave", "Добудь клешнёй": "Catch with claws", "Короткая петля": "Short Loop", "Полное лечение": "Full Heal", "Полночная зона": "Midnight zone", "Рисовать стены": "Draw walls", "СТРАЖ В ЯРОСТИ": "WARDEN ENRAGED", "СТРАЖ ПОВЕРЖЕН": "WARDEN DEFEATED", "Ты продержался": "You survived", "монет · в доке": "coins · at the dock", "+15 с кислорода": "+15 s of oxygen", "+30 к прочности": "+30 durability", "· выстрел раз в": "· shot every", "· открыт герой:": "· hero unlocked:", "АЛТАРЬ: ВСПЫШКА": "ALTAR: FLASH", "АЛТАРЬ: ЛЕЧЕНИЕ": "ALTAR: HEALING", "Двойные снаряды": "Split Shots", "ЗАПИСЬ «АВРОРЫ»": "«AURORA» LOG", "Закрыто · петля": "Locked · loop", "Кружащие лезвия": "Orbit Blades", "Откроет комбо «": "Unlocks combo «", "Падающие звёзды": "Falling Stars", "Последняя волна": "Final wave", "Режим «Глубина»": "«Depths» mode", "СЕРДЦЕ В ЯРОСТИ": "HEART ENRAGED", "Следующий герой": "Next hero", "Сумеречная зона": "Twilight zone", "Финальная петля": "Final loop", "на макс. уровне": "at max level", "АЛТАРЬ: ЩИТЫ ЭХА": "ALTAR: ECHO SHIELDS", "БАТИСКАФ ПОТЕРЯН": "SUB LOST", "ВОЛНА ОТБИТА · +": "WAVE HELD · +", "Всплыть с грузом": "Surface with cargo", "Выбери улучшение": "Choose an upgrade", "Оборона прорвана": "Defense broken", "Остаться в петле": "Stay in the loop", "Охотников больше": "more Hunters", "Петля оборвалась": "The loop broke", "Предыдущий герой": "Previous hero", "Редкое улучшение": "Rare upgrade", "Скорострельность": "Fire Rate", "здоровья · раз в": "health · every", "идёт · микробов:": "in progress · microbes:", "БЕСКОНЕЧНАЯ ПЕТЛЯ": "ENDLESS LOOP", "ВРЕМЯ ОСТАНОВЛЕНО": "TIME STOPPED", "Выйти и завершить": "Leave and finish", "Журнал «Авроры» ·": "«Aurora» journal ·", "КОНТРАКТ ВЫПОЛНЕН": "CONTRACT DONE", "Кончился кислород": "Out of oxygen", "Лучи жгут сильнее": "Beams burn harder", "Оборона организма": "Body defense", "Пропустить · +3 ◆": "Skip · +3 ◆", "Режим «Иммунитет»": "«Immunity» mode", "Свет дальше на 25": "Light reaches 25 further", "Эхо записывается…": "Recording echo…", "энергии в секунду": "energy per second", "+10% скорости бега": "+10% run speed", "»: макс. уровень +": "»: max level +", "Больше всего убито": "Most kills", "Инфекция побеждена": "Infection defeated", "Пропустить · +20 ♥": "Skip · +20 ♥", "Алтарь: стой внутри": "Altar: stand inside", "Глотает микробов до": "Swallows microbes up to", "Пока без улучшений.": "No upgrades yet.", "Притянуть весь опыт": "Pull all XP", "Сердце леса разбито": "Forest Heart destroyed", "Чаще и шире импульс": "Wider, more frequent pulse", "враги крепче на 30%": "enemies 30% tougher", "+8% урона за уровень": "+8% damage per level", "Батискаф «Ныряльщик»": "Sub «Diver»", "Больше целей и урона": "More targets and damage", "Журнал «Авроры» · 0/": "«Aurora» journal · 0/", "Максимальная глубина": "Max depth", "Новое эхо через 20 с": "New echo in 20 s", "СЕРДЦЕ РАЗБИТО СНОВА": "HEART SHATTERED AGAIN", "СУПЕРВИРУС УНИЧТОЖЕН": "SUPERVIRUS DESTROYED", "Секунд до нового эха": "Seconds until the next echo", "Ты вырвался из петли": "You escaped the loop", "Чаще, шире и сильнее": "More often, wider, stronger", "боссы сразу в ярости": "bosses start enraged", "враги быстрее на 15%": "enemies 15% faster", "врагов на 30% больше": "30% more enemies", "АЛТАРЬ: НОВЫЙ УРОВЕНЬ": "ALTAR: LEVEL UP", "+1 переброс за уровень": "+1 reroll per level", ". Проклятий накоплено:": ". Curses gathered:", "ЖАР: МИКРОБЫ ЗАМЕДЛЕНЫ": "FEVER: MICROBES SLOWED", "Найди древний артефакт": "Find an ancient artifact", "выживание · погружение": "survival · diving", "оборона базы · 25 волн": "base defense · 25 waves", "+5% скорости за уровень": "+5% speed per level", "Контракты на погружение": "Dive contracts", "Эхо бьёт на 20% сильнее": "Echoes hit 20% harder", "+1 лезвие и больше урона": "+1 blade and more damage", "+1 снаряд в каждом залпе": "+1 projectile per volley", "Стреляешь на 14% быстрее": "Shoot 14% faster", "не стой в красных кругах": "don't stand in red circles", "+15 к здоровью за уровень": "+15 health per level", "Найдено записей «Авроры»:": "«Aurora» logs found:", "Пока ничего не построено.": "Nothing built yet.", "СУНДУК: ЛЕЧЕНИЕ И УРОВЕНЬ": "CHEST: HEAL AND LEVEL", "+1 к удару и дальше хватка": "+1 hit power and longer reach", "Бесконечность · проклятий:": "Endless · curses:", "Глаза-споры стреляют веером": "Spore Eyes fire spreads", "Откроется, когда дойдёшь до": "Unlocks when you reach the", "Первый забег. Удачи в лесу.": "First run. Good luck in the forest.", "Режим стен · рисуй пальцем ·": "Wall mode · draw with your finger ·", "СВЕТЛЯЧОК: ОПЫТ ЛЕТИТ К ТЕБЕ": "FIREFLY: XP FLIES TO YOU", "+15% радиуса сбора за уровень": "+15% pickup radius per level", "ВСЁ ПРОКАЧАНО: ПОЛНОЕ ЛЕЧЕНИЕ": "ALL MAXED: FULL HEAL", "волн отбиты. Организм здоров.": "waves held. The body is healthy.", "мало врагов, появились алтари": "few enemies, altars appeared", "+25 к здоровью и лечение на 40": "+25 health and heal 40", "Замедляет микробов вокруг себя.": "Slows microbes around it.", "На макс. уровне откроет комбо «": "At max level unlocks combo «", "Шипы живут дольше и жгут сильнее": "Thorns last longer and burn harder", "Вскрой сундук с затонувшего судна": "Open a chest from a shipwreck", "Первая оборона. Удачи, иммунитет.": "First defense. Good luck, immunity.", "Снаряд пробивает ещё одного врага": "Projectiles pierce one more enemy", "Эхо бьёт на 8% сильнее за уровень": "Echoes hit 8% harder per level", "эхо идёт назад и стреляет быстрее": "echoes walk backwards and shoot faster", "Здесь сахар: энергии вдвое больше.": "Sugar here: double energy.", "Одновременно живёт на 1 эхо больше": "One more echo can live at once", "врагов вдвое больше, но они слабые": "twice the enemies, but weaker", "убей золотого врага, забери сундук": "kill the golden enemy, take the chest", "АНТИБИОТИК: ВИРУСЫ ЕМУ НЕ ПОДДАЮТСЯ": "ANTIBIOTIC: IT DOESN'T WORK ON VIRUSES", "Всплыви, сохранив больше 70% корпуса": "Surface with more than 70% hull", "+25% урона выстрелов и +3% шанс крита": "+25% shot damage and +3% crit chance", "Даёт энергию. На сахаре вдвое больше.": "Makes energy. Double on sugar.", "Первое погружение. Свет держи впереди.": "First dive. Keep the light ahead.", "Сердце леса разбито. Тебе помогли копий:": "Forest Heart destroyed. Copies that helped:", "+50 к максимуму здоровья и полное лечение": "+50 max health and a full heal", "Каждый выстрел перескакивает ещё на 2 врагов": "Every shot jumps to 2 more enemies", "Опыт притягивается с расстояния на 40% больше": "XP is pulled from 40% further", "Генератор на сахаре даёт вдвое больше энергии.": "A generator on sugar makes double energy.", "Лезвия кружат вокруг тебя и вокруг каждого эха": "Blades circle you and every echo", "Петля короче на 2 секунды, эхо появляется чаще": "Loop is 2 s shorter, echoes appear more often", "У эха 5 щитов вместо 3, все щиты восстановлены": "Echoes get 5 shields instead of 3, all restored", "ты стреляешь вдвое быстрее, враги тоже быстрее": "you shoot twice as fast, enemies are faster too", "WASD или стрелки: бег. Стрельба автоматическая.": "WASD or arrows to run. Shooting is automatic.", "Выпускает бойцов. Они держат микробов и бьют их.": "Sends out fighters. They hold microbes and hit them.", "Каждый снаряд при попадании раскалывается на два": "Every projectile splits in two on hit", "Лезвий на 3 больше, у эха они бьют в полную силу": "3 more blades, full damage for echoes too", "Ты и твоё эхо периодически выпускаете ударную волну": "You and your echoes release shockwaves", "Заглатывает микроба целиком. Сильных и боссов ранит.": "Swallows a microbe whole. Hurts strong ones and bosses.", "Лучи соединяют тебя с эхом и сжигают врагов на линии": "Beams link you with your echoes and burn enemies on the line", "Сбалансированный. Эхо бьёт на 60%, живёт до 4 копий.": "Balanced. Echoes deal 60% damage, up to 4 copies.", "Сердце уже разбито. В бесконечной петле тебя одолел:": "The Heart is already broken. In the endless loop you fell to:", "Стена. Микробы обходят её или грызут. Рисуй пальцем.": "A wall. Microbes go around it or chew through. Draw with your finger.", "Сундук! Подбери его, чтобы выбрать редкое улучшение.": "A chest! Pick it up to choose a rare upgrade.", "Кислород на исходе! Найди столб пузырей или всплывай.": "Oxygen is low! Find a bubble column or surface.", "Молния бьёт каждые 0.6 секунды и перескакивает дальше": "Lightning strikes every 0.6 s and jumps further", "Шипы живут втрое дольше, рывок оставляет кольцо шипов": "Thorns last 3× longer, dashing leaves a ring of thorns", "WASD — плыть, F — клешни, пробел — сонар, E — всплыть.": "WASD to swim, F claws, Space sonar, E surface.", "В конце каждой петли эхо взрывается и бьёт всех вокруг": "At the end of every loop echoes explode and hit everyone nearby", "Каждые 2 секунды звезда падает на самого сильного врага": "Every 2 s a star falls on the strongest enemy", "Стреляет иглами. Помеченный микроб получает +25% урона.": "Shoots needles. Marked microbes take +25% damage.", "Золотой враг несёт сундук с редким улучшением. Убей его!": "The golden enemy carries a chest with a rare upgrade. Kill it!", "Каждые 2 с молния бьёт врага и перескакивает на соседних": "Every 2 s lightning hits an enemy and jumps to neighbors", "160 здоровья, но медленнее. У эха 5 щитов. Старт со Взрывной волной.": "160 health but slower. Echoes have 5 shields. Starts with Shockwave.", "Лучи соединяют все эхо между собой и жгут в 1.6 раза сильнее": "Beams link all echoes together and burn 1.6× harder", "Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита.": "Purple ghosts hunt your echoes. Each copy has 3 shields.", "Твой след и след эха покрываются шипами, которые ранят врагов": "Your trail and your echoes' trails sprout thorns that hurt enemies", ". При гибели теряется 60% груза, а контракты не засчитываются.": ". Dying loses 60% of cargo, and contracts don't count.", "Веди пальцем по экрану, чтобы бегать. Стрельба автоматическая.": "Slide your finger to run. Shooting is automatic.", "Красная линия значит таран. Отойди в сторону или сделай рывок.": "A red line means a charge. Step aside or dash.", "Сонар слышит дыхание. Огромное и медленное. Оно спит под нами.": "The sonar hears breathing. Huge and slow. It sleeps beneath us.", "Где-то в каньоне лежат капсулы с записями пропавшей экспедиции.": "Somewhere in the canyon lie capsules with logs from a lost expedition.", "Руки вскрывают сундук. Держись рядом, пока крышка не откроется.": "The arms are prying the chest. Stay close until the lid opens.", "Проклятия делают петлю опаснее и копятся. Список виден на паузе.": "Curses make the loop harder and stack up. See the list on the pause screen.", "Взрывная волна шире, сильнее и замедляет врагов вдвое на 2 секунды": "Shockwave is wider, stronger and slows enemies by half for 2 s", "Каждая петля меняет правила: звездопад, рой, золотая петля и другие.": "Each loop changes the rules: starfall, swarm, golden loop and more.", "Сразу появляется новое эхо, и одновременно может жить на 1 эхо больше": "A new echo appears right away, and one more echo can live at once", "Угри бьют в корпус. Инженер Марк уверен, что они охраняют что-то на дне.": "Eels ram the hull. Engineer Mark is sure they guard something on the bottom.", "Это твоё эхо. Оно повторяет твой прошлый путь и стреляет вместе с тобой.": "This is your echo. It repeats your past path and shoots alongside you.", "Мы нашли ворота. Каменные, с резьбой. Их построили здесь задолго до людей.": "We found a gate. Stone, carved. It was built here long before humans.", "Защити ядро в центре: строй стены и защитников. Микробы идут со всех сторон.": "Protect the core in the center: build walls and defenders. Microbes come from every side.", "Столб пузырей восполняет кислород. Держись внутри, пока шкала не заполнится.": "A bubble column refills oxygen. Stay inside until the gauge is full.", "Если ты читаешь это, не буди его. Поднимайся наверх и не возвращайся. — Л. О.": "If you're reading this, don't wake it. Go up and never come back. — L. O.", "Петля 16 с: эхо появляется чаще, но бьёт слабее. До 5 копий. Старт с Молнией.": "16 s loop: echoes appear more often but hit softer. Up to 5 copies. Starts with Lightning.", "Ныряй в тёмный каньон за сокровищами. Всплыви вовремя, чтобы не потерять груз.": "Dive into a dark canyon for treasure. Surface in time to keep your cargo.", "Свет прожектора будто тонет. Медузы плывут рядом, словно показывают дорогу вниз.": "The spotlight seems to drown. Jellyfish swim beside us as if showing the way down.", "Совет: двигайся по кругу. Эхо повторит этот путь и прикроет тебя со всех сторон.": "Tip: move in circles. Your echo will repeat the path and cover you from every side.", "петель. Совет: возьми «Лучи-связки», и лучи между тобой и копиями станут стеной.": "loops. Tip: take «Link Beams» and the beams between you and your copies become a wall.", "Грибок прогрызает стены быстрее всех. Укрепляй стены: нажми на стену и улучши её.": "Fungus chews through walls fastest. Tap a wall and upgrade it.", "Фиолетовый Охотник гонится за твоими копиями. Убей его, пока он не снял все щиты.": "The purple Hunter chases your copies. Kill it before it strips their shields.", "Кнопка сверху вызывает волну раньше. За каждую сэкономленную секунду дают энергию.": "The top button calls the wave early. Every second saved gives energy.", "Паразиты перепрыгивают стены. Против них нужны стрелки и бойцы, а не только стены.": "Parasites jump over walls. You need shooters and fighters, not just walls.", "Бездна: здесь водится удильщик. Его огонёк похож на добычу. Не плыви к одиноким огням.": "The Abyss: anglerfish live here. Its lure looks like loot. Don't swim to lonely lights.", "Рывок делает тебя неуязвимым на мгновение. Используй его, чтобы проскочить сквозь врагов.": "Dashing makes you invulnerable for a moment. Use it to slip through enemies.", "Оглушённые сонаром твари получают от клешней двойной урон. Из них выпадают ценные образцы.": "Creatures stunned by sonar take double claw damage. They drop valuable samples.", "Режим стен: веди пальцем по полю, чтобы рисовать стены. Нажми на плашку внизу, чтобы выйти.": "Wall mode: slide your finger over the field to draw walls. Tap the bar below to exit.", ". Совет: обнеси ядро кольцом стен, оставь один проход и поставь у него стрелков и замедлители.": ". Tip: ring the core with walls, leave one gap and put shooters and slowers by it.", "Веди пальцем по экрану или жми WASD. Стрельба автоматическая. Рывок: кнопка справа или пробел.": "Slide your finger or use WASD. Shooting is automatic. Dash: the button on the right or Space.", "Горящие глаза в стене значат, что угорь сейчас бросится поперёк каньона. Уходи вверх или вниз!": "Glowing eyes in the wall mean an eel is about to lunge across the canyon. Move up or down!", "Каждые 20 секунд твой путь становится копией, которая повторяет его и стреляет вместе с тобой.": "Every 20 seconds your path becomes a copy that repeats it and shoots with you.", "Босс! Держи дистанцию и уворачивайся от розовых снарядов. Стрелка у края экрана покажет, где он.": "Boss! Keep your distance and dodge the pink shots. An arrow at the screen edge shows where it is.", "Бактерии делятся надвое, если их долго не убивать. Антибиотик бьёт их, но на вирусы не действует.": "Bacteria split in two if left alive. Antibiotics hit them but don't work on viruses.", "Алтарь: стой в круге, чтобы зарядить его. Эхо тоже заряжает алтарь, если твой путь проходил через круг!": "Altar: stand in the circle to charge it. Echoes charge it too if your path went through the circle!", "Микробы полезут со всех сторон к ядру в центре. Нажми на клетку поля: построй стены и защитников за ними.": "Microbes will crawl from every side to the core. Tap a cell: build walls and defenders behind them.", "День 1. «Аврора» уходит в каньон. Связь с поверхностью чистая, команда в настроении. — Капитан Лида Орлова": "Day 1. «Aurora» descends into the canyon. Surface link is clear, the crew is in good spirits. — Captain Lida Orlova", "Прокачай оружие до максимума и возьми парное улучшение. Оно станет супер-версией. Карточки подсказывают пары.": "Max out a weapon and take its paired upgrade. It becomes a super version. Cards hint the pairs.", "За каждый забег ты получаешь монеты. Здесь их можно потратить на улучшения, которые действуют во всех следующих забегах.": "Every run earns coins. Spend them here on upgrades that work in all future runs.", "Веди пальцем, чтобы плыть. Подплыви к добыче, и руки сами схватят её. Кнопка «Клешни» бьёт тварей. «Всплыть» сохраняет груз, гибель отнимает 60%.": "Slide your finger to swim. Get close to loot and the arms grab it. «Claws» hits creatures. «Surface» keeps your cargo, dying loses 60%.", "Победа уже записана. Ты можешь выйти из леса или остаться в бесконечной петле: враги будут всё сильнее, каждые 5 петель добавляется проклятие, а рекорд петли считается дальше.": "Victory is saved. Leave the forest or stay in the endless loop: enemies keep getting stronger, every 5 loops adds a curse, and your loop record keeps counting.", "Ядро в центре, микробы лезут из ран по краям. Нажми на клетку поля: стены (их можно рисовать пальцем) направляют и держат микробов, стрелки стреляют, казармы выпускают бойцов, пожиратели глотают, замедлители тормозят, генераторы дают энергию (на сахаре вдвое). Выстой 25 волн.": "The core is in the center, microbes crawl in from wounds at the edges. Tap a cell: walls (draw them with a finger) steer and hold microbes, shooters shoot, barracks send fighters, devourers swallow, slowers slow, generators make energy (double on sugar). Hold 25 waves.", "Веди батискаф вниз по каньону, собирай кристаллы, жемчуг и артефакты, вскрывай сундуки затонувших кораблей. Клешни бьют тварей (оглушённых сонаром вдвое сильнее). Кислород пополняют столбы пузырей. Выполняй контракты из дока и ищи записи пропавшей экспедиции «Аврора». «Всплыть» сохраняет груз, гибель отнимает 60%.": "Steer the sub down the canyon, collect crystals, pearls and artifacts, open shipwreck chests. Claws hit creatures (twice as hard when stunned by sonar). Bubble columns refill oxygen. Do dock contracts and look for logs of the lost «Aurora» expedition. «Surface» keeps cargo, dying loses 60%.", "Настройки": "Settings", "ПАРАМЕТРЫ": "OPTIONS", "Язык": "Language", "Музыка": "Music", "Звуки": "Sound effects", "Вибрация": "Vibration", "Тряска экрана": "Screen shake", "Графика": "Graphics", "Красивая": "Pretty", "Экономная": "Battery saver", "Подсказки": "Tips", "Показать снова": "Show again", "Сбросить весь прогресс": "Reset all progress", "Удалить рекорды, монеты, прокачку и героев? Это нельзя отменить.": "Delete records, coins, upgrades and heroes? This can't be undone.", "Отмена": "Cancel", "Удалить": "Delete", "Политика конфиденциальности": "Privacy policy", "Игра не собирает и не передаёт личные данные. Весь прогресс хранится только на твоём устройстве. В игре нет рекламы, аналитики и покупок.": "The game doesn't collect or send personal data. All progress is stored only on your device. There are no ads, analytics or purchases.", "Версия 1.0": "Version 1.0", "Поделиться": "Share", "Подсказки будут показаны снова": "Tips will show again", "Результат скопирован": "Result copied", "Не удалось поделиться": "Couldn't share", "вкл.": "on", "выкл.": "off", "ур.": "lv.", "Пропустить": "Skip", "Улучшить ·": "Upgrade ·", "Сундук": "Chest", "АРТЕФАКТ": "ARTIFACT", "Дальше:": "Next:", "Всплыть": "Surface", "Сумеречная": "Twilight", "Полночная": "Midnight", "Лес": "Forest", "Ныряй": "Dive", "Звезда": "Star", "Бесконечность ·": "Endless ·", "Вскрой сундук": "Open a chest", "Подними 2 жемчужины": "Collect 2 pearls", "Подними 3 жемчужины": "Collect 3 pearls", "Подними 4 жемчужины": "Collect 4 pearls", "Добудь клешнёй 3 медузы": "Catch 3 jellyfish with claws", "Обратный": "Rewind", "Новое эхо через": "New echo in", "Победи босса": "Defeat the boss", "ПОГРУЖЕНИЕ ": "DIVE "};
+Object.assign(EN_DICT,{'петля':'loop','волна':'wave','· прожектор':'· spotlight','· кислород':'· oxygen','Русский':'Русский'});
+for(const [k,v] of Object.entries(EN_DICT)){const K=k.toUpperCase();if(!(K in EN_DICT))EN_DICT[K]=v.toUpperCase()}
+let TR_RE=null;
+function trs(t){if(SET.lang!=='en'||!t||typeof t!=='string'||!/[А-Яа-яЁё]/.test(t))return t;
+  if(!TR_RE){const L=/[А-Яа-яЁёA-Za-z]/;const keys=Object.keys(EN_DICT).sort((a,b)=>b.length-a.length).map(k=>(L.test(k[0])?'(?<![А-Яа-яЁё])':'')+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(L.test(k[k.length-1])?'(?![А-Яа-яЁё])':''));TR_RE=new RegExp(keys.join('|'),'g')}
+  return t.replace(TR_RE,m=>EN_DICT[m])}
+const trOrig=new WeakMap(),trLast=new WeakMap();
+function trNode(n){
+  if(n.nodeType===3){const pn=n.parentNode;if(!pn||pn.nodeName==='SCRIPT'||pn.nodeName==='STYLE')return;const cur=n.nodeValue;let ru=trOrig.get(n);
+    if(ru===undefined||cur!==trLast.get(n)){ru=cur;trOrig.set(n,ru)}const out=SET.lang==='en'?trs(ru):ru;trLast.set(n,out);if(out!==cur)n.nodeValue=out;return}
+  if(n.nodeType!==1||n.nodeName==='SCRIPT'||n.nodeName==='STYLE')return;
+  for(const a of ['data-echo','aria-label','title']){if(!n.hasAttribute(a))continue;const cur=n.getAttribute(a),k='__tr_'+a;let st=n[k];if(!st||st.last!==cur){st={ru:cur,last:cur};n[k]=st}
+    const out=SET.lang==='en'?trs(st.ru):st.ru;st.last=out;if(out!==cur)n.setAttribute(a,out)}
+  for(const c of n.childNodes)trNode(c)}
+function applyLang(){document.documentElement.lang=SET.lang;document.title=SET.lang==='en'?'Echo Loop':'Эхо Петли';trNode(document.body)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target);else for(const a of m.addedNodes)trNode(a)}})
+  .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-echo','aria-label','title']});
+{const ft=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,x,y,m){return m===undefined?ft.call(this,trs(t),x,y):ft.call(this,trs(t),x,y,m)}}
+
 
 /* ---------- audio ---------- */
 let AC=null,muted=false;const lastSfx={};
@@ -690,7 +755,7 @@ const SFX={shoot:[760,.05,'square',.016,-300,.08],hit:[260,.05,'triangle',.03,-1
   gem:[1200,.05,'sine',.03,260,.035],hurt:[95,.25,'sawtooth',.11,-45,.1],level:[520,.4,'triangle',.09,520,.1],
   echo:[300,.7,'sine',.12,300,.2],erase:[700,.5,'sawtooth',.07,-600,.2],boss:[55,1.1,'sawtooth',.14,-15,.3],nova:[180,.3,'sine',.07,-120,.1],
   tick:[880,.08,'sine',.06,0,.2],beat:[70,.2,'sine',.18,-25,.3],pick:[640,.3,'triangle',.08,640,.1]};
-function sfx(k){if(!AC||muted)return;const P=SFX[k];const now=AC.currentTime;if(now-(lastSfx[k]||0)<P[5])return;lastSfx[k]=now;
+function sfx(k){if(!AC||muted||!SET.sfx)return;const P=SFX[k];const now=AC.currentTime;if(now-(lastSfx[k]||0)<P[5])return;lastSfx[k]=now;
   try{const o=AC.createOscillator(),g=AC.createGain();o.type=P[2];o.frequency.setValueAtTime(P[0],now);
   o.frequency.exponentialRampToValueAtTime(Math.max(30,P[0]+P[4]||P[0]),now+P[1]);g.gain.setValueAtTime(P[3],now);
   g.gain.exponentialRampToValueAtTime(.0001,now+P[1]);o.connect(g);g.connect(AC.destination);o.start(now);o.stop(now+P[1]+.02);}catch(e){}}
@@ -698,6 +763,7 @@ function sfx(k){if(!AC||muted)return;const P=SFX[k];const now=AC.currentTime;if(
 /* ---------- input ---------- */
 const keys={};
 addEventListener('keydown',e=>{keys[e.code]=true;
+  if(e.code==='Escape'&&['settings','how','rec','tree','dock'].some(id=>!$(id).hidden)){goBack();return}
   if(DP){if(e.code==='KeyP'||e.code==='Escape'){if(DP.mode==='play')dPause();else if(DP.mode==='pause')dResume()}if(e.code==='Space'){e.preventDefault();dSonar()}if(e.code==='KeyE')dSurface();if(e.code==='KeyF')dClaw();return}
   if(e.code==='KeyP'||e.code==='Escape'){if(IM){if(IM.mode==='play')imPause();else if(IM.mode==='pause')imResume()}else if(S&&S.mode==='play')pauseGame();else if(S&&S.mode==='pause')resume();}
   if(IM&&e.code==='KeyF')imFever();
@@ -720,50 +786,50 @@ const ET={
   runner: {r:8, hp:10, spd:140,dmg:6, xp:1, col:'#ffc35c',name:'Огнёвка'},
   brute:  {r:22,hp:120,spd:46, dmg:22,xp:6, col:'#ff9f43',name:'Пень-голем'},
   shooter:{r:12,hp:32, spd:72, dmg:10,xp:3, col:'#ff5fa2',name:'Глаз-спора'},
-  eraser: {r:12,hp:40, spd:88, dmg:12,xp:4, col:'#b388ff',name:'Стиратель'},
+  eraser: {r:12,hp:40, spd:88, dmg:12,xp:4, col:'#b388ff',name:'Охотник'},
   boar:   {r:15,hp:70, spd:62, dmg:20,xp:4, col:'#e0794a',name:'Кабан'},
   spore:  {r:16,hp:48, spd:52, dmg:12,xp:3, col:'#9fd86a',name:'Спороносец'},
   mite:   {r:6, hp:8,  spd:150,dmg:6, xp:1, col:'#9fd86a',name:'Спорыш'},
-  boss:   {r:48,hp:1100,spd:50,dmg:30,xp:80,col:'#ff3d6e',name:'Хранитель'},
+  boss:   {r:48,hp:1100,spd:50,dmg:30,xp:80,col:'#ff3d6e',name:'Страж'},
 };
 const UP=[
   {id:'dmg',   name:'Мощность',       max:6,d:()=> '+25% урона выстрелов и +3% шанс крита', a:()=>{S.st.dmg*=1.25;S.st.crit+=.03}},
-  {id:'rate',  name:'Частота',        max:6,d:()=> 'Стреляешь на 14% быстрее', a:()=>S.st.rate*=.86},
+  {id:'rate',  name:'Скорострельность',        max:6,d:()=> 'Стреляешь на 14% быстрее', a:()=>S.st.rate*=.86},
   {id:'multi', name:'Веер',           max:4,d:()=> '+1 снаряд в каждом залпе', a:()=>S.st.multi++},
-  {id:'pierce',name:'Пробой',         max:3,d:()=> 'Снаряд пробивает ещё одного врага', a:()=>S.st.pierce++},
-  {id:'orbit', name:'Лезвия орбиты',  max:5,echo:1,d:l=>l?'+1 лезвие и больше урона':'Лезвия кружат вокруг тебя и вокруг каждого эха', a:()=>S.st.orbit++},
-  {id:'nova',  name:'Нова',           max:5,echo:1,d:l=>l?'Чаще, шире и сильнее':'Ты и твоё эхо периодически выпускаете ударную волну', a:()=>S.st.nova++},
-  {id:'tether',name:'Связь эха',      max:5,echo:1,d:l=>l?'Лучи жгут сильнее':'Лучи соединяют тебя с эхом и сжигают врагов на линии', a:()=>S.st.tether++},
-  {id:'reso',  name:'Резонанс',       max:5,echo:1,d:()=> 'Эхо бьёт на 20% сильнее', a:()=>S.st.echoMul+=.2},
-  {id:'mem',   name:'Глубокая память',max:3,echo:1,d:()=> 'Одновременно живёт на 1 эхо больше', a:()=>S.st.echoCap++},
-  {id:'short', name:'Сжатие времени', max:3,echo:1,d:()=> 'Петля короче на 2 секунды, эхо появляется чаще', a:()=>{S.loopLen-=2}},
+  {id:'pierce',name:'Пробивание',         max:3,d:()=> 'Снаряд пробивает ещё одного врага', a:()=>S.st.pierce++},
+  {id:'orbit', name:'Кружащие лезвия',  max:5,echo:1,d:l=>l?'+1 лезвие и больше урона':'Лезвия кружат вокруг тебя и вокруг каждого эха', a:()=>S.st.orbit++},
+  {id:'nova',  name:'Взрывная волна',           max:5,echo:1,d:l=>l?'Чаще, шире и сильнее':'Ты и твоё эхо периодически выпускаете ударную волну', a:()=>S.st.nova++},
+  {id:'tether',name:'Лучи-связки',      max:5,echo:1,d:l=>l?'Лучи жгут сильнее':'Лучи соединяют тебя с эхом и сжигают врагов на линии', a:()=>S.st.tether++},
+  {id:'reso',  name:'Сила копий',       max:5,echo:1,d:()=> 'Эхо бьёт на 20% сильнее', a:()=>S.st.echoMul+=.2},
+  {id:'mem',   name:'Больше копий',max:3,echo:1,d:()=> 'Одновременно живёт на 1 эхо больше', a:()=>S.st.echoCap++},
+  {id:'short', name:'Короткая петля', max:3,echo:1,d:()=> 'Петля короче на 2 секунды, эхо появляется чаще', a:()=>{S.loopLen-=2}},
   {id:'speed', name:'Рывок',          max:4,d:()=> '+10% скорости бега', a:()=>S.st.speed*=1.1},
-  {id:'hp',    name:'Ядро',           max:5,d:()=> '+25 к здоровью и лечение на 40', a:()=>{S.p.maxHp+=25;S.p.hp=Math.min(S.p.maxHp,S.p.hp+40)}},
+  {id:'hp',    name:'Здоровье',           max:5,d:()=> '+25 к здоровью и лечение на 40', a:()=>{S.p.maxHp+=25;S.p.hp=Math.min(S.p.maxHp,S.p.hp+40)}},
   {id:'magnet',name:'Магнит',         max:3,d:()=> 'Опыт притягивается с расстояния на 40% больше', a:()=>S.st.magnet*=1.4},
   {id:'bolt',  name:'Молния',         max:5,d:l=>l?'Больше целей и урона':'Каждые 2 с молния бьёт врага и перескакивает на соседних', a:()=>S.st.bolt++},
-  {id:'thorn', name:'Терновый след',  max:5,echo:1,d:l=>l?'Шипы живут дольше и жгут сильнее':'Твой след и след эха покрываются шипами, которые ранят врагов', a:()=>S.st.thorn++},
+  {id:'thorn', name:'Шипы на пути',  max:5,echo:1,d:l=>l?'Шипы живут дольше и жгут сильнее':'Твой след и след эха покрываются шипами, которые ранят врагов', a:()=>S.st.thorn++},
 ];
 const EVOS=[
-  {id:'choir',  name:'Хоровод душ',     w:'orbit', p:'reso',  d:'Лезвий на 3 больше, у эха они бьют в полную силу'},
-  {id:'rift',   name:'Временной разлом',w:'nova',  p:'short', d:'Нова шире, сильнее и замедляет врагов вдвое на 2 секунды'},
-  {id:'constel',name:'Созвездие',       w:'tether',p:'mem',   d:'Лучи соединяют все эхо между собой и жгут в 1.6 раза сильнее'},
+  {id:'choir',  name:'Вихрь лезвий',     w:'orbit', p:'reso',  d:'Лезвий на 3 больше, у эха они бьют в полную силу'},
+  {id:'rift',   name:'Ледяная волна',w:'nova',  p:'short', d:'Взрывная волна шире, сильнее и замедляет врагов вдвое на 2 секунды'},
+  {id:'constel',name:'Сеть лучей',       w:'tether',p:'mem',   d:'Лучи соединяют все эхо между собой и жгут в 1.6 раза сильнее'},
   {id:'storm',  name:'Гроза',           w:'bolt',  p:'rate',  d:'Молния бьёт каждые 0.6 секунды и перескакивает дальше'},
-  {id:'thicket',name:'Терновник',       w:'thorn', p:'speed', d:'Шипы живут втрое дольше, рывок оставляет кольцо шипов'},
-  {id:'split',  name:'Звёздный веер',   w:'multi', p:'pierce',d:'Каждый снаряд при попадании раскалывается на два'},
+  {id:'thicket',name:'Колючий путь',       w:'thorn', p:'speed', d:'Шипы живут втрое дольше, рывок оставляет кольцо шипов'},
+  {id:'split',  name:'Двойные снаряды',   w:'multi', p:'pierce',d:'Каждый снаряд при попадании раскалывается на два'},
 ];
 const UPBY={};
 function evoReady(){return EVOS.filter(e=>!S.evo[e.id]&&(S.up[e.w]||0)>=UPBY[e.w].max&&(S.up[e.p]||0)>=1)}
 function evoHintFor(id){const e=EVOS.find(x=>(x.w===id||x.p===id)&&!S.evo[x.id]);if(!e)return'';
   const wMax=(S.up[e.w]||0)>=UPBY[e.w].max,pHave=(S.up[e.p]||0)>=1;if(wMax&&pHave)return'';
-  if(e.w===id)return pHave?`На макс. уровне откроет слияние «${e.name}»`:`Слияние «${e.name}»: макс. уровень + ${UPBY[e.p].name}`;
-  return wMax?`Откроет слияние «${e.name}» прямо сейчас`:`Слияние «${e.name}»: нужно ${UPBY[e.w].name} на макс. уровне`}
+  if(e.w===id)return pHave?`На макс. уровне откроет комбо «${e.name}»`:`Комбо «${e.name}»: макс. уровень + ${UPBY[e.p].name}`;
+  return wMax?`Откроет комбо «${e.name}» прямо сейчас`:`Комбо «${e.name}»: нужно ${UPBY[e.w].name} на макс. уровне`}
 const RARE=[
-  {id:'twin', name:'Двойник',       d:'Сразу появляется новое эхо, и одновременно может жить на 1 эхо больше', a:()=>{S.st.echoCap++;if(S.rec.length>40)makeEcho(S.rec.slice())}},
-  {id:'blast',name:'Эхо-взрыв',     d:'В конце каждой петли эхо взрывается и бьёт всех вокруг', a:()=>S.st.blast=1},
+  {id:'twin', name:'Лишняя копия',       d:'Сразу появляется новое эхо, и одновременно может жить на 1 эхо больше', a:()=>{S.st.echoCap++;if(S.rec.length>40)makeEcho(S.rec.slice())}},
+  {id:'blast',name:'Взрыв копий',     d:'В конце каждой петли эхо взрывается и бьёт всех вокруг', a:()=>S.st.blast=1},
   {id:'chain',name:'Цепная молния', d:'Каждый выстрел перескакивает ещё на 2 врагов', a:()=>S.st.chain=2},
-  {id:'aegis',name:'Эгида',         d:'У эха 5 щитов вместо 3, все щиты восстановлены', a:()=>{S.st.shieldMax=5;for(const e of S.echoes)e.shield=5}},
-  {id:'time', name:'Время вспять',  d:'+50 к максимуму здоровья и полное лечение', a:()=>{S.p.maxHp+=50;S.p.hp=S.p.maxHp}},
-  {id:'star', name:'Звёздный посох',d:'Каждые 2 секунды звезда падает на самого сильного врага', a:()=>S.st.star=1},
+  {id:'aegis',name:'Крепкие копии',         d:'У эха 5 щитов вместо 3, все щиты восстановлены', a:()=>{S.st.shieldMax=5;for(const e of S.echoes)e.shield=5}},
+  {id:'time', name:'Полное лечение',  d:'+50 к максимуму здоровья и полное лечение', a:()=>{S.p.maxHp+=50;S.p.hp=S.p.maxHp}},
+  {id:'star', name:'Падающие звёзды',d:'Каждые 2 секунды звезда падает на самого сильного врага', a:()=>S.st.star=1},
 ];
 const EVENTS=[
   {id:'gold',   name:'Золотая петля',desc:'двойной опыт',col:'#f4c14a'},
@@ -786,7 +852,7 @@ const CURSES=[
   {id:'swift',  name:'Спешка',   desc:'враги быстрее на 15%'},
   {id:'thick',  name:'Броня',    desc:'враги крепче на 30%'},
   {id:'horde',  name:'Орда',     desc:'врагов на 30% больше'},
-  {id:'hunters',name:'Охотники', desc:'Стирателей больше'},
+  {id:'hunters',name:'Охотники', desc:'Охотников больше'},
   {id:'volley', name:'Залпы',    desc:'Глаза-споры стреляют веером'},
   {id:'rage',   name:'Гнев',     desc:'боссы сразу в ярости'},
 ];
@@ -815,7 +881,7 @@ function newGame(){
   banner('ПЕТЛЯ 1');
   tip('move',isTouch?'Веди пальцем по экрану, чтобы бегать. Стрельба автоматическая.':'WASD или стрелки: бег. Стрельба автоматическая.');
 }
-function showOnly(id){for(const o of ['menu','levelup','pause','over','how','rec','victory','tree','dock'])$(o).hidden=(o!==id);}
+function showOnly(id){for(const o of ['menu','levelup','pause','over','how','rec','victory','tree','dock','settings'])$(o).hidden=(o!==id);}
 
 /* ---------- tips for new players ---------- */
 let tipTimer=0;
@@ -902,8 +968,8 @@ function spawnBoss(){
   const e=spawnEnemy('boss',o.x,o.y);
   if(fin){e.hp*=1.6;e.maxHp=e.hp;e.r=58;e.final=true;e.col='#ff2f63'}
   if(cu('rage'))e.enraged=1;
-  S.boss=e;setLbl('bossName',fin?'СЕРДЦЕ ПЕТЛИ':'ХРАНИТЕЛЬ ПЕТЛИ');
-  banner(fin?'СЕРДЦЕ ПЕТЛИ':'ХРАНИТЕЛЬ ПЕТЛИ',true);sfx('boss');S.shake=14;
+  S.boss=e;setLbl('bossName',fin?'СЕРДЦЕ ЛЕСА':'СТРАЖ ЛЕСА');
+  banner(fin?'СЕРДЦЕ ЛЕСА':'СТРАЖ ЛЕСА',true);sfx('boss');S.shake=14;
   tip('boss','Босс! Держи дистанцию и уворачивайся от розовых снарядов. Стрелка у края экрана покажет, где он.');
 }
 
@@ -925,8 +991,8 @@ function endLoop(){
   if(S.loop>=3&&!bossLoop&&!ev('elite')&&Math.random()<.22)spawnElite();
   if(S.loop===6||S.loop===11){const b=biome();setTimeout(()=>{if(S&&S.mode==='play')banner(`ГЛАВА ${S.loop===6?'II':'III'} · ${b.name.toUpperCase()}`)},2000)}
   if(S.endless&&bossLoop){const pool=CURSES;const c=pool[(Math.random()*pool.length)|0];S.curse[c.id]=(S.curse[c.id]||0)+1;
-    setTimeout(()=>{if(S&&S.mode==='play')banner(`ПОРЧА: ${c.name.toUpperCase()}`,true)},2200);
-    tip('curse','Порча делает петлю опаснее и копится. Список порчи виден на паузе.')}
+    setTimeout(()=>{if(S&&S.mode==='play')banner(`ПРОКЛЯТИЕ: ${c.name.toUpperCase()}`,true)},2200);
+    tip('curse','Проклятия делают петлю опаснее и копятся. Список виден на паузе.')}
   if(S.echoCount===1)tip('echo','Это твоё эхо. Оно повторяет твой прошлый путь и стреляет вместе с тобой.');
   const n=S.loop<3?0:S.loop*2;for(let i=0;i<n;i++){const a=i/n*TAU,R=Math.max(W,H)/ZOOM*.6;const o={x:p.x+Math.cos(a)*R,y:p.y+Math.sin(a)*R};keepIn(o,25);
     if(Math.hypot(o.x-p.x,o.y-p.y)>200)spawnEnemy(S.loop>=2&&i%3===0?'runner':'drone',o.x,o.y);}
@@ -942,7 +1008,7 @@ function shoot(src,mul,isEcho,hue){
   return true;
 }
 function dnum(x,y,v){if(S.nums.length>40)S.nums.shift();S.nums.push({x:x+rnd(-6,6),y,v:Math.round(v),life:.8})}
-function gemBlip(){if(!AC||muted)return;const now=AC.currentTime,dt0=now-(lastSfx.gem||0);if(dt0<.03)return;S.gemStreak=dt0<.4?Math.min(S.gemStreak+1,14):0;lastSfx.gem=now;
+function gemBlip(){if(!AC||muted||!SET.sfx)return;const now=AC.currentTime,dt0=now-(lastSfx.gem||0);if(dt0<.03)return;S.gemStreak=dt0<.4?Math.min(S.gemStreak+1,14):0;lastSfx.gem=now;
   const steps=[0,2,4,7,9,12,14,16,19,21,24,26,28,31,33],f=740*Math.pow(2,steps[S.gemStreak]/12);
   try{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.035,now);g.gain.exponentialRampToValueAtTime(.0001,now+.09);o.connect(g);g.connect(AC.destination);o.start(now);o.stop(now+.11)}catch(e){}}
 function damage(e,amt,kx,ky){
@@ -963,14 +1029,14 @@ function kill(e){
     for(let i=0;i<14;i++)dropGem(e.x+rnd(-50,50),e.y+rnd(-50,50),4);
     S.picks.push({x:e.x+30,y:e.y,kind:'magnet',t:0},{x:e.x-30,y:e.y,kind:'heal',t:0},{x:e.x,y:e.y+30,kind:'chest',t:0});
     S.shake=22;S.boss=null;S.rerolls++;
-    if(e.final&&!S.endless){setTimeout(()=>{if(S&&S.mode==='play')showVictory()},900)}else banner(e.final?'СЕРДЦЕ РАЗБИТО СНОВА':'ХРАНИТЕЛЬ ПОВЕРЖЕН');
+    if(e.final&&!S.endless){setTimeout(()=>{if(S&&S.mode==='play')showVictory()},900)}else banner(e.final?'СЕРДЦЕ РАЗБИТО СНОВА':'СТРАЖ ПОВЕРЖЕН');
   }
 }
 function dropGem(x,y,v){
   if(S.gems.length>320){const g=S.gems[(Math.random()*S.gems.length)|0];g.v+=v;return}
   S.gems.push({x:x+rnd(-6,6),y:y+rnd(-6,6),v,pull:false});
 }
-function burst(x,y,col,n,sp){for(let i=0;i<n;i++){if(S.parts.length>500)S.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;S.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,col,sz:rnd(1.5,3.5)})}}
+function burst(x,y,col,n,sp){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(S.parts.length>500)S.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;S.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,col,sz:rnd(1.5,3.5)})}}
 function segDist2(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let t=l?((px-ax)*dx+(py-ay)*dy)/l:0;t=clamp(t,0,1);const qx=ax+dx*t-px,qy=ay+dy*t-py;return qx*qx+qy*qy}
 
 /* ---------- update ---------- */
@@ -1043,15 +1109,15 @@ function update(dt){
     if(e.dead)continue;e.born+=dt;if(e.fl>0)e.fl-=dt;if(e.orbCd>0)e.orbCd-=dt;e.rot+=dt*(e.type==='boss'?.6:2);
     let tx=p.x,ty=p.y,tgtEcho=null;
     if(e.type==='eraser'&&S.echoes.length){let bd=1e12;for(const ec of S.echoes){const d=(ec.x-e.x)**2+(ec.y-e.y)**2;if(d<bd){bd=d;tgtEcho=ec}}tx=tgtEcho.x;ty=tgtEcho.y;
-      if(bd<300*300)tip('eraser','Фиолетовый Стиратель охотится за твоим эхом. Убей его, пока он не снял все щиты.')}
+      if(bd<300*300)tip('eraser','Фиолетовый Охотник гонится за твоими копиями. Убей его, пока он не снял все щиты.')}
     let dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1;if(e.slow>0)e.slow-=dt;let sp=e.spd*(1+cu('swift')*.15)*(ev('frenzy')?1.25:1)*(e.slow>0?.5:1)*(ev('swarm')&&!e.elite?1:1);
     if(e.type==='shooter'){if(d<230)sp=-e.spd*.7;else if(d<300)sp=0;
       e.cd-=dt;if(e.cd<=0&&d<520){e.cd=2.3;const a0=Math.atan2(dy,dx);for(const da of cu('volley')?[-.25,0,.25]:[0]){const a=a0+da;S.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*210,vy:Math.sin(a)*210,life:3.5,r:5,dmg:10,src:'Глаз-спора'})}}}
     if(e.type==='boss'){
-      if(!e.enraged&&e.hp<e.maxHp*.5){e.enraged=1;banner(e.final?'СЕРДЦЕ В ЯРОСТИ':'ХРАНИТЕЛЬ В ЯРОСТИ',true);S.shake=12;sfx('boss')}
-      if(e.enraged){e.spinCd=(e.spinCd||0)-dt;if(e.spinCd<=0){e.spinCd=e.final?.11:.15;e.spin=(e.spin||0)+.37;for(const o of [0,Math.PI])S.eb.push({x:e.x,y:e.y,vx:Math.cos(e.spin+o)*145,vy:Math.sin(e.spin+o)*145,life:4,r:5,dmg:10,src:e.final?'Сердце Петли':'Хранитель'})}}
+      if(!e.enraged&&e.hp<e.maxHp*.5){e.enraged=1;banner(e.final?'СЕРДЦЕ В ЯРОСТИ':'СТРАЖ В ЯРОСТИ',true);S.shake=12;sfx('boss')}
+      if(e.enraged){e.spinCd=(e.spinCd||0)-dt;if(e.spinCd<=0){e.spinCd=e.final?.11:.15;e.spin=(e.spin||0)+.37;for(const o of [0,Math.PI])S.eb.push({x:e.x,y:e.y,vx:Math.cos(e.spin+o)*145,vy:Math.sin(e.spin+o)*145,life:4,r:5,dmg:10,src:e.final?'Сердце леса':'Страж'})}}
       e.cd-=dt;e.cd2-=dt;
-      if(e.cd<=0){e.cd=e.final?2.1:2.9;const n=e.final?22:16,off=rnd(0,TAU);for(let i=0;i<n;i++){const a=off+i/n*TAU;S.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,life:4,r:6,dmg:12,src:e.final?'Сердце Петли':'Хранитель'})}}
+      if(e.cd<=0){e.cd=e.final?2.1:2.9;const n=e.final?22:16,off=rnd(0,TAU);for(let i=0;i<n;i++){const a=off+i/n*TAU;S.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,life:4,r:6,dmg:12,src:e.final?'Сердце леса':'Страж'})}}
       if(e.cd2<=0){e.cd2=e.final?4:5.5;for(let i=0;i<4;i++){const o={x:e.x+rnd(-60,60),y:e.y+rnd(-60,60)};keepIn(o,20);spawnEnemy(e.final&&i%2?'eraser':'drone',o.x,o.y)}}}
     if(e.type==='boar'||(e.type==='boss'&&!e.final&&S.loop>=10)){
       const B=e.type==='boss';if(e.ccd===undefined)e.ccd=B?3:1.5;if(!e.state)e.state='walk';e.ccd-=dt;
@@ -1064,7 +1130,7 @@ function update(dt){
     near(e.x,e.y,o=>{if(o===e||o.dead)return;const sx=e.x-o.x,sy=e.y-o.y,rr=e.r+o.r,d2=sx*sx+sy*sy;if(d2<rr*rr&&d2>.01){const dd=Math.sqrt(d2),push=(rr-dd)/dd*(o.r/(e.r+o.r))*.5;e.x+=sx*push;e.y+=sy*push}});
     keepIn(e,e.r);
     if(tgtEcho){const ex=tgtEcho.x-e.x,ey=tgtEcho.y-e.y;if(ex*ex+ey*ey<(e.r+11)**2){tgtEcho.shield--;tgtEcho.hit=.4;e.dead=true;burst(e.x,e.y,e.col,12,160);sfx('erase');if(tgtEcho.shield<=0)eraseEcho(tgtEcho);continue}}
-    const px=p.x-e.x,py=p.y-e.y;if(p.inv<=0&&px*px+py*py<(e.r+p.r)**2){hurtPlayer(e.dmg,(e.elite?'Золотой ':'')+(e.type==='boss'?(e.final?'Сердце Петли':'Хранитель'):ET[e.type].name));if(S.mode!=='play')return}
+    const px=p.x-e.x,py=p.y-e.y;if(p.inv<=0&&px*px+py*py<(e.r+p.r)**2){hurtPlayer(e.dmg,(e.elite?'Золотой ':'')+(e.type==='boss'?(e.final?'Сердце леса':'Страж'):ET[e.type].name));if(S.mode!=='play')return}
   }
   S.enemies=S.enemies.filter(e=>!e.dead);
   for(const b of S.eb){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;const dx=p.x-b.x,dy=p.y-b.y;if(p.inv<=0&&dx*dx+dy*dy<(b.r+p.r-2)**2){b.life=0;hurtPlayer(b.dmg,b.src||'Снаряд');if(S.mode!=='play')return}}
@@ -1090,7 +1156,7 @@ function update(dt){
 }
 function tetherPairs(pts){const out=[];if(S.st.tetherEvo){for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++)out.push([pts[i],pts[j]])}else for(let i=0;i<pts.length-1;i++)out.push([pts[i],pts[i+1]]);return out}
 function chainFrom(src,dmg,n){const hit=[src],pts=[[src.x,src.y]];for(let j=0;j<n;j++){const l=hit[hit.length-1];let b=null,bd=160*160;for(const e of S.enemies){if(e.dead||hit.includes(e))continue;const d=(e.x-l.x)**2+(e.y-l.y)**2;if(d<bd){bd=d;b=e}}if(!b)break;hit.push(b);pts.push([b.x,b.y]);damage(b,dmg)}if(pts.length>1)S.zaps.push({pts,life:.15})}
-function hurtPlayer(d,src){const p=S.p;if(src)S.killer=src;p.hp-=d;p.inv=.8;S.shake=9;S.hurt=.35;sfx('hurt');burst(p.x,p.y,'#ff6b5a',10,170);if(p.hp<=0){p.hp=0;finish(false)}}
+function hurtPlayer(d,src){const p=S.p;if(src)S.killer=src;p.hp-=d;p.inv=.8;S.shake=9;S.hurt=.35;sfx('hurt');vibe(40);burst(p.x,p.y,'#ff6b5a',10,170);if(p.hp<=0){p.hp=0;finish(false)}}
 function eraseEcho(ec){const i=S.echoes.indexOf(ec);if(i<0)return;S.echoes.splice(i,1);S.erased++;burst(ec.x,ec.y,'#b388ff',26,220);S.rings.push({x:ec.x,y:ec.y,r:6,max:90,life:.5,col:'#b388ff'});sfx('erase');banner(`ЭХО #${ec.id} СТЁРТО`,true);buildDots()}
 
 /* ---------- level up ---------- */
@@ -1128,12 +1194,12 @@ function openChest(){
   showOnly('levelup');
 }
 function cardEvo(e,i,onPick){const b=document.createElement('button');b.className='opt evo';b.id='card'+i;b.style.setProperty('--ring','#ffd77a');
-  b.innerHTML=`<span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24">${ICONS[e.w]}</svg></span><span class="txt"><span class="kind">Слияние · ${UPBY[e.w].name} + ${UPBY[e.p].name}</span><span class="nm">${e.name}</span><span class="ds">${e.d}</span></span>`;
-  b.addEventListener('click',()=>{if(S.mode!=='levelup')return;S.evo[e.id]=1;applyEvo(e.id);burst(S.p.x,S.p.y,'#ffd77a',30,220);banner('СЛИЯНИЕ: '+e.name.toUpperCase());onPick()});return b}
+  b.innerHTML=`<span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24">${ICONS[e.w]}</svg></span><span class="txt"><span class="kind">Комбо · ${UPBY[e.w].name} + ${UPBY[e.p].name}</span><span class="nm">${e.name}</span><span class="ds">${e.d}</span></span>`;
+  b.addEventListener('click',()=>{if(S.mode!=='levelup')return;S.evo[e.id]=1;applyEvo(e.id);burst(S.p.x,S.p.y,'#ffd77a',30,220);banner('КОМБО: '+e.name.toUpperCase());onPick()});return b}
 function applyEvo(id){const st=S.st;if(id==='choir')st.orbitEvo=1;else if(id==='rift')st.novaEvo=1;else if(id==='constel')st.tetherEvo=1;else if(id==='storm')st.boltEvo=1;else if(id==='thicket')st.thornEvo=1;else if(id==='split')st.split=1}
 function afterPick(){if(S.chestOpen>0)openChest();else if(S.pending>0)openLevelUp();else{S.mode='play';showOnly(null)}}
 function openLevelUp(){
-  $('levelup').classList.remove('gold');$('luTitle').textContent='Ветвь памяти';$('luActions').hidden=false;
+  $('levelup').classList.remove('gold');$('luTitle').textContent='Выбери улучшение';$('luActions').hidden=false;
   S.mode='levelup';joy=null;sfx('level');$('banner').classList.remove('show');
   const usable=u=>(S.up[u.id]||0)<u.max&&!(u.id==='short'&&S.loopLen<=14);
   const pool=UP.filter(usable),pick=[];
@@ -1161,24 +1227,25 @@ $('skipBtn').onclick=()=>{if(!S||S.mode!=='levelup')return;if(S.p.hp>=S.p.maxHp)
 
 /* ---------- flow ---------- */
 function banner(txt,warn){if(!txt)return;const b=$('banner');b.textContent=txt;b.classList.toggle('warn',!!warn);b.classList.toggle('im',!!IM);b.classList.toggle('dp',!!(typeof DP!=='undefined'&&DP));b.classList.remove('show');void b.offsetWidth;b.classList.add('show');}
-let shakeOn=load('echoloop_shake',true);
+let shakeOn=SET.shake;
 function buildHTML(){const items=[];
   for(const u of UP){const l=S.up[u.id]||0;if(!l)continue;const kc=kindOf(u)[1];items.push(`<div class="bItem"><span class="medal" style="--ring:${kc}"><svg viewBox="0 0 24 24">${ICONS[u.id]}</svg></span><span><b>${u.name}</b><span class="diamonds">${Array.from({length:u.max},(_,k)=>`<i class="${k<l?'on':''}"></i>`).join('')}</span></span></div>`)}
-  for(const e of EVOS)if(S.evo[e.id])items.push(`<div class="bItem"><span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24">${ICONS[e.w]}</svg></span><span><b>${e.name}</b><small>слияние</small></span></div>`);
+  for(const e of EVOS)if(S.evo[e.id])items.push(`<div class="bItem"><span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24">${ICONS[e.w]}</svg></span><span><b>${e.name}</b><small>комбо</small></span></div>`);
   for(const r of RARE)if(S.rare[r.id])items.push(`<div class="bItem"><span class="medal" style="--ring:#f4c14a"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg></span><span><b>${r.name}</b><small>редкое</small></span></div>`);
   for(const c of CURSES)if(cu(c.id))items.push(`<div class="bItem"><span class="medal" style="--ring:#ff6b8a"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l14 8M19 8L5 16"/></svg></span><span><b>${c.name} ×${cu(c.id)}</b><small style="color:#ff8fa5">${c.desc}</small></span></div>`);
   return items.length?items.join(''):'<p class="lead">Пока без улучшений.</p>'}
-function duck(on){if(music&&AC)music.master.gain.setTargetAtTime(muted?0:on?.018:.055,AC.currentTime,.25)}
+function musicVol(d){return(muted||!SET.music)?0:(d?.018:.055)}
+function duck(on){if(music&&AC)music.master.gain.setTargetAtTime(musicVol(on),AC.currentTime,.25)}
 function pauseGame(){if(!S||S.mode!=='play')return;S.mode='pause';duck(true);joy=null;$('buildP').innerHTML=buildHTML();showOnly('pause')}
 $('shakeBtn').textContent='Тряска: '+(shakeOn?'вкл':'выкл');
-$('shakeBtn').onclick=()=>{shakeOn=!shakeOn;save('echoloop_shake',shakeOn);$('shakeBtn').textContent='Тряска: '+(shakeOn?'вкл':'выкл')};
+$('shakeBtn').onclick=()=>{shakeOn=!shakeOn;SET.shake=shakeOn;saveSet();$('shakeBtn').textContent='Тряска: '+(shakeOn?'вкл':'выкл')};
 function resume(){if(DP){dResume();return}if(IM){imResume();return}if(!S||S.mode!=='pause')return;S.mode='play';duck(false);showOnly(null)}
 function toggleMute(){muted=!muted;$('muteBtn').textContent='Звук: '+(muted?'выкл':'вкл');$('sndLbl').textContent=muted?'Звук выкл':'Звук вкл';$('sndWave').style.opacity=muted?.15:1;
-  if(music)music.master.gain.setTargetAtTime(muted?0:.055,AC.currentTime,.2)}
+  if(music)music.master.gain.setTargetAtTime(musicVol(),AC.currentTime,.2)}
 /* ambient music: soft pads and a pentatonic pluck, generated live */
 let music=null;
 function startMusic(){
-  if(!AC||music)return;const master=AC.createGain();master.gain.value=muted?0:.055;master.connect(AC.destination);
+  if(!AC||music)return;const master=AC.createGain();master.gain.value=musicVol();master.connect(AC.destination);
   const chords=[[110,164.81,220],[98,146.83,196],[87.31,130.81,174.61],[98,146.83,196]];let step=0;
   const tone=(f,t,d,type,vol,att)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)};
   music={master,timer:setInterval(()=>{if(document.hidden)return;const t=AC.currentTime+.05,ch=chords[Math.floor(step/16)%4];
@@ -1199,12 +1266,12 @@ function finish(win){
   {const hb=best.heroes||{};hb[S.hero]=Math.max(hb[S.hero]||0,S.loop);saveBest({loop:Math.max(best.loop,S.loop),kills:Math.max(best.kills,S.kills),win:best.win||win||S.endless,heroes:hb})}
   setLbl('overEyebrow',win?'ПОБЕДА':'ЗАБЕГ ОКОНЧЕН');
   $('overTitle').textContent=win?'Ты вырвался из петли':S.endless?`Бесконечность: ${S.loop} петель`:'Петля оборвалась';
-  $('overText').textContent=S.endless&&!win?`Сердце уже разбито. В бесконечной петле тебя одолел: ${S.killer||'лес'}. Порчи накоплено: ${Object.values(S.curse).reduce((a,b)=>a+b,0)}.`:win?`Сердце Петли разбито. Тебе помогли ${S.echoCount} эхо, ${S.erased} из них стёрли.`:
-    (`Тебя одолел: ${S.killer||'лес'}. `)+(S.loop<3?'Совет: двигайся по кругу. Эхо повторит этот путь и прикроет тебя со всех сторон.':`Ты продержался ${S.loop} петель. Совет: возьми «Связь эха», и лучи между тобой и эхом станут стеной.`);
+  $('overText').textContent=S.endless&&!win?`Сердце уже разбито. В бесконечной петле тебя одолел: ${S.killer||'лес'}. Проклятий накоплено: ${Object.values(S.curse).reduce((a,b)=>a+b,0)}.`:win?`Сердце леса разбито. Тебе помогли копий: ${S.echoCount}, потеряно: ${S.erased}.`:
+    (`Тебя одолел: ${S.killer||'лес'}. `)+(S.loop<3?'Совет: двигайся по кругу. Эхо повторит этот путь и прикроет тебя со всех сторон.':`Ты продержался ${S.loop} петель. Совет: возьми «Лучи-связки», и лучи между тобой и копиями станут стеной.`);
   $('buildO').innerHTML=buildHTML();
   {const earn=Math.floor(S.loop*3+S.kills/40+(win||S.endless?30:0))+(S.bonusShards||0);save('echoloop_shards',load('echoloop_shards',0)+earn);
    const was=HEROES.filter(h=>h.unlock&&best.loop<h.unlock&&S.loop>=h.unlock);
-   $('shardLine').innerHTML=`+<b>${earn}</b> осколков времени`+(was.length?` · открыт герой: <b>${was.map(h=>h.name).join(', ')}</b>`:'');}
+   $('shardLine').innerHTML=`+<b>${earn}</b> монет`+(was.length?` · открыт герой: <b>${was.map(h=>h.name).join(', ')}</b>`:'');}
   $('sLoop').textContent=S.loop;$('sKills').textContent=S.kills;$('sLvl').textContent=S.level;$('sTime').textContent=fmtTime(S.time);
   showOnly('over');refreshBest();
 }
@@ -1247,7 +1314,7 @@ function setMode(m){menuMode=m;save('echoloop_mode',m);const im=m==='immune',dp=
   lt.parentElement.classList.toggle('im',im);lt.parentElement.classList.toggle('dp',dp);$('logoSub').textContent=im?'ОБОРОНА':dp?'ПОГРУЖЕНИЕ':'ПЕТЛИ';
   const hs=document.querySelector('.heroSel');hs.classList.toggle('im',im||dp);hs.classList.toggle('dp',dp);$('playBtn').classList.toggle('im',im);$('playBtn').classList.toggle('dp',dp);
   const pb=$('playBtn');
-  if(im){$('heroName').textContent='Оборона организма';$('heroTitle').textContent='оборона базы · 25 волн';$('heroDesc').textContent='Защити тимус в центре: строй стены-мембраны и клетки-защитники. Микробы идут со всех сторон.';$('heroDesc').parentElement.classList.remove('locked');pb.disabled=false;pb.textContent='Играть'}
+  if(im){$('heroName').textContent='Оборона организма';$('heroTitle').textContent='оборона базы · 25 волн';$('heroDesc').textContent='Защити ядро в центре: строй стены и защитников. Микробы идут со всех сторон.';$('heroDesc').parentElement.classList.remove('locked');pb.disabled=false;pb.textContent='Играть'}
   else if(dp){$('heroName').textContent='Батискаф «Ныряльщик»';$('heroTitle').textContent='выживание · погружение';$('heroDesc').textContent='Ныряй в тёмный каньон за сокровищами. Всплыви вовремя, чтобы не потерять груз.';$('heroDesc').parentElement.classList.remove('locked');pb.disabled=false;pb.textContent='В док'}
   else updateHeroUI();
   refreshBest()}
@@ -1278,7 +1345,7 @@ function buildDots(){if(!S)return;const box=$('echoDots');box.innerHTML='';for(l
 function hud(){
   const left=Math.max(0,Math.ceil(S.loopLen-S.t));
   setT('loopN',String(left));setT('loopNum',String(S.loop));
-  const nc=Object.values(S.curse).reduce((a,b)=>a+b,0);setT('loopSub',S.boss?`Босс: ${S.boss.final?'Сердце Петли':'Хранитель'}`:S.endless?(nc?`Бесконечность · порча ${nc}`:'Бесконечность'):S.loop>=FINAL_LOOP?'Финальная петля':left<=3?'Эхо записывается…':'До записи эха');
+  const nc=Object.values(S.curse).reduce((a,b)=>a+b,0);setT('loopSub',S.boss?`Босс: ${S.boss.final?'Сердце леса':'Страж'}`:S.endless?(nc?`Бесконечность · проклятий: ${nc}`:'Бесконечность'):S.loop>=FINAL_LOOP?'Финальная петля':left<=3?'Эхо записывается…':'До записи эха');
   const off=(131.95*(1-clamp(S.t/S.loopLen,0,1))).toFixed(1);if(hudCache.arc!==off){hudCache.arc=off;$('loopArc').setAttribute('stroke-dashoffset',off)}
   setW('hpLine',S.p.hp/S.p.maxHp);setT('hpNum',`${Math.ceil(S.p.hp)} / ${S.p.maxHp}`);$('hud').classList.toggle('low',S.p.hp/S.p.maxHp<.3);
   if((hudCache.f=(hudCache.f||0)+1)%15===1){const h=$('hud').offsetHeight;if(hudCache.h!==h){hudCache.h=h;document.documentElement.style.setProperty('--hudH',(h+6)+'px')}}setW('xpLine',S.xp/S.xpNext);
@@ -1423,7 +1490,7 @@ const HEROES=[
   {id:'owl',name:'Мира',title:'Сова времени',hue:252,unlock:5,pal:{body:'#f3edff',shade:'#b7a6e2',inner:'#c9a8ff',mask:'#3a2a5a',eye:'#ffd77a',dark:'#5a4a8a',tail:'rgba(201,168,255,.85)',scarf:'#8ff5e3'},
     desc:'Петля 16 с: эхо появляется чаще, но бьёт слабее. До 5 копий. Старт с Молнией.',apply(){S.loopLen=16;S.st.echoMul=.45;S.st.echoCap=5;S.up.bolt=1;S.st.bolt=1}},
   {id:'deer',name:'Корень',title:'Древний олень',hue:92,unlock:10,pal:{body:'#f5e8cc',shade:'#c9a77a',inner:'#a6dd7e',mask:'#3a2a1a',eye:'#2a1a0a',dark:'#6b4a2a',tail:'#fff8ea',scarf:'#ff8f6b'},
-    desc:'160 здоровья, но медленнее. У эха 5 щитов. Старт с Новой.',apply(){S.p.maxHp=S.p.hp=160;S.st.speed=172;S.st.shieldMax=5;S.up.nova=1;S.st.nova=1}},
+    desc:'160 здоровья, но медленнее. У эха 5 щитов. Старт со Взрывной волной.',apply(){S.p.maxHp=S.p.hp=160;S.st.speed=172;S.st.shieldMax=5;S.up.nova=1;S.st.nova=1}},
 ];
 const HEROBY={};for(const h of HEROES)HEROBY[h.id]=h;
 let heroIdx=clamp(load('echoloop_hero',0)|0,0,HEROES.length-1);
@@ -1764,26 +1831,26 @@ const PG={
   bact:    {name:'Бактерия',     r:10,hp:46,  spd:42,rew:3, bite:12,armor:0,hit:6},
   fungus:  {name:'Грибок',       r:13,hp:150, spd:28,rew:8, bite:34,armor:4,hit:12},
   parasite:{name:'Паразит',      r:9, hp:70,  spd:52,rew:5, bite:10,armor:1,jump:1,hit:8},
-  super:   {name:'Суперинфекция',r:24,hp:750,spd:18,rew:50,bite:70,armor:3,boss:1,hit:25},
+  super:   {name:'Супервирус',r:24,hp:750,spd:18,rew:50,bite:70,armor:3,boss:1,hit:25},
 };
 const BLD={
-  wall: {name:'Мембрана',    col:'#ff9fb2',cost:[8,14,24], hp:[110,240,400], desc:'Стена. Микробы обходят её или грызут. Рисуй пальцем.',
+  wall: {name:'Стена',    col:'#ff9fb2',cost:[8,14,24], hp:[110,240,400], desc:'Стена. Микробы обходят её или грызут. Рисуй пальцем.',
     ic:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M3 14h18M9 6v4M15 10v4M9 14v4"/>',st:()=>({}),line:(s,b)=>`Прочность ${Math.ceil(b.hp)} / ${b.maxHp}`},
-  bcell:{name:'B-клетка',    col:'#7fc8ff',cost:[45,40,70], hp:[60,90,130], desc:'Стреляет антителами. Помеченный микроб получает +25% урона.',
+  bcell:{name:'Стрелок',    col:'#7fc8ff',cost:[45,40,70], hp:[60,90,130], desc:'Стреляет иглами. Помеченный микроб получает +25% урона.',
     ic:'<circle cx="12" cy="12" r="5"/><path d="M12 7V3M10 3l2 2 2-2M17 12h4M21 10l-2 2 2 2M7 12H3M3 10l2 2-2 2"/>',
     st:l=>({range:[110,125,140][l-1],rate:[.5,.4,.3][l-1],dmg:[9,13,18][l-1]}),line:s=>`Дальность ${s.range} · урон ${s.dmg} · выстрел раз в ${s.rate} с`},
-  lymph:{name:'Лимфоузел',   col:'#c9a8ff',cost:[60,55,85], hp:[80,120,170],desc:'Выпускает Т-клетки. Они держат микробов и бьют их.',
+  lymph:{name:'Казарма',   col:'#c9a8ff',cost:[60,55,85], hp:[80,120,170],desc:'Выпускает бойцов. Они держат микробов и бьют их.',
     ic:'<path d="M8 6c-4 0-5 5-3 8s6 5 9 3 5-6 3-9-6-2-9-2z"/><circle cx="10" cy="11" r="1.4"/><circle cx="14" cy="13" r="1.4"/>',
-    st:l=>({gap:[4,3.2,2.5][l-1],max:[2,3,4][l-1],dmg:[8,11,15][l-1],hp:[35,48,65][l-1],leash:120,range:120}),line:s=>`Т-клеток до ${s.max} · новая каждые ${s.gap} с · урон ${s.dmg}`},
-  macro:{name:'Макрофаг',    col:'#ffb35c',cost:[80,65,95], hp:[120,170,240],desc:'Заглатывает микроба целиком. Сильных и боссов ранит.',
+    st:l=>({gap:[4,3.2,2.5][l-1],max:[2,3,4][l-1],dmg:[8,11,15][l-1],hp:[35,48,65][l-1],leash:120,range:120}),line:s=>`Бойцов до ${s.max} · новый каждые ${s.gap} с · урон ${s.dmg}`},
+  macro:{name:'Пожиратель',    col:'#ffb35c',cost:[80,65,95], hp:[120,170,240],desc:'Заглатывает микроба целиком. Сильных и боссов ранит.',
     ic:'<path d="M5 12c0-5 4-7 7-6s3-3 6-1 1 6 2 8-2 5-6 5-4 2-7 0-2-3-2-6z"/><circle cx="12" cy="12" r="2"/>',
     st:l=>({range:[62,70,80][l-1],rate:[3,2.4,1.9][l-1],eat:[50,100,180][l-1]}),line:s=>`Глотает микробов до ${s.eat} здоровья · раз в ${s.rate} с`},
-  mast: {name:'Тучная клетка',col:'#ffd77a',cost:[50,45,70], hp:[60,90,130], desc:'Выделяет гистамин: микробы рядом замедляются.',
+  mast: {name:'Замедлитель',col:'#ffd77a',cost:[50,45,70], hp:[60,90,130], desc:'Замедляет микробов вокруг себя.',
     ic:'<circle cx="12" cy="12" r="6"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="11" r="1"/><circle cx="11" cy="14" r="1"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-dasharray="1 2"/>',
     st:l=>({range:[60,70,80][l-1],slow:[.35,.45,.55][l-1]}),line:s=>`Замедляет на ${Math.round(s.slow*100)}% в радиусе ${s.range}`},
-  mito: {name:'Митохондрия', col:'#a6dd7e',cost:[60,55,80], hp:[50,75,110], desc:'Даёт энергию АТФ. На глюкозе вдвое больше.',
+  mito: {name:'Генератор', col:'#a6dd7e',cost:[60,55,80], hp:[50,75,110], desc:'Даёт энергию. На сахаре вдвое больше.',
     ic:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M6 12l2-3 2 6 2-6 2 6 2-6 2 3"/>',
-    st:l=>({atp:[1.2,2,3.2][l-1]}),line:(s,b)=>`+${b&&b.glu?(s.atp*2).toFixed(1):s.atp} АТФ в секунду${b&&b.glu?' (глюкоза ×2)':''}`},
+    st:l=>({atp:[1.2,2,3.2][l-1]}),line:(s,b)=>`+${b&&b.glu?(s.atp*2).toFixed(1):s.atp} энергии в секунду${b&&b.glu?' (сахар ×2)':''}`},
 };
 const BORDER=['wall','bcell','lymph','macro','mast','mito'];
 const cellC=(c,r)=>[c*CS+CS/2,r*CS+CS/2];
@@ -1802,7 +1869,7 @@ function imStart(){
   imField();
   showOnly(null);$('imHud').hidden=false;$('feverBtn').hidden=false;$('antiBtn').hidden=false;$('imSheet').hidden=true;$('brushChip').hidden=true;
   banner('ИММУНИТЕТ');sfx('level');
-  imTip('im_build','Микробы полезут со всех сторон к тимусу в центре. Нажми на клетку поля: построй мембраны-стены и защитников за ними.');
+  imTip('im_build','Микробы полезут со всех сторон к ядру в центре. Нажми на клетку поля: построй стены и защитников за ними.');
 }
 function imHideHud(){$('imHud').hidden=true;$('feverBtn').hidden=true;$('antiBtn').hidden=true;$('imSheet').hidden=true;$('brushChip').hidden=true;$('tip').hidden=true;tipTimer=0}
 
@@ -1824,10 +1891,10 @@ function imWave(){
   if(n%5===0)list.splice(Math.floor(list.length/3),0,'super');
   const k=Math.min(WOUNDS.length,1+Math.floor(n/4));const order=WOUNDS.map((w,i)=>i).sort(()=>Math.random()-.5);M.open=order.slice(0,k);
   M.spawning=list;M.spawnT=0;M.spawnGap=Math.max(.18,.55-n*.015);
-  banner(n%5===0?`ВОЛНА ${n} · СУПЕРИНФЕКЦИЯ`:`ВОЛНА ${n} · РАН: ${k}`,n%5===0);sfx(n%5===0?'boss':'tick');
+  banner(n%5===0?`ВОЛНА ${n} · СУПЕРВИРУС`:`ВОЛНА ${n} · РАН: ${k}`,n%5===0);sfx(n%5===0?'boss':'tick');
   if(n===2)imTip('im_bact','Бактерии делятся надвое, если их долго не убивать. Антибиотик бьёт их, но на вирусы не действует.');
-  if(n===5)imTip('im_fungus','Грибок прогрызает стены быстрее всех. Укрепляй мембраны: нажми на стену и улучши её.');
-  if(n===9)imTip('im_par','Паразиты перепрыгивают стены. Против них нужны башни и Т-клетки, а не только мембраны.');
+  if(n===5)imTip('im_fungus','Грибок прогрызает стены быстрее всех. Укрепляй стены: нажми на стену и улучши её.');
+  if(n===9)imTip('im_par','Паразиты перепрыгивают стены. Против них нужны стрелки и бойцы, а не только стены.');
 }
 function spawnPG(type,x,y){
   const P=PG[type],n=Math.max(1,IM.wave),hm=P.boss?1+(n/5-1)*1.6:1+(n-1)*.2+n*n*.01;
@@ -1839,9 +1906,9 @@ function imHit(p,amt){if(p.dead)return;amt=Math.max(1,amt-p.armor)*(p.mark>0?1.2
 function imKill(p,reward){
   p.dead=true;if(p.engaged)p.engaged.tgt=null;if(reward){IM.atp+=p.rew;IM.kills++;sfx('kill')}
   imBurst(p.x,p.y,p.type==='virus'||p.type==='super'?'#7dff7a':p.type==='bact'?'#b48cff':p.type==='parasite'?'#ff9f6b':'#ffd166',p.type==='super'?40:8,140);
-  if(p.type==='super'){IM.shake=14;banner('СУПЕРИНФЕКЦИЯ УНИЧТОЖЕНА')}
+  if(p.type==='super'){IM.shake=14;banner('СУПЕРВИРУС УНИЧТОЖЕН')}
 }
-function imBurst(x,y,col,n,sp){for(let i=0;i<n;i++){if(IM.parts.length>420)IM.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;IM.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.6),max:.6,col,sz:rnd(1.5,3)})}}
+function imBurst(x,y,col,n,sp){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(IM.parts.length>420)IM.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;IM.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.6),max:.6,col,sz:rnd(1.5,3)})}}
 function imFever(){if(!IM||IM.mode!=='play'||IM.feverCd>0)return;IM.fever=6;IM.feverCd=40;banner('ЖАР: МИКРОБЫ ЗАМЕДЛЕНЫ');sfx('nova')}
 function imAnti(){if(!IM||IM.mode!=='play'||IM.antiCd>0)return;IM.antiCd=55;let n=0;for(const p of IM.pg){if(p.type==='virus')continue;imHit(p,p.type==='super'?150:70);n++}
   IM.rings.push({x:ICORE.x,y:ICORE.y,r:10,max:420,life:.6,col:'#7fffd0'});banner(n?'АНТИБИОТИК':'АНТИБИОТИК: ВИРУСЫ ЕМУ НЕ ПОДДАЮТСЯ');sfx('level')}
@@ -1864,7 +1931,7 @@ function imUpdate(dt){
     let sl=0;for(const m of masts){const s=BLD.mast.st(m.lvl);if(Math.hypot(p.x-m.x,p.y-m.y)<s.range)sl=Math.max(sl,s.slow)}
     const spd=p.spd*(1-sl)*(M.fever>0?.5:1);p.atk=null;
     if(p.engaged&&!p.engaged.dead&&!PG[p.type].boss)continue;
-    if(Math.hypot(p.x-ICORE.x,p.y-ICORE.y)<ICORE.r+p.r){M.coreHp-=PG[p.type].hit;p.dead=true;M.shake=Math.max(M.shake,PG[p.type].boss?14:5);sfx('hurt');imBurst(p.x,p.y,'#ff6b8a',10,110);
+    if(Math.hypot(p.x-ICORE.x,p.y-ICORE.y)<ICORE.r+p.r){M.coreHp-=PG[p.type].hit;p.dead=true;M.shake=Math.max(M.shake,PG[p.type].boss?14:5);sfx('hurt');vibe(30);imBurst(p.x,p.y,'#ff6b8a',10,110);
       if(M.coreHp<=0){M.coreHp=0;imFinish(false);return}continue}
     let c=Math.floor(p.x/CS),r=Math.floor(p.y/CS);let tx,ty;
     if(!inG(c,r)){c=clamp(c,0,GW-1);r=clamp(r,0,GH-1);[tx,ty]=cellC(c,r)}
@@ -1903,7 +1970,7 @@ function imUpdate(dt){
   for(const q of M.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.9;q.vy*=.9;q.life-=dt}M.parts=M.parts.filter(q=>q.life>0);
   for(const r of M.rings){r.life-=dt;r.r+=(r.max-r.r)*Math.min(1,dt*12)}M.rings=M.rings.filter(r=>r.life>0);
   if(M.inWave&&!M.spawning.length&&!M.pg.length){M.inWave=false;const bonus=10+M.wave;M.atp+=bonus;
-    if(M.wave>=M.maxWave){imFinish(true);return}banner(`ВОЛНА ОТБИТА · +${bonus} АТФ`);M.next=Math.max(6,10-M.wave*.15);
+    if(M.wave>=M.maxWave){imFinish(true);return}banner(`ВОЛНА ОТБИТА · +${bonus} ⚡`);M.next=Math.max(6,10-M.wave*.15);
     if(M.wave===1)imTip('im_early','Кнопка сверху вызывает волну раньше. За каждую сэкономленную секунду дают энергию.')}
   M.sheetT-=dt;if(M.sheetT<=0){M.sheetT=.25;if(!$('imSheet').hidden)imSheet()}
 }
@@ -1915,21 +1982,21 @@ function canBuild(c,r){const g=IM.grid[c][r];return !g.b&&!g.block}
 function imPlace(type,c,r){const M=IM;if(!inG(c,r)||!canBuild(c,r))return false;const B=BLD[type],cost=B.cost[0];if(M.atp<cost)return false;
   M.atp-=cost;const [x,y]=cellC(c,r);const b={type,lvl:1,c,r,x,y,cd:.5,anim:0,spent:cost,hp:B.hp[0],maxHp:B.hp[0],hit:0,glu:M.grid[c][r].glu};
   M.grid[c][r].b=b;M.bld.push(b);M.built++;imField();imBurst(x,y,B.col,type==='wall'?5:12,80);sfx(type==='wall'?'tick':'level');
-  if(type==='mito'&&b.glu)imTip('im_glu','Митохондрия на глюкозе даёт вдвое больше энергии.');return b}
+  if(type==='mito'&&b.glu)imTip('im_glu','Генератор на сахаре даёт вдвое больше энергии.');return b}
 cv.addEventListener('pointerdown',e=>{if(!IM||IM.mode!=='play'||!IM.k)return;initAudio();const cell=imCellAt(e.clientX,e.clientY);if(!cell){IM.sel=null;$('imSheet').hidden=true;return}
   const [c,r]=cell,g=IM.grid[c][r];
   if(IM.brush){IM.painting=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}if(canBuild(c,r))imPlace('wall',c,r);return}
   if(g.b){IM.sel={b:g.b};sfx('tick');imSheet()}else if(!g.block){IM.sel={c,r};sfx('tick');imSheet()}else{IM.sel=null;$('imSheet').hidden=true}});
 cv.addEventListener('pointermove',e=>{if(!IM||!IM.painting||!IM.brush)return;const cell=imCellAt(e.clientX,e.clientY);if(cell&&canBuild(cell[0],cell[1]))imPlace('wall',cell[0],cell[1])});
 const imEnd=()=>{if(IM)IM.painting=false};cv.addEventListener('pointerup',imEnd);cv.addEventListener('pointercancel',imEnd);
-function setBrush(on){IM.brush=on;$('brushChip').hidden=!on;if(on){IM.sel=null;$('imSheet').hidden=true;imTip('im_brush','Режим стен: веди пальцем по полю, чтобы рисовать мембраны. Нажми на плашку внизу, чтобы выйти.')}}
+function setBrush(on){IM.brush=on;$('brushChip').hidden=!on;if(on){IM.sel=null;$('imSheet').hidden=true;imTip('im_brush','Режим стен: веди пальцем по полю, чтобы рисовать стены. Нажми на плашку внизу, чтобы выйти.')}}
 function imUpgrade(){const b=IM.sel&&IM.sel.b;if(!b||b.lvl>=3)return;const B=BLD[b.type],c=B.cost[b.lvl];if(IM.atp<c)return;IM.atp-=c;b.spent+=c;b.lvl++;const f=b.hp/b.maxHp;b.maxHp=B.hp[b.lvl-1];b.hp=b.maxHp*Math.max(f,.6);imBurst(b.x,b.y,'#ffd77a',16,100);sfx('level');imSheet()}
 function imSell(){const b=IM.sel&&IM.sel.b;if(!b)return;IM.atp+=Math.floor(b.spent*.6*(b.hp/b.maxHp));IM.sel=null;destroyB(b);$('imSheet').hidden=true}
 function imSheet(){
   const el=$('imSheet'),sel=IM.sel;if(!sel){el.hidden=true;return}const a=Math.floor(IM.atp);let h='';
   if(sel.b===undefined){const glu=IM.grid[sel.c][sel.r].glu;
-    h=`<div class="imsHead"><b>Построить${glu?' · глюкоза':''}</b><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
-    BORDER.map(k=>{const B=BLD[k],c=B.cost[0];return `<button class="imsOpt" data-build="${k}" ${a<c?'disabled':''}><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь глюкоза: энергии вдвое больше.':B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>'}
+    h=`<div class="imsHead"><b>Построить${glu?' · сахар':''}</b><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
+    BORDER.map(k=>{const B=BLD[k],c=B.cost[0];return `<button class="imsOpt" data-build="${k}" ${a<c?'disabled':''}><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь сахар: энергии вдвое больше.':B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>'}
   else{const b=sel.b,B=BLD[b.type],st=B.st(b.lvl),up=b.lvl<3?B.cost[b.lvl]:0,nst=b.lvl<3?B.st(b.lvl+1):null;
     h=`<div class="imsHead"><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><b>${B.name}</b><span class="diamonds">${[1,2,3].map(i=>`<i class="${i<=b.lvl?'on':''}"></i>`).join('')}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div>
       <p class="imsLine">${B.line(st,b)}${b.type!=='wall'?` · прочность ${Math.ceil(b.hp)}/${b.maxHp}`:''}</p>${b.lvl<3?`<p class="imsNext">Дальше: ${b.type==='wall'?`прочность ${B.hp[b.lvl]}`:B.line(nst,b)}</p>`:''}
@@ -1955,14 +2022,14 @@ function imFinish(win){
   $('againBtn').textContent='Ещё раз';const M=IM;M.mode='over';imHideHud();
   const best=load('echoloop_imbest',{wave:0,win:false}),reached=win?M.maxWave:Math.max(0,M.wave-1);
   $('newRec').hidden=!(reached>best.wave||(win&&!best.win));save('echoloop_imbest',{wave:Math.max(best.wave,reached),win:best.win||win});
-  setLbl('overEyebrow',win?'ПОБЕДА':'ТИМУС ПАЛ');
+  setLbl('overEyebrow',win?'ПОБЕДА':'ЯДРО ПАЛО');
   $('overTitle').textContent=win?'Инфекция побеждена':'Оборона прорвана';
-  $('overText').textContent=win?`Все ${M.maxWave} волн отбиты. Организм здоров.`:`Отбито волн: ${reached}. Совет: обнеси тимус кольцом мембран, оставь один проход и поставь у него B-клетки и тучные клетки.`;
+  $('overText').textContent=win?`Все ${M.maxWave} волн отбиты. Организм здоров.`:`Отбито волн: ${reached}. Совет: обнеси ядро кольцом стен, оставь один проход и поставь у него стрелков и замедлители.`;
   setStatLabels(['Волн отбито','Уничтожено','Построено','Время']);
   $('sLoop').textContent=reached;$('sKills').textContent=M.kills;$('sLvl').textContent=M.built;$('sTime').textContent=fmtTime(M.time);
   const cnt={};for(const b of M.bld)cnt[b.type]=(cnt[b.type]||0)+1;
   $('buildO').innerHTML=BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem"><span class="medal" style="--ring:${BLD[k].col}"><svg viewBox="0 0 24 24">${BLD[k].ic}</svg></span><span><b>${BLD[k].name}</b><small>×${cnt[k]}</small></span></div>`).join('');
-  const earn=reached*3+(win?50:0);save('echoloop_shards',load('echoloop_shards',0)+earn);$('shardLine').innerHTML=`+<b>${earn}</b> осколков времени`;
+  const earn=reached*3+(win?50:0);save('echoloop_shards',load('echoloop_shards',0)+earn);$('shardLine').innerHTML=`+<b>${earn}</b> монет`;
   showOnly('over');refreshBest();sfx(win?'level':'boss');
 }
 function imHud(){const M=IM;const set=(id,t)=>{if(hudCache[id]!==t){hudCache[id]=t;$(id).textContent=t}};
@@ -2091,7 +2158,7 @@ function drawThymus(g,M,t){
   g.save();g.translate(x,y);g.rotate(-.5);g.fillStyle='rgba(20,80,50,.55)';g.beginPath();g.moveTo(0,-9);g.quadraticCurveTo(8,-2,0,9);g.quadraticCurveTo(-8,-2,0,-9);g.fill();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=.8;g.beginPath();g.moveTo(0,-8);g.lineTo(0,8);g.stroke();g.restore();
   g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=3;g.beginPath();g.arc(x,y,ICORE.r+10,0,TAU);g.stroke();
   g.strokeStyle=`rgb(${col})`;g.lineWidth=3;g.beginPath();g.arc(x,y,ICORE.r+10,-Math.PI/2,-Math.PI/2+TAU*M.coreHp/M.coreMax);g.stroke();
-  g.fillStyle='#c8ffe0';g.font='600 8px ui-monospace, Menlo, monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('ТИМУС · '+Math.ceil(M.coreHp),x,y+ICORE.r+22);
+  g.fillStyle='#c8ffe0';g.font='600 8px ui-monospace, Menlo, monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('ЯДРО · '+Math.ceil(M.coreHp),x,y+ICORE.r+22);
 }
 function drawImMenu(t){
   cx.setTransform(DPR,0,0,DPR,0,0);imTissue(cx,W,H,t);
@@ -2241,8 +2308,8 @@ function genChunk(i){
   if(dm>=400&&R()<.6)spawn('angler',1);
   if(dm>=760&&R()<.3)spawn('squid',1);
 }
-function dHurt(d,why){const s=DP.sub;if(s.inv>0||DP.mode!=='play')return;s.hull-=d;s.inv=.7;DP.shake=9;sfx('hurt');dBurst(s.x,s.y,'#ffb08a',12,160);DP.killer=why;if(s.hull<=0){s.hull=0;DP.mode='dead';DP.deadT=1.3;sfx('boss');dBurst(s.x,s.y,'#ffe0a0',40,260)}}
-function dBurst(x,y,col,n,sp){for(let i=0;i<n;i++){if(DP.parts.length>420)DP.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;DP.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,col,sz:rnd(1.5,3.5)})}}
+function dHurt(d,why){const s=DP.sub;if(s.inv>0||DP.mode!=='play')return;s.hull-=d;s.inv=.7;DP.shake=9;sfx('hurt');vibe(40);dBurst(s.x,s.y,'#ffb08a',12,160);DP.killer=why;if(s.hull<=0){s.hull=0;DP.mode='dead';DP.deadT=1.3;sfx('boss');dBurst(s.x,s.y,'#ffe0a0',40,260)}}
+function dBurst(x,y,col,n,sp){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(DP.parts.length>420)DP.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;DP.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,col,sz:rnd(1.5,3.5)})}}
 function dSonar(){if(!DP||DP.mode!=='play'||DP.sonarCd>0)return;DP.sonarCd=DP.st.sonarCd;DP.reveal=1.8;DP.rings.push({x:DP.sub.x,y:DP.sub.y,r:10,max:DP.st.sonarR,life:.8});sfx('nova');
   for(const m of DP.mobs)if(Math.hypot(m.x-DP.sub.x,m.y-DP.sub.y)<DP.st.sonarR){m.stun=2.6;if(m.type==='squid'&&!m.inked){m.inked=1;DP.ink=2.5}}
   for(const f of DP.fish)if(Math.hypot(f.x-DP.sub.x,f.y-DP.sub.y)<DP.st.sonarR){const a=Math.atan2(f.y-DP.sub.y,f.x-DP.sub.x);f.vx=Math.cos(a)*160;f.vy=Math.sin(a)*160}}
@@ -2348,7 +2415,7 @@ function dFinish(ok){
   $('overText').textContent=ok?(done.length?`Контракты: ${done.join(', ')}. `:'')+`Максимальная глубина ${D.maxD} м.`+(D.logsFound.length?` Найдено записей «Авроры»: ${D.logsFound.length}.`:''):`Причина: ${D.killer||'авария'}. При гибели теряется 60% груза, а контракты не засчитываются.`;
   setStatLabels(['Глубина, м','Груз','Рекорд, м','Время']);
   $('sLoop').textContent=D.maxD;$('sKills').textContent=D.cargo;$('sLvl').textContent=sv.best;$('sTime').textContent=fmtTime(D.t);
-  $('buildO').innerHTML='';$('shardLine').innerHTML=`+<b>${shards}</b> осколков времени · в доке <b>${sv.money}</b> кр`;
+  $('buildO').innerHTML='';$('shardLine').innerHTML=`+<b>${shards}</b> монет · в доке <b>${sv.money}</b> кр`;
   $('againBtn').textContent='В док';showOnly('over');refreshBest();
 }
 function dPause(){if(!DP||DP.mode!=='play')return;DP.mode='pause';DP.joy=null;duck(true);
@@ -2553,6 +2620,45 @@ function drawDeepMenu(t){
   cx.globalAlpha=.5;cx.drawImage(glow('rgba(120,255,190,1)'),(sub.x+8*SUBSC)*sc-18*sc/2,sub.y*sc-18*sc/2,18*sc,18*sc);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   cx.strokeStyle='rgba(220,250,255,.5)';cx.lineWidth=1;for(let i=0;i<14;i++){const ph=(t*.15+i/14)%1;cx.beginPath();cx.arc(W*((i*37)%100/100),H*(1-ph),2+ph*2,0,TAU);cx.stroke()}
 }
+
+
+/* ---------- settings screen, back button, sharing ---------- */
+let settingsFrom='menu';
+function renderSettings(){
+  document.querySelectorAll('#setLang button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.lang));
+  document.querySelectorAll('#setGfx button').forEach(b=>b.classList.toggle('on',b.dataset.v===SET.gfx));
+  document.querySelectorAll('.tgl').forEach(b=>{const on=!!SET[b.dataset.k];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'вкл.':'выкл.')});
+  $('resetConfirm').hidden=true;$('setReset').hidden=false}
+function openSettings(from){settingsFrom=from||'menu';renderSettings();showOnly('settings')}
+document.querySelectorAll('#setLang button').forEach(b=>b.onclick=()=>{SET.lang=b.dataset.v;saveSet();renderSettings();applyLang();sfx('tick')});
+document.querySelectorAll('#setGfx button').forEach(b=>b.onclick=()=>{SET.gfx=b.dataset.v;LOWFX=SET.gfx==='lo';saveSet();resize();renderSettings();sfx('tick')});
+document.querySelectorAll('.tgl').forEach(b=>b.onclick=()=>{const k=b.dataset.k;SET[k]=!SET[k];saveSet();if(k==='shake')shakeOn=SET.shake;if(k==='music'&&music&&AC)music.master.gain.setTargetAtTime(musicVol(settingsFrom==='pause'),AC.currentTime,.2);if(k==='vibe'&&SET.vibe)vibe(30);renderSettings();sfx('tick')});
+$('setTips').onclick=()=>{for(const k of Object.keys(seenTips))delete seenTips[k];save('echoloop_tips',seenTips);banner('Подсказки будут показаны снова')};
+$('setReset').onclick=()=>{$('resetConfirm').hidden=false;$('setReset').hidden=true};
+$('resetNo').onclick=()=>{$('resetConfirm').hidden=true;$('setReset').hidden=false};
+$('resetYes').onclick=()=>{for(const k of ['echoloop_best','echoloop_runs','echoloop_shards','echoloop_perks','echoloop_hero','echoloop_imbest','echoloop_deep','echoloop_tips'])try{localStorage.removeItem(k)}catch(e){}
+  for(const k of Object.keys(seenTips))delete seenTips[k];runs=0;heroIdx=0;$('resetConfirm').hidden=true;$('setReset').hidden=false;setMode(menuMode);banner('Прогресс сброшен');showOnly('menu')};
+$('setDone').onclick=()=>{if(settingsFrom==='pause')showOnly('pause');else showOnly('menu')};
+$('setBtn').onclick=()=>{initAudio();openSettings('menu')};
+$('setFromPause').onclick=()=>openSettings('pause');
+function goBack(){
+  const sheet=['settings','how','rec','tree','dock'].find(id=>!$(id).hidden);
+  if(sheet){if(sheet==='settings'&&settingsFrom==='pause')showOnly('pause');else showOnly('menu');return true}
+  if(S&&S.mode==='play'){pauseGame();return true}if(IM&&IM.mode==='play'){imPause();return true}if(DP&&DP.mode==='play'){dPause();return true}
+  if(!$('pause').hidden){resume();return true}
+  if(!$('over').hidden||!$('victory').hidden){toMenu();return true}
+  if(!$('levelup').hidden)return true;
+  return false}
+window.goBack=goBack;
+document.addEventListener('backbutton',e=>{e.preventDefault();goBack()},false);
+function shareText(){const en=SET.lang==='en',v=$('sLoop').textContent;
+  if(lastMode==='immune')return en?`I held ${v} waves in Immunity!`:`Я отбил ${v} волн в «Иммунитете»!`;
+  if(lastMode==='deep')return en?`I dove to ${v} m in Depths!`:`Я опустился на ${v} м в «Глубине»!`;
+  return en?`I reached loop ${v} in Echo Loop!`:`Я дошёл до петли ${v} в «Эхо Петли»!`}
+$('shareBtn').onclick=async()=>{const text=shareText();
+  try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(text);banner('Результат скопирован')}catch(e){banner('Не удалось поделиться')}};
+applyLang();
 
 /* ---------- main loop ---------- */
 let last=performance.now(),acc=0;
