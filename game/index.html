@@ -2203,17 +2203,17 @@ function openDock(){
   const st=dStats(sv.up);$('dockStats').textContent=`Корпус ${st.hull} · кислород ${st.o2} с · прожектор ${st.lamp} · удар клешни ${st.claw}`;
   showOnly('dock');
 }
-function dStats(up){const g=k=>up[k]||0;return{hull:100+30*g('hull'),o2:45+15*g('o2'),lamp:120+25*g('lamp'),speed:1+.12*g('engine'),sonarCd:+(13-1.6*g('sonar')).toFixed(1),sonarR:220+30*g('sonar'),magnet:30,claw:1+g('claw'),reach:38+5*g('claw')}}
+function dStats(up){const g=k=>up[k]||0;return{hull:100+30*g('hull'),o2:45+15*g('o2'),lamp:120+25*g('lamp'),speed:1+.12*g('engine'),sonarCd:+(13-1.6*g('sonar')).toFixed(1),sonarR:220+30*g('sonar'),magnet:30,claw:1+g('claw'),reach:38+5*g('claw'),grab:62+9*g('claw')}}
 function dStart(){
   const sv=dSave(),st=dStats(sv.up);
-  DP={mode:'play',seed:Math.random()*100,st,t:0,sub:{x:0,y:40,vx:0,vy:0,r:16,face:1,hull:st.hull,o2:st.o2,inv:0,prop:0,claw:0,clawCd:0},
+  DP={mode:'play',seed:Math.random()*100,st,t:0,sub:{x:0,y:40,vx:0,vy:0,r:16,face:1,hull:st.hull,o2:st.o2,inv:0,prop:0,claw:0,clawCd:0,arms:[{st:'idle',t:0,tip:null},{st:'idle',t:0,tip:null}]},
     cargo:0,maxD:0,chunks:0,rocks:[],res:[],vents:[],mobs:[],decor:[],wrecks:[],caps:[],fish:[],parts:[],texts:[],rings:[],sonarCd:0,reveal:0,ink:0,shake:0,camY:40,zone:ZONES[0],joy:null,asc:0,deadT:0,
     contracts:sv.contracts.map(c=>({...c,p:0})),stats:{pearl:0,chest:0,relic:0,hunt:{}},logsFound:[],
     snow:Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,1.8),v:rnd(.3,1)})),
     far:Array.from({length:14},(_,i)=>({x:rnd(-420,420),y:i*520+rnd(0,300),w:rnd(40,110),h:rnd(160,380),t:Math.random()<.25}))};
   lastMode='deep';showOnly(null);for(const id of ['dpHud','dpSonar','dpSurface','dpClaw'])$(id).hidden=false;
   dContractsHud();banner('ПОГРУЖЕНИЕ');sfx('echo');
-  dTip('d_start',isTouch?'Веди пальцем, чтобы плыть. Клешни хватают добычу и бьют тварей. «Всплыть» сохраняет груз, гибель отнимает 60%.':'WASD — плыть, F — клешни, пробел — сонар, E — всплыть.');
+  dTip('d_start',isTouch?'Веди пальцем, чтобы плыть. Подплыви к добыче, и руки сами схватят её. Кнопка «Клешни» бьёт тварей. «Всплыть» сохраняет груз, гибель отнимает 60%.':'WASD — плыть, F — клешни, пробел — сонар, E — всплыть.');
 }
 function dTip(key,text,force){if(!force&&seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.remove('im');el.classList.add('dp');el.style.visibility='visible';tipTimer=force?8:6.5}
 function dHideHud(){for(const id of ['dpHud','dpSonar','dpSurface','dpClaw'])$(id).hidden=true;$('tip').hidden=true;$('tip').classList.remove('dp');tipTimer=0}
@@ -2246,13 +2246,38 @@ function dBurst(x,y,col,n,sp){for(let i=0;i<n;i++){if(DP.parts.length>420)DP.par
 function dSonar(){if(!DP||DP.mode!=='play'||DP.sonarCd>0)return;DP.sonarCd=DP.st.sonarCd;DP.reveal=1.8;DP.rings.push({x:DP.sub.x,y:DP.sub.y,r:10,max:DP.st.sonarR,life:.8});sfx('nova');
   for(const m of DP.mobs)if(Math.hypot(m.x-DP.sub.x,m.y-DP.sub.y)<DP.st.sonarR){m.stun=2.6;if(m.type==='squid'&&!m.inked){m.inked=1;DP.ink=2.5}}
   for(const f of DP.fish)if(Math.hypot(f.x-DP.sub.x,f.y-DP.sub.y)<DP.st.sonarR){const a=Math.atan2(f.y-DP.sub.y,f.x-DP.sub.x);f.vx=Math.cos(a)*160;f.vy=Math.sin(a)*160}}
-function dClaw(){const D=DP;if(!D||D.mode!=='play'||D.sub.clawCd>0)return;const s=D.sub;s.claw=.28;s.clawCd=.5;sfx('hit');
+function dClaw(){const D=DP;if(!D||D.mode!=='play'||D.sub.clawCd>0)return;const s=D.sub;s.claw=.28;s.clawCd=.5;sfx('hit');for(const a of s.arms)if(a.st==='idle'){a.st='strike';a.t=0}
   const hx=s.x+s.face*24*SUBSC,hy=s.y+12;let hit=false;
   for(const m of D.mobs){if(m.dead)continue;const d=Math.hypot(m.x-hx,m.y-hy);if(d<D.st.reach+(m.type==='squid'?24:8)){const dmg=D.st.claw*(m.stun>0?2:1);m.hp-=dmg;m.fl=.12;hit=true;dBurst(m.x,m.y,'#ffffff',6,90);
     if(m.type==='angler'&&m.state==='idle')m.state='chase';
     if(m.hp<=0){m.dead=true;const v=Math.round(MOBLOOT[m.type]*(1+depthM(m.y)/600));D.res.push({type:'sample',x:m.x,y:m.y,v,ph:0,mob:m.type});dBurst(m.x,m.y,m.type==='jelly'?'#ff9ae8':'#6fffe0',16,140);sfx('kill');
       D.stats.hunt[m.type]=(D.stats.hunt[m.type]||0)+1;dProgress()}}}
   if(hit){D.shake=Math.max(D.shake,4);dTip('d_hunt','Оглушённые сонаром твари получают от клешней двойной урон. Из них выпадают ценные образцы.')}
+}
+function toLocal(s,x,y){return[(x-s.x)/(SUBSC*s.face),(y-s.y)/SUBSC]}
+function toWorld(s,lx,ly){return[s.x+lx*SUBSC*s.face,s.y+ly*SUBSC]}
+const easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function collectRes(D,r){r.got=1;r.held=0;D.cargo+=r.v;sfx('gem');if(r.type==='pearl')D.stats.pearl++;if(r.type==='relic'){D.stats.relic++;banner('АРТЕФАКТ · +'+r.v)}dProgress();
+  D.texts.push({x:r.x,y:r.y-8,txt:'+'+r.v,life:.9,col:r.type==='relic'?'#ffd36b':r.type==='pearl'?'#ffffff':r.type==='sample'?'#ff9ae8':'#7fe8ff'})}
+function armsUpdate(D,dt){
+  const s=D.sub;
+  for(let i=0;i<2;i++){const a=s.arms[i],def=ARMDEF[i];if(!a.tip)a.tip=def.rest.slice();
+    const release=()=>{if(a.target){a.target.tg=false;if(a.carry){a.carry.held=0}}a.carry=null;a.st='back';a.t=0;a.from=a.tip.slice()};
+    if(a.st==='idle'){a.tip[0]+=(def.rest[0]-a.tip[0])*Math.min(1,dt*10);a.tip[1]+=(def.rest[1]-a.tip[1])*Math.min(1,dt*10);
+      let best=null,bd=D.st.grab;for(const r of D.res){if(r.got||r.held||r.tg)continue;const [lx]=toLocal(s,r.x,r.y);if(lx<-8)continue;const d=Math.hypot(r.x-s.x,r.y-s.y);if(d<bd){bd=d;best=r}}
+      if(best){a.st=best.type==='chest'?'pry':'reach';a.t=0;a.target=best;best.tg=true;a.from=a.tip.slice();sfx('tick');
+        if(best.type==='chest')dTip('d_chest','Руки вскрывают сундук. Держись рядом, пока крышка не откроется.')}}
+    else if(a.st==='reach'){const r=a.target;if(r.got){a.st='idle';continue}if(Math.hypot(r.x-s.x,r.y-s.y)>D.st.grab*1.5){release();continue}
+      a.t+=dt/.22;const [lx,ly]=toLocal(s,r.x,r.y),e=easeIO(Math.min(1,a.t));a.tip=[a.from[0]+(lx-a.from[0])*e,a.from[1]+(ly-a.from[1])*e];if(a.t>=1){a.st='grip';a.t=0}}
+    else if(a.st==='grip'){const r=a.target;a.t+=dt/.1;a.tip=toLocal(s,r.x,r.y);if(a.t>=1){a.st='back';a.t=0;a.from=a.tip.slice();a.carry=r;r.held=1;sfx('hit')}}
+    else if(a.st==='back'){a.t+=dt/.3;const e=easeIO(Math.min(1,a.t)),to=[def.sh[0]+5,def.sh[1]-3];a.tip=[a.from[0]+(to[0]-a.from[0])*e,a.from[1]+(to[1]-a.from[1])*e];
+      if(a.carry){[a.carry.x,a.carry.y]=toWorld(s,a.tip[0],a.tip[1])}
+      if(a.t>=1){if(a.carry){collectRes(D,a.carry);a.carry.tg=false;a.carry=null}a.st='idle';a.target=null}}
+    else if(a.st==='pry'){const r=a.target;if(r.got||Math.hypot(r.x-s.x,r.y-s.y)>D.st.grab*1.3){release();continue}
+      const [lx,ly]=toLocal(s,r.x,r.y);a.tip=[lx+Math.sin(D.t*18+i*2)*2.5,ly-5+Math.cos(D.t*14+i)*2];r.open+=dt/1.6;if(Math.random()<dt*6)dBurst(r.x,r.y-4,'#c9a07a',1,40);
+      if(r.open>=1&&!r.got){r.got=1;D.cargo+=r.v;D.stats.chest++;dProgress();sfx('level');dBurst(r.x,r.y,'#ffd36b',24,160);D.texts.push({x:r.x,y:r.y-10,txt:'Сундук +'+r.v,life:1.4,col:'#ffd36b'});release()}}
+    else if(a.st==='strike'){a.t+=dt/.28;const k=Math.sin(Math.min(1,a.t)*Math.PI);a.tip=[def.rest[0]+k*24,def.rest[1]-k*(i?12:5)];if(a.t>=1)a.st='idle'}
+  }
 }
 function dSurface(){if(!DP||DP.mode!=='play')return;DP.mode='ascend';DP.asc=1.4;sfx('level')}
 function dProgress(){const D=DP;for(const c of D.contracts){if(c.done)continue;let p=0;
@@ -2286,13 +2311,9 @@ function dUpdate(dt){
   if(inVent){s.o2=Math.min(D.st.o2,s.o2+20*dt);dTip('d_vent','Столб пузырей восполняет кислород. Держись внутри, пока шкала не заполнится.')}else s.o2-=dt*(s.y<30?-10:1);
   s.o2=clamp(s.o2,0,D.st.o2);if(s.o2<=0){s.hull-=9*dt;D.killer='Кончился кислород';if(s.hull<=0){s.hull=0;D.mode='dead';D.deadT=1.3;sfx('boss');dBurst(s.x,s.y,'#ffe0a0',40,260)}}
   if(s.o2<D.st.o2*.25)dTip('d_o2','Кислород на исходе! Найди столб пузырей или всплывай.');
-  // pickups: claws grab what is in reach; chests must be pried open
-  for(const r of D.res){const dx=s.x-r.x,dy=s.y-r.y,d=Math.hypot(dx,dy);
-    if(r.type==='chest'){if(d<s.r+26){r.open+=dt/1.4;if(r.open>=1&&!r.got){r.got=1;D.cargo+=r.v;D.stats.chest++;dProgress();sfx('level');dBurst(r.x,r.y,'#ffd36b',24,160);D.texts.push({x:r.x,y:r.y-10,txt:'Сундук +'+r.v,life:1.4,col:'#ffd36b'})}
-      dTip('d_chest','Сундук! Держись рядом, пока клешни его вскрывают.')}else r.open=Math.max(0,r.open-dt*.5);continue}
-    if(d<D.st.magnet+s.r){r.x+=dx/d*240*dt;r.y+=dy/d*240*dt}
-    if(d<s.r+10){r.got=1;D.cargo+=r.v;sfx('gem');if(r.type==='pearl')D.stats.pearl++;if(r.type==='relic'){D.stats.relic++;banner('АРТЕФАКТ · +'+r.v)}dProgress();
-      D.texts.push({x:r.x,y:r.y,txt:'+'+r.v,life:.9,col:r.type==='relic'?'#ffd36b':r.type==='pearl'?'#ffffff':r.type==='sample'?'#ff9ae8':'#7fe8ff'})}}
+  // the manipulator arms reach out, grab loot and pull it inside; chests get pried open
+  for(const r of D.res)if(r.type==='chest'&&!r.got&&!r.tg)r.open=Math.max(0,r.open-dt*.4);
+  armsUpdate(D,dt);
   for(const c of D.caps){if(c.got)continue;if(Math.hypot(s.x-c.x,s.y-c.y)<s.r+14){c.got=1;D.logsFound.push(c.idx);sfx('echo');banner('ЗАПИСЬ «АВРОРЫ»');dTip('log'+c.idx,`«${LOGS[c.idx].t}»`,true)}}
   // fish schools scatter from the sub
   for(const f of D.fish){const dx=f.x-s.x,dy=f.y-s.y,d=Math.hypot(dx,dy)||1;if(d<90){f.vx+=dx/d*300*dt;f.vy+=dy/d*300*dt}
@@ -2356,9 +2377,15 @@ function drawArm(g,x0,y0,x1,y1,x2,y2,open,t){
   g.fillStyle='#5a2e18';g.beginPath();g.arc(0,0,2.4,0,TAU);g.fill();g.restore();
 }
 const SUBSC=1.3;
+const ARMDEF=[{sh:[6,8],rest:[22,17]},{sh:[-4,9],rest:[15,26]}];
 function drawSub(g,s,t,scale){
   const sc=(scale||1)*SUBSC,clw=s.claw>0?Math.sin((1-s.claw/.28)*Math.PI):0;
   g.save();g.translate(s.x,s.y);g.scale(s.face*sc,sc);
+  const armDraw=(i,fallback)=>{if(!s.arms){fallback();return}const a=s.arms[i],def=ARMDEF[i],[sx,sy]=def.sh,[tx,ty]=a.tip||def.rest;
+    const dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy)||1,L=Math.max(d/2+1,12),h=Math.sqrt(Math.max(0,L*L-(d/2)**2));
+    const ex=(sx+tx)/2-dy/d*h,ey=(sy+ty)/2+dx/d*h;
+    const open=a.st==='reach'?1:a.st==='pry'?.45+Math.sin(t*22+i)*.35:a.st==='strike'?.9:(a.st==='grip'||a.st==='back')&&a.carry!==null&&a.st!=='idle'?0:.3;
+    drawArm(g,sx,sy,ex,ey,tx,ty,open,t)};
   // propeller
   g.fillStyle='#3a2a1e';g.fillRect(-24,-2,6,4);g.save();g.translate(-25,0);g.scale(1,Math.cos(s.prop*6));g.fillStyle='#b0643a';g.beginPath();g.ellipse(0,0,2.5,8,0,0,TAU);g.fill();g.restore();
   // chimney and lamp pipe
@@ -2370,7 +2397,7 @@ function drawSub(g,s,t,scale){
   g.strokeStyle='#7a3f22';g.lineWidth=2.4;g.lineCap='round';g.beginPath();g.moveTo(-2,-14);g.lineTo(-1,-24);g.lineTo(6,-26);g.stroke();
   g.save();g.translate(7,-26);g.rotate(.3);g.fillStyle='#9a4f2e';g.fillRect(-2,-3,7,6);g.fillStyle='#fff6c8';g.fillRect(4,-2,1.6,4);g.restore();
   // back arm (behind hull)
-  drawArm(g,-4,9,4,20,15+clw*8,26+clw*2,clw,t);
+  armDraw(1,()=>drawArm(g,-4,9,4,20,15+clw*8,26+clw*2,clw,t));
   // hull
   const gr=g.createLinearGradient(0,-12,0,12);gr.addColorStop(0,'#8fc6c2');gr.addColorStop(.45,'#5a9a98');gr.addColorStop(1,'#2a5458');g.fillStyle=gr;
   g.beginPath();g.moveTo(-20,-11);g.lineTo(4,-12);g.lineTo(4,12);g.lineTo(-20,11);g.quadraticCurveTo(-26,0,-20,-11);g.fill();
@@ -2388,7 +2415,7 @@ function drawSub(g,s,t,scale){
   // skid
   g.strokeStyle='#5a3220';g.lineWidth=2;g.beginPath();g.moveTo(-16,11);g.lineTo(-18,16);g.lineTo(-2,16);g.stroke();
   // front arm
-  drawArm(g,6,8,14,16,22+clw*12,16+clw*3,clw,t);
+  armDraw(0,()=>drawArm(g,6,8,14,16,22+clw*12,16+clw*3,clw,t));
   g.restore();
 }
 function lampSphere(s){return[s.x-s.face*21*SUBSC,s.y-29*SUBSC]}
