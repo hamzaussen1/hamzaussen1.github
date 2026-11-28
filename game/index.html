@@ -298,23 +298,32 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 .imWaveBtn{pointer-events:auto;width:min(100%,520px);padding:11px 14px;font:600 12px/1.2 var(--body);letter-spacing:.06em;color:#14040a;background:linear-gradient(90deg,#ffb0c0,#ff8fa5);
   clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
 .imWaveBtn:disabled{background:linear-gradient(90deg,#4a1a28,#5a2030);color:#ffd0da}
+#antiBtn{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 96px);width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle,#0a2a24ee 60%,transparent 61%),conic-gradient(#7fffd0 var(--cd,360deg),#1a4a3a55 0)}
+#antiBtn svg{width:22px;height:22px;stroke:#9fffe0;fill:none;stroke-width:1.6}
+#antiBtn span{font-size:6.5px;font-weight:700;letter-spacing:0;color:#d6fff2}
+#antiBtn.cool{opacity:.5}
+#brushChip{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);padding:12px 18px;font-size:12px;color:#14040a;background:#ff9fb2;box-shadow:0 0 20px #ff6b8a88;max-width:calc(100vw - 200px)}
+#brushChip b{text-decoration:underline}
 #feverBtn{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);
   width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
   background:radial-gradient(circle,#3a0a18ee 60%,transparent 61%),conic-gradient(#ff8f6b var(--cd,360deg),#5a203055 0)}
 #feverBtn svg{width:22px;height:22px;stroke:#ffb08a;fill:none;stroke-width:1.8;stroke-linecap:round}
 #feverBtn span{font-size:9px;font-weight:700;letter-spacing:.16em;color:#ffe0d6}
 #feverBtn.cool{opacity:.5}
-#imSheet{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 98px);width:min(calc(100vw - 32px),460px);
+#imSheet{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);max-height:60vh;overflow-y:auto;width:min(calc(100vw - 32px),460px);
   background:#1a0610f2;box-shadow:0 0 0 1px #8a3a50,0 18px 40px #000a;padding:12px 14px;display:flex;flex-direction:column;gap:10px;animation:tipIn .2s ease-out}
 .imsHead{display:flex;align-items:center;gap:10px}.imsHead b{font:700 15px var(--display);flex:1}
 .imsHead .medal{width:34px;height:34px}.imsHead .medal svg{width:17px;height:17px}
 .imsX{width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 1px #8a3a50;color:#ffd0da;font-size:13px;flex:none}
-.imsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.imsOpt{display:flex;align-items:center;gap:10px;text-align:left;padding:8px;box-shadow:0 0 0 1px #5a2030;background:#2a0a16}
+.imsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#imSheet.top{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 112px)}
+.imsOpt{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:2px;align-items:center;text-align:left;padding:7px;box-shadow:0 0 0 1px #5a2030;background:#2a0a16;min-width:0}
+.imsOpt .medal{grid-row:span 2}
+.imsOpt .t{grid-column:2}.imsOpt .c{grid-column:2}
 .imsOpt:disabled{opacity:.45}.imsOpt:not(:disabled):active{transform:scale(.97)}
-.imsOpt .medal{width:36px;height:36px}.imsOpt .medal svg{width:18px;height:18px}
-.imsOpt .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.imsOpt .t b{font-size:13px}.imsOpt .t small{font-size:11px;line-height:1.3;color:#d8a8b4}
-.imsOpt .c{font:700 13px var(--display);color:#ffd77a;white-space:nowrap}
+.imsOpt .medal{width:30px;height:30px}.imsOpt .medal svg{width:15px;height:15px}
+.imsOpt .t{min-width:0;display:flex;flex-direction:column;gap:1px}.imsOpt .t b{font-size:12px}.imsOpt .t small{font-size:10px;line-height:1.25;color:#d8a8b4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.imsOpt .c{font:700 12px var(--display);color:#ffd77a;white-space:nowrap}
 .imsLine{margin:0;font-size:13px;color:#ffe0e6}.imsNext{margin:0;font-size:12px;color:#ffd77a}
 .imsBtns{display:flex;gap:8px;flex-wrap:wrap}.imsBtns .strip{flex:1 1 150px;padding:12px 18px;font-size:11px}
 .imsBtns .strip:disabled{opacity:.4}
@@ -378,13 +387,15 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 <div id="imHud" hidden>
   <div class="imTop">
     <div class="imStat"><span>ВОЛНА</span><b id="imWave">0 / 20</b></div>
-    <div class="imStat heart"><span>СЕРДЦЕ</span><b id="imLives">20 / 20</b></div>
+    <div class="imStat heart"><span>ТИМУС</span><b id="imLives">150 / 150</b></div>
     <div class="imStat atp"><span>ЭНЕРГИЯ АТФ</span><b id="imAtp">150</b></div>
     <button id="imPause" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button>
   </div>
   <button class="imWaveBtn" id="imWaveBtn">Волна 1</button>
 </div>
 <button id="feverBtn" hidden aria-label="Жар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10M9 16a3 3 0 106 0c0-1.2-.7-2.2-1.5-2.7V5a1.5 1.5 0 00-3 0v8.3C9.7 13.8 9 14.8 9 16z"/></svg><span>ЖАР</span></button>
+<button id="antiBtn" hidden aria-label="Антибиотик"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M10 8l4 8" transform="rotate(-35 12 12)"/></svg><span>АНТИБИОТИК</span></button>
+<button id="brushChip" hidden>Режим стен · рисуй пальцем · <b>Готово</b></button>
 <div id="imSheet" hidden></div>
 <div id="xpWrap" hidden><span class="xpLvl">УР <b id="lvl">1</b></span><div class="xpbar" id="xpLine"><i></i></div><span class="xpKills" title="Убито">✕ <b id="kills">0</b></span></div>
 <div id="tip" hidden></div>
@@ -428,7 +439,7 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
       <li><span class="medal" style="--ring:#d6ece8"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><div><b>Двигайся</b><p>Веди пальцем по экрану или жми WASD. Стрельба автоматическая. Рывок: кнопка справа или пробел.</p></div></li>
       <li><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5" stroke-dasharray="2 2"/></svg></span><div><b>Эхо</b><p>Каждые 20 секунд твой путь становится копией, которая повторяет его и стреляет вместе с тобой.</p></div></li>
       <li><span class="medal" style="--ring:#c9a8ff"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></span><div><b>Стиратели</b><p>Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита.</p></div></li>
-      <li><span class="medal" style="--ring:#ff6b8a"><svg viewBox="0 0 24 24"><path d="M12 3v10M9 16a3 3 0 106 0c0-1.2-.7-2.2-1.5-2.7V5a1.5 1.5 0 00-3 0v8.3C9.7 13.8 9 14.8 9 16z"/></svg></span><div><b>Режим «Иммунитет»</b><p>Нажми на кружок у сосуда и построй защиту: лимфоузлы выпускают Т-клетки, B-клетки стреляют антителами, макрофаги глотают микробов, митохондрии дают энергию. Не пусти микробов к сердцу 20 волн.</p></div></li>
+      <li><span class="medal" style="--ring:#ff6b8a"><svg viewBox="0 0 24 24"><path d="M12 3v10M9 16a3 3 0 106 0c0-1.2-.7-2.2-1.5-2.7V5a1.5 1.5 0 00-3 0v8.3C9.7 13.8 9 14.8 9 16z"/></svg></span><div><b>Режим «Иммунитет»</b><p>Тимус в центре, микробы лезут из ран по краям. Нажми на клетку поля: стены-мембраны (их можно рисовать пальцем) направляют и держат микробов, B-клетки стреляют, лимфоузлы выпускают Т-клетки, макрофаги глотают, тучные клетки замедляют, митохондрии дают энергию (на глюкозе вдвое). Выстой 25 волн.</p></div></li>
       <li><span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/><path d="M12 9v6"/></svg></span><div><b>Слияния</b><p>Прокачай оружие до максимума и возьми парное улучшение. Оно станет супер-версией. Карточки подсказывают пары.</p></div></li>
       <li><span class="medal" style="--ring:#f4a640"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke-dasharray="2 3"/><circle cx="12" cy="12" r="4"/></svg></span><div><b>События петли</b><p>Каждая петля меняет правила: звездопад, рой, золотая петля и другие.</p></div></li>
     </ul>
@@ -1111,7 +1122,7 @@ function setMode(m){menuMode=m;save('echoloop_mode',m);const im=m==='immune';
   const lt=$('logoT');lt.classList.toggle('im',im);lt.setAttribute('aria-label',im?'Иммунитет':'Эхо Петли');lt.querySelectorAll('span').forEach(x=>x.textContent=im?'ИММУНИТЕТ':'ЭХО');
   $('logoT').parentElement.classList.toggle('im',im);$('logoSub').textContent=im?'ОБОРОНА':'ПЕТЛИ';
   document.querySelector('.heroSel').classList.toggle('im',im);$('playBtn').classList.toggle('im',im);
-  if(im){$('heroName').textContent='Оборона организма';$('heroTitle').textContent='стратегия · 20 волн';$('heroDesc').textContent='Строй клетки-защитники у сосуда и не пусти микробов к сердцу.';$('heroDesc').parentElement.classList.remove('locked');
+  if(im){$('heroName').textContent='Оборона организма';$('heroTitle').textContent='оборона базы · 25 волн';$('heroDesc').textContent='Защити тимус в центре: строй стены-мембраны и клетки-защитники. Микробы идут со всех сторон.';$('heroDesc').parentElement.classList.remove('locked');
     const pb=$('playBtn');pb.disabled=false;pb.textContent='Играть'}else updateHeroUI();
   refreshBest()}
 document.querySelectorAll('.mTab').forEach(b=>b.onclick=()=>{initAudio();setMode(b.dataset.mode);sfx('tick')});
@@ -1611,149 +1622,204 @@ function render(){
 }
 
 /* =====================================================================
-   MODE 2 · ИММУНИТЕТ — оборона организма (стратегия с производством)
+   MODE 2 · ИММУНИТЕТ — оборона тимуса в центре (стены + защитники)
    ===================================================================== */
-
-const IMW=360,IMH=640;
-const IPATH=[[300,-24],[300,112],[64,112],[64,252],[296,252],[296,392],[64,392],[64,514],[180,514],[180,584]];
-const ISEG=[];let IPLEN=0;
-for(let i=0;i<IPATH.length-1;i++){const [ax,ay]=IPATH[i],[bx,by]=IPATH[i+1],l=Math.hypot(bx-ax,by-ay);ISEG.push({ax,ay,bx,by,l,s:IPLEN});IPLEN+=l}
-function ipos(d){d=clamp(d,0,IPLEN);for(const g of ISEG)if(d<=g.s+g.l){const t=(d-g.s)/g.l;return[g.ax+(g.bx-g.ax)*t,g.ay+(g.by-g.ay)*t,Math.atan2(g.by-g.ay,g.bx-g.ax)]}const g=ISEG[ISEG.length-1];return[g.bx,g.by,0]}
-function pathDist(x,y){let m=1e9;for(const g of ISEG)m=Math.min(m,Math.sqrt(segDist2(x,y,g.ax,g.ay,g.bx,g.by)));return m}
-const ICORE={x:180,y:600};
-const ITILES=[];
-for(let y=70;y<=560;y+=44)for(let x=30;x<=330;x+=44){if(pathDist(x,y)>38&&Math.hypot(x-ICORE.x,y-ICORE.y)>64&&y>64)ITILES.push({x,y})}
-const ICELLS=Array.from({length:70},()=>({x:rnd(-40,IMW+40),y:rnd(-40,IMH+40),r:rnd(16,34),a:rnd(0,TAU),n:rnd(.25,.4)}));
+const IMW=360,IMH=630,CS=30,GW=12,GH=21;
+const ICORE={x:180,y:300,r:36};
+const CORE_CELLS=[[5,9],[6,9],[5,10],[6,10]];
+const FAT=[[[2,4],[3,4],[2,5]],[[9,6],[9,7]],[[1,14],[2,14]],[[8,15],[9,15],[9,16]],[[4,18]],[[10,11]],[[6,3]]];
+const GLU=[[3,7],[8,4],[7,14],[2,11],[9,19]];
+const WOUNDS=[{c:0,r:2,dx:-1,dy:0},{c:11,r:2,dx:1,dy:0},{c:0,r:17,dx:-1,dy:0},{c:11,r:17,dx:1,dy:0},{c:6,r:20,dx:0,dy:1},{c:5,r:0,dx:0,dy:-1},{c:0,r:10,dx:-1,dy:0},{c:11,r:10,dx:1,dy:0}];
+const DECOR={cells:Array.from({length:90},()=>({x:rnd(-30,IMW+30),y:rnd(-30,IMH+30),r:rnd(10,24),a:rnd(0,TAU),n:rnd(.25,.4)})),
+  fibers:Array.from({length:14},()=>({x:rnd(0,IMW),y:rnd(0,IMH),a:rnd(0,Math.PI),l:rnd(80,200),w:rnd(.6,1.6)})),
+  caps:Array.from({length:6},()=>{const pts=[];let x=rnd(0,IMW),y=rnd(0,IMH),a=rnd(0,TAU);for(let i=0;i<9;i++){pts.push([x,y]);a+=rnd(-.6,.6);x+=Math.cos(a)*30;y+=Math.sin(a)*30}return pts})};
 const PG={
-  virus: {name:'Вирус',      r:7, hp:15,  spd:52,rew:3, dmg:1,armor:0,bite:4},
-  bact:  {name:'Бактерия',   r:10,hp:45,  spd:33,rew:5, dmg:1,armor:0,bite:6},
-  fungus:{name:'Грибок',     r:13,hp:140, spd:22,rew:11,dmg:2,armor:4,bite:10},
-  super: {name:'Суперинфекция',r:24,hp:1100,spd:15,rew:70,dmg:8,armor:2,bite:22,boss:1},
+  virus:   {name:'Вирус',        r:7, hp:16,  spd:62,rew:2, bite:8, armor:0,hit:4},
+  bact:    {name:'Бактерия',     r:10,hp:46,  spd:42,rew:3, bite:12,armor:0,hit:6},
+  fungus:  {name:'Грибок',       r:13,hp:150, spd:28,rew:8, bite:34,armor:4,hit:12},
+  parasite:{name:'Паразит',      r:9, hp:70,  spd:52,rew:5, bite:10,armor:1,jump:1,hit:8},
+  super:   {name:'Суперинфекция',r:24,hp:750,spd:18,rew:50,bite:70,armor:3,boss:1,hit:25},
 };
 const BLD={
-  lymph:{name:'Лимфоузел',  col:'#c9a8ff',cost:[60,55,85], desc:'Выпускает Т-клетки. Они бегут к микробам, держат их и бьют.',
-    ic:'<path d="M8 6c-4 0-5 5-3 8s6 5 9 3 5-6 3-9-6-2-9-2z"/><circle cx="10" cy="11" r="1.4"/><circle cx="14" cy="13" r="1.4"/>',
-    st:l=>({gap:[4,3.2,2.5][l-1],max:[3,4,5][l-1],dmg:[8,11,15][l-1],hp:[30,42,58][l-1],leash:150}),line:s=>`Т-клеток до ${s.max} · новая каждые ${s.gap} с · урон ${s.dmg}`},
-  bcell:{name:'B-клетка',   col:'#7fc8ff',cost:[50,45,75], desc:'Стреляет антителами. Помеченный микроб 2 с получает +25% урона.',
+  wall: {name:'Мембрана',    col:'#ff9fb2',cost:[8,14,24], hp:[110,240,400], desc:'Стена. Микробы обходят её или грызут. Рисуй пальцем.',
+    ic:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M3 14h18M9 6v4M15 10v4M9 14v4"/>',st:()=>({}),line:(s,b)=>`Прочность ${Math.ceil(b.hp)} / ${b.maxHp}`},
+  bcell:{name:'B-клетка',    col:'#7fc8ff',cost:[45,40,70], hp:[60,90,130], desc:'Стреляет антителами. Помеченный микроб получает +25% урона.',
     ic:'<circle cx="12" cy="12" r="5"/><path d="M12 7V3M10 3l2 2 2-2M17 12h4M21 10l-2 2 2 2M7 12H3M3 10l2 2-2 2"/>',
-    st:l=>({range:[110,125,142][l-1],rate:[.8,.6,.45][l-1],dmg:[7,10,14][l-1]}),line:s=>`Дальность ${s.range} · урон ${s.dmg} · выстрел раз в ${s.rate} с`},
-  macro:{name:'Макрофаг',   col:'#ffb35c',cost:[90,70,100],desc:'Поглощает микроба целиком. Сильных и боссов только ранит.',
+    st:l=>({range:[110,125,140][l-1],rate:[.5,.4,.3][l-1],dmg:[9,13,18][l-1]}),line:s=>`Дальность ${s.range} · урон ${s.dmg} · выстрел раз в ${s.rate} с`},
+  lymph:{name:'Лимфоузел',   col:'#c9a8ff',cost:[60,55,85], hp:[80,120,170],desc:'Выпускает Т-клетки. Они держат микробов и бьют их.',
+    ic:'<path d="M8 6c-4 0-5 5-3 8s6 5 9 3 5-6 3-9-6-2-9-2z"/><circle cx="10" cy="11" r="1.4"/><circle cx="14" cy="13" r="1.4"/>',
+    st:l=>({gap:[4,3.2,2.5][l-1],max:[2,3,4][l-1],dmg:[8,11,15][l-1],hp:[35,48,65][l-1],leash:120,range:120}),line:s=>`Т-клеток до ${s.max} · новая каждые ${s.gap} с · урон ${s.dmg}`},
+  macro:{name:'Макрофаг',    col:'#ffb35c',cost:[80,65,95], hp:[120,170,240],desc:'Заглатывает микроба целиком. Сильных и боссов ранит.',
     ic:'<path d="M5 12c0-5 4-7 7-6s3-3 6-1 1 6 2 8-2 5-6 5-4 2-7 0-2-3-2-6z"/><circle cx="12" cy="12" r="2"/>',
-    st:l=>({range:[72,80,90][l-1],rate:[3.4,2.7,2.1][l-1],eat:[60,120,210][l-1]}),line:s=>`Глотает микробов до ${s.eat} здоровья · раз в ${s.rate} с`},
-  mito: {name:'Митохондрия',col:'#a6dd7e',cost:[70,60,90], desc:'Вырабатывает энергию АТФ для новых построек.',
+    st:l=>({range:[62,70,80][l-1],rate:[3,2.4,1.9][l-1],eat:[50,100,180][l-1]}),line:s=>`Глотает микробов до ${s.eat} здоровья · раз в ${s.rate} с`},
+  mast: {name:'Тучная клетка',col:'#ffd77a',cost:[50,45,70], hp:[60,90,130], desc:'Выделяет гистамин: микробы рядом замедляются.',
+    ic:'<circle cx="12" cy="12" r="6"/><circle cx="10" cy="10" r="1"/><circle cx="14" cy="11" r="1"/><circle cx="11" cy="14" r="1"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-dasharray="1 2"/>',
+    st:l=>({range:[60,70,80][l-1],slow:[.35,.45,.55][l-1]}),line:s=>`Замедляет на ${Math.round(s.slow*100)}% в радиусе ${s.range}`},
+  mito: {name:'Митохондрия', col:'#a6dd7e',cost:[60,55,80], hp:[50,75,110], desc:'Даёт энергию АТФ. На глюкозе вдвое больше.',
     ic:'<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M6 12l2-3 2 6 2-6 2 6 2-6 2 3"/>',
-    st:l=>({atp:[1.5,2.6,4][l-1]}),line:s=>`+${s.atp} АТФ в секунду`},
+    st:l=>({atp:[1.2,2,3.2][l-1]}),line:(s,b)=>`+${b&&b.glu?(s.atp*2).toFixed(1):s.atp} АТФ в секунду${b&&b.glu?' (глюкоза ×2)':''}`},
 };
-const BORDER=['lymph','bcell','macro','mito'];
+const BORDER=['wall','bcell','lymph','macro','mast','mito'];
+const cellC=(c,r)=>[c*CS+CS/2,r*CS+CS/2];
+const inG=(c,r)=>c>=0&&r>=0&&c<GW&&r<GH;
 
 function imTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.add('im');el.style.visibility='visible';tipTimer=6;}
 function imStart(){
   S=null;lastMode='immune';hideHud();
-  IM={mode:'play',atp:150,lives:20,maxLives:20,wave:0,maxWave:20,time:0,next:15,inWave:false,spawning:[],spawnT:0,spawnGap:.8,
-    pg:[],units:[],bld:[],shots:[],parts:[],rings:[],sel:null,kills:0,built:0,fever:0,feverCd:0,shake:0,uid:0,sheetT:0};
-  showOnly(null);$('imHud').hidden=false;$('feverBtn').hidden=false;$('imSheet').hidden=true;
+  const grid=[];for(let c=0;c<GW;c++){grid[c]=[];for(let r=0;r<GH;r++)grid[c][r]={b:null,block:null,glu:false}}
+  for(const [c,r] of CORE_CELLS)grid[c][r].block='core';
+  FAT.forEach((g,gi)=>{for(const [c,r] of g)grid[c][r].block='fat'});
+  for(const [c,r] of GLU)grid[c][r].glu=true;
+  IM={mode:'play',atp:150,coreHp:150,coreMax:150,wave:0,maxWave:25,time:0,next:12,inWave:false,spawning:[],spawnT:0,spawnGap:.4,open:[],
+    grid,pg:[],units:[],bld:[],shots:[],parts:[],rings:[],zaps:[],sel:null,brush:false,painting:false,kills:0,built:0,
+    fever:0,feverCd:0,antiCd:0,shake:0,coreCd:0,sheetT:0,distW:null,distP:null};
+  imField();
+  showOnly(null);$('imHud').hidden=false;$('feverBtn').hidden=false;$('antiBtn').hidden=false;$('imSheet').hidden=true;$('brushChip').hidden=true;
   banner('ИММУНИТЕТ');sfx('level');
-  imTip('im_build','Нажми на пустой кружок рядом с сосудом, чтобы построить защиту. Начни с Лимфоузла и B-клетки.');
+  imTip('im_build','Микробы полезут со всех сторон к тимусу в центре. Нажми на клетку поля: построй мембраны-стены и защитников за ними.');
 }
-function imHideHud(){$('imHud').hidden=true;$('feverBtn').hidden=true;$('imSheet').hidden=true;$('tip').hidden=true;tipTimer=0}
+function imHideHud(){$('imHud').hidden=true;$('feverBtn').hidden=true;$('antiBtn').hidden=true;$('imSheet').hidden=true;$('brushChip').hidden=true;$('tip').hidden=true;tipTimer=0}
+
+/* flow fields: distance to the thymus; buildings cost extra (enemies prefer to go around, else they gnaw through) */
+function imField(){
+  const M=IM;const mk=(bcost)=>{const d=[];for(let c=0;c<GW;c++){d[c]=new Float64Array(GH).fill(1e9)}const q=[];
+    for(const [c,r] of CORE_CELLS){d[c][r]=0;q.push([c,r,0])}
+    while(q.length){let bi=0;for(let i=1;i<q.length;i++)if(q[i][2]<q[bi][2])bi=i;const [c,r,dd]=q.splice(bi,1)[0];if(dd>d[c][r])continue;
+      for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nc=c+dc,nr=r+dr;if(!inG(nc,nr))continue;const g=M.grid[nc][nr];if(g.block==='fat'||g.block==='core')continue;
+        if(dc&&dr){const a=M.grid[c+dc][r],b=M.grid[c][r+dr];if(a.block==='fat'||b.block==='fat')continue}
+        const step=(dc&&dr?1.41:1)+(g.b?bcost*(g.b.type==='wall'?1:.6):0),nd=dd+step;if(nd<d[nc][nr]){d[nc][nr]=nd;q.push([nc,nr,nd])}}}
+    return d};
+  M.distW=mk(9);M.distP=mk(0.4);
+}
 function imWave(){
-  IM.wave++;IM.inWave=true;const n=IM.wave,list=[];const add=(t,c)=>{for(let i=0;i<c;i++)list.push(t)};
-  add('virus',Math.round(6+n*2));if(n>=3)add('bact',Math.round(2+n*.9));if(n>=5)add('fungus',Math.round(n*.45));
+  const M=IM;M.wave++;M.inWave=true;const n=M.wave,list=[];const add=(t,k)=>{for(let i=0;i<k;i++)list.push(t)};
+  add('virus',Math.round(4+n*1.8));if(n>=2)add('bact',Math.round(n*.8));if(n>=5)add('fungus',Math.round(n*.4));if(n>=9)add('parasite',Math.round(n*.5));
   for(let i=list.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[list[i],list[j]]=[list[j],list[i]]}
-  if(n%5===0)list.splice(Math.floor(list.length/2),0,'super');
-  IM.spawning=list;IM.spawnT=0;IM.spawnGap=Math.max(.32,.85-n*.022);
-  banner(n%5===0?`ВОЛНА ${n} · СУПЕРИНФЕКЦИЯ`:`ВОЛНА ${n}`,n%5===0);sfx(n%5===0?'boss':'tick');
-  if(n===3)imTip('im_bact','Бактерии делятся надвое, если их долго не убивать. Добивай их быстро.');
-  if(n===6)imTip('im_fungus','Грибок в броне: слабые удары по нему почти не проходят. Против него хороши макрофаги и улучшенные B-клетки.');
+  if(n%5===0)list.splice(Math.floor(list.length/3),0,'super');
+  const k=Math.min(WOUNDS.length,1+Math.floor(n/4));const order=WOUNDS.map((w,i)=>i).sort(()=>Math.random()-.5);M.open=order.slice(0,k);
+  M.spawning=list;M.spawnT=0;M.spawnGap=Math.max(.18,.55-n*.015);
+  banner(n%5===0?`ВОЛНА ${n} · СУПЕРИНФЕКЦИЯ`:`ВОЛНА ${n} · РАН: ${k}`,n%5===0);sfx(n%5===0?'boss':'tick');
+  if(n===2)imTip('im_bact','Бактерии делятся надвое, если их долго не убивать. Антибиотик бьёт их, но на вирусы не действует.');
+  if(n===5)imTip('im_fungus','Грибок прогрызает стены быстрее всех. Укрепляй мембраны: нажми на стену и улучши её.');
+  if(n===9)imTip('im_par','Паразиты перепрыгивают стены. Против них нужны башни и Т-клетки, а не только мембраны.');
 }
-function spawnPG(type,d){
-  const P=PG[type],n=Math.max(1,IM.wave),hm=P.boss?1+(n/5-1)*1.25:1+(n-1)*.22+n*n*.0085;
-  const p={type,d:d||0,hp:P.hp*hm,maxHp:P.hp*hm,r:P.r,spd:P.spd*rnd(.92,1.08),armor:P.armor,dmg:P.dmg,rew:P.rew,x:0,y:0,ang:0,age:0,mark:0,engaged:null,ph:rnd(0,TAU),off:rnd(-7,7),gen:0,splitT:7,cd:3,id:IM.uid++,fl:0};
-  [p.x,p.y,p.ang]=ipos(p.d);IM.pg.push(p);return p;
+function spawnPG(type,x,y){
+  const P=PG[type],n=Math.max(1,IM.wave),hm=P.boss?1+(n/5-1)*1.6:1+(n-1)*.2+n*n*.01;
+  const p={type,x,y,hp:P.hp*hm,maxHp:P.hp*hm,r:P.r,spd:P.spd*rnd(.9,1.1)*Math.min(1.25,.8+n*.02),armor:P.armor,bite:P.bite*(1+n*.04),rew:P.rew,ang:0,age:0,mark:0,engaged:null,ph:rnd(0,TAU),
+    ox:rnd(-7,7),oy:rnd(-7,7),gen:0,splitT:6,cd:3,fl:0,tgt:null,atk:null,slow:0};
+  IM.pg.push(p);return p;
 }
 function imHit(p,amt){if(p.dead)return;amt=Math.max(1,amt-p.armor)*(p.mark>0?1.25:1);p.hp-=amt;p.fl=.08;if(p.hp<=0)imKill(p,true)}
 function imKill(p,reward){
-  p.dead=true;if(p.engaged)p.engaged.tgt=null;
-  if(reward){IM.atp+=p.rew;IM.kills++;sfx('kill')}
-  imBurst(p.x,p.y,p.type==='virus'||p.type==='super'?'#7dff7a':p.type==='bact'?'#b48cff':'#ffd166',p.type==='super'?40:8,140);
+  p.dead=true;if(p.engaged)p.engaged.tgt=null;if(reward){IM.atp+=p.rew;IM.kills++;sfx('kill')}
+  imBurst(p.x,p.y,p.type==='virus'||p.type==='super'?'#7dff7a':p.type==='bact'?'#b48cff':p.type==='parasite'?'#ff9f6b':'#ffd166',p.type==='super'?40:8,140);
   if(p.type==='super'){IM.shake=14;banner('СУПЕРИНФЕКЦИЯ УНИЧТОЖЕНА')}
 }
-function imBurst(x,y,col,n,sp){for(let i=0;i<n;i++){if(IM.parts.length>400)IM.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;IM.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.6),max:.6,col,sz:rnd(1.5,3)})}}
-function imFever(){if(!IM||IM.mode!=='play'||IM.feverCd>0)return;IM.fever=6;IM.feverCd=45;banner('ЖАР: МИКРОБЫ ЗАМЕДЛЕНЫ');sfx('nova')}
-function imCallWave(){if(!IM||IM.mode!=='play'||IM.inWave||IM.wave>=IM.maxWave)return;const bonus=Math.round(IM.next*1.5);IM.atp+=bonus;IM.next=0;if(bonus>0)imBurst(180,40,'#ffd77a',10,80)}
+function imBurst(x,y,col,n,sp){for(let i=0;i<n;i++){if(IM.parts.length>420)IM.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;IM.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.6),max:.6,col,sz:rnd(1.5,3)})}}
+function imFever(){if(!IM||IM.mode!=='play'||IM.feverCd>0)return;IM.fever=6;IM.feverCd=40;banner('ЖАР: МИКРОБЫ ЗАМЕДЛЕНЫ');sfx('nova')}
+function imAnti(){if(!IM||IM.mode!=='play'||IM.antiCd>0)return;IM.antiCd=55;let n=0;for(const p of IM.pg){if(p.type==='virus')continue;imHit(p,p.type==='super'?150:70);n++}
+  IM.rings.push({x:ICORE.x,y:ICORE.y,r:10,max:420,life:.6,col:'#7fffd0'});banner(n?'АНТИБИОТИК':'АНТИБИОТИК: ВИРУСЫ ЕМУ НЕ ПОДДАЮТСЯ');sfx('level')}
+function imCallWave(){if(!IM||IM.mode!=='play'||IM.inWave||IM.wave>=IM.maxWave)return;const bonus=Math.round(IM.next*2);IM.atp+=bonus;IM.next=0}
+function destroyB(b){const M=IM;M.grid[b.c][b.r].b=null;M.bld=M.bld.filter(x=>x!==b);for(const u of M.units)if(u.home===b){u.dead=true;if(u.tgt&&u.tgt.engaged===u)u.tgt.engaged=null}
+  if(M.sel&&M.sel.b===b){M.sel=null;$('imSheet').hidden=true}imBurst(b.x,b.y,BLD[b.type].col,12,110);sfx('erase');imField()}
 
 function imUpdate(dt){
-  const M=IM;M.time+=dt;if(M.feverCd>0)M.feverCd-=dt;if(M.fever>0)M.fever-=dt;if(M.shake>0)M.shake=Math.max(0,M.shake-dt*30);
+  const M=IM;M.time+=dt;for(const k of ['feverCd','antiCd'])if(M[k]>0)M[k]-=dt;if(M.fever>0)M.fever-=dt;if(M.shake>0)M.shake=Math.max(0,M.shake-dt*30);
   if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
-  for(const b of M.bld)if(b.type==='mito')M.atp+=BLD.mito.st(b.lvl).atp*dt;
+  for(const b of M.bld)if(b.type==='mito')M.atp+=BLD.mito.st(b.lvl).atp*(b.glu?2:1)*dt;
   if(!M.inWave&&M.wave<M.maxWave){M.next-=dt;if(M.next<=0)imWave()}
-  if(M.spawning.length){M.spawnT-=dt;if(M.spawnT<=0){M.spawnT=M.spawnGap;spawnPG(M.spawning.shift(),0)}}
+  if(M.spawning.length){M.spawnT-=dt;if(M.spawnT<=0){M.spawnT=M.spawnGap;const w=WOUNDS[M.open[(M.spawning.length)%M.open.length]];const [x,y]=cellC(w.c,w.r);spawnPG(M.spawning.shift(),x+w.dx*28+rnd(-10,10),y+w.dy*28+rnd(-10,10))}}
+  // slow auras
+  const masts=M.bld.filter(b=>b.type==='mast');
   // pathogens
   for(const p of M.pg){if(p.dead)continue;p.age+=dt;if(p.mark>0)p.mark-=dt;if(p.fl>0)p.fl-=dt;
-    if(p.type==='bact'&&p.gen<2){p.splitT-=dt;if(p.splitT<=0){p.splitT=7;p.gen++;const c=spawnPG('bact',Math.max(0,p.d-12));c.gen=p.gen;c.hp=c.maxHp=p.maxHp*.65;c.off=-p.off;imBurst(p.x,p.y,'#b48cff',6,60)}}
-    if(p.type==='super'){p.cd-=dt;if(p.cd<=0){p.cd=3;spawnPG('virus',p.d+12);spawnPG('virus',Math.max(0,p.d-12))}}
-    const blocked=p.engaged&&!p.engaged.dead&&!PG[p.type].boss;
-    if(!blocked)p.d+=p.spd*(M.fever>0?.5:1)*dt;
-    const q=ipos(p.d);const nx=-Math.sin(q[2]),ny=Math.cos(q[2]);p.x=q[0]+nx*(p.off+Math.sin(p.age*3+p.ph)*2);p.y=q[1]+ny*(p.off+Math.sin(p.age*3+p.ph)*2);p.ang=q[2];
-    if(p.d>=IPLEN){p.dead=true;M.lives-=p.dmg;M.shake=8;sfx('hurt');imBurst(ICORE.x,ICORE.y,'#ff6b8a',14,120);if(M.lives<=0){M.lives=0;imFinish(false);return}}
-  }
+    if(p.type==='bact'&&p.gen<2){p.splitT-=dt;if(p.splitT<=0){p.splitT=6;p.gen++;const ch=spawnPG('bact',p.x+rnd(-6,6),p.y+rnd(-6,6));ch.gen=p.gen;ch.hp=ch.maxHp=p.maxHp*.65;imBurst(p.x,p.y,'#b48cff',6,60)}}
+    if(p.type==='super'){p.cd-=dt;if(p.cd<=0){p.cd=Math.max(2.2,4-IM.wave*.08);if(Math.hypot(p.x-ICORE.x,p.y-ICORE.y)>150)spawnPG('virus',p.x+rnd(-10,10),p.y+rnd(-10,10))}}
+    let sl=0;for(const m of masts){const s=BLD.mast.st(m.lvl);if(Math.hypot(p.x-m.x,p.y-m.y)<s.range)sl=Math.max(sl,s.slow)}
+    const spd=p.spd*(1-sl)*(M.fever>0?.5:1);p.atk=null;
+    if(p.engaged&&!p.engaged.dead&&!PG[p.type].boss)continue;
+    if(Math.hypot(p.x-ICORE.x,p.y-ICORE.y)<ICORE.r+p.r){M.coreHp-=PG[p.type].hit;p.dead=true;M.shake=Math.max(M.shake,PG[p.type].boss?14:5);sfx('hurt');imBurst(p.x,p.y,'#ff6b8a',10,110);
+      if(M.coreHp<=0){M.coreHp=0;imFinish(false);return}continue}
+    let c=Math.floor(p.x/CS),r=Math.floor(p.y/CS);let tx,ty;
+    if(!inG(c,r)){c=clamp(c,0,GW-1);r=clamp(r,0,GH-1);[tx,ty]=cellC(c,r)}
+    else{const D=PG[p.type].jump?M.distP:M.distW;let bc=c,br=r,bd=D[c][r];
+      for(const [dc,dr] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const nc=c+dc,nr=r+dr;if(!inG(nc,nr))continue;const g=M.grid[nc][nr];if(g.block==='fat')continue;
+        if(dc&&dr&&(M.grid[c+dc][r].block==='fat'||M.grid[c][r+dr].block==='fat'))continue;
+        const v=g.block==='core'?-1:D[nc][nr];if(v<bd){bd=v;bc=nc;br=nr}}
+      const g=M.grid[bc][br];
+      if(g.b&&!PG[p.type].jump){const b=g.b;p.atk=b;b.hp-=p.bite*dt;b.hit=.15;if(b.hp<=0){destroyB(b)}
+        const dx=b.x-p.x,dy=b.y-p.y,dd=Math.hypot(dx,dy)||1;if(dd>CS*.55+p.r*.3){p.x+=dx/dd*spd*.4*dt;p.y+=dy/dd*spd*.4*dt}continue}
+      if(g.block==='core'){tx=ICORE.x;ty=ICORE.y}else{[tx,ty]=cellC(bc,br);tx+=p.ox;ty+=p.oy}}
+    const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy)||1;p.x+=dx/d*spd*dt;p.y+=dy/d*spd*dt;p.ang=Math.atan2(dy,dx)}
+  // thymus defends itself a little
+  M.coreCd-=dt;if(M.coreCd<=0){let t=null,bd=115;for(const p of M.pg){if(p.dead)continue;const d=Math.hypot(p.x-ICORE.x,p.y-ICORE.y);if(d<bd){bd=d;t=p}}
+    if(t){M.coreCd=.55;M.shots.push({x:ICORE.x,y:ICORE.y,tgt:t,dmg:9,ang:0,core:1})}else M.coreCd=.2}
   // buildings
-  for(const b of M.bld){const st=BLD[b.type].st(b.lvl);b.cd-=dt;if(b.anim>0)b.anim-=dt;
+  for(const b of M.bld){if(b.hit>0)b.hit-=dt;else if(b.hp<b.maxHp)b.hp=Math.min(b.maxHp,b.hp+dt*(b.type==='wall'?3:2));
+    if(b.type==='wall'||b.type==='mito'||b.type==='mast')continue;const st=BLD[b.type].st(b.lvl);b.cd-=dt;if(b.anim>0)b.anim-=dt;
     if(b.type==='lymph'){const alive=M.units.filter(u=>u.home===b&&!u.dead).length;if(b.cd<=0&&alive<st.max){b.cd=st.gap;M.units.push({x:b.x,y:b.y,home:b,hp:st.hp,maxHp:st.hp,dmg:st.dmg,cd:0,r:6,tgt:null,ph:rnd(0,TAU),dead:false});b.anim=.3}}
-    else if(b.type==='bcell'&&b.cd<=0){let t=null;for(const p of M.pg)if(!p.dead&&Math.hypot(p.x-b.x,p.y-b.y)<st.range&&(!t||p.d>t.d))t=p;
+    else if(b.type==='bcell'&&b.cd<=0){let t=null,td=1e9;for(const p of M.pg){if(p.dead)continue;const d=Math.hypot(p.x-b.x,p.y-b.y);const dc=Math.hypot(p.x-ICORE.x,p.y-ICORE.y);if(d<st.range&&dc<td){td=dc;t=p}}
       if(t){b.cd=st.rate;M.shots.push({x:b.x,y:b.y,tgt:t,dmg:st.dmg,ang:0});b.anim=.15;sfx('shoot')}else b.cd=.1}
     else if(b.type==='macro'&&b.cd<=0){let t=null,bd=1e9;for(const p of M.pg){if(p.dead)continue;const d=Math.hypot(p.x-b.x,p.y-b.y);if(d<st.range&&d<bd){bd=d;t=p}}
-      if(t){b.cd=st.rate;b.anim=.35;b.tx=t.x;b.ty=t.y;if(!PG[t.type].boss&&t.hp<=st.eat){imKill(t,true);M.rings.push({x:t.x,y:t.y,r:4,max:22,life:.3,col:'#ffb35c'})}else imHit(t,st.eat*.6);sfx('nova')}else b.cd=.15}
-  }
+      if(t){b.cd=st.rate;b.anim=.35;b.tx=t.x;b.ty=t.y;if(!PG[t.type].boss&&t.hp<=st.eat){imKill(t,true);M.rings.push({x:t.x,y:t.y,r:4,max:22,life:.3,col:'#ffb35c'})}else imHit(t,st.eat*.6);sfx('nova')}else b.cd=.15}}
   // T-cells
   for(const u of M.units){if(u.dead)continue;const st=BLD.lymph.st(u.home.lvl);
-    if(u.tgt&&(u.tgt.dead||Math.hypot(u.tgt.x-u.home.x,u.tgt.y-u.home.y)>st.leash+30)){if(u.tgt&&u.tgt.engaged===u)u.tgt.engaged=null;u.tgt=null}
-    if(!u.tgt){let best=null,bd=1e9;for(const p of M.pg){if(p.dead)continue;const dh=Math.hypot(p.x-u.home.x,p.y-u.home.y);if(dh>st.leash)continue;const d=Math.hypot(p.x-u.x,p.y-u.y)+(p.engaged&&p.engaged!==u?60:0);if(d<bd){bd=d;best=p}}
+    if(u.tgt&&(u.tgt.dead||Math.hypot(u.tgt.x-u.home.x,u.tgt.y-u.home.y)>st.leash+30)){if(u.tgt.engaged===u)u.tgt.engaged=null;u.tgt=null}
+    if(!u.tgt){let best=null,bd=1e9;for(const p of M.pg){if(p.dead)continue;if(Math.hypot(p.x-u.home.x,p.y-u.home.y)>st.leash)continue;const d=Math.hypot(p.x-u.x,p.y-u.y)+(p.engaged&&p.engaged!==u?60:0);if(d<bd){bd=d;best=p}}
       if(best){u.tgt=best;if(!best.engaged||best.engaged.dead)best.engaged=u}}
     if(u.tgt){const t=u.tgt,dx=t.x-u.x,dy=t.y-u.y,d=Math.hypot(dx,dy)||1;
-      if(d>u.r+t.r+1){u.x+=dx/d*78*dt;u.y+=dy/d*78*dt}
-      else{if(!t.engaged||t.engaged.dead)t.engaged=u;u.cd-=dt;if(u.cd<=0){u.cd=.5;imHit(t,u.dmg)}u.hp-=PG[t.type].bite*dt;}}
+      if(d>u.r+t.r+1){u.x+=dx/d*85*dt;u.y+=dy/d*85*dt}else{if(!t.engaged||t.engaged.dead)t.engaged=u;u.cd-=dt;if(u.cd<=0){u.cd=.5;imHit(t,u.dmg)}u.hp-=PG[t.type].bite*.5*dt}}
     else{const ax=u.home.x+Math.cos(M.time+u.ph)*16,ay=u.home.y+Math.sin(M.time+u.ph)*16;u.x+=(ax-u.x)*dt*2;u.y+=(ay-u.y)*dt*2;if(u.hp<u.maxHp)u.hp+=dt*3}
     if(u.hp<=0){u.dead=true;if(u.tgt&&u.tgt.engaged===u)u.tgt.engaged=null;imBurst(u.x,u.y,'#cfe6ff',8,90)}}
-  // antibodies
   for(const s of M.shots){if(s.done)continue;if(s.tgt.dead){s.done=1;continue}const dx=s.tgt.x-s.x,dy=s.tgt.y-s.y,d=Math.hypot(dx,dy)||1;s.ang=Math.atan2(dy,dx);
-    s.x+=dx/d*300*dt;s.y+=dy/d*300*dt;if(d<s.tgt.r+3){s.done=1;s.tgt.mark=2;imHit(s.tgt,s.dmg)}}
+    s.x+=dx/d*320*dt;s.y+=dy/d*320*dt;if(d<s.tgt.r+3){s.done=1;if(!s.core)s.tgt.mark=2;imHit(s.tgt,s.dmg)}}
   M.shots=M.shots.filter(s=>!s.done);M.pg=M.pg.filter(p=>!p.dead);M.units=M.units.filter(u=>!u.dead);
   for(const q of M.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.9;q.vy*=.9;q.life-=dt}M.parts=M.parts.filter(q=>q.life>0);
   for(const r of M.rings){r.life-=dt;r.r+=(r.max-r.r)*Math.min(1,dt*12)}M.rings=M.rings.filter(r=>r.life>0);
-  if(M.inWave&&!M.spawning.length&&!M.pg.length){M.inWave=false;const bonus=15+M.wave*2;M.atp+=bonus;
-    if(M.wave>=M.maxWave){imFinish(true);return}
-    banner(`ВОЛНА ОТБИТА · +${bonus} АТФ`);M.next=14;if(M.wave===1)imTip('im_early','Кнопка сверху вызывает следующую волну раньше. За каждую сэкономленную секунду дают энергию.')}
+  if(M.inWave&&!M.spawning.length&&!M.pg.length){M.inWave=false;const bonus=10+M.wave;M.atp+=bonus;
+    if(M.wave>=M.maxWave){imFinish(true);return}banner(`ВОЛНА ОТБИТА · +${bonus} АТФ`);M.next=Math.max(6,10-M.wave*.15);
+    if(M.wave===1)imTip('im_early','Кнопка сверху вызывает волну раньше. За каждую сэкономленную секунду дают энергию.')}
   M.sheetT-=dt;if(M.sheetT<=0){M.sheetT=.25;if(!$('imSheet').hidden)imSheet()}
 }
 
-/* ---------- immune: input & build sheet ---------- */
-function imToLogical(cxp,cyp){return[(cxp-IM.ox)/IM.k,(cyp-IM.oy)/IM.k]}
-cv.addEventListener('pointerdown',e=>{if(!IM||IM.mode!=='play'||!IM.k)return;initAudio();const [x,y]=imToLogical(e.clientX,e.clientY);
-  let hit=null;for(const b of IM.bld)if(Math.hypot(b.x-x,b.y-y)<22)hit={b};
-  if(!hit)for(const t of ITILES)if(Math.hypot(t.x-x,t.y-y)<21&&!IM.bld.some(b=>b.x===t.x&&b.y===t.y))hit={t};
-  IM.sel=hit;if(hit){sfx('tick');imSheet()}else $('imSheet').hidden=true;});
-function imBuild(type){const t=IM.sel&&IM.sel.t;if(!t)return;const c=BLD[type].cost[0];if(IM.atp<c)return;IM.atp-=c;
-  const b={type,lvl:1,x:t.x,y:t.y,cd:.5,anim:0,spent:c};IM.bld.push(b);IM.built++;IM.sel={b};imBurst(t.x,t.y,BLD[type].col,14,90);IM.rings.push({x:t.x,y:t.y,r:6,max:30,life:.35,col:BLD[type].col});sfx('level');imSheet();
-  if(type==='lymph')imTip('im_lymph','Т-клетки держат микробов на месте, пока их бьют башни. Ставь лимфоузлы у поворотов сосуда.')}
-function imUpgrade(){const b=IM.sel&&IM.sel.b;if(!b||b.lvl>=3)return;const c=BLD[b.type].cost[b.lvl];if(IM.atp<c)return;IM.atp-=c;b.spent+=c;b.lvl++;imBurst(b.x,b.y,'#ffd77a',16,100);sfx('level');imSheet()}
-function imSell(){const b=IM.sel&&IM.sel.b;if(!b)return;IM.atp+=Math.floor(b.spent*.6);IM.bld=IM.bld.filter(x=>x!==b);for(const u of IM.units)if(u.home===b){u.dead=true;if(u.tgt&&u.tgt.engaged===u)u.tgt.engaged=null}IM.sel=null;$('imSheet').hidden=true;sfx('erase')}
+/* ---------- input: tap to select, brush to paint walls ---------- */
+function imToLogical(px,py){return[(px-IM.ox)/IM.k,(py-IM.oy)/IM.k]}
+function imCellAt(px,py){const [x,y]=imToLogical(px,py);const c=Math.floor(x/CS),r=Math.floor(y/CS);return inG(c,r)?[c,r]:null}
+function canBuild(c,r){const g=IM.grid[c][r];return !g.b&&!g.block}
+function imPlace(type,c,r){const M=IM;if(!inG(c,r)||!canBuild(c,r))return false;const B=BLD[type],cost=B.cost[0];if(M.atp<cost)return false;
+  M.atp-=cost;const [x,y]=cellC(c,r);const b={type,lvl:1,c,r,x,y,cd:.5,anim:0,spent:cost,hp:B.hp[0],maxHp:B.hp[0],hit:0,glu:M.grid[c][r].glu};
+  M.grid[c][r].b=b;M.bld.push(b);M.built++;imField();imBurst(x,y,B.col,type==='wall'?5:12,80);sfx(type==='wall'?'tick':'level');
+  if(type==='mito'&&b.glu)imTip('im_glu','Митохондрия на глюкозе даёт вдвое больше энергии.');return b}
+cv.addEventListener('pointerdown',e=>{if(!IM||IM.mode!=='play'||!IM.k)return;initAudio();const cell=imCellAt(e.clientX,e.clientY);if(!cell){IM.sel=null;$('imSheet').hidden=true;return}
+  const [c,r]=cell,g=IM.grid[c][r];
+  if(IM.brush){IM.painting=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}if(canBuild(c,r))imPlace('wall',c,r);return}
+  if(g.b){IM.sel={b:g.b};sfx('tick');imSheet()}else if(!g.block){IM.sel={c,r};sfx('tick');imSheet()}else{IM.sel=null;$('imSheet').hidden=true}});
+cv.addEventListener('pointermove',e=>{if(!IM||!IM.painting||!IM.brush)return;const cell=imCellAt(e.clientX,e.clientY);if(cell&&canBuild(cell[0],cell[1]))imPlace('wall',cell[0],cell[1])});
+const imEnd=()=>{if(IM)IM.painting=false};cv.addEventListener('pointerup',imEnd);cv.addEventListener('pointercancel',imEnd);
+function setBrush(on){IM.brush=on;$('brushChip').hidden=!on;if(on){IM.sel=null;$('imSheet').hidden=true;imTip('im_brush','Режим стен: веди пальцем по полю, чтобы рисовать мембраны. Нажми на плашку внизу, чтобы выйти.')}}
+function imUpgrade(){const b=IM.sel&&IM.sel.b;if(!b||b.lvl>=3)return;const B=BLD[b.type],c=B.cost[b.lvl];if(IM.atp<c)return;IM.atp-=c;b.spent+=c;b.lvl++;const f=b.hp/b.maxHp;b.maxHp=B.hp[b.lvl-1];b.hp=b.maxHp*Math.max(f,.6);imBurst(b.x,b.y,'#ffd77a',16,100);sfx('level');imSheet()}
+function imSell(){const b=IM.sel&&IM.sel.b;if(!b)return;IM.atp+=Math.floor(b.spent*.6*(b.hp/b.maxHp));IM.sel=null;destroyB(b);$('imSheet').hidden=true}
 function imSheet(){
-  const el=$('imSheet'),sel=IM.sel;if(!sel){el.hidden=true;return}
-  const a=Math.floor(IM.atp);let h='';
-  if(sel.t){h=`<div class="imsHead"><b>Построить</b><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
-    BORDER.map(k=>{const B=BLD[k],c=B.cost[0];return `<button class="imsOpt" data-build="${k}" ${a<c?'disabled':''}><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><span class="t"><b>${B.name}</b><small>${B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>';}
+  const el=$('imSheet'),sel=IM.sel;if(!sel){el.hidden=true;return}const a=Math.floor(IM.atp);let h='';
+  if(sel.b===undefined){const glu=IM.grid[sel.c][sel.r].glu;
+    h=`<div class="imsHead"><b>Построить${glu?' · глюкоза':''}</b><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
+    BORDER.map(k=>{const B=BLD[k],c=B.cost[0];return `<button class="imsOpt" data-build="${k}" ${a<c?'disabled':''}><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь глюкоза: энергии вдвое больше.':B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>'}
   else{const b=sel.b,B=BLD[b.type],st=B.st(b.lvl),up=b.lvl<3?B.cost[b.lvl]:0,nst=b.lvl<3?B.st(b.lvl+1):null;
     h=`<div class="imsHead"><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><b>${B.name}</b><span class="diamonds">${[1,2,3].map(i=>`<i class="${i<=b.lvl?'on':''}"></i>`).join('')}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div>
-      <p class="imsLine">${B.line(st)}</p>${nst?`<p class="imsNext">Дальше: ${B.line(nst)}</p>`:''}
-      <div class="imsBtns">${b.lvl<3?`<button class="strip" data-act="up" ${a<up?'disabled':''}>Улучшить · ${up} ⚡</button>`:'<button class="strip" disabled>Максимум</button>'}<button class="strip quiet" data-act="sell">Продать · ${Math.floor(b.spent*.6)} ⚡</button></div>`}
-  if(el.dataset.html!==h){el.innerHTML=h;el.dataset.html=h}el.hidden=false;
+      <p class="imsLine">${B.line(st,b)}${b.type!=='wall'?` · прочность ${Math.ceil(b.hp)}/${b.maxHp}`:''}</p>${b.lvl<3?`<p class="imsNext">Дальше: ${b.type==='wall'?`прочность ${B.hp[b.lvl]}`:B.line(nst,b)}</p>`:''}
+      <div class="imsBtns">${b.lvl<3?`<button class="strip" data-act="up" ${a<up?'disabled':''}>Улучшить · ${up} ⚡</button>`:'<button class="strip" disabled>Максимум</button>'}${b.type==='wall'?'<button class="strip quiet" data-act="brush">Рисовать стены</button>':''}<button class="strip quiet" data-act="sell">Продать · ${Math.floor(b.spent*.6*(b.hp/b.maxHp))} ⚡</button></div>`}
+  {const cyy=(sel.b?sel.b.y:cellC(sel.c,sel.r)[1])*IM.k+IM.oy;el.classList.toggle('top',cyy>H*.5)}
+  if(el.hidden)IM.sheetAt=performance.now();if(el.dataset.html!==h){el.innerHTML=h;el.dataset.html=h}el.hidden=false;
 }
-$('imSheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!IM)return;if(t.dataset.build)imBuild(t.dataset.build);else if(t.dataset.act==='up')imUpgrade();else if(t.dataset.act==='sell')imSell();else if(t.dataset.act==='close'){IM.sel=null;$('imSheet').hidden=true}});
+$('imSheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!IM)return;if(performance.now()-(IM.sheetAt||0)<400)return;
+  if(t.dataset.build){const s=IM.sel;if(s&&s.b===undefined){const b=imPlace(t.dataset.build,s.c,s.r);if(b){if(t.dataset.build==='wall'){setBrush(true)}else{IM.sel={b};imSheet()}}}}
+  else if(t.dataset.act==='up')imUpgrade();else if(t.dataset.act==='sell')imSell();else if(t.dataset.act==='brush')setBrush(true);else if(t.dataset.act==='close'){IM.sel=null;$('imSheet').hidden=true}});
+$('brushChip').onclick=()=>{if(IM)setBrush(false)};
 $('imWaveBtn').onclick=()=>{initAudio();imCallWave()};
 $('feverBtn').addEventListener('pointerdown',e=>{e.preventDefault();initAudio();imFever()});
+$('antiBtn').addEventListener('pointerdown',e=>{e.preventDefault();initAudio();imAnti()});
 $('imPause').onclick=()=>{initAudio();imPause()};
-function imPause(){if(!IM||IM.mode!=='play')return;IM.mode='pause';duck(true);
+function imPause(){if(!IM||IM.mode!=='play')return;IM.mode='pause';IM.painting=false;duck(true);
   const cnt={};for(const b of IM.bld)cnt[b.type]=(cnt[b.type]||0)+1;
   $('buildP').innerHTML=BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem"><span class="medal" style="--ring:${BLD[k].col}"><svg viewBox="0 0 24 24">${BLD[k].ic}</svg></span><span><b>${BLD[k].name}</b><small>построено: ${cnt[k]}</small></span></div>`).join('')||'<p class="lead">Пока ничего не построено.</p>';
   showOnly('pause')}
@@ -1763,46 +1829,37 @@ function imFinish(win){
   const M=IM;M.mode='over';imHideHud();
   const best=load('echoloop_imbest',{wave:0,win:false}),reached=win?M.maxWave:Math.max(0,M.wave-1);
   $('newRec').hidden=!(reached>best.wave||(win&&!best.win));save('echoloop_imbest',{wave:Math.max(best.wave,reached),win:best.win||win});
-  setLbl('overEyebrow',win?'ПОБЕДА':'ОРГАНИЗМ ПАЛ');
-  $('overTitle').textContent=win?'Инфекция побеждена':'Защита прорвана';
-  $('overText').textContent=win?'Все 20 волн отбиты. Организм здоров.':`Отбито волн: ${reached}. Совет: ставь лимфоузлы у поворотов, а B-клетки рядом с ними, чтобы Т-клетки держали микробов под огнём.`;
+  setLbl('overEyebrow',win?'ПОБЕДА':'ТИМУС ПАЛ');
+  $('overTitle').textContent=win?'Инфекция побеждена':'Оборона прорвана';
+  $('overText').textContent=win?`Все ${M.maxWave} волн отбиты. Организм здоров.`:`Отбито волн: ${reached}. Совет: обнеси тимус кольцом мембран, оставь один проход и поставь у него B-клетки и тучные клетки.`;
   setStatLabels(['Волн отбито','Уничтожено','Построено','Время']);
   $('sLoop').textContent=reached;$('sKills').textContent=M.kills;$('sLvl').textContent=M.built;$('sTime').textContent=fmtTime(M.time);
   const cnt={};for(const b of M.bld)cnt[b.type]=(cnt[b.type]||0)+1;
   $('buildO').innerHTML=BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem"><span class="medal" style="--ring:${BLD[k].col}"><svg viewBox="0 0 24 24">${BLD[k].ic}</svg></span><span><b>${BLD[k].name}</b><small>×${cnt[k]}</small></span></div>`).join('');
-  const earn=reached*3+(win?40:0);save('echoloop_shards',load('echoloop_shards',0)+earn);$('shardLine').innerHTML=`+<b>${earn}</b> осколков времени`;
+  const earn=reached*3+(win?50:0);save('echoloop_shards',load('echoloop_shards',0)+earn);$('shardLine').innerHTML=`+<b>${earn}</b> осколков времени`;
   showOnly('over');refreshBest();sfx(win?'level':'boss');
 }
-function imHud(){const M=IM;
-  const set=(id,t)=>{if(hudCache[id]!==t){hudCache[id]=t;$(id).textContent=t}};
-  set('imWave',`${M.wave} / ${M.maxWave}`);set('imLives',`${M.lives} / ${M.maxLives}`);set('imAtp',String(Math.floor(M.atp)));
-  const wb=$('imWaveBtn');const left=M.spawning.length+M.pg.length;
-  const txt=M.inWave?`Волна ${M.wave} идёт · микробов: ${left}`:M.wave>=M.maxWave?'Последняя волна':(Math.round(M.next*1.5)>=2?`Волна ${M.wave+1} через ${Math.ceil(M.next)} с · раньше +${Math.round(M.next*1.5)} ⚡`:`Волна ${M.wave+1} начинается`);
+function imHud(){const M=IM;const set=(id,t)=>{if(hudCache[id]!==t){hudCache[id]=t;$(id).textContent=t}};
+  set('imWave',`${M.wave} / ${M.maxWave}`);set('imLives',`${Math.ceil(M.coreHp)} / ${M.coreMax}`);set('imAtp',String(Math.floor(M.atp)));
+  const wb=$('imWaveBtn'),left=M.spawning.length+M.pg.length,bonus=Math.round(M.next*2);
+  const txt=M.inWave?`Волна ${M.wave} идёт · микробов: ${left}`:M.wave>=M.maxWave?'Последняя волна':bonus>=2?`Волна ${M.wave+1} через ${Math.ceil(M.next)} с · раньше +${bonus} ⚡`:`Волна ${M.wave+1} начинается`;
   if(hudCache.wb!==txt){hudCache.wb=txt;wb.textContent=txt;wb.disabled=M.inWave}
-  const cd=Math.round(360*(1-clamp(M.feverCd/45,0,1)));if(hudCache.fcd!==cd){hudCache.fcd=cd;const fb=$('feverBtn');fb.style.setProperty('--cd',cd+'deg');fb.classList.toggle('cool',cd<360)}
-  $('imHud').classList.toggle('low',M.lives<=6);
+  for(const [id,v,mx] of [['feverBtn',M.feverCd,40],['antiBtn',M.antiCd,55]]){const cd=Math.round(360*(1-clamp(v/mx,0,1)));if(hudCache[id]!==cd){hudCache[id]=cd;const fb=$(id);fb.style.setProperty('--cd',cd+'deg');fb.classList.toggle('cool',cd<360)}}
+  $('imHud').classList.toggle('low',M.coreHp<M.coreMax*.3);
 }
 
-/* ---------- immune: art ---------- */
-function imTissue(g,w,h,t,ox,oy){
-  const gr=g.createRadialGradient(w/2,h*.45,0,w/2,h*.45,Math.max(w,h)*.8);gr.addColorStop(0,'#4a1426');gr.addColorStop(1,'#1c0610');g.fillStyle=gr;g.fillRect(0,0,w,h);
-}
+/* ---------- art ---------- */
+function imTissue(g,w,h){const gr=g.createRadialGradient(w/2,h*.45,0,w/2,h*.45,Math.max(w,h)*.8);gr.addColorStop(0,'#4f1529');gr.addColorStop(1,'#1c0610');g.fillStyle=gr;g.fillRect(0,0,w,h)}
 function imCells(g,t){
-  for(const c of ICELLS){g.fillStyle='rgba(120,30,60,.35)';g.strokeStyle='rgba(255,150,180,.12)';g.lineWidth=1.5;g.beginPath();
-    for(let i=0;i<=12;i++){const a=i/12*TAU,rr=c.r*(1+Math.sin(a*3+c.a+t*.4)*.06);i?g.lineTo(c.x+Math.cos(a)*rr,c.y+Math.sin(a)*rr):g.moveTo(c.x+Math.cos(a)*rr,c.y+Math.sin(a)*rr)}g.closePath();g.fill();g.stroke();
-    g.fillStyle='rgba(160,50,90,.45)';g.beginPath();g.arc(c.x+Math.cos(c.a)*c.r*.2,c.y+Math.sin(c.a)*c.r*.2,c.r*c.n,0,TAU);g.fill()}
+  for(const c of DECOR.cells){g.fillStyle='rgba(120,30,60,.32)';g.strokeStyle='rgba(255,150,180,.1)';g.lineWidth=1.2;g.beginPath();
+    for(let i=0;i<=10;i++){const a=i/10*TAU,rr=c.r*(1+Math.sin(a*3+c.a+t*.4)*.06);i?g.lineTo(c.x+Math.cos(a)*rr,c.y+Math.sin(a)*rr):g.moveTo(c.x+Math.cos(a)*rr,c.y+Math.sin(a)*rr)}g.closePath();g.fill();g.stroke();
+    g.fillStyle='rgba(160,50,90,.4)';g.beginPath();g.arc(c.x+Math.cos(c.a)*c.r*.2,c.y+Math.sin(c.a)*c.r*.2,c.r*c.n,0,TAU);g.fill()}
+  g.strokeStyle='rgba(255,190,200,.09)';for(const f of DECOR.fibers){g.lineWidth=f.w;g.beginPath();for(let i=0;i<=12;i++){const s=i/12*f.l;g.lineTo(f.x+Math.cos(f.a)*s+Math.sin(s*.08+t*.3)*4,f.y+Math.sin(f.a)*s+Math.cos(s*.08)*4)}g.stroke()}
 }
-function imVessel(g,t){
-  g.lineJoin='round';g.lineCap='round';
-  const path=()=>{g.beginPath();IPATH.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))};
-  g.strokeStyle='#2a0610';g.lineWidth=46;path();g.stroke();g.strokeStyle='#7a0f22';g.lineWidth=38;path();g.stroke();
-  g.strokeStyle='#9a1730';g.lineWidth=28;path();g.stroke();g.strokeStyle='rgba(255,140,160,.12)';g.lineWidth=6;path();g.stroke();
-  for(let i=0;i<34;i++){const d=(t*38+i*IPLEN/34)%IPLEN,[x,y,a]=ipos(d),o=Math.sin(i*2.7)*8;const px=x-Math.sin(a)*o,py=y+Math.cos(a)*o;
-    g.save();g.translate(px,py);g.rotate(a+i);g.fillStyle='#d23a4c';g.beginPath();g.ellipse(0,0,5.5,3.8,0,0,TAU);g.fill();g.fillStyle='#a8222f';g.beginPath();g.ellipse(0,0,2.6,1.6,0,0,TAU);g.fill();g.restore()}
-}
+function imCapillaries(g,t){g.lineCap='round';g.lineJoin='round';for(const pts of DECOR.caps){g.strokeStyle='rgba(120,10,30,.55)';g.lineWidth=7;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+  g.strokeStyle='rgba(200,40,60,.45)';g.lineWidth=4;g.stroke();const k=(t*.4)%1,i=Math.floor(k*(pts.length-1)),f=k*(pts.length-1)-i;const [ax,ay]=pts[i],[bx,by]=pts[i+1];g.fillStyle='#e04a5a';g.beginPath();g.arc(ax+(bx-ax)*f,ay+(by-ay)*f,2.2,0,TAU);g.fill()}}
 function drawTcell(g,x,y,r,t,hpf){
-  g.save();g.translate(x,y);
-  g.strokeStyle='#9fd0ff';g.lineWidth=r*.18;g.lineCap='round';
+  g.save();g.translate(x,y);g.strokeStyle='#9fd0ff';g.lineWidth=r*.18;g.lineCap='round';
   for(let i=0;i<8;i++){const a=i/8*TAU+t*.6;g.beginPath();g.moveTo(Math.cos(a)*r*.9,Math.sin(a)*r*.9);g.lineTo(Math.cos(a)*r*1.35,Math.sin(a)*r*1.35);g.stroke();g.fillStyle='#d6ecff';g.beginPath();g.arc(Math.cos(a)*r*1.4,Math.sin(a)*r*1.4,r*.16,0,TAU);g.fill()}
   const gr=g.createRadialGradient(-r*.3,-r*.3,0,0,0,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#8fc0ff');g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
   g.fillStyle='#1b3a66';g.beginPath();g.arc(-r*.3,-r*.1,r*.15,0,TAU);g.arc(r*.3,-r*.1,r*.15,0,TAU);g.fill();
@@ -1810,89 +1867,118 @@ function drawTcell(g,x,y,r,t,hpf){
   g.restore();
 }
 function drawVirus(g,x,y,r,t,dark){
-  g.save();g.translate(x,y);g.rotate(t*.8);
-  const c1=dark?'#2fae5a':'#7dff7a',c2=dark?'#0d4a22':'#2c8a3a';
+  g.save();g.translate(x,y);g.rotate(t*.8);const c1=dark?'#2fae5a':'#7dff7a',c2=dark?'#0d4a22':'#2c8a3a';
   g.strokeStyle=c1;g.lineWidth=Math.max(1,r*.16);for(let i=0;i<10;i++){const a=i/10*TAU;g.beginPath();g.moveTo(Math.cos(a)*r*.8,Math.sin(a)*r*.8);g.lineTo(Math.cos(a)*r*1.4,Math.sin(a)*r*1.4);g.stroke();
     g.fillStyle=dark?'#ff4f7a':'#e6ff9a';g.beginPath();g.arc(Math.cos(a)*r*1.45,Math.sin(a)*r*1.45,r*.2,0,TAU);g.fill()}
   const gr=g.createRadialGradient(-r*.3,-r*.3,0,0,0,r);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
-  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=Math.max(.8,r*.1);g.beginPath();g.moveTo(-r*.4,0);g.bezierCurveTo(-r*.2,-r*.4,r*.1,r*.4,r*.4,0);g.stroke();
-  g.restore();
+  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=Math.max(.8,r*.1);g.beginPath();g.moveTo(-r*.4,0);g.bezierCurveTo(-r*.2,-r*.4,r*.1,r*.4,r*.4,0);g.stroke();g.restore();
 }
 function drawBact(g,x,y,r,a,t){
-  g.save();g.translate(x,y);g.rotate(a);
-  g.strokeStyle='rgba(200,170,255,.7)';g.lineWidth=1.2;for(const o of [-.3,.3]){g.beginPath();g.moveTo(-r*1.1,r*o);for(let i=1;i<=6;i++)g.lineTo(-r*1.1-i*r*.3,r*o+Math.sin(t*12+i+o*5)*r*.25);g.stroke()}
+  g.save();g.translate(x,y);g.rotate(a);g.strokeStyle='rgba(200,170,255,.7)';g.lineWidth=1.2;
+  for(const o of [-.3,.3]){g.beginPath();g.moveTo(-r*1.1,r*o);for(let i=1;i<=6;i++)g.lineTo(-r*1.1-i*r*.3,r*o+Math.sin(t*12+i+o*5)*r*.25);g.stroke()}
   const gr=g.createLinearGradient(0,-r*.6,0,r*.6);gr.addColorStop(0,'#c49bff');gr.addColorStop(1,'#5b2a9e');g.fillStyle=gr;g.strokeStyle='#e3d0ff';g.lineWidth=1.2;
   g.beginPath();g.moveTo(-r*.7,-r*.55);g.lineTo(r*.7,-r*.55);g.arc(r*.7,0,r*.55,-Math.PI/2,Math.PI/2);g.lineTo(-r*.7,r*.55);g.arc(-r*.7,0,r*.55,Math.PI/2,Math.PI*1.5);g.closePath();g.fill();g.stroke();
-  g.fillStyle='rgba(255,255,255,.35)';for(const [px,py] of [[-.4,-.1],[0,.15],[.4,-.15]]){g.beginPath();g.arc(r*px,r*py,r*.12,0,TAU);g.fill()}
-  g.restore();
+  g.fillStyle='rgba(255,255,255,.35)';for(const [px,py] of [[-.4,-.1],[0,.15],[.4,-.15]]){g.beginPath();g.arc(r*px,r*py,r*.12,0,TAU);g.fill()}g.restore();
 }
 function drawFungus(g,x,y,r,t){
-  g.save();g.translate(x,y);
-  for(const [px,py,s] of [[-.45,.2,.55],[.45,.25,.5],[0,-.35,.6],[.05,.35,.5],[-.3,-.25,.4]]){const gr=g.createRadialGradient(r*px-r*.15,r*py-r*.15,0,r*px,r*py,r*s);gr.addColorStop(0,'#ffe9a0');gr.addColorStop(1,'#b8862a');g.fillStyle=gr;g.beginPath();g.arc(r*px,r*py,r*s,0,TAU);g.fill()}
-  g.strokeStyle='#6b4a12';g.lineWidth=1.2;g.beginPath();g.arc(0,0,r*1.05,0,TAU);g.setLineDash([2,3]);g.stroke();g.setLineDash([]);
-  g.fillStyle='#6b4a12';for(const [px,py] of [[-.45,.15],[.4,.25],[0,-.4]]){g.beginPath();g.arc(r*px,r*py,r*.09,0,TAU);g.fill()}
-  g.restore();
+  g.save();g.translate(x,y);for(const [px,py,s] of [[-.45,.2,.55],[.45,.25,.5],[0,-.35,.6],[.05,.35,.5],[-.3,-.25,.4]]){const gr=g.createRadialGradient(r*px-r*.15,r*py-r*.15,0,r*px,r*py,r*s);gr.addColorStop(0,'#ffe9a0');gr.addColorStop(1,'#b8862a');g.fillStyle=gr;g.beginPath();g.arc(r*px,r*py,r*s,0,TAU);g.fill()}
+  g.strokeStyle='#6b4a12';g.lineWidth=1.2;g.setLineDash([2,3]);g.beginPath();g.arc(0,0,r*1.05,0,TAU);g.stroke();g.setLineDash([]);g.restore();
+}
+function drawParasite(g,x,y,r,a,t){
+  g.save();g.translate(x,y);g.rotate(a);for(let i=3;i>=0;i--){const px=-i*r*.75,py=Math.sin(t*10-i*1.2)*r*.35,s=r*(1-i*.15);
+    const gr=g.createRadialGradient(px-s*.3,py-s*.3,0,px,py,s);gr.addColorStop(0,'#ffd0b0');gr.addColorStop(1,'#c2562a');g.fillStyle=gr;g.beginPath();g.arc(px,py,s*.7,0,TAU);g.fill()}
+  g.fillStyle='#2a0a04';g.beginPath();g.arc(r*.25,-r*.2,r*.12,0,TAU);g.arc(r*.25,r*.2,r*.12,0,TAU);g.fill();
+  g.strokeStyle='#ffb08a';g.lineWidth=1.2;g.beginPath();g.moveTo(r*.5,-r*.2);g.lineTo(r*.9,-r*.45);g.moveTo(r*.5,r*.2);g.lineTo(r*.9,r*.45);g.stroke();g.restore();
+}
+function drawFat(g,group){let sx=0,sy=0;for(const [c,r] of group){const [x,y]=cellC(c,r);sx+=x;sy+=y}sx/=group.length;sy/=group.length;
+  for(const [c,r] of group){const [x,y]=cellC(c,r);const gr=g.createRadialGradient(x-6,y-6,0,x,y,19);gr.addColorStop(0,'#fff4d0');gr.addColorStop(1,'#d9b870');g.fillStyle=gr;g.beginPath();g.arc(x,y,18,0,TAU);g.fill()}
+  g.strokeStyle='rgba(120,80,20,.5)';g.lineWidth=1.5;for(const [c,r] of group){const [x,y]=cellC(c,r);g.beginPath();g.arc(x,y,18,0,TAU);g.stroke()}
+  g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.ellipse(sx-6,sy-8,6,3.5,-.5,0,TAU);g.fill()}
+function drawWalls(g,M){
+  const col=['#e98aa2','#c9607e','#9c3a62'],edge=['#ffd0dc','#ffb0c4','#ff8fb0'];
+  for(const b of M.bld){if(b.type!=='wall')continue;const L=b.lvl-1;
+    g.fillStyle=col[L];for(const [dc,dr] of [[1,0],[0,1]]){const n=inG(b.c+dc,b.r+dr)&&M.grid[b.c+dc][b.r+dr].b;if(n&&n.type==='wall')g.fillRect(b.x+(dc?0:-9),b.y+(dr?0:-9),dc?CS:18,dr?CS:18)}}
+  for(const b of M.bld){if(b.type!=='wall')continue;const L=b.lvl-1,x=b.x-12,y=b.y-12;
+    g.fillStyle=b.hit>0?'#ffffff':col[L];g.beginPath();g.roundRect?g.roundRect(x,y,24,24,6):g.rect(x,y,24,24);g.fill();
+    g.strokeStyle=edge[L];g.lineWidth=1.2;g.beginPath();g.moveTo(x+4,b.y-4);g.lineTo(x+20,b.y-4);g.moveTo(x+4,b.y+4);g.lineTo(x+20,b.y+4);g.stroke();
+    g.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<4;i++){g.beginPath();g.arc(x+5+i*4.7,b.y-4,1.3,0,TAU);g.arc(x+5+i*4.7,b.y+4,1.3,0,TAU);g.fill()}
+    if(b.hp<b.maxHp*.5){g.strokeStyle='rgba(40,0,10,.7)';g.lineWidth=1.3;g.beginPath();g.moveTo(x+6,y+3);g.lineTo(x+11,y+11);g.lineTo(x+8,y+16);g.moveTo(x+11,y+11);g.lineTo(x+18,y+13);g.stroke()}}
 }
 function drawBld(g,b,t){
   const B=BLD[b.type],x=b.x,y=b.y,pulse=b.anim>0?1.12:1;
-  g.fillStyle='rgba(20,4,10,.7)';g.beginPath();g.arc(x,y,19,0,TAU);g.fill();g.strokeStyle=B.col;g.globalAlpha=.6;g.lineWidth=1.5;g.beginPath();g.arc(x,y,19,0,TAU);g.stroke();g.globalAlpha=1;
-  g.save();g.translate(x,y);g.scale(pulse,pulse);
-  if(b.type==='lymph'){const gr=g.createRadialGradient(-4,-4,0,0,0,15);gr.addColorStop(0,'#e3d0ff');gr.addColorStop(1,'#6a3fb8');g.fillStyle=gr;
-    g.beginPath();g.ellipse(-3,0,11,14,-.4,0,TAU);g.ellipse(4,1,10,12,.3,0,TAU);g.fill();g.fillStyle='#f5eeff';for(const [px,py] of [[-5,-3],[2,3],[5,-4],[-2,6]]){g.beginPath();g.arc(px,py,1.8,0,TAU);g.fill()}}
+  g.fillStyle=b.hit>0?'rgba(255,255,255,.5)':'rgba(20,4,10,.75)';g.beginPath();g.arc(x,y,14,0,TAU);g.fill();g.strokeStyle=B.col;g.globalAlpha=.7;g.lineWidth=1.4;g.beginPath();g.arc(x,y,14,0,TAU);g.stroke();g.globalAlpha=1;
+  g.save();g.translate(x,y);g.scale(pulse*.78,pulse*.78);
+  if(b.type==='lymph'){const gr=g.createRadialGradient(-4,-4,0,0,0,15);gr.addColorStop(0,'#e3d0ff');gr.addColorStop(1,'#6a3fb8');g.fillStyle=gr;g.beginPath();g.ellipse(-3,0,11,14,-.4,0,TAU);g.ellipse(4,1,10,12,.3,0,TAU);g.fill();g.fillStyle='#f5eeff';for(const [px,py] of [[-5,-3],[2,3],[5,-4],[-2,6]]){g.beginPath();g.arc(px,py,1.8,0,TAU);g.fill()}}
   else if(b.type==='bcell'){g.strokeStyle='#cfe8ff';g.lineWidth=1.6;g.lineCap='round';for(let i=0;i<6;i++){const a=i/6*TAU+t*.3;g.save();g.rotate(a);g.beginPath();g.moveTo(0,-10);g.lineTo(0,-15);g.moveTo(0,-15);g.lineTo(-3,-18);g.moveTo(0,-15);g.lineTo(3,-18);g.stroke();g.restore()}
     const gr=g.createRadialGradient(-3,-3,0,0,0,11);gr.addColorStop(0,'#d6efff');gr.addColorStop(1,'#2f78c2');g.fillStyle=gr;g.beginPath();g.arc(0,0,11,0,TAU);g.fill();g.fillStyle='#1b4a80';g.beginPath();g.arc(1,1,4.5,0,TAU);g.fill()}
   else if(b.type==='macro'){const gr=g.createRadialGradient(-3,-3,0,0,0,16);gr.addColorStop(0,'#ffe0b0');gr.addColorStop(1,'#c96d1a');g.fillStyle=gr;g.beginPath();
-    for(let i=0;i<=20;i++){const a=i/20*TAU,rr=13+Math.sin(a*4+t*2.2)*2.2+Math.sin(a*7-t*1.6)*1.2;i?g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill();
-    g.fillStyle='#7a3a0a';g.beginPath();g.arc(2,-1,4.5,0,TAU);g.fill()}
+    for(let i=0;i<=20;i++){const a=i/20*TAU,rr=13+Math.sin(a*4+t*2.2)*2.2+Math.sin(a*7-t*1.6)*1.2;i?g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr)}g.closePath();g.fill();g.fillStyle='#7a3a0a';g.beginPath();g.arc(2,-1,4.5,0,TAU);g.fill()}
+  else if(b.type==='mast'){const gr=g.createRadialGradient(-3,-3,0,0,0,13);gr.addColorStop(0,'#fff3c8');gr.addColorStop(1,'#c99a2a');g.fillStyle=gr;g.beginPath();g.arc(0,0,12,0,TAU);g.fill();
+    g.fillStyle='#7a4a10';for(let i=0;i<9;i++){const a=i*2.4,rr=3+(i%3)*2.6;g.beginPath();g.arc(Math.cos(a)*rr,Math.sin(a)*rr,1.6,0,TAU);g.fill()}}
   else{const gr=g.createLinearGradient(0,-8,0,8);gr.addColorStop(0,'#c8f0a0');gr.addColorStop(1,'#3f7a2a');g.fillStyle=gr;g.beginPath();g.ellipse(0,0,15,8.5,-.35,0,TAU);g.fill();
     g.save();g.rotate(-.35);g.strokeStyle='#eaffd0';g.lineWidth=1.4;g.beginPath();g.moveTo(-11,0);for(let i=0;i<7;i++)g.lineTo(-9+i*3.2,i%2?-5:5);g.stroke();g.restore()}
   g.restore();
+  if(b.type==='mast'){const s=BLD.mast.st(b.lvl);g.strokeStyle='rgba(255,215,122,.18)';g.lineWidth=1;g.setLineDash([2,6]);g.lineDashOffset=-t*8;g.beginPath();g.arc(x,y,s.range,0,TAU);g.stroke();g.setLineDash([])}
   if(b.type==='macro'&&b.anim>0&&b.tx!==undefined){g.strokeStyle='#ffb35c';g.lineWidth=5*b.anim/.35+1;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(b.tx,b.ty);g.stroke()}
-  for(let i=0;i<b.lvl;i++){g.fillStyle='#ffd77a';g.beginPath();const px=x-6+i*6,py=y+23;g.moveTo(px,py-2.5);g.lineTo(px+2.5,py);g.lineTo(px,py+2.5);g.lineTo(px-2.5,py);g.fill()}
+  if(b.hp<b.maxHp){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(x-11,y+15,22,2.5);g.fillStyle=b.hp<b.maxHp*.35?'#ff6b8a':'#a6dd7e';g.fillRect(x-11,y+15,22*b.hp/b.maxHp,2.5)}
+  for(let i=0;i<b.lvl;i++){g.fillStyle='#ffd77a';g.beginPath();const px=x-5+i*5,py=y-17;g.moveTo(px,py-2);g.lineTo(px+2,py);g.lineTo(px,py+2);g.lineTo(px-2,py);g.fill()}
+}
+function drawThymus(g,M,t){
+  const x=ICORE.x,y=ICORE.y,low=M.coreHp<M.coreMax*.3,pr=1+Math.sin(t*(low?8:4))*.04;
+  g.save();g.translate(x,y);g.scale(pr,pr);g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.drawImage(glow('rgba(160,200,255,1)'),-60,-60,120,120);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  for(const [px,py,s] of [[-12,-6,20],[12,-6,20],[0,12,18]]){const gr=g.createRadialGradient(px-6,py-6,0,px,py,s);gr.addColorStop(0,'#f2f8ff');gr.addColorStop(1,'#7a9fe0');g.fillStyle=gr;g.beginPath();g.arc(px,py,s,0,TAU);g.fill()}
+  g.fillStyle='#3a5aa0';for(const [px,py] of [[-12,-6],[12,-6],[0,12]]){g.beginPath();g.arc(px,py,6,0,TAU);g.fill()}
+  g.restore();
+  g.strokeStyle='rgba(160,200,255,.25)';g.lineWidth=3;g.beginPath();g.arc(x,y,ICORE.r+6,0,TAU);g.stroke();
+  g.strokeStyle=low?'#ff6b8a':'#9fd0ff';g.beginPath();g.arc(x,y,ICORE.r+6,-Math.PI/2,-Math.PI/2+TAU*M.coreHp/M.coreMax);g.stroke();
+  g.fillStyle='#e6f0ff';g.font='700 9px Commissioner, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ТИМУС',x,y+ICORE.r+18);
 }
 function imRender(){
   const M=IM;cx.setTransform(DPR,0,0,DPR,0,0);
   const k=Math.min(W/IMW,H/IMH),ox=(W-IMW*k)/2,oy=(H-IMH*k)/2;M.k=k;M.ox=ox;M.oy=oy;
-  imTissue(cx,W,H,M.time);
+  imTissue(cx,W,H);
   const sh=shakeOn?M.shake:0;cx.save();cx.translate(ox+(sh?rnd(-sh,sh):0),oy+(sh?rnd(-sh,sh):0));cx.scale(k,k);
-  imCells(cx,M.time);imVessel(cx,M.time);
-  // entry
-  cx.globalCompositeOperation='lighter';cx.globalAlpha=.6+Math.sin(M.time*3)*.2;cx.drawImage(glow('rgba(125,255,122,1)'),300-30,-6,60,40);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-  // heart (core)
-  {const pr=1+Math.sin(M.time*5)*.05*(M.lives<=6?2:1);cx.save();cx.translate(ICORE.x,ICORE.y);cx.scale(pr,pr);cx.globalCompositeOperation='lighter';cx.globalAlpha=.6;cx.drawImage(glow('rgba(255,90,120,1)'),-46,-46,92,92);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-    cx.fillStyle='#c2183f';cx.strokeStyle='#ffb0c0';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,22);cx.bezierCurveTo(-34,2,-24,-26,0,-12);cx.bezierCurveTo(24,-26,34,2,0,22);cx.fill();cx.stroke();
-    cx.fillStyle='rgba(255,220,230,.5)';cx.beginPath();cx.ellipse(-10,-8,6,4,-.5,0,TAU);cx.fill();cx.restore();
-    cx.strokeStyle='rgba(255,180,200,.25)';cx.lineWidth=3;cx.beginPath();cx.arc(ICORE.x,ICORE.y,34,0,TAU);cx.stroke();cx.strokeStyle='#ff6b8a';cx.beginPath();cx.arc(ICORE.x,ICORE.y,34,-Math.PI/2,-Math.PI/2+TAU*M.lives/M.maxLives);cx.stroke()}
-  // build tiles
-  for(const t of ITILES){if(M.bld.some(b=>b.x===t.x&&b.y===t.y))continue;const on=M.sel&&M.sel.t===t;cx.strokeStyle=on?'#ffd77a':'rgba(255,200,215,.28)';cx.lineWidth=on?2:1.2;cx.setLineDash(on?[]:[3,4]);cx.beginPath();cx.arc(t.x,t.y,15,0,TAU);cx.stroke();cx.setLineDash([]);
-    if(!on){cx.fillStyle='rgba(255,200,215,.25)';cx.fillRect(t.x-3.5,t.y-.6,7,1.2);cx.fillRect(t.x-.6,t.y-3.5,1.2,7)}}
-  // range of selected building
-  if(M.sel&&M.sel.b){const b=M.sel.b,st=BLD[b.type].st(b.lvl),r=st.range||st.leash;if(r){cx.fillStyle='rgba(255,255,255,.05)';cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1.2;cx.setLineDash([5,5]);cx.beginPath();cx.arc(b.x,b.y,r,0,TAU);cx.fill();cx.stroke();cx.setLineDash([])}
-    cx.strokeStyle='#ffd77a';cx.lineWidth=2;cx.beginPath();cx.arc(b.x,b.y,22,0,TAU);cx.stroke()}
-  for(const b of M.bld)drawBld(cx,b,M.time);
-  // pathogens
+  imCells(cx,M.time);imCapillaries(cx,M.time);
+  cx.strokeStyle='rgba(255,180,200,.18)';cx.lineWidth=1.5;cx.strokeRect(0,0,IMW,IMH);
+  // glucose pools
+  for(const [c,r] of GLU){const [x,y]=cellC(c,r);cx.fillStyle='rgba(180,255,240,.12)';cx.beginPath();cx.arc(x,y,13,0,TAU);cx.fill();cx.fillStyle='rgba(200,255,245,.55)';
+    for(let i=0;i<4;i++){const a=i*1.7+M.time*.3;cx.save();cx.translate(x+Math.cos(a)*6,y+Math.sin(a)*6);cx.rotate(a);cx.fillRect(-2,-2,4,4);cx.restore()}}
+  for(const f of FAT)drawFat(cx,f);
+  // build grid hints
+  const showGrid=M.brush||(M.sel&&M.sel.b===undefined);
+  for(let c=0;c<GW;c++)for(let r=0;r<GH;r++){const g=M.grid[c][r];if(g.b||g.block)continue;const [x,y]=cellC(c,r);
+    if(showGrid){cx.strokeStyle='rgba(255,200,215,.22)';cx.lineWidth=1;cx.strokeRect(x-14,y-14,28,28)}else{cx.fillStyle='rgba(255,200,215,.16)';cx.fillRect(x-1,y-1,2,2)}}
+  if(M.sel&&M.sel.b===undefined){const [x,y]=cellC(M.sel.c,M.sel.r);cx.strokeStyle='#ffd77a';cx.lineWidth=2;cx.strokeRect(x-14,y-14,28,28)}
+  // wounds
+  for(let i=0;i<WOUNDS.length;i++){const w=WOUNDS[i],[x,y]=cellC(w.c,w.r),on=M.inWave&&M.open.includes(i),soon=!M.inWave;const px=x+w.dx*16,py=y+w.dy*16;
+    cx.globalAlpha=on?.9:.35;cx.fillStyle='#3a0610';cx.strokeStyle=on?'#7dff7a':'#a04050';cx.lineWidth=2;cx.beginPath();
+    for(let j=0;j<=10;j++){const a=j/10*TAU,rr=(j%2?7:11)+(on?Math.sin(M.time*8+j)*1.5:0);j?cx.lineTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr):cx.moveTo(px+Math.cos(a)*rr,py+Math.sin(a)*rr)}cx.closePath();cx.fill();cx.stroke();cx.globalAlpha=1}
+  drawWalls(cx,M);
+  if(M.sel&&M.sel.b){const b=M.sel.b,st=BLD[b.type].st(b.lvl),r=st.range;if(r){cx.fillStyle='rgba(255,255,255,.05)';cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1.2;cx.setLineDash([5,5]);cx.beginPath();cx.arc(b.x,b.y,r,0,TAU);cx.fill();cx.stroke();cx.setLineDash([])}
+    cx.strokeStyle='#ffd77a';cx.lineWidth=2;cx.strokeRect(b.x-15,b.y-15,30,30)}
+  for(const b of M.bld)if(b.type!=='wall')drawBld(cx,b,M.time);
+  drawThymus(cx,M,M.time);
   for(const p of M.pg){
     if(p.type==='super'){cx.globalCompositeOperation='lighter';cx.globalAlpha=.55;cx.drawImage(glow('rgba(80,255,120,1)'),p.x-p.r*2.2,p.y-p.r*2.2,p.r*4.4,p.r*4.4);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';drawVirus(cx,p.x,p.y,p.r,M.time,true)}
-    else if(p.type==='virus')drawVirus(cx,p.x,p.y,p.r,M.time+p.ph);
-    else if(p.type==='bact')drawBact(cx,p.x,p.y,p.r,p.ang,M.time+p.ph);
-    else drawFungus(cx,p.x,p.y,p.r,M.time);
+    else if(p.type==='virus')drawVirus(cx,p.x,p.y,p.r,M.time+p.ph);else if(p.type==='bact')drawBact(cx,p.x,p.y,p.r,p.ang,M.time+p.ph);
+    else if(p.type==='parasite')drawParasite(cx,p.x,p.y,p.r,p.ang,M.time+p.ph);else drawFungus(cx,p.x,p.y,p.r,M.time);
+    if(p.atk){cx.strokeStyle='rgba(255,90,110,.8)';cx.lineWidth=1.5;const a=M.time*20+p.ph;cx.beginPath();cx.arc(p.x,p.y,p.r+3,a,a+1.2);cx.stroke()}
     if(p.fl>0){cx.fillStyle='rgba(255,255,255,.6)';cx.beginPath();cx.arc(p.x,p.y,p.r,0,TAU);cx.fill()}
     if(p.mark>0){cx.strokeStyle='#7fc8ff';cx.lineWidth=1.2;cx.beginPath();cx.arc(p.x,p.y,p.r+4,0,TAU);cx.stroke()}
-    if(p.hp<p.maxHp){const w=p.r*2.2;cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(p.x-w/2,p.y-p.r-8,w,2.5);cx.fillStyle=p.type==='super'?'#ff4f7a':'#7dff7a';cx.fillRect(p.x-w/2,p.y-p.r-8,w*p.hp/p.maxHp,2.5)}
-  }
+    if(p.hp<p.maxHp){const w=p.r*2.2;cx.fillStyle='rgba(0,0,0,.4)';cx.fillRect(p.x-w/2,p.y-p.r-8,w,2.5);cx.fillStyle=p.type==='super'?'#ff4f7a':'#7dff7a';cx.fillRect(p.x-w/2,p.y-p.r-8,w*p.hp/p.maxHp,2.5)}}
   for(const u of M.units)drawTcell(cx,u.x,u.y,u.r,M.time+u.ph,u.hp/u.maxHp);
-  // antibodies
-  cx.strokeStyle='#e6f4ff';cx.lineWidth=1.8;cx.lineCap='round';for(const s of M.shots){cx.save();cx.translate(s.x,s.y);cx.rotate(s.ang+Math.PI/2);cx.beginPath();cx.moveTo(0,4);cx.lineTo(0,-1);cx.lineTo(-3,-4);cx.moveTo(0,-1);cx.lineTo(3,-4);cx.stroke();cx.restore()}
+  cx.lineCap='round';for(const s of M.shots){if(s.core){cx.fillStyle='#cfe6ff';cx.beginPath();cx.arc(s.x,s.y,2.5,0,TAU);cx.fill();continue}
+    cx.strokeStyle='#e6f4ff';cx.lineWidth=1.8;cx.save();cx.translate(s.x,s.y);cx.rotate(s.ang+Math.PI/2);cx.beginPath();cx.moveTo(0,4);cx.lineTo(0,-1);cx.lineTo(-3,-4);cx.moveTo(0,-1);cx.lineTo(3,-4);cx.stroke();cx.restore()}
   for(const r of M.rings){cx.strokeStyle=r.col;cx.globalAlpha=clamp(r.life*3,0,1);cx.lineWidth=2;cx.beginPath();cx.arc(r.x,r.y,r.r,0,TAU);cx.stroke()}cx.globalAlpha=1;
   for(const q of M.parts){cx.globalAlpha=clamp(q.life/q.max,0,1);cx.fillStyle=q.col;cx.fillRect(q.x-q.sz/2,q.y-q.sz/2,q.sz,q.sz)}cx.globalAlpha=1;
   cx.restore();
-  if(M.fever>0){cx.fillStyle=`rgba(255,120,60,${.12+Math.sin(M.time*6)*.05})`;cx.fillRect(0,0,W,H)}
+  if(M.fever>0){cx.fillStyle=`rgba(255,120,60,${.1+Math.sin(M.time*6)*.04})`;cx.fillRect(0,0,W,H)}
+  if(M.coreHp<M.coreMax*.3){const g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,60,80,0)');g.addColorStop(1,`rgba(255,60,80,${.2+Math.sin(M.time*6)*.08})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
   imHud();
 }
-/* immune scene behind the main menu */
 function drawImMenu(t){
-  cx.setTransform(DPR,0,0,DPR,0,0);imTissue(cx,W,H,t);
-  const k=Math.max(W/IMW,H/IMH);cx.save();cx.translate((W-IMW*k)/2,(H-IMH*k)/2);cx.scale(k,k);imCells(cx,t);cx.restore();
+  cx.setTransform(DPR,0,0,DPR,0,0);imTissue(cx,W,H);
+  const k=Math.max(W/IMW,H/IMH);cx.save();cx.translate((W-IMW*k)/2,(H-IMH*k)/2);cx.scale(k,k);imCells(cx,t);imCapillaries(cx,t);cx.restore();
   const st=document.querySelector('.stage');let cyy=H*.52;if(st){const r=st.getBoundingClientRect();if(r.height>40)cyy=r.top+r.height*.55}
   const R=clamp(Math.min(W*.12,H*.07),28,58),cxx=W/2;
   cx.globalCompositeOperation='lighter';cx.globalAlpha=.5;cx.drawImage(glow('rgba(160,200,255,1)'),cxx-R*3,cyy-R*3,R*6,R*6);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
@@ -1913,6 +1999,6 @@ function frame(now){
 }
 updateHeroUI();setMode(menuMode);
 requestAnimationFrame(frame);
-window.__echo={get S(){return S},get IM(){return IM},newGame,update,imStart,imUpdate,ITILES,BLD};
+window.__echo={get S(){return S},get IM(){return IM},newGame,update,imStart,imUpdate,imPlace,BLD,GW,GH};
 })();
 </script>
