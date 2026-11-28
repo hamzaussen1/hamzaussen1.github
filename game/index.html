@@ -361,7 +361,7 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 #cbCtl svg{width:22px;height:22px;fill:none;stroke:#ffcf5a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #cbCtl .drop{background:linear-gradient(180deg,#b07cff,#6a3ad0);color:#12082a}#cbCtl .drop svg{stroke:#12082a}
 @media (pointer:fine){#cbCtl{display:none}}
-.modeTabs{max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}.modeTabs::-webkit-scrollbar{display:none}
+.modeTabs{flex:none;flex-shrink:0;max-width:calc(100vw - 24px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.modeTabs::-webkit-scrollbar{display:none}
 @media (max-width:420px){.mTab{padding:9px 9px;font-size:10px}}
 #toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;min-width:240px;max-width:calc(100vw - 32px);border-radius:999px;background:#04121af2;box-shadow:0 0 0 1px #ffd77a88,0 10px 30px #000a;pointer-events:none;color:#e9fbf8}
 #toast.show{transform:translate(-50%,0)}
@@ -377,6 +377,8 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 #metaStats{grid-template-columns:1fr 1fr}
 .mBtn{position:relative}.qBadge{position:absolute;top:-4px;right:-8px;font:700 9px "JetBrains Mono",ui-monospace,monospace;padding:2px 5px;border-radius:999px;background:#f4a640;color:#1a0e02}.qBadge.full{background:#5cff9d}
 @media (max-width:430px){.menuRow{gap:clamp(6px,2.4vw,18px)}.mBtn{font-size:10px;letter-spacing:.03em}.mBtn .medal{width:46px;height:46px}}
+@media (max-height:720px){.stage{min-height:22vh}.logoT{font-size:clamp(52px,17vw,96px)}.logo{padding-top:4px}.playBtn{padding:16px 0}.menuWrap{gap:8px}.mBtn .medal{width:42px;height:42px}.mBtn{gap:5px}#heroDesc{font-size:12px}}
+@media (max-height:600px){.stage{min-height:16vh}.logoT{font-size:clamp(44px,13vw,80px)}}
 #dpHud{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;gap:10px;
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(#01060ce6,#01060c00);font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -1666,14 +1668,15 @@ function drawHeroStage(t){
   cx.save();cx.rotate(t*.3);cx.setLineDash([R*.25,R*.35]);cx.lineWidth=3;cx.beginPath();cx.arc(0,0,R*2.7,0,TAU);cx.stroke();cx.restore();
   cx.setLineDash([]);cx.strokeStyle='rgba(244,166,64,.6)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,R*1.6,-Math.PI/2,-Math.PI/2+TAU*((t*.25)%1));cx.stroke();
   cx.restore();cx.globalCompositeOperation='source-over';
-  // three echoes tracing a figure-eight behind and in front of the hero
-  const ghosts=[];for(let k=0;k<3;k++){const ph=t*.55-k*1.1,x=cxx+Math.sin(ph)*R*2.5,y=cyy+R*.55+Math.sin(ph*2)*R*.35;ghosts.push({x,y,face:Math.cos(ph)>=0?1:-1,h:MH.hue+5+k*20,k})}
-  const draw=g=>{cx.save();cx.translate(g.x,g.y);cx.scale(g.face,1);cx.globalAlpha=(.55-g.k*.1)*(lockedH?.4:1);drawHero(cx,R*.5,echoPal(g.h),t+g.k,.6,MH.id);cx.restore();cx.globalAlpha=1};
-  ghosts.filter(g=>g.y<cyy+R*.55).forEach(draw);
+  // three echoes walking in a circle around the hero, along the rune ring
+  const gy0=cyy+R*1.05,ORX=R*2.45,ORY=ORX*.3;
+  const ghosts=[];for(let k=0;k<3;k++){const a=t*.45+k*TAU/3,sn=Math.sin(a);ghosts.push({x:cxx+Math.cos(a)*ORX,gy:gy0+sn*ORY,y:gy0+sn*ORY-R*.52,front:sn>0,face:sn>0?-1:1,h:MH.hue+5+k*20,k,sc:.92+.08*sn})}
+  const draw=g=>{cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(g.x,g.gy,R*.42,R*.1,0,0,TAU);cx.fill();cx.save();cx.translate(g.x,g.y);cx.scale(g.face*g.sc,g.sc);cx.globalAlpha=(.55-g.k*.1)*(lockedH?.4:1);drawHero(cx,R*.5,echoPal(g.h),t+g.k,.6,MH.id);cx.restore();cx.globalAlpha=1};
+  ghosts.filter(g=>!g.front).sort((a,b)=>a.gy-b.gy).forEach(draw);
   cx.globalCompositeOperation='lighter';cx.globalAlpha=.6;cx.drawImage(glow('rgba(143,245,227,1)'),cxx-R*2.6,cyy-R*2.6,R*5.2,R*5.2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   cx.fillStyle='rgba(0,0,0,.3)';cx.beginPath();cx.ellipse(cxx,cyy+R*1.02,R*.9,R*.22,0,0,TAU);cx.fill();
   cx.save();cx.translate(cxx,cyy);if(lockedH){cx.globalAlpha=.35;cx.filter='brightness(.25)'}drawHero(cx,R,MH.pal,t*.6,0,MH.id);cx.filter='none';cx.globalAlpha=1;cx.restore();
-  ghosts.filter(g=>g.y>=cyy+R*.55).forEach(draw);
+  ghosts.filter(g=>g.front).sort((a,b)=>a.gy-b.gy).forEach(draw);
 }
 /* ---------- arena: a round forest clearing ---------- */
 const moss=Array.from({length:200},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*ARENA;return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(16,48),c:Math.random()<.6?'rgba(60,200,180,1)':'rgba(130,210,95,1)',a:rnd(.06,.16),ph:rnd(0,TAU)}});
