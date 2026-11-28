@@ -18,4 +18,5 @@ ${src}
 const dir = path.join(root, 'desktop', 'app');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'index.html'), out);
-console.log('Built desktop/app/index.html');
+fs.cpSync(path.join(root, 'game', 'music'), path.join(dir, 'music'), { recursive: true });
+console.log('Built desktop/app/index.html (+ music)');
