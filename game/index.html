@@ -2878,16 +2878,16 @@ function dUpdate(dt){
   if(D.mode==='ascend'){D.asc-=dt;s.vy=-420;s.y+=s.vy*dt;D.camY+=(s.y-D.camY)*.2;if(D.asc<=0)dFinish(true);return}
   if(D.mode==='dead'){D.deadT-=dt;for(const q of D.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt}D.parts=D.parts.filter(q=>q.life>0);if(D.deadT<=0)dFinish(false);return}
   let mx=0,my=0;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;
-  if(D.joy){const dx=D.joy.x-D.joy.ox,dy=D.joy.y-D.joy.oy,d=Math.hypot(dx,dy);if(d>8){const m=Math.min(1,d/60);mx=dx/d*m;my=dy/d*m}}
+  if(D.joy){const dx=D.joy.x-D.joy.ox,dy=D.joy.y-D.joy.oy,d=Math.hypot(dx,dy);if(d>5){const m=Math.min(1,(d-5)/40);mx=dx/d*m;my=dy/d*m}}
   const ml=Math.hypot(mx,my);if(ml>1){mx/=ml;my/=ml}
-  const acc=240*D.st.speed;s.vx+=mx*acc*dt;s.vy+=my*acc*dt+12*dt;const drag=Math.pow(.18,dt);s.vx*=drag;s.vy*=drag;
-  const mxs=112*D.st.speed,sp=Math.hypot(s.vx,s.vy);if(sp>mxs){s.vx*=mxs/sp;s.vy*=mxs/sp}
-  if(Math.abs(mx)>.15)s.face=mx>0?1:-1;s.prop+=dt*(4+ml*20);
+  const vmax=118*D.st.speed;if(ml>.02){const k2=Math.min(1,dt*7);s.vx+=(mx*vmax-s.vx)*k2;s.vy+=(my*vmax-s.vy)*k2}else{const br=Math.pow(.04,dt);s.vx*=br;s.vy=s.vy*br+4*dt}
+  const mxs=126*D.st.speed,sp=Math.hypot(s.vx,s.vy);if(sp>mxs){s.vx*=mxs/sp;s.vy*=mxs/sp}
+  if(Math.abs(mx)>.3&&Math.abs(mx)>Math.abs(my)*.35)s.face=mx>0?1:-1;s.prop+=dt*(4+ml*20);
   s.x+=s.vx*dt;s.y+=s.vy*dt;if(s.y<20){s.y=20;s.vy=Math.max(0,s.vy)}
   const L=wallL(s.y),Rr=wallR(s.y),spd=Math.hypot(s.vx,s.vy);
-  if(s.x-s.r<L){s.x=L+s.r;if(spd>95)dHurt((spd-95)*.25,'Удар о скалу');s.vx=Math.abs(s.vx)*.3;dBurst(s.x-s.r,s.y,'#9ab',4,60)}
-  if(s.x+s.r>Rr){s.x=Rr-s.r;if(spd>95)dHurt((spd-95)*.25,'Удар о скалу');s.vx=-Math.abs(s.vx)*.3;dBurst(s.x+s.r,s.y,'#9ab',4,60)}
-  for(const r of D.rocks){const dx=s.x-r.x,dy=s.y-r.y,d=Math.hypot(dx,dy);if(d<r.r+s.r&&d>0){const push=(r.r+s.r-d);s.x+=dx/d*push;s.y+=dy/d*push;if(spd>95)dHurt((spd-95)*.25,'Удар о скалу');const dot=s.vx*dx/d+s.vy*dy/d;if(dot<0){s.vx-=dx/d*dot*1.3;s.vy-=dy/d*dot*1.3}}}
+  if(s.x-s.r<L){s.x=L+s.r;if(spd>118*D.st.speed+15)dHurt((spd-118*D.st.speed-15)*.25,'Удар о скалу');s.vx=Math.abs(s.vx)*.3;dBurst(s.x-s.r,s.y,'#9ab',4,60)}
+  if(s.x+s.r>Rr){s.x=Rr-s.r;if(spd>118*D.st.speed+15)dHurt((spd-118*D.st.speed-15)*.25,'Удар о скалу');s.vx=-Math.abs(s.vx)*.3;dBurst(s.x+s.r,s.y,'#9ab',4,60)}
+  for(const r of D.rocks){const dx=s.x-r.x,dy=s.y-r.y,d=Math.hypot(dx,dy);if(d<r.r+s.r&&d>0){const push=(r.r+s.r-d);s.x+=dx/d*push;s.y+=dy/d*push;if(spd>118*D.st.speed+15)dHurt((spd-118*D.st.speed-15)*.25,'Удар о скалу');const dot=s.vx*dx/d+s.vy*dy/d;if(dot<0){s.vx-=dx/d*dot*1.3;s.vy-=dy/d*dot*1.3}}}
   D.camY+=(s.y-D.camY)*Math.min(1,dt*5);D.camX+=(s.x+s.vx*.3-D.camX)*Math.min(1,dt*3.5);if(s.chomp>0)s.chomp-=dt;
   for(const r of D.res)if(r.sink>0&&!r.held){r.sink-=dt;r.y+=26*dt}
   const dm=depthM(s.y);if(dm>D.maxD){D.maxD=dm;if(dm%10===0)dProgress()}
@@ -2946,7 +2946,7 @@ function dPause(){if(!DP||DP.mode!=='play')return;DP.mode='pause';DP.joy=null;du
   showOnly('pause')}
 function dResume(){if(!DP||DP.mode!=='pause')return;DP.mode='play';duck(false);showOnly(null)}
 cv.addEventListener('pointerdown',e=>{if(!DP||DP.mode!=='play')return;initAudio();DP.joy={id:e.pointerId,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
-cv.addEventListener('pointermove',e=>{const j=DP&&DP.joy;if(j&&e.pointerId===j.id){j.x=e.clientX;j.y=e.clientY;const dx=j.x-j.ox,dy=j.y-j.oy,d=Math.hypot(dx,dy);if(d>70){j.ox=j.x-dx/d*70;j.oy=j.y-dy/d*70}}});
+cv.addEventListener('pointermove',e=>{const j=DP&&DP.joy;if(j&&e.pointerId===j.id){j.x=e.clientX;j.y=e.clientY;const dx=j.x-j.ox,dy=j.y-j.oy,d=Math.hypot(dx,dy);if(d>55){j.ox=j.x-dx/d*55;j.oy=j.y-dy/d*55}}});
 const dEnd=e=>{if(DP&&DP.joy&&e.pointerId===DP.joy.id)DP.joy=null};cv.addEventListener('pointerup',dEnd);cv.addEventListener('pointercancel',dEnd);
 $('dpSonar').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();dSonar()});
 $('dpClaw').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();dClaw()});
@@ -3242,7 +3242,13 @@ function dRender(){
   for(const t of D.texts){const [x,y]=P(t.x,t.y);cx.globalAlpha=clamp(t.life*1.5,0,1);cx.fillStyle=t.col;cx.font='700 13px "JetBrains Mono",ui-monospace,monospace';cx.textAlign='center';cx.fillText(t.txt,x,y)}cx.globalAlpha=1;
   {const v=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,6,10,.55)');cx.fillStyle=v;cx.fillRect(0,0,W,H)}
   if(D.mode==='ascend'){cx.fillStyle=`rgba(200,240,240,${clamp(1-D.asc/1.4,0,1)})`;cx.fillRect(0,0,W,H)}
-  if(D.joy&&D.mode==='play'){cx.strokeStyle='rgba(111,214,192,.35)';cx.lineWidth=1;cx.beginPath();cx.arc(D.joy.ox,D.joy.oy,60,0,TAU);cx.stroke();cx.fillStyle='rgba(111,214,192,.35)';cx.beginPath();cx.arc(D.joy.x,D.joy.y,22,0,TAU);cx.fill()}
+  if(D.joy&&D.mode==='play'){const j=D.joy,ox=j.ox,oy=j.oy,dx=j.x-ox,dy=j.y-oy,d=Math.hypot(dx,dy),R=48,kx=ox+(d>R?dx/d*R:dx),ky=oy+(d>R?dy/d*R:dy);
+    cx.fillStyle='rgba(4,24,30,.35)';cx.beginPath();cx.arc(ox,oy,R+12,0,TAU);cx.fill();
+    cx.strokeStyle='rgba(111,214,192,.45)';cx.lineWidth=1.5;cx.beginPath();cx.arc(ox,oy,R+12,0,TAU);cx.stroke();
+    cx.strokeStyle='rgba(111,214,192,.3)';cx.lineWidth=1;for(let i=0;i<12;i++){const a=i/12*TAU;cx.beginPath();cx.moveTo(ox+Math.cos(a)*(R+6),oy+Math.sin(a)*(R+6));cx.lineTo(ox+Math.cos(a)*(R+10),oy+Math.sin(a)*(R+10));cx.stroke()}
+    if(d>5){const a=Math.atan2(dy,dx),w=.45*Math.min(1,d/R);cx.strokeStyle='rgba(255,179,71,.85)';cx.lineWidth=3;cx.lineCap='round';cx.beginPath();cx.arc(ox,oy,R+12,a-w,a+w);cx.stroke()}
+    const kg=cx.createRadialGradient(kx-6,ky-6,2,kx,ky,22);kg.addColorStop(0,'rgba(200,255,240,.85)');kg.addColorStop(1,'rgba(60,160,150,.55)');cx.fillStyle=kg;cx.beginPath();cx.arc(kx,ky,20,0,TAU);cx.fill();
+    cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(kx,ky,20,0,TAU);cx.stroke()}
   dHud();
 }
 function dHud(){const D=DP,s=D.sub;const set=(id,t)=>{if(hudCache[id]!==t){hudCache[id]=t;$(id).textContent=t}};
