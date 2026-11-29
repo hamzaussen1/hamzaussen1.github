@@ -1579,7 +1579,7 @@ function showVictory(){
 $('endlessBtn').onclick=()=>{if(!S)return;S.endless=true;S.mode='play';showOnly(null);$('hud').hidden=false;$('xpWrap').hidden=false;$('dashBtn').hidden=!isTouch;
   $('loopMax').textContent=' / ∞';S.p.hp=S.p.maxHp;S.rerolls++;banner('БЕСКОНЕЧНАЯ ПЕТЛЯ');};
 $('exitWinBtn').onclick=()=>{if(S)finish(true)};
-function toMenu(){duck(false);$('againBtn').textContent='Ещё раз';if(DN){DN=null;dnHideHud()}if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DP){DP=null;dHideHud()}if(IM){IM=null;imHideHud()}setMode(menuMode);S=null;hideHud();showOnly('menu');refreshBest()}
+function toMenu(){if(typeof ST!=='undefined'&&ST){ST.done=null;storyEnd()}duck(false);$('againBtn').textContent='Ещё раз';if(DN){DN=null;dnHideHud()}if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DP){DP=null;dHideHud()}if(IM){IM=null;imHideHud()}setMode(menuMode);S=null;hideHud();showOnly('menu');refreshBest()}
 function updateHeroUI(){const h=HEROES[heroIdx],un=heroUnlocked(h);$('heroName').textContent=un?h.name:'???';$('heroTitle').textContent=h.title;
   $('heroDesc').textContent=un?h.desc:`Откроется, когда дойдёшь до ${h.unlock}-й петли.`;$('heroDesc').parentElement.classList.toggle('locked',!un);
   const pb=$('playBtn');pb.disabled=!un;pb.textContent=un?'Играть':`Закрыто · петля ${h.unlock}`;}
