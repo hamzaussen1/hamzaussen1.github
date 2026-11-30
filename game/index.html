@@ -290,6 +290,8 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 .imTop{display:flex;align-items:center;gap:10px;width:min(100%,520px)}
 .imStat{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
 .imStat span{font-size:9px;font-weight:600;letter-spacing:.2em;color:#6fbf97;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
+.imsCap{margin-left:auto;margin-right:8px;font:700 11px "JetBrains Mono",monospace;color:#5cff9d}.imsCap.full{color:#ff6b8a}
+.imStat.cells b{color:#9ae8ff}
 .imStat b{font:700 16px/1 var(--display);color:#eafff3;font-variant-numeric:tabular-nums;white-space:nowrap}
 .imStat.heart b{color:#5cff9d;text-shadow:0 0 12px #5cff9d88}.imStat.atp b{color:#ffd36b;text-shadow:0 0 12px #ffd36b66}
 #imHud.low .imStat.heart b{color:#ff6b6b}
@@ -309,6 +311,17 @@ button:focus-visible{outline:1px solid var(--spirit);outline-offset:4px}
 .imLab{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:#06201699;box-shadow:inset 0 0 0 1px #5cff9d33;color:#d6fff2}
 .imLabI{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#03140e;box-shadow:0 0 0 2px var(--lc),0 0 14px color-mix(in srgb,var(--lc) 40%,transparent)}.imLabI svg{width:22px;height:22px;fill:none;stroke:var(--lc);stroke-width:1.8}
 .imLabB{flex:none;min-width:64px;padding:10px 8px;border-radius:12px;font:800 13px Commissioner,sans-serif;color:#03140e;background:#ffd36b;box-shadow:0 0 14px #ffd36b55}.imLabB:disabled{background:#16362a;color:#5a8a78;box-shadow:none}
+.ipInfo{display:flex;flex-wrap:wrap;gap:6px}.ipInfo>span{display:flex;flex-direction:column;align-items:center;min-width:72px;flex:1;padding:8px 6px;border-radius:14px;background:#06201699;box-shadow:inset 0 0 0 1px #5cff9d33;font-size:10.5px;color:#8fc8b2}
+.ipInfo>span b{font:900 20px/1.1 Commissioner,sans-serif;color:#eafff3}.ipInfo .ipEn{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px;flex-basis:100%}
+.ipEn i{font-style:normal;font:700 11px Commissioner,sans-serif;padding:3px 8px;border-radius:999px;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.ipTask{margin:0;padding:8px 12px;border-radius:12px;background:#2a2408;color:#ffd36b;font:700 13px Commissioner,sans-serif}
+.ipSel{display:flex;gap:8px;justify-content:center}.ipSel>*{width:52px;height:52px;border-radius:50%;background:#03140e;box-shadow:inset 0 0 0 1px #5cff9d44;display:grid;place-items:center}
+.ipSel button{box-shadow:0 0 0 2px var(--ring),0 0 14px color-mix(in srgb,var(--ring) 45%,transparent);animation:vPop .4s cubic-bezier(.2,1.6,.4,1)}.ipSel svg{width:26px;height:26px;fill:none;stroke:var(--ring);stroke-width:1.8}
+.ipGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:40vh;overflow:auto;padding:2px}
+.ipGrid>*{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px;border-radius:14px;background:#06201699;box-shadow:inset 0 0 0 1px #5cff9d33;color:#d6fff2;min-height:84px}
+.ipGrid .medal{grid-row:1/4;width:36px;height:36px}.ipGrid b{font:800 13px Commissioner,sans-serif}.ipGrid small{font-size:10.5px;line-height:1.3;color:#8fc8b2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.ipGrid em{font-style:normal;font:700 11px "JetBrains Mono",monospace;color:#ffd36b}
+.ipGrid button.on{background:#0f3a2c;box-shadow:inset 0 0 0 2px var(--ring),0 0 16px color-mix(in srgb,var(--ring) 35%,transparent)}.ipGrid button:active{transform:scale(.97)}
+.ipLock{opacity:.45}
 .imLvSub{margin:0;font-size:13px;line-height:1.45;color:#a9e8cf}.imLvSub b{color:#5cff9d;font-family:"JetBrains Mono",monospace}
 .imLvTube{height:5px;border-radius:3px;background:#0b2a1e}.imLvTube i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5cff9d,#7fe8ff);transition:width .6s}
 .imLvList{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto;padding:4px 2px}
@@ -732,6 +745,7 @@ body.ktLand #tip{left:calc(50% + 46px)}
     <div class="imStat"><span>ВОЛНА</span><b id="imWave">0 / 20</b></div>
     <div class="imStat heart"><span>ЯДРО</span><b id="imLives">150 / 150</b></div>
     <div class="imStat atp"><span>ЭНЕРГИЯ</span><b id="imAtp">150</b></div>
+    <div class="imStat cells"><span>КЛЕТКИ</span><b id="imCells">0/6</b></div>
     <button id="imPause" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button>
   </div>
   <button class="imWaveBtn" id="imWaveBtn">Волна 1</button>
@@ -860,6 +874,20 @@ body.ktLand #tip{left:calc(50% + 46px)}
     <button class="strip" id="imLabBtn">Лаборатория</button>
     <div class="imLvList" id="imLvList"></div>
     <button class="strip quiet" data-back>В меню</button>
+  </div>
+</div>
+<div class="overlay sheet imMapSheet" id="imPick" hidden>
+  <div class="panel">
+    <span class="lbl" data-echo="ИММУНИТЕТ · ПОДГОТОВКА">ИММУНИТЕТ · ПОДГОТОВКА</span>
+    <h2 id="ipTitle">Простуда</h2>
+    <p class="imLvSub" id="ipFact"></p>
+    <div class="ipInfo" id="ipInfo"></div>
+    <p class="ipTask" id="ipTask"></p>
+    <p class="imLvSub" id="ipSub"></p>
+    <div class="ipSel" id="ipSel"></div>
+    <div class="ipGrid" id="ipGrid"></div>
+    <button class="strip" id="ipGo">В бой!</button>
+    <button class="strip quiet" id="ipBack">К болезням</button>
   </div>
 </div>
 <div class="overlay sheet imMapSheet" id="imLabSheet" hidden>
@@ -1182,7 +1210,7 @@ function sfx(k){if(!AC||muted||!SET.sfx)return;sfxInit();const now=AC.currentTim
 /* ---------- input ---------- */
 const keys={};
 addEventListener('keydown',e=>{keys[e.code]=true;
-  if(e.code==='Escape'&&['settings','how','rec','tree','dock','quests','lore','echoPick','ktMap','ktPick','imMap','imLabSheet'].some(id=>!$(id).hidden)){goBack();return}
+  if(e.code==='Escape'&&['settings','how','rec','tree','dock','quests','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick'].some(id=>!$(id).hidden)){goBack();return}
   if(DN){const c=e.code;if(c==='KeyP'||c==='Escape'){if(DN.mode==='play')dnPause();else if(DN.mode==='pause')dnResume()}return}
   if(KT){const c=e.code;if(c==='KeyP'||c==='Escape'){if(KT.mode==='play')ktPause();else if(KT.mode==='pause')ktResume();return}if(KT.mode!=='play')return;const i='Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8'.split(' ').indexOf(c);if(i>=0){const b=$('ktCards').children[i];if(b)b.dispatchEvent(new PointerEvent('pointerdown'))}if(c==='KeyQ')$('ktShovel').dispatchEvent(new PointerEvent('pointerdown'));if(c==='KeyF')$('ktSpeed').click();return}
   if(CB){const c=e.code;if(c==='KeyP'||c==='Escape'){if(CB.mode==='play')cbPause();else if(CB.mode==='pause')cbResume();return}if(CB.mode!=='play')return;
@@ -1312,7 +1340,7 @@ function newGame(){
   banner('ПЕТЛЯ 1');
   tip('move',isTouch?'Веди пальцем по экрану, чтобы бегать. Стрельба автоматическая.':'WASD или стрелки: бег. Стрельба автоматическая.');
 }
-function showOnly(id){for(const o of ['menu','levelup','pause','over','how','rec','victory','tree','dock','settings','quests','dnShop','dnSum','lore','echoPick','ktMap','ktPick','imMap','imLabSheet'])$(o).hidden=(o!==id);}
+function showOnly(id){for(const o of ['menu','levelup','pause','over','how','rec','victory','tree','dock','settings','quests','dnShop','dnSum','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick'])$(o).hidden=(o!==id);}
 
 /* ---------- tips for new players ---------- */
 let tipTimer=0;
@@ -1770,11 +1798,11 @@ function setMode(m){menuMode=m;save('echoloop_mode',m);const im=m==='immune',dp=
   refreshBest()}
 document.querySelectorAll('.mTab').forEach(b=>b.onclick=()=>{initAudio();setMode(b.dataset.mode);sfx('bubble')});
 $('playBtn').onclick=()=>{initAudio();duck(false);if(menuMode==='deep'){openDock();return}if(menuMode==='immune'){imOpenMap();return}if(menuMode==='cascade'){cbStart();return}if(menuMode==='kitchen'){ktOpenMap();return}if(menuMode==='diner'){dnStart();return}if(!heroUnlocked(HEROES[heroIdx]))return;openEchoPick()};
-$('againBtn').onclick=()=>{initAudio();duck(false);if(lastMode==='deep'){openDock();return}const wasCont=/(Продолжить|Continue)/.test($('againBtn').textContent);$('againBtn').textContent='Ещё раз';if(lastMode==='immune'){imStart(IM&&IM.lastWin&&imLv<IMLV.length-1?imLv+1:imLv)}else if(lastMode==='cascade')cbStart();else if(lastMode==='kitchen'){const g=KT?KT.g:0;if(KT&&KT.lastWin&&g<71)ktOpenLevel(g+1);else ktOpenLevel(g)}else if(echoKind==='story'&&runLoad()&&wasCont)continueRun();else{runClear();newGame()}};
+$('againBtn').onclick=()=>{initAudio();duck(false);if(lastMode==='deep'){openDock();return}const wasCont=/(Продолжить|Continue)/.test($('againBtn').textContent);$('againBtn').textContent='Ещё раз';if(lastMode==='immune'){imOpenPick(IM&&IM.lastWin&&imLv<IMLV.length-1?imLv+1:imLv)}else if(lastMode==='cascade')cbStart();else if(lastMode==='kitchen'){const g=KT?KT.g:0;if(KT&&KT.lastWin&&g<71)ktOpenLevel(g+1);else ktOpenLevel(g)}else if(echoKind==='story'&&runLoad()&&wasCont)continueRun();else{runClear();newGame()}};
 $('menuBtn').onclick=toMenu;$('quitBtn').onclick=toMenu;
 $('resumeBtn').onclick=resume;$('pauseBtn').onclick=()=>{initAudio();pauseGame()};
 $('muteBtn').onclick=toggleMute;$('sndBtn').onclick=()=>{initAudio();toggleMute()};
-const HOW={"echo": ["Эхо Петли", [["<path d=\"M5 12h14M12 5l7 7-7 7\"/>", "#d6ece8", "Двигайся", "Веди пальцем по экрану или жми WASD. Стрельба автоматическая. Рывок: кнопка справа или пробел."], ["<circle cx=\"9\" cy=\"12\" r=\"5\"/><circle cx=\"15\" cy=\"12\" r=\"5\" stroke-dasharray=\"2 2\"/>", "#8ff5e3", "Эхо", "Каждые 20 секунд твой путь становится копией, которая повторяет его и стреляет вместе с тобой."], ["<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M8.5 8.5l7 7M15.5 8.5l-7 7\"/>", "#c9a8ff", "Охотники", "Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита."], ["<circle cx=\"8\" cy=\"12\" r=\"4\"/><circle cx=\"16\" cy=\"12\" r=\"4\"/><path d=\"M12 9v6\"/>", "#ffd77a", "Комбо", "Прокачай оружие до максимума и возьми парное улучшение. Оно станет супер-версией. Карточки подсказывают пары."], ["<path d=\"M12 4v16M4 12h16\" stroke-dasharray=\"2 3\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "#f4a640", "События петли", "Каждая петля меняет правила: звездопад, рой, золотая петля и другие."]]], "immune": ["Иммунитет", [["<circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"8\" stroke-dasharray=\"3 2\"/>", "#ff6b8a", "Ядро", "Ядро в центре, микробы лезут из ран по краям. Если ядро падёт, игра окончена. Выстой 25 волн."], ["<path d=\"M4 8h16M4 16h16M8 8v8M16 8v8\"/>", "#5cff9d", "Мембраны", "Нажми на клетку поля и построй мембрану. Их можно рисовать пальцем. Мембраны направляют и держат микробов."], ["<circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M12 6v-3M12 21v-3M6 12H3M21 12h-3\"/>", "#8ff5e3", "Защитники", "B-клетки стреляют антителами, лимфоузлы выпускают Т-клетки, макрофаги глотают, замедлители тормозят."], ["<path d=\"M13 3L6 13h5l-1 8 7-10h-5z\"/>", "#ffd77a", "Энергия", "Митохондрии дают энергию, на глюкозе вдвое больше. Кнопка волны сверху зовёт её раньше и даёт бонус."], ["<circle cx=\"12\" cy=\"13\" r=\"5\"/><path d=\"M12 8V5M7 10L4 8M17 10l3-2M7 15l-3 2M17 15l3 2\"/>", "#c9a8ff", "Враги", "Бактерии делятся, грибок грызёт стены, паразиты прыгают через них. Антибиотик бьёт бактерий, но не вирусы."], ["<rect x=\"4\" y=\"9\" width=\"16\" height=\"7\" rx=\"3.5\" transform=\"rotate(-35 12 12)\"/><path d=\"M12 9v7\" transform=\"rotate(-35 12 12)\"/>", "#ffb020", "Витамины", "Во время волн по полю плывут капсулы. Тапни, чтобы положить в аптечку, и прими, когда трудно. C ускоряет атаки, D усиливает урон, B даёт больше Т-клеток, A чинит мембраны, E снижает урон, цинк лечит ядро, железо даёт энергию, но кормит бактерий."], ["<path d=\"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z\"/>", "#ffd36b", "Новые клетки и звёзды", "За болезни открываются нейтрофил, NK-клетка, Т-хелпер, эозинофил, дендритная клетка, плазмоцит и клетка памяти. За каждую болезнь до 3 звёзд, а за звёзды в лаборатории покупаются вечные улучшения."]]], "deep": ["Глубина", [["<path d=\"M12 3v18M5 14l7 7 7-7\"/>", "#ffb347", "Ныряй", "Веди батискаф вниз по каньону и собирай кристаллы, жемчуг и артефакты."], ["<circle cx=\"9\" cy=\"14\" r=\"4\"/><circle cx=\"15\" cy=\"7\" r=\"3\"/>", "#7fe8ff", "Кислород и корпус", "Столбы пузырей пополняют кислород. Не бейся о скалы. «Всплыть» сохраняет груз, гибель отнимает 60%."], ["<path d=\"M4 20l6-6M10 14l3-8 3 3-3 3 5 1-3 4\"/>", "#e0956a", "Клешни", "Клешни сами хватают находки и бьют тварей. Сундуки затонувших кораблей вскрываются, если держаться рядом."], ["<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M8 8a6 6 0 000 8M16 8a6 6 0 010 8\"/>", "#6fffe0", "Сонар", "Сонар оглушает тварей. Оглушённых клешни бьют вдвое сильнее."], ["<rect x=\"4\" y=\"9\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M4 13h16M10 13v2h4v-2\"/>", "#ffd77a", "Док", "Тратят кредиты на улучшения, берут контракты и читают записи пропавшей экспедиции «Аврора»."]]], "cascade": ["Каскад", [["<path d=\"M4 18h16M4 13h16M4 8h16\"/>", "#b07cff", "Ряды", "Заполненный ряд исчезает."], ["<path d=\"M12 3l7 6-7 12-7-12z\"/>", "#3ddc97", "Группы цвета", "4 и больше одинаковых кристаллов рядом раскалываются, даже если ряд не заполнен."], ["<path d=\"M4 18h4v-4h4v-4h4V6h4\"/>", "#ffcf5a", "Каскады", "После раскола всё сверху падает вниз и может собрать новый ряд или группу. Каждое звено цепи умножает очки."], ["<circle cx=\"11\" cy=\"14\" r=\"6\"/><path d=\"M15 9l3-3\"/>", "#ffb070", "Бомба и камни", "Бомба взрывает квадрат 3×3. С 4-го уровня снизу растут каменные ряды."], ["<path d=\"M8 13V5a2 2 0 014 0v6M12 11V4a2 2 0 014 0v8M16 12V8a2 2 0 014 0v6a7 7 0 01-7 7h-1a7 7 0 01-6-4l-2-4a2 2 0 013-2l2 2\"/>", "#5aa8ff", "Управление", "Веди пальцем влево и вправо, тап поворачивает, свайп вниз бросает. На ПК: стрелки, пробел и C для запаса."]]], "kitchen": ["Кухня", [["<path d=\"M5 14h14l-1 6H6zM7 14c0-4 2-7 5-7s5 3 5 7M12 4v3\"/>", "#ff6b4a", "Торт", "Жуки ползут справа к торту. Каждый доползший съедает кусок. 6 локаций по 12 уровней, на 6-м мини-игра, на 12-м босс."], ["<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/>", "#fff3d6", "Сахар", "Сахарницы дают сахар, кубики падают и сверху. Лови их тапом."], ["<rect x=\"5\" y=\"7\" width=\"14\" height=\"12\" rx=\"4\"/>", "#ffd36b", "Предметы", "Перетащи карточку на клетку. Тостер стреляет, желе держит, чайник и перец бьют всю дорожку, попкорн взрывается."], ["<path d=\"M6 10h12l-1 9H7zM9 10V7a3 3 0 016 0v3\"/>", "#ffd36b", "Рецепты", "Перетащи предмет на такой же, чтобы слить их: тостер + тостер даёт двойной тостер. Рецепты рядом тоже работают: тостер у перечницы, желе у сахарницы."], ["<circle cx=\"12\" cy=\"13\" r=\"5\"/><path d=\"M12 8V5M7 10L4 8M17 10l3-2M7 15l-3 2M17 15l3 2\"/>", "#c9a8ff", "Жуки", "Комары и осы летают над предметами. Улитку тосты почти не берут. Бомбардир брызгает кислотой."]]]};
+const HOW={"echo": ["Эхо Петли", [["<path d=\"M5 12h14M12 5l7 7-7 7\"/>", "#d6ece8", "Двигайся", "Веди пальцем по экрану или жми WASD. Стрельба автоматическая. Рывок: кнопка справа или пробел."], ["<circle cx=\"9\" cy=\"12\" r=\"5\"/><circle cx=\"15\" cy=\"12\" r=\"5\" stroke-dasharray=\"2 2\"/>", "#8ff5e3", "Эхо", "Каждые 20 секунд твой путь становится копией, которая повторяет его и стреляет вместе с тобой."], ["<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M8.5 8.5l7 7M15.5 8.5l-7 7\"/>", "#c9a8ff", "Охотники", "Фиолетовые призраки охотятся за эхом. У каждой копии 3 щита."], ["<circle cx=\"8\" cy=\"12\" r=\"4\"/><circle cx=\"16\" cy=\"12\" r=\"4\"/><path d=\"M12 9v6\"/>", "#ffd77a", "Комбо", "Прокачай оружие до максимума и возьми парное улучшение. Оно станет супер-версией. Карточки подсказывают пары."], ["<path d=\"M12 4v16M4 12h16\" stroke-dasharray=\"2 3\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "#f4a640", "События петли", "Каждая петля меняет правила: звездопад, рой, золотая петля и другие."]]], "immune": ["Иммунитет", [["<circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"8\" stroke-dasharray=\"3 2\"/>", "#ff6b8a", "Ядро", "Ядро в центре, микробы лезут из ран по краям. Если ядро падёт, игра окончена. Выстой 25 волн."], ["<path d=\"M4 8h16M4 16h16M8 8v8M16 8v8\"/>", "#5cff9d", "Мембраны", "Нажми на клетку поля и построй мембрану. Их можно рисовать пальцем. Мембраны направляют и держат микробов."], ["<circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M12 6v-3M12 21v-3M6 12H3M21 12h-3\"/>", "#8ff5e3", "Защитники", "B-клетки стреляют антителами, лимфоузлы выпускают Т-клетки, макрофаги глотают, замедлители тормозят."], ["<path d=\"M13 3L6 13h5l-1 8 7-10h-5z\"/>", "#ffd77a", "Энергия", "Митохондрии дают энергию, на глюкозе вдвое больше. Кнопка волны сверху зовёт её раньше и даёт бонус."], ["<circle cx=\"12\" cy=\"13\" r=\"5\"/><path d=\"M12 8V5M7 10L4 8M17 10l3-2M7 15l-3 2M17 15l3 2\"/>", "#c9a8ff", "Враги", "Бактерии делятся, грибок грызёт стены, паразиты прыгают через них. Антибиотик бьёт бактерий, но не вирусы."], ["<rect x=\"4\" y=\"9\" width=\"16\" height=\"7\" rx=\"3.5\" transform=\"rotate(-35 12 12)\"/><path d=\"M12 9v7\" transform=\"rotate(-35 12 12)\"/>", "#ffb020", "Витамины", "Во время волн по полю плывут капсулы. Тапни, чтобы положить в аптечку, и прими, когда трудно. C ускоряет атаки, D усиливает урон, B даёт больше Т-клеток, A чинит мембраны, E снижает урон, цинк лечит ядро, железо даёт энергию, но кормит бактерий."], ["<path d=\"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z\"/>", "#ffd36b", "Новые клетки и звёзды", "Сначала есть мембрана, митохондрия и B-клетка. За болезни открываются макрофаг, лимфоузел, замедлитель, нейтрофил, NK-клетка, Т-хелпер, эозинофил, дендритная клетка, плазмоцит и клетка памяти. Перед уровнем выбираешь, каких защитников взять, а число клеток на поле ограничено. За каждую болезнь до 3 звёзд, а за звёзды в лаборатории покупаются вечные улучшения."]]], "deep": ["Глубина", [["<path d=\"M12 3v18M5 14l7 7 7-7\"/>", "#ffb347", "Ныряй", "Веди батискаф вниз по каньону и собирай кристаллы, жемчуг и артефакты."], ["<circle cx=\"9\" cy=\"14\" r=\"4\"/><circle cx=\"15\" cy=\"7\" r=\"3\"/>", "#7fe8ff", "Кислород и корпус", "Столбы пузырей пополняют кислород. Не бейся о скалы. «Всплыть» сохраняет груз, гибель отнимает 60%."], ["<path d=\"M4 20l6-6M10 14l3-8 3 3-3 3 5 1-3 4\"/>", "#e0956a", "Клешни", "Клешни сами хватают находки и бьют тварей. Сундуки затонувших кораблей вскрываются, если держаться рядом."], ["<circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M8 8a6 6 0 000 8M16 8a6 6 0 010 8\"/>", "#6fffe0", "Сонар", "Сонар оглушает тварей. Оглушённых клешни бьют вдвое сильнее."], ["<rect x=\"4\" y=\"9\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M4 13h16M10 13v2h4v-2\"/>", "#ffd77a", "Док", "Тратят кредиты на улучшения, берут контракты и читают записи пропавшей экспедиции «Аврора»."]]], "cascade": ["Каскад", [["<path d=\"M4 18h16M4 13h16M4 8h16\"/>", "#b07cff", "Ряды", "Заполненный ряд исчезает."], ["<path d=\"M12 3l7 6-7 12-7-12z\"/>", "#3ddc97", "Группы цвета", "4 и больше одинаковых кристаллов рядом раскалываются, даже если ряд не заполнен."], ["<path d=\"M4 18h4v-4h4v-4h4V6h4\"/>", "#ffcf5a", "Каскады", "После раскола всё сверху падает вниз и может собрать новый ряд или группу. Каждое звено цепи умножает очки."], ["<circle cx=\"11\" cy=\"14\" r=\"6\"/><path d=\"M15 9l3-3\"/>", "#ffb070", "Бомба и камни", "Бомба взрывает квадрат 3×3. С 4-го уровня снизу растут каменные ряды."], ["<path d=\"M8 13V5a2 2 0 014 0v6M12 11V4a2 2 0 014 0v8M16 12V8a2 2 0 014 0v6a7 7 0 01-7 7h-1a7 7 0 01-6-4l-2-4a2 2 0 013-2l2 2\"/>", "#5aa8ff", "Управление", "Веди пальцем влево и вправо, тап поворачивает, свайп вниз бросает. На ПК: стрелки, пробел и C для запаса."]]], "kitchen": ["Кухня", [["<path d=\"M5 14h14l-1 6H6zM7 14c0-4 2-7 5-7s5 3 5 7M12 4v3\"/>", "#ff6b4a", "Торт", "Жуки ползут справа к торту. Каждый доползший съедает кусок. 6 локаций по 12 уровней, на 6-м мини-игра, на 12-м босс."], ["<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2\"/>", "#fff3d6", "Сахар", "Сахарницы дают сахар, кубики падают и сверху. Лови их тапом."], ["<rect x=\"5\" y=\"7\" width=\"14\" height=\"12\" rx=\"4\"/>", "#ffd36b", "Предметы", "Перетащи карточку на клетку. Тостер стреляет, желе держит, чайник и перец бьют всю дорожку, попкорн взрывается."], ["<path d=\"M6 10h12l-1 9H7zM9 10V7a3 3 0 016 0v3\"/>", "#ffd36b", "Рецепты", "Перетащи предмет на такой же, чтобы слить их: тостер + тостер даёт двойной тостер. Рецепты рядом тоже работают: тостер у перечницы, желе у сахарницы."], ["<circle cx=\"12\" cy=\"13\" r=\"5\"/><path d=\"M12 8V5M7 10L4 8M17 10l3-2M7 15l-3 2M17 15l3 2\"/>", "#c9a8ff", "Жуки", "Комары и осы летают над предметами. Улитку тосты почти не берут. Бомбардир брызгает кислотой."]]]};
 HOW.diner=['Закусочная',[['','#ff6b7a','Заказы','Над посетителем облачко с заказом и сердечки терпения. Каждое поданное блюдо возвращает сердечко.'],['','#ffd36b','Готовка','Тапай по ящикам: булка ложится на тарелку, котлета на гриль, добавки на блюдо. Гриль, печь и автомат газировки работают сами.'],['','#8af0d8','Подача','Тапни по готовому блюду: оно само полетит к тому, кто его заказал. Быстрая серия даёт комбо. Собирай монеты со стойки, иначе место не освободится.'],['','#e8a020','Продукты','Перед сменой пополняй склад и улучшай кухню. Набери монет на 1–3 звезды смены, чтобы открыть следующую.'],['','#ff4a5a','Звёзды Мишлен','Хорошие отзывы зовут тайного инспектора в берете. Накорми его на 4,5+ и получишь звезду: она откроет премиум-продукты.']]];
 
 // real in-game pictures for the "how to play" medals, drawn with the same functions the modes use
@@ -2414,22 +2442,36 @@ const IMLVC={virus:'#7dff7a',bact:'#b48cff',fungus:'#ffd166',parasite:'#ff9f6b',
 function imOpenMap(){IM=null;imHideHud();lastMode='immune';const sv=imLvSave(),box=$('imLvList');box.innerHTML='';
   IMLV.forEach((c,i)=>{const done=!!sv.done[i],open=imLvOpen(i);const b=document.createElement('button');b.className='imLv'+(done?' done':open?' open':' lock');b.style.setProperty('--lc',IMLVC[c.ic]);
     const stn=(sv.stars||[])[i]||0,rw=IMUNL[i];b.innerHTML=`<span class="imLvN">${i+1}</span><span class="imLvI"><b>${kTr(c.n,c.en)}</b><small>${kTr(c.d,c.de)}</small>${rw?`<em class="imLvR" style="--rc:${BLD[rw].col}"><svg viewBox="0 0 24 24">${BLD[rw].ic}</svg>${BLD[rw].name}${done?' ✓':''}</em>`:''}</span><span class="imLvW"><span class="imStars">${[0,1,2].map(k=>`<i class="${k<stn?'on':''}">★</i>`).join('')}</span>${open&&!done?c.W+kTr(' волн',' waves'):!open?'🔒':''}</span>`;
-    b.onclick=()=>{initAudio();if(!open){sfx('hurt');return}sfx('click');imStart(i)};box.appendChild(b)});
+    b.onclick=()=>{initAudio();if(!open){sfx('hurt');return}sfx('click');imOpenPick(i)};box.appendChild(b)});
   {const s2=imLab();$('imLabBtn').textContent=kTr('Лаборатория','Lab')+' · ★ '+(imStarsTotal(s2)-imStarsSpent(s2))}const n=sv.done.filter(Boolean).length;$('imLvProg').style.width=(n/IMLV.length*100)+'%';$('imLvCount').textContent=n+' / '+IMLV.length;
   showOnly('imMap');setTimeout(()=>{const cur=box.querySelector('.open');if(cur)cur.scrollIntoView({block:'center'})},50)}
+let ipLv=0,ipDeck=[];
+function imOpenPick(lv){ipLv=lv;ipDeck=imDeckFor(lv);IM=null;imHideHud();lastMode='immune';const C=IMLV[lv];
+  $('ipTitle').textContent=(lv+1)+'. '+kTr(C.n,C.en);$('ipFact').textContent=kTr(C.f,C.fe);
+  const types=Object.keys(C.w||{virus:1,bact:1,fungus:1,parasite:1});$('ipInfo').innerHTML=`<span><b>${C.W}</b>${kTr('волн','waves')}</span><span><b>${imCap(lv)}</b>${kTr('клеток макс.','cells max')}</span><span><b>${imSlots(lv)}</b>${kTr('вида клеток','cell types')}</span>`+
+    `<span class="ipEn">${types.map(t=>`<i style="--c:${IMLVC[t]}">${PG[t].name}</i>`).join('')}${C.boss||C.classic?`<i style="--c:${IMLVC.super}">${PG.super.name}</i>`:''}</span>`;
+  $('ipTask').innerHTML='★ '+kTr('Задание на звезду: ','Star task: ')+imChText(IMCH[lv]);ipDraw();showOnly('imPick')}
+function ipDraw(){const un=BORDER.filter(k=>k!=='wall'&&imUnl(k)),n=imSlots(ipLv);
+  $('ipSub').textContent=kTr(`Возьми ${n} вида защитников. Мембраны есть всегда.`,`Take ${n} defender types. Membranes are always available.`)+' '+ipDeck.length+' / '+n;
+  $('ipSel').innerHTML=Array.from({length:n},(_,i)=>{const k=ipDeck[i];return k?`<button data-k="${k}" style="--ring:${BLD[k].col}"><svg viewBox="0 0 24 24">${BLD[k].ic}</svg></button>`:'<span></span>'}).join('');
+  $('ipGrid').innerHTML=un.map(k=>`<button class="${ipDeck.includes(k)?'on':''}" data-k="${k}" style="--ring:${BLD[k].col}"><span class="medal"><svg viewBox="0 0 24 24">${BLD[k].ic}</svg></span><b>${BLD[k].name}</b><small>${BLD[k].desc}</small><em>${BLD[k].cost[0]} ⚡</em></button>`).join('')+
+    BORDER.filter(k=>k!=='wall'&&!imUnl(k)).slice(0,1).map(k=>{let at=0;for(const i in IMUNL)if(IMUNL[i]===k)at=+i;return `<div class="ipLock"><span class="medal"><svg viewBox="0 0 24 24">${BLD[k].ic}</svg></span><b>${BLD[k].name}</b><small>${kTr('Откроется за болезнь ','Unlocks after ')+kTr(IMLV[at].n,IMLV[at].en)}</small></div>`}).join('');
+  for(const b of $('ipSel').querySelectorAll('button'))b.onclick=()=>{ipDeck=ipDeck.filter(x=>x!==b.dataset.k);sfx('click');ipDraw()};
+  for(const b of $('ipGrid').querySelectorAll('button'))b.onclick=()=>{const k=b.dataset.k;if(ipDeck.includes(k))ipDeck=ipDeck.filter(x=>x!==k);else if(ipDeck.length<n)ipDeck.push(k);else{sfx('hurt');return}sfx('click');ipDraw()};
+  $('ipGo').disabled=!ipDeck.length}
 function imMix(C,n){if(C.classic){const list=[],add=(t,k)=>{for(let i=0;i<k;i++)list.push(t)};add('virus',Math.round(4+n*1.8));if(n>=2)add('bact',Math.round(n*.8));if(n>=5)add('fungus',Math.round(n*.4));if(n>=9)add('parasite',Math.round(n*.5));return list}
   const total=Math.round(4+(n-1)*(1.8+C.off*.08)+C.off*.5+(n===C.W?3:0)),list=[];let ws=0;for(const t in C.w)ws+=C.w[t];
   for(const t in C.w){const k=Math.max(t==='virus'?1:0,Math.round(total*C.w[t]/ws*(t==='fungus'?.55:t==='parasite'?.7:t==='bact'?.75:1)));for(let i=0;i<k;i++)list.push(t)}return list}
 
 function imTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.add('im');el.style.visibility='visible';tipTimer=6;}
-function imStart(lv){lv=lv||0;imLv=lv;const C=IMLV[lv];
+function imStart(lv,deck){lv=lv||0;imLv=lv;const C=IMLV[lv];deck=deck||imDeckFor(lv);
   if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DN){DN=null;dnHideHud()}
   S=null;lastMode='immune';hideHud();if(DP){DP=null;dHideHud()}
   const grid=[];for(let c=0;c<GW;c++){grid[c]=[];for(let r=0;r<GH;r++)grid[c][r]={b:null,block:null,glu:false}}
   for(const [c,r] of CORE_CELLS)grid[c][r].block='core';
   FAT.forEach((g,gi)=>{for(const [c,r] of g)grid[c][r].block='fat'});
   for(const [c,r] of GLU)grid[c][r].glu=true;
-  const L0=load('echoloop_imlv',{}).lab||{};IM={cfg:C,fx:[],usedAnti:false,usedFever:false,early:0,cellsBuilt:0,memB:0,labDmg:.08*(L0.dmg||0),labMito:L0.mito||0,labVit:L0.vit||0,labAnti:L0.anti||0,mode:'play',atp:C.atp+30*(L0.atp||0),coreHp:150+30*(L0.core||0),coreMax:150+30*(L0.core||0),wave:0,maxWave:C.W,time:0,next:12,inWave:false,spawning:[],spawnT:0,spawnGap:.4,open:[],
+  const L0=load('echoloop_imlv',{}).lab||{};IM={cfg:C,deck,cap:imCap(lv),fx:[],usedAnti:false,usedFever:false,early:0,cellsBuilt:0,memB:0,labDmg:.08*(L0.dmg||0),labMito:L0.mito||0,labVit:L0.vit||0,labAnti:L0.anti||0,mode:'play',atp:C.atp+30*(L0.atp||0),coreHp:150+30*(L0.core||0),coreMax:150+30*(L0.core||0),wave:0,maxWave:C.W,time:0,next:12,inWave:false,spawning:[],spawnT:0,spawnGap:.4,open:[],
     grid,pg:[],units:[],bld:[],shots:[],parts:[],rings:[],zaps:[],sel:null,brush:false,painting:false,kills:0,built:0,
     fever:0,feverCd:0,antiCd:0,shake:0,coreCd:0,sheetT:0,distW:null,distP:null,caps:[],vits:[],buff:{},vitT:9};
   imField();
@@ -2608,11 +2650,12 @@ function imUpdate(dt){
 function imToLogical(px,py){return[(px-IM.ox)/IM.k,(py-IM.oy)/IM.k]}
 function imCellAt(px,py){const [x,y]=imToLogical(px,py);const c=Math.floor(x/CS),r=Math.floor(y/CS);return inG(c,r)?[c,r]:null}
 function canBuild(c,r){const g=IM.grid[c][r];return !g.b&&!g.block}
-function imPlace(type,c,r){const M=IM;if(!inG(c,r)||!canBuild(c,r))return false;const B=BLD[type],cost=B.cost[0];if(M.atp<cost)return false;
+function imCount(){return IM.bld.filter(b=>b.type!=='wall').length}
+function imPlace(type,c,r){const M=IM;if(!inG(c,r)||!canBuild(c,r))return false;if(type!=='wall'&&M.deck&&!M.deck.includes(type))return false;if(type!=='wall'&&imCount()>=M.cap){banner(kTr('ЛИМИТ КЛЕТОК: ','CELL LIMIT: ')+M.cap);sfx('hurt');return false}const B=BLD[type],cost=B.cost[0];if(M.atp<cost)return false;
   M.atp-=cost;const [x,y]=cellC(c,r);const b={type,lvl:1,c,r,x,y,cd:.5,anim:0,spent:cost,hp:B.hp[0],maxHp:B.hp[0],hit:0,glu:M.grid[c][r].glu};
   M.grid[c][r].b=b;M.bld.push(b);M.built++;if(type!=='wall')M.cellsBuilt++;imField();imBurst(x,y,B.col,type==='wall'?5:12,80);sfx(type==='wall'?'tick':'level');
   if(type==='mito'&&b.glu)imTip('im_glu','Митохондрия на глюкозе даёт вдвое больше энергии.');return b}
-cv.addEventListener('pointerdown',e=>{if(!IM||IM.mode!=='play'||!IM.k)return;initAudio();if(vitTap(e.clientX,e.clientY))return;const cell=imCellAt(e.clientX,e.clientY);if(!cell){IM.sel=null;$('imSheet').hidden=true;return}
+cv.addEventListener('pointerdown',e=>{if(!IM||IM.mode!=='play'||!IM.k)return;initAudio();IM.sheetPress=0;IM.sheetAt=performance.now();if(vitTap(e.clientX,e.clientY))return;const cell=imCellAt(e.clientX,e.clientY);if(!cell){IM.sel=null;$('imSheet').hidden=true;return}
   const [c,r]=cell,g=IM.grid[c][r];
   if(IM.brush){IM.painting=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}if(canBuild(c,r))imPlace('wall',c,r);return}
   if(g.b){IM.sel={b:g.b};sfx('tick');imSheet()}else if(!g.block){IM.sel={c,r};sfx('tick');imSheet()}else{IM.sel=null;$('imSheet').hidden=true}});
@@ -2624,8 +2667,8 @@ function imSell(){const b=IM.sel&&IM.sel.b;if(!b)return;IM.atp+=Math.floor(b.spe
 function imSheet(){
   const el=$('imSheet'),sel=IM.sel;if(!sel){el.hidden=true;return}const a=Math.floor(IM.atp);let h='';
   if(sel.b===undefined){const glu=IM.grid[sel.c][sel.r].glu;
-    h=`<div class="imsHead"><b>Построить${glu?' · глюкоза':''}</b><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
-    BORDER.filter(imUnl).map(k=>{const B=BLD[k],c=B.cost[0];return `<button class="imsOpt" data-build="${k}" ${a<c?'disabled':''}><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь глюкоза: энергии вдвое больше.':B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>'}
+    h=`<div class="imsHead"><b>Построить${glu?' · глюкоза':''}</b><span class="imsCap ${imCount()>=IM.cap?'full':''}">${kTr('клетки','cells')} ${imCount()}/${IM.cap}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
+    BORDER.filter(k=>k==='wall'||IM.deck.includes(k)).map(k=>{const B=BLD[k],c=B.cost[0],full=k!=='wall'&&imCount()>=IM.cap;return `<button class="imsOpt" data-build="${k}" ${a<c||full?'disabled':''}><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь глюкоза: энергии вдвое больше.':B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>'}
   else{const b=sel.b,B=BLD[b.type],st=B.st(b.lvl),up=b.lvl<3?B.cost[b.lvl]:0,nst=b.lvl<3?B.st(b.lvl+1):null;
     h=`<div class="imsHead"><span class="medal" style="--ring:${B.col}"><svg viewBox="0 0 24 24">${B.ic}</svg></span><b>${B.name}</b><span class="diamonds">${[1,2,3].map(i=>`<i class="${i<=b.lvl?'on':''}"></i>`).join('')}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div>
       <p class="imsLine">${B.line(st,b)}${b.type!=='wall'?` · прочность ${Math.ceil(b.hp)}/${b.maxHp}`:''}</p>${b.lvl<3?`<p class="imsNext">Дальше: ${b.type==='wall'?`прочность ${B.hp[b.lvl]}`:B.line(nst,b)}</p>`:''}
@@ -2633,7 +2676,8 @@ function imSheet(){
   {const cyy=(sel.b?sel.b.y:cellC(sel.c,sel.r)[1])*IM.k+IM.oy;el.classList.toggle('top',cyy>H*.5)}
   if(el.hidden)IM.sheetAt=performance.now();if(el.dataset.html!==h){el.innerHTML=h;el.dataset.html=h}el.hidden=false;
 }
-$('imSheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!IM)return;if(performance.now()-(IM.sheetAt||0)<400)return;
+$('imSheet').addEventListener('pointerdown',()=>{if(IM)IM.sheetPress=performance.now()});
+$('imSheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!IM)return;if(performance.now()-(IM.sheetAt||0)<350||!(IM.sheetPress>IM.sheetAt))return;
   if(t.dataset.build){const s=IM.sel;if(s&&s.b===undefined){const b=imPlace(t.dataset.build,s.c,s.r);if(b){if(t.dataset.build==='wall'){setBrush(true)}else{IM.sel={b};imSheet()}}}}
   else if(t.dataset.act==='up')imUpgrade();else if(t.dataset.act==='sell')imSell();else if(t.dataset.act==='brush')setBrush(true);else if(t.dataset.act==='close'){IM.sel=null;$('imSheet').hidden=true}});
 $('brushChip').onclick=()=>{if(IM)setBrush(false)};
@@ -2666,7 +2710,7 @@ function imFinish(win){
   showOnly('over');refreshBest();sfx(win?'level':'boss');
 }
 function imHud(){const M=IM;const set=(id,t)=>{if(hudCache[id]!==t){hudCache[id]=t;$(id).textContent=t}};
-  set('imWave',`${M.wave} / ${M.maxWave}`);set('imLives',`${Math.ceil(M.coreHp)} / ${M.coreMax}`);set('imAtp',String(Math.floor(M.atp)));
+  set('imWave',`${M.wave} / ${M.maxWave}`);set('imLives',`${Math.ceil(M.coreHp)} / ${M.coreMax}`);set('imAtp',String(Math.floor(M.atp)));set('imCells',imCount()+'/'+M.cap);
   const wb=$('imWaveBtn'),left=M.spawning.length+M.pg.length,bonus=Math.round(M.next*2);
   const txt=M.inWave?`Волна ${M.wave} идёт · микробов: ${left}`:M.wave>=M.maxWave?'Последняя волна':bonus>=2?`Волна ${M.wave+1} через ${Math.ceil(M.next)} с · раньше +${bonus} ⚡`:`Волна ${M.wave+1} начинается`;
   if(hudCache.wb!==txt){hudCache.wb=txt;wb.textContent=txt;wb.disabled=M.inWave}
@@ -2774,8 +2818,11 @@ Object.assign(BLD,{
 });
 Object.assign(BTINT,{neut:'127,255,208',nk:'255,122,217',helper:'255,224,138',eos:'255,159,107',dend:'154,232,255',plasma:'168,180,255',memory:'255,255,255'});
 // which disease unlocks which cell (index = level that must be beaten)
-const IMUNL={0:'neut',2:'nk',4:'helper',6:'eos',8:'dend',10:'plasma',12:'memory'};
-const IMBASE=['wall','bcell','lymph','macro','mast','mito'];
+const IMUNL={0:'macro',1:'lymph',2:'mast',3:'neut',4:'nk',5:'helper',6:'eos',7:'dend',8:'plasma',9:'memory'};
+const IMBASE=['wall','mito','bcell'];
+const imCap=lv=>IMLV[lv].classic?18:Math.min(16,6+lv);
+const imSlots=lv=>IMLV[lv].classic?6:Math.min(6,2+Math.ceil(lv/2));
+function imDeckFor(lv){const sv=imLvSave(),un=BORDER.filter(k=>k!=='wall'&&imUnl(k)).sort((a,b)=>(a==='mito'?-2:a==='bcell'?-1:0)-(b==='mito'?-2:b==='bcell'?-1:0)),n=imSlots(lv);let d=(sv.deck||[]).filter(k=>un.includes(k));for(const k of un){if(d.length>=n)break;if(!d.includes(k))d.push(k)}return d.slice(0,n)}
 function imUnl(k){if(IMBASE.includes(k))return true;const sv=imLvSave();for(const i in IMUNL)if(IMUNL[i]===k)return !!sv.done[i];return false}
 BORDER.push('neut','nk','helper','eos','dend','plasma','memory');
 // stars: win, keep the core healthy, and a per-level task
@@ -3612,6 +3659,8 @@ function unlockAll(){
   const n=dnSave0();n.money=Math.max(n.money,99999);n.stars=Math.max(n.stars||0,3);n.rep=Math.max(n.rep||0,5000);n.day=Math.max(n.day||1,40);for(const e in DN_EQ)n.eq[e]=DN_EQ[e].lv.length;save('echoloop_diner',n);
   save('echoloop_shards',Math.max(load('echoloop_shards',0),99999));
   setMode(menuMode);refreshBest();banner(kTr('ВСЁ ОТКРЫТО','EVERYTHING UNLOCKED'));sfx('level')}
+$('ipGo').onclick=()=>{initAudio();duck(false);if(!ipDeck.length)return;const sv=imLvSave();sv.deck=ipDeck.slice();save('echoloop_imlv',sv);imStart(ipLv,ipDeck.slice())};
+$('ipBack').onclick=()=>{initAudio();sfx('click');imOpenMap()};
 $('imLabBtn').onclick=()=>{initAudio();sfx('click');imOpenLab()};
 $('imLabBack').onclick=()=>{initAudio();sfx('click');imOpenMap()};
 $('setAll').onclick=()=>{initAudio();unlockAll()};
@@ -3624,7 +3673,7 @@ $('setBtn').onclick=()=>{initAudio();openSettings('menu')};
 $('setFromPause').onclick=()=>openSettings('pause');
 function goBack(){
   if(typeof ST!=='undefined'&&ST){storyEnd();return true}
-  const sheet=['settings','how','rec','tree','dock','quests','lore','echoPick','ktMap','ktPick','imMap','imLabSheet'].find(id=>!$(id).hidden);
+  const sheet=['settings','how','rec','tree','dock','quests','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick'].find(id=>!$(id).hidden);
   if(sheet){if(sheet==='settings'&&settingsFrom==='pause')showOnly('pause');else showOnly('menu');return true}
   if(S&&S.mode==='play'){pauseGame();return true}if(IM&&IM.mode==='play'){imPause();return true}if(DP&&DP.mode==='play'){dPause();return true}if(CB&&CB.mode==='play'){cbPause();return true}if(KT&&KT.mode==='play'){ktPause();return true}if(DN&&DN.mode==='play'){dnPause();return true}if(DN&&(!$('dnShop').hidden||!$('dnSum').hidden)){if(!$('dnSum').hidden)dnOpenShop();else toMenu();return true}
   if(!$('pause').hidden){resume();return true}
