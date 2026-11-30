@@ -1,0 +1,27 @@
+# Secrets
+.env
+*.env
+!.env.example
+
+# Audio recordings (real voices stay on the author's computer)
+eval/audio/*
+!eval/audio/.gitkeep
+!eval/audio/demo_*
+
+# STT outputs are re-creatable and may contain voices' content
+eval/results/transcripts/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+
+# OS
+.DS_Store
