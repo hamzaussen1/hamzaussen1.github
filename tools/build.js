@@ -19,6 +19,8 @@ function minify(html) {
   // the game code is minified, then packed with deflate and unpacked by the browser on load (DecompressionStream)
   html = html.replace(/<script>([\s\S]*?)<\/script>/g, (m, js) => {
     const code = esbuild.transformSync(js, { loader: 'js', minify: true, charset: 'utf8', target: 'es2020' }).code;
+    // packing needs a dynamically added <script>, which a strict page policy (like claude.ai artifacts) blocks: only pack when asked
+    if (!process.env.PACK) return '<script>' + code.trim().replace(/<\/script/gi, '<\\/script') + '</script>';
     const packed = zlib.deflateRawSync(Buffer.from(code, 'utf8'), { level: 9 }).toString('base64');
     return '<script>(async()=>{try{const b=Uint8Array.from(atob("' + packed + '"),c=>c.charCodeAt(0));' +
       'const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();' +
