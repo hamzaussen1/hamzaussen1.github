@@ -34,9 +34,10 @@ function minify(html) {
 const body = minify(src);
 const page = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Эхо Петли</title></head><body>${body}</body></html>`;
 
-for (const dir of [path.join(root, 'dist'), path.join(root, 'desktop', 'app')]) {
+// dist/ is published as a claude.ai artifact, which wraps the page in its own document: keep it a fragment there
+for (const [dir, html] of [[path.join(root, 'dist'), body], [path.join(root, 'desktop', 'app'), page]]) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), page);
+  fs.writeFileSync(path.join(dir, 'index.html'), html);
   fs.cpSync(path.join(root, 'game', 'music'), path.join(dir, 'music'), { recursive: true });
 }
 console.log(`Built dist/ and desktop/app/: ${(src.length / 1024).toFixed(0)} KB → ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB`);
