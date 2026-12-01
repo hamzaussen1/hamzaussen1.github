@@ -2203,14 +2203,16 @@ function homeLoop(now){if($('home').hidden)return;const c=$('homeLum'),g=c.getCo
 function openModes(){const box=$('modeGrid');box.innerHTML='';for(const m of ['echo','immune','deep','cascade','kitchen','diner']){const [c1,c2]=MODEC[m],b=document.createElement('button');b.className='modeCard';b.style.setProperty('--c1',c1);b.style.setProperty('--c2',c2);
     b.innerHTML=`<span class="mcArt"><img src="${modeThumb(m)}" alt=""></span><b>${L(...MODE_N[m])}</b><small>${L(...MODESUB[m])}</small>${seenTips['guide_'+m]?'':`<em>${L('новое','new')}</em>`}`;
     b.onclick=()=>{initAudio();sfx('click');enterMode(m)};box.appendChild(b)}showOnly('modes')}
-function enterMode(m){setMode(m);showOnly('menu');$('lobbyName').textContent=L(...MODE_N[m]);if(!seenTips['guide_'+m])setTimeout(()=>openGuide(m),250)}
+function enterMode(m){fromHome=false;setMode(m);showOnly('menu');$('lobbyName').textContent=L(...MODE_N[m]);if(!seenTips['guide_'+m])setTimeout(()=>openGuide(m),250)}
 $('homeModes').onclick=()=>{initAudio();sfx('click');openModes()};
 $('homeCont').onclick=()=>{initAudio();sfx('click');enterMode(menuMode)};
-$('homeQuest').onclick=()=>{initAudio();$('questBtn').click()};$('homeRec').onclick=()=>{initAudio();$('recBtn').click()};$('homeSet').onclick=()=>{initAudio();$('setBtn').click()};
+$('homeQuest').onclick=()=>{initAudio();$('questBtn').click();fromHome=true};$('homeRec').onclick=()=>{initAudio();$('recBtn').click();fromHome=true};$('homeSet').onclick=()=>{initAudio();$('setBtn').click();fromHome=true};
 $('menuBack').onclick=()=>{initAudio();sfx('click');openModes()};$('modesBack').onclick=()=>{initAudio();sfx('click');openHome()};
 $('homeLumBtn').onclick=()=>{initAudio();homeHi=(homeHi+1)%HOMEHI.length;$('homeSay').textContent=L(...HOMEHI[homeHi]);sfx('boing')};
 
-document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>showOnly('menu'));
+let fromHome=false;
+function backFromSheet(){if(fromHome){fromHome=false;openHome()}else showOnly('menu')}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>backFromSheet());
 (function ticks(){
   const NS='http://www.w3.org/2000/svg';
   const d=$('dialTicks');if(d)for(let i=0;i<60;i++){const a=i/60*TAU,l=i%5?4:9,r=138;const ln=document.createElementNS(NS,'line');
@@ -4030,7 +4032,7 @@ $('setReset').onclick=()=>{$('resetConfirm').hidden=false;$('setReset').hidden=t
 $('resetNo').onclick=()=>{$('resetConfirm').hidden=true;$('setReset').hidden=false};
 $('resetYes').onclick=()=>{for(const k of ['echoloop_best','echoloop_runs','echoloop_shards','echoloop_perks','echoloop_hero','echoloop_imbest','echoloop_deep','echoloop_tips'])try{localStorage.removeItem(k)}catch(e){}
   for(const k of Object.keys(seenTips))delete seenTips[k];runs=0;heroIdx=0;$('resetConfirm').hidden=true;$('setReset').hidden=false;setMode(menuMode);banner('Прогресс сброшен');showOnly('menu')};
-$('setDone').onclick=()=>{if(settingsFrom==='pause')showOnly('pause');else showOnly('menu')};
+$('setDone').onclick=()=>{if(settingsFrom==='pause')showOnly('pause');else backFromSheet()};
 $('setBtn').onclick=()=>{initAudio();openSettings('menu')};
 $('setFromPause').onclick=()=>openSettings('pause');
 function goBack(){
@@ -4038,7 +4040,7 @@ function goBack(){
   if(GD){guideClose();return true}
   if(!$('modes').hidden){openHome();return true}if(!$('menu').hidden){openModes();return true}
   const sheet=['settings','how','rec','tree','dock','quests','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick'].find(id=>!$(id).hidden);
-  if(sheet){if(sheet==='settings'&&settingsFrom==='pause')showOnly('pause');else showOnly('menu');return true}
+  if(sheet){if(sheet==='settings'&&settingsFrom==='pause')showOnly('pause');else backFromSheet();return true}
   if(S&&S.mode==='play'){pauseGame();return true}if(IM&&IM.mode==='play'){imPause();return true}if(DP&&DP.mode==='play'){dPause();return true}if(CB&&CB.mode==='play'){cbPause();return true}if(KT&&KT.mode==='play'){ktPause();return true}if(DN&&DN.mode==='play'){dnPause();return true}if(DN&&(!$('dnShop').hidden||!$('dnSum').hidden)){if(!$('dnSum').hidden)dnOpenShop();else toMenu();return true}
   if(!$('pause').hidden){resume();return true}
   if(!$('over').hidden||!$('victory').hidden){toMenu();return true}
