@@ -1,6 +1,6 @@
 {
   "name": "echo-loop",
-  "productName": "Эхо Петли",
+  "productName": "Карманные миры",
   "version": "0.1.0",
   "description": "Roguelite-сурвайвор, где твоё прошлое сражается вместе с тобой",
   "main": "desktop/main.js",

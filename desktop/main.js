@@ -7,7 +7,7 @@ function createWindow() {
     height: 800,
     backgroundColor: '#090b1a',
     autoHideMenuBar: true,
-    title: 'Эхо Петли',
+    title: 'Карманные миры',
     webPreferences: { contextIsolation: true },
   });
   win.loadFile(path.join(__dirname, 'app', 'index.html'));

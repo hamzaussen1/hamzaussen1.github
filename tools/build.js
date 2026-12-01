@@ -33,7 +33,7 @@ function minify(html) {
 }
 
 const body = minify(src);
-const page = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Эхо Петли</title></head><body>${body}</body></html>`;
+const page = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Карманные миры</title></head><body>${body}</body></html>`;
 
 // dist/ is published as a claude.ai artifact, which wraps the page in its own document: keep it a fragment there
 for (const [dir, html] of [[path.join(root, 'dist'), body], [path.join(root, 'desktop', 'app'), page]]) {
