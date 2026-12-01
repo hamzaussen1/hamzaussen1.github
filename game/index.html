@@ -1865,7 +1865,7 @@ function refreshBest(){
   const b=loadBest()||{loop:0,kills:0,win:false};
   const sh=load('echoloop_shards',0);$('bestLine').innerHTML=(b.loop?`Рекорд: петля <b>${b.loop}</b>${b.win?' · <b>пройдено</b>':''}`:'Первый забег. Удачи в лесу.')+(sh?` · ◆ <b>${sh}</b>`:'');
   {const ds=load('echoloop_deep',{money:0,best:0});if(menuMode==='deep')$('bestLine').innerHTML=(ds.best?`Рекорд: <b>${ds.best} м</b> · кредиты <b>${ds.money}</b>`:'Первое погружение. Свет держи впереди.')+(sh?` · ◆ <b>${sh}</b>`:'');}
-  {const il=imLvSave().done.filter(Boolean).length;if(menuMode==='immune')$('bestLine').innerHTML=(il?`Побеждено болезней: <b>${il}</b> из ${IMLV.length}`:'Первая болезнь: простуда. Удачи, иммунитет.')+(sh?` · ◆ <b>${sh}</b>`:'');}
+  {const il=imLvSave().done.filter(Boolean).length;if(menuMode==='immune')$('bestLine').innerHTML=(il?`Побеждено болезней: <b>${il}</b> из 15`:'Первая болезнь: простуда. Удачи, иммунитет.')+(sh?` · ◆ <b>${sh}</b>`:'');}
   {const ds2=load('echoloop_diner',null);if(menuMode==='diner')$('bestLine').innerHTML=(ds2?`День <b>${ds2.day}</b> · звёзды Мишлен <b>${ds2.stars}</b> · касса <b>${Math.floor(ds2.money)}</b>`:'Твоя первая смена у плиты.')+(sh?` · ◆ <b>${sh}</b>`:'');}
   {const kd=ktSave().done.filter(Boolean).length;if(menuMode==='kitchen')$('bestLine').innerHTML=(kd?`Пройдено уровней: <b>${kd}</b> из 72`:'Первая смена на кухне. Береги торт.')+(sh?` · ◆ <b>${sh}</b>`:'');}
   {const cs=load('echoloop_cascade',{best:0});if(menuMode==='cascade')$('bestLine').innerHTML=(cs.best?`Рекорд: <b>${cs.best}</b> очков`:'Первый каскад. Собирай одинаковые цвета.')+(sh?` · ◆ <b>${sh}</b>`:'');}
