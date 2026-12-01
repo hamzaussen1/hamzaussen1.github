@@ -1,22 +1,40 @@
-// Собирает game/index.html в полноценную HTML-страницу для Electron (desktop/app/index.html).
+// Собирает игру из game/index.html:
+//  - dist/index.html: сжатая версия для публикации (CSS и JS минифицированы, лишние пробелы убраны)
+//  - desktop/app/index.html: та же сжатая страница для Electron
+// Музыка копируется рядом в папку music.
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const root = path.join(__dirname, '..');
 const src = fs.readFileSync(path.join(root, 'game', 'index.html'), 'utf8');
-const out = `<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-</head>
-<body>
-${src}
-</body>
-</html>
-`;
-const dir = path.join(root, 'desktop', 'app');
-fs.mkdirSync(dir, { recursive: true });
-fs.writeFileSync(path.join(dir, 'index.html'), out);
-fs.cpSync(path.join(root, 'game', 'music'), path.join(dir, 'music'), { recursive: true });
-console.log('Built desktop/app/index.html (+ music)');
+
+let esbuild = null;
+try { esbuild = require('esbuild'); } catch (e) { console.warn('esbuild не установлен: сборка без сжатия (npm i)'); }
+
+function minify(html) {
+  if (!esbuild) return html;
+  html = html.replace(/<style>([\s\S]*?)<\/style>/g, (m, css) =>
+    '<style>' + esbuild.transformSync(css, { loader: 'css', minify: true, charset: 'utf8' }).code.trim() + '</style>');
+  // the game code is minified, then packed with deflate and unpacked by the browser on load (DecompressionStream)
+  html = html.replace(/<script>([\s\S]*?)<\/script>/g, (m, js) => {
+    const code = esbuild.transformSync(js, { loader: 'js', minify: true, charset: 'utf8', target: 'es2020' }).code;
+    const packed = zlib.deflateRawSync(Buffer.from(code, 'utf8'), { level: 9 }).toString('base64');
+    return '<script>(async()=>{try{const b=Uint8Array.from(atob("' + packed + '"),c=>c.charCodeAt(0));' +
+      'const t=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();' +
+      'const e=document.createElement("script");e.textContent=t;document.body.appendChild(e)}catch(err){document.body.innerHTML="<p style=\'color:#fff;padding:24px;font:16px sans-serif\'>Обнови браузер, чтобы запустить игру.</p>"}})()</script>';
+  });
+  // whitespace between tags in the markup (scripts and styles are already compact)
+  const parts = html.split(/(<script>[\s\S]*?<\/script>|<style>[\s\S]*?<\/style>)/);
+  return parts.map((p, i) => i % 2 ? p : p.replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ')).join('');
+}
+
+const body = minify(src);
+const page = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Эхо Петли</title></head><body>${body}</body></html>`;
+
+for (const dir of [path.join(root, 'dist'), path.join(root, 'desktop', 'app')]) {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), page);
+  fs.cpSync(path.join(root, 'game', 'music'), path.join(dir, 'music'), { recursive: true });
+}
+console.log(`Built dist/ and desktop/app/: ${(src.length / 1024).toFixed(0)} KB → ${(Buffer.byteLength(page) / 1024).toFixed(0)} KB`);

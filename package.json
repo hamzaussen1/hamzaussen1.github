@@ -12,11 +12,16 @@
   },
   "devDependencies": {
     "electron": "33.2.1",
-    "electron-builder": "25.1.8"
+    "electron-builder": "25.1.8",
+    "esbuild": "^0.24.2"
   },
   "build": {
     "appId": "com.echoloop.game",
-    "files": ["desktop/**/*"],
-    "directories": { "output": "release" }
+    "files": [
+      "desktop/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    }
   }
 }
