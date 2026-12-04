@@ -6702,17 +6702,18 @@ function trGen(T,upTo){const R=()=>trRand(T.seed+T.h.length*.731+T.feat*3.17);
     else{const top=Math.round((50+R()*90)/TR_DX);for(let i=0;i<top;i++)push(ly,0);const dn=Math.round((140+R()*60)/TR_DX);for(let i=1;i<=dn;i++)push(ly+(hh+24)*Math.sin(i/dn*Math.PI/2),0);coinsArc(lx,ly-24,top*TR_DX+80,64,6)}}
    else if(f==='drop'){T.signs.push({x:x0-20,k:'drop'});for(let i=0;i<8;i++)push(T.y,1);const dh=50+R()*50+dif*50;push(T.y+dh*.45,1);push(T.y+dh*.35,1);push(T.y+dh*.2,1);for(let i=0;i<14;i++)push(T.y+TR_DX*.36,0);coinsArc(x0+60,T.y-dh-10,140,30,4)}
    else if(f==='rocks'){const n=Math.round((140+R()*140)/TR_DX),y0=T.y,wl=3+R()*2,amp=3+R()*3+dif*3;for(let i=0;i<n;i++)push(y0+i*TR_DX*.12-(1-Math.cos(i/wl))*amp,1);for(let k=0;k<6;k++)T.rocks.push({x:x0+R()*n*TR_DX,s:.6+R()*.9,k:Math.floor(R()*3),onTrail:1});coinsRow(x0+20,4)}
-   else if(f==='log'){for(let i=0;i<10;i++)push(T.y+TR_DX*.08,0);const lr=8+R()*4,lx=T.h.length*TR_DX+lr*1.6,y0=T.y;for(let i=0;i<8;i++){const dx=i*TR_DX-lr*1.6+4;const bump=Math.abs(dx)<lr*1.4?Math.sqrt(Math.max(0,1-(dx/(lr*1.4))**2))*lr*1.5:0;push(y0-bump,0)}T.logs.push({x:lx,y:y0,r:lr});for(let i=0;i<10;i++)push(T.y+TR_DX*.08,0)}
+   else if(f==='log'){for(let i=0;i<10;i++)push(T.y+TR_DX*.08,0);const lr=8+R()*4,lx=T.h.length*TR_DX+lr*2.4,y0=T.y;const hw=lr*2.4,n=Math.ceil(hw*2/TR_DX)+1;for(let i=0;i<n;i++){const dx=i*TR_DX-hw;const bump=Math.abs(dx)<hw?(.5+.5*Math.cos(Math.PI*dx/hw))*lr*1.05:0;push(y0-bump,0)}T.logs.push({x:lx,y:y0,r:lr});for(let i=0;i<10;i++)push(T.y+TR_DX*.08,0)}
    else if(f==='bridge'){const n=Math.round((150+R()*120)/TR_DX),y0=T.y;T.bridges.push({x0,x1:x0+n*TR_DX,y:y0});T.rav.push({x0:x0+16,x1:x0+n*TR_DX-16,y:y0,deep:1});for(let i=0;i<n;i++)push(y0+i*.4,2);coinsRow(x0+30,5)}
    else if(f==='mud'){const n=Math.round((110+R()*100)/TR_DX),y0=T.y;for(let i=0;i<n;i++)push(y0+i*TR_DX*.04+Math.sin(i*.9)*.8,3)}
    else if(f==='roller'){const n=Math.round((200+R()*160)/TR_DX),y0=T.y,amp=Math.min(10+R()*12,(200+R()*160)*.045);for(let i=0;i<n;i++)push(y0+i*TR_DX*.12-(1-Math.cos(i/n*Math.PI*4))*amp,0);coinsRow(x0+40,5)}
    else{const n=Math.round((140+R()*100)/TR_DX);for(let i=0;i<n;i++)push(T.y+TR_DX*(.38+.12*Math.sin(i*.2)),0)}
    T.nextFeat=T.h.length*TR_DX+320+R()*380-dif*140}
   for(const c of T.coins)if(isNaN(c.y)){const gy=trH(T,c.x);if(!isNaN(gy))c.y=gy-36}}
-function trGround(T,x,y,r){let best=null;const i0=Math.max(0,Math.floor((x-r)/TR_DX)-1),i1=Math.ceil((x+r)/TR_DX)+1;
+function trGround(T,x,y,r){let best=null;const hx=trH(T,x),under=!isNaN(hx)&&y>hx;// inside the ground = below the surface at this x (not the side of an infinite line through a cliff face)
+const i0=Math.max(0,Math.floor((x-r)/TR_DX)-1),i1=Math.ceil((x+r)/TR_DX)+1;
   for(let i=i0;i<i1;i++){const a=T.h[i],b=T.h[i+1];if(a===undefined||b===undefined||isNaN(a)||isNaN(b))continue;const ax=i*TR_DX,dx=TR_DX,dy=b-a,l2=dx*dx+dy*dy;let t2=clamp(((x-ax)*dx+(y-a)*dy)/l2,0,1);const px=ax+dx*t2,py=a+dy*t2,ddx=x-px,ddy=y-py,d=Math.hypot(ddx,ddy);
-   const l=Math.sqrt(l2),snx=dy/l,sny=-dx/l,side=ddx*snx+ddy*sny;let dist=side<0?-d:d,nx,ny;if(d<1e-4||side<0){nx=snx;ny=sny}else{nx=ddx/d;ny=ddy/d}
-   if(dist<r&&(!best||dist<best.d))best={d:dist,nx,ny,i,px,py}}
+   const l=Math.sqrt(l2),snx=dy/l,sny=-dx/l,side=ddx*snx+ddy*sny;let dist=under?-d:d,nx,ny;if(d<1e-4||under){nx=snx;ny=sny}else{nx=ddx/d;ny=ddy/d}
+   if(dist<r&&(!best||d<best.ad))best={d:dist,ad:d,nx,ny,i,px,py}}
   return best}
 
 /* ---------- physics: rigid frame + rider, two wheels on spring-damper suspension ---------- */
@@ -6722,7 +6723,7 @@ function trGeo(B){const wb=B.wb,r=B.r;return{
   head:{x:-2,y:-r-58},seat:{x:-wb*.18,y:-r-30},bar:{x:wb*.32,y:-r-30},bb:{x:-wb*.05,y:-r*.15}}}
 function trSpawn(D,x){const T=D.T,B=D.spec,G=trGeo(B);trGen(T,x+4000);let gx=x;while([-1,-.5,0,.5,1,1.6].some(q=>isNaN(trH(T,gx+q*B.wb))))gx+=TR_DX*4;
   const y0=trH(T,gx-B.wb*.5),y1=trH(T,gx+B.wb*.5),a=Math.atan2(y1-y0,B.wb);D.G=G;
-  D.C={x:gx,y:(y0+y1)/2-B.r-6,a,vx:60*Math.cos(a),vy:60*Math.sin(a),w:0};D.leanS=0;
+  D.C={x:gx,y:(y0+y1)/2-B.r-6,a,vx:60*Math.cos(a),vy:60*Math.sin(a),w:0};D.leanS=0;D._lg=0;
   D.Wh=G.anc.map((an,k)=>{const p=trLocal(D.C,an.x+an.ax*an.L0,an.y+an.ay*an.L0);return{x:p.x,y:p.y,vx:D.C.vx,vy:D.C.vy,ang:0,w:60/B.r,cont:null,x0:0,e:an.L0,comp:0}});
   D.crash=0;D.rag=null;D.air=0;D.airRot=0;D.lastA=a;D.inv=1.2;D.boostT=0}
 function trLocal(C,lx,ly){const c=Math.cos(C.a),s=Math.sin(C.a);return{x:C.x+lx*c-ly*s,y:C.y+lx*s+ly*c}}
@@ -6736,35 +6737,31 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
   const susp=.8+.25*B.susp;let nCont=0,bott=0;
   for(let k=0;k<2;k++){const an=G.anc[k],W=D.Wh[k];const rx=an.x*c-an.y*s,ry=an.x*s+an.y*c;const axx=an.ax*c-an.ay*s,axy=an.ax*s+an.ay*c;
    const tr=an.tr*susp+4,eMax=an.L0+3;// travel incl. tyre squish; 3px of sag
-   const fxp=C.x+rx+axx*eMax,fyp=C.y+ry+axy*eMax;const g2=trGround(T,fxp,fyp,B.r+tr+6);
-   let x=0,ok=false,n=null;if(g2){const den=-(g2.nx*axx+g2.ny*axy);if(den>.55){x=(B.r-g2.d)/den;if(x>-2){ok=true;n=g2}}}
-   const xc=clamp(x,0,tr);// visual / actual wheel position along the axis
    if(alive&&inp.gas&&k===0){const wmax=430*B.spd*boost/B.r,tmax=5200*B.pow*boost;if(W.w<wmax)W.w+=Math.min(tmax*dt/Iw,wmax-W.w)}
    if(alive&&inp.brake){W.w-=Math.sign(W.w)*Math.min(Math.abs(W.w),(k?9000:7000)*dt/Iw)}
-   const tgt=eMax-xc;W.e=ok?tgt:W.e+(tgt-W.e)*Math.min(1,dt*25);
-   W.x=C.x+rx+axx*W.e;W.y=C.y+ry+axy*W.e;const pvx=C.vx-C.w*(W.y-C.y),pvy=C.vy+C.w*(W.x-C.x);W.vx=pvx;W.vy=pvy;
+   // wheel at full extension, then slide it up the fork/shock axis until it sits on the rolling envelope
+   const px0=C.x+rx+axx*eMax,py0=C.y+ry+axy*eMax;let x=-99,ok=false,ev=null;const e0=trEnv(T,px0,B.r);
+   if(!isNaN(e0)){x=(py0-e0)/Math.max(.5,axy);if(x>-1.5){const e1=trEnv(T,px0-axx*x,B.r);if(!isNaN(e1)){x+=(py0-axy*x-e1)/Math.max(.5,axy);ok=x>-1.5}}}
+   const xc=ok?clamp(x,0,tr+6):0;const tgt=eMax-Math.min(xc,tr);W.e=ok?tgt:W.e+(tgt-W.e)*Math.min(1,dt*22);
+   W.x=C.x+rx+axx*W.e;W.y=C.y+ry+axy*W.e;W.vx=C.vx-C.w*(W.y-C.y);W.vy=C.vy+C.w*(W.x-C.x);
    W.comp=clamp(xc/tr,0,1);W.cont=null;
-   if(ok){nCont++;const sf=TR_SURF[T.s[n.i]||0];W.cont={nx:n.nx,ny:n.ny,s:T.s[n.i]||0};
-    const crx=W.x-n.nx*B.r-C.x,cry=W.y-n.ny*B.r-C.y;// contact point relative to C
-    const vcx=C.vx-C.w*cry,vcy=C.vy+C.w*crx,vn=vcx*n.nx+vcy*n.ny;// <0 = approaching ground
-    if(x>0){const ks=(k?95:105)*(.85+.3*B.susp),cs=(k?7.2:7.8)*(.85+.25*B.susp);const prog=1+2.2*Math.pow(xc/tr,2);
-     let N=ks*xc*prog-cs*vn;N=clamp(N,0,9000);
-     // bottom-out: rigid, inelastic stop on the remaining penetration
-     if(x>tr){const pen=Math.min(2.5,(x-tr)*.9),rn=crx*n.ny-cry*n.nx;C.x+=n.nx*pen*.6;C.y+=n.ny*pen*.6;if(vn<0){const j=-vn/(1/M+rn*rn/I);C.vx+=n.nx*j/M;C.vy+=n.ny*j/M;C.w+=rn*j/I*.25;bott=Math.max(bott,-vn)}}
+   if(ok){nCont++;ev=trEnvN(T,W.x,B.r);const n=ev;const si=Math.max(0,Math.floor(W.x/TR_DX)),sfc=T.s[si]||0,sf=TR_SURF[sfc];W.cont={nx:n.nx,ny:n.ny,s:sfc};
+    const crx=W.x-n.nx*B.r-C.x,cry=W.y-n.ny*B.r-C.y;// contact patch relative to C
+    const vcx=C.vx-C.w*cry,vcy=C.vy+C.w*crx,vn=vcx*n.nx+vcy*n.ny;// <0 = compressing
+    if(x>0){const ks=(k?95:105)*(.85+.3*B.susp),cs=(k?7.2:7.8)*(.85+.25*B.susp),q=Math.min(xc,tr)/tr,prog=1+2.2*q*q;
+     // digressive compression damping (soaks sharp hits instead of kicking), stronger rebound damping (no pogo)
+     const cv=-vn;let Fd=cv>0?(cv<240?cs*cv:cs*240+cs*.3*(cv-240)):cs*1.7*cv;
+     let N=ks*Math.min(xc,tr)*prog+Fd;
+     // bottom-out bumper: a very stiff progressive spring, never a position snap
+     if(x>tr){const o=x-tr;N+=900*o+160*o*o+Math.max(0,cv)*cs*1.5;if(cv>0)bott=Math.max(bott,cv)}
+     N=clamp(N,0,14000);W.N=N;
      fx+=n.nx*N;fy+=n.ny*N;tq+=crx*n.ny*N-cry*n.nx*N;
-     // tyre: drive & brake on the wheel spin, then grip impulse limited by mu*N
+     // tyre grip as an impulse against wheel spin, limited by mu*N
      const tx=-n.ny,ty=n.nx,vt=vcx*tx+vcy*ty;
      const slip=vt-W.w*B.r,rt=crx*ty-cry*tx,inv=1/M+rt*rt/I+B.r*B.r/Iw;let j=-slip/inv;const jm=sf.mu*B.grip*(N*1.25+(k?60:140))*dt;j=clamp(j,-jm,jm);
      C.vx+=tx*j/M;C.vy+=ty*j/M;C.w+=rt*j/I;W.w-=j*B.r/Iw;
-     // rolling resistance (mud is sticky)
      const rr=sf.roll*.35*dt;C.vx-=tx*vt*rr*.1;C.vy-=ty*vt*rr*.1;W.w*=1-rr}}
    else W.w*=1-dt*.3;
-   // the tyre itself: rock faces, step edges and lips the suspension ray can't see — rigid contact + grip so the wheel climbs
-   {const g3=trGround(T,W.x,W.y,B.r);if(g3&&g3.d<B.r-.5&&(!ok||g3.nx*n.nx+g3.ny*n.ny<.92)){const pen=Math.min(2.5,B.r-g3.d),rx2=W.x-g3.nx*B.r-C.x,ry2=W.y-g3.ny*B.r-C.y;
-     C.x+=g3.nx*pen*.7;C.y+=g3.ny*pen*.7;const vcx=C.vx-C.w*ry2,vcy=C.vy+C.w*rx2,vn=vcx*g3.nx+vcy*g3.ny,rn=rx2*g3.ny-ry2*g3.nx;
-     if(vn<0){const jn=-vn/(1/M+rn*rn/I);C.vx+=g3.nx*jn/M;C.vy+=g3.ny*jn/M;C.w+=rn*jn/I*.5;if(-vn>260&&D.air>.3)bott=Math.max(bott,-vn*.8);
-      const tx=-g3.ny,ty=g3.nx,vt=vcx*tx+vcy*ty,rt=rx2*ty-ry2*tx;let j=-(vt-W.w*B.r)/(1/M+rt*rt/I+B.r*B.r/Iw);const jm=1.1*B.grip*(jn+30*dt);j=clamp(j,-jm,jm);C.vx+=tx*j/M;C.vy+=ty*j/M;C.w+=rt*j/I;W.w-=j*B.r/Iw}
-     if(!W.cont){W.cont={nx:g3.nx,ny:g3.ny,s:T.s[g3.i]||0};nCont++}}}
    W.ang+=W.w*dt}
   const air=nCont===0;
   // pedalling: a little extra push on climbs/at low speed so the bike never stalls in a dip
@@ -6786,15 +6783,29 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
   // leaving a lip: the rider soaks up the kick (only after a real stretch on the ground, not a graze mid-air)
   if(air&&alive&&(D.gT||0)>.15)C.w=clamp(C.w,-1.1,1.1);D.gT=air?0:(D.gT||0)+dt;
   if(bott>0&&alive&&D.inv<=0){D.bott=Math.max(D.bott||0,bott);if(bott>760*(.8+.3*B.susp)){trCrash(D,'hard');trPop(D,L('ЖЁСТКАЯ ПОСАДКА','HARD LANDING'),L('садись на склон двумя колёсами','land on a slope, both wheels'),'#ff8a6a')}}
+  // rider legs over logs: the hips stay level while the bike rises over the log (no launch off small obstacles)
+  {const Lg=T.logs;let li=D._lg||0;while(li<Lg.length-1&&Lg[li].x<C.x-B.wb*1.5)li++;D._lg=li;const lg=Lg[li];
+   if(lg&&Math.abs(lg.x-C.x)<B.wb*1.4+lg.r*3&&(!air||D.air<.12)&&C.vy<-35&&!inp.lb){fy+=(-35-C.vy)*38;tq-=C.w*500}}
+  // bash guard under the bottom bracket: a soft bumper (spring + damper + slide), never a position snap
+  {const p=trLocal(C,G.bb.x,G.bb.y),g2=trGround(T,p.x,p.y,7);if(g2&&g2.d<7){const pen=7-g2.d,rx=p.x-C.x,ry=p.y-C.y,vpx=C.vx-C.w*ry,vpy=C.vy+C.w*rx,vn=vpx*g2.nx+vpy*g2.ny;
+    const F=clamp(pen*700+Math.max(0,-vn)*9,0,6000);fx+=g2.nx*F;fy+=g2.ny*F;tq+=(rx*g2.ny-ry*g2.nx)*F*.5;const tx=-g2.ny,ty=g2.nx,vt=vpx*tx+vpy*ty;fx-=tx*Math.sign(vt)*F*.25;fy-=ty*Math.sign(vt)*F*.25;
+    if(alive&&inp.gas){fx+=Math.cos(C.a)*300;fy+=Math.sin(C.a)*300}}}
   C.vx+=fx/M*dt;C.vy+=fy/M*dt;C.w+=tq/I*dt;C.w*=air?1-.12*dt:1-.6*dt;const dr=1-.00025*Math.hypot(C.vx,C.vy)*dt;C.vx*=dr;C.vy*=dr;
   C.x+=C.vx*dt;C.y+=C.vy*dt;C.a+=C.w*dt;
   // frame points touching the ground: head and seat = crash, bottom bracket slides
   if(alive&&D.inv<=0){for(const pt of[G.head,G.seat]){const p=trLocal(C,pt.x,pt.y),g2=trGround(T,p.x,p.y,8);if(g2&&g2.d<8){trCrash(D,'head');break}}}
-  {const p=trLocal(C,G.bb.x,G.bb.y),g2=trGround(T,p.x,p.y,6);if(g2&&g2.d<6){const rx=p.x-C.x,ry=p.y-C.y,vpx=C.vx-C.w*ry,vpy=C.vy+C.w*rx,vn=vpx*g2.nx+vpy*g2.ny;C.x+=g2.nx*(6-g2.d);C.y+=g2.ny*(6-g2.d);if(vn<0){const rn=rx*g2.ny-ry*g2.nx,j=-vn/(1/M+rn*rn/I);C.vx+=g2.nx*j/M;C.vy+=g2.ny*j/M;C.w+=rn*j/I}if(alive&&inp.gas){C.vx+=Math.cos(C.a)*420*dt;C.vy+=Math.sin(C.a)*420*dt}}}
   const sp=Math.hypot(C.vx,C.vy);if(sp>950){C.vx*=950/sp;C.vy*=950/sp}}
 // where will we land? match the bike to that slope (gaps/unknown: a gentle nose-down along the arc)
 function trLandAng(D){const C=D.C,T=D.T;let x=C.x,y=C.y,vx=C.vx,vy=C.vy;for(let i=0;i<40;i++){x+=vx*.03;y+=vy*.03;vy+=TR_G*.03;const gy=trH(T,x);if(!isNaN(gy)&&y>gy-26){const h0=trH(T,x-20),h1=trH(T,x+20);if(!isNaN(h0)&&!isNaN(h1))return clamp(Math.atan2(h1-h0,40),-.7,.9);break}}
   return clamp(Math.atan2(C.vy,C.vx)*.5,-.4,.5)}
+/* Rolling envelope: the path a wheel CENTRE of radius r takes over the trail (y down).
+   Sharp corners, step edges, logs and lips become smooth arcs, so the bike rolls instead of snagging or snapping. */
+function trEnv(T,x,r){let best=Infinity;const i0=Math.max(0,Math.floor((x-r)/TR_DX)-1),i1=Math.ceil((x+r)/TR_DX)+1;
+  for(let i=i0;i<=i1;i++){const a=T.h[i];if(a===undefined||isNaN(a))continue;const vx=i*TR_DX,dx=vx-x;if(Math.abs(dx)<r){const yy=a-Math.sqrt(r*r-dx*dx);if(yy<best)best=yy}
+   const b=T.h[i+1];if(b===undefined||isNaN(b))continue;const m=(b-a)/TR_DX,nl=Math.sqrt(1+m*m);// tangent point of the circle on this segment
+   const fx=x-m*r/nl;if(fx>=vx&&fx<=vx+TR_DX){const yy=a+m*(x-vx)-r*nl;if(yy<best)best=yy}}
+  return best===Infinity?NaN:best}
+function trEnvN(T,x,r){const a=trEnv(T,x-2.5,r),b=trEnv(T,x+2.5,r);if(isNaN(a)||isNaN(b))return{nx:0,ny:-1};const m=(b-a)/5,l=Math.sqrt(1+m*m);return{nx:m/l,ny:-1/l}}
 function trCrash(D,why){if(D.crash)return;D.crash=1;D.crashT=0;D.combo=0;D.boostT=0;D.why=why;sfx('hurt');D.shake=12;D.lives--;D.noCrash=0;
   const C=D.C,G=D.G,pts=[['head',G.head.x,G.head.y+6],['chest',G.head.x+4,G.head.y+24],['hip',G.seat.x,G.seat.y-2],['knee',G.seat.x+16,G.seat.y+14],['foot',G.bb.x+6,G.bb.y+2],['hand',G.bar.x,G.bar.y]];
   D.rag={p:pts.map(([k,lx,ly])=>{const p=trLocal(C,lx,ly),rx=p.x-C.x,ry=p.y-C.y;return{k,x:p.x,y:p.y,px:p.x,py:p.y,vx:C.vx-C.w*ry+rnd(-40,40),vy:C.vy+C.w*rx-rnd(60,160)}}),l:[[0,1,18],[1,2,26],[2,3,20],[3,4,20],[1,5,24],[0,2,42]]};
@@ -6873,7 +6884,7 @@ function trGroundDraw(g,D,pal,t){const T=D.T,[sx,sy,z]=trW(D),c=D.cam,x0=c.x-W*.
   for(const br of T.bridges){if(br.x1<x0||br.x0>x1)continue;const a=sx(br.x0),b=sx(br.x1);for(let x=br.x0+12;x<br.x1;x+=40){const px=sx(x),py=sy(trH(T,x)||br.y);g.fillStyle='#5a3a20';g.fillRect(px-3*z,py,6*z,150*z);g.fillStyle='#7a5230';g.fillRect(px-3*z,py-24*z,4*z,24*z)}
    g.strokeStyle='#6a4428';g.lineWidth=3*z;g.beginPath();for(let x=br.x0+12;x<br.x1;x+=8)g.lineTo(sx(x),sy((trH(T,x)||br.y)-22));g.stroke();g.strokeStyle='rgba(30,15,5,.55)';g.lineWidth=1;for(let x=br.x0;x<br.x1;x+=8){const px=sx(x),py=sy(trH(T,x)||br.y);g.beginPath();g.moveTo(px,py);g.lineTo(px,py+6*z);g.stroke()}}
   // logs and rocks
-  for(const lg of T.logs){if(lg.x<x0||lg.x>x1)continue;const x=sx(lg.x),y=sy(lg.y)-lg.r*.9*z,r=lg.r*z*1.05;const lgG=g.createLinearGradient(0,y-r,0,y+r);lgG.addColorStop(0,'#8a5a34');lgG.addColorStop(1,'#4a2c16');g.fillStyle=lgG;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.fillStyle='#d8b088';g.beginPath();g.arc(x,y,r*.78,0,TAU);g.fill();g.strokeStyle='#a8784a';g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.arc(x,y,r*.2*k,0,TAU);g.stroke()}}
+  for(const lg of T.logs){if(lg.x<x0||lg.x>x1)continue;const x=sx(lg.x),y=sy(lg.y)-lg.r*.45*z,r=lg.r*z*1.05;const lgG=g.createLinearGradient(0,y-r,0,y+r);lgG.addColorStop(0,'#8a5a34');lgG.addColorStop(1,'#4a2c16');g.fillStyle=lgG;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.fillStyle='#d8b088';g.beginPath();g.arc(x,y,r*.78,0,TAU);g.fill();g.strokeStyle='#a8784a';g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.arc(x,y,r*.2*k,0,TAU);g.stroke()}}
   for(const rk of T.rocks){if(rk.x<x0||rk.x>x1)continue;const gy=trH(T,rk.x);if(isNaN(gy))continue;const x=sx(rk.x),y=sy(gy)+3*z,s=rk.s*z*(rk.onTrail?.7:1);const rg=g.createRadialGradient(x-6*s,y-10*s,2*s,x,y-4*s,18*s);rg.addColorStop(0,'#d0ccc4');rg.addColorStop(.6,'#8a847a');rg.addColorStop(1,'#4a4640');g.fillStyle=rg;g.beginPath();g.moveTo(x-16*s,y);g.quadraticCurveTo(x-15*s,y-12*s,x-4*s,y-14*s);g.quadraticCurveTo(x+12*s,y-15*s,x+16*s,y);g.closePath();g.fill();g.fillStyle='rgba(90,140,60,.6)';g.beginPath();g.ellipse(x-4*s,y-13*s,6*s,2*s,0,0,TAU);g.fill()}
   // warning signs and checkpoint arches
   for(const sg2 of T.signs){if(sg2.x<x0||sg2.x>x1)continue;const gy=trH(T,sg2.x);if(isNaN(gy))continue;const x=sx(sg2.x),y=sy(gy);g.fillStyle='#5a3a20';g.fillRect(x-1.5*z,y-34*z,3*z,34*z);g.save();g.translate(x,y-40*z);g.rotate(Math.PI/4);g.fillStyle='#ffc820';g.fillRect(-8*z,-8*z,16*z,16*z);g.strokeStyle='#1a1a1a';g.lineWidth=1.5*z;g.strokeRect(-8*z,-8*z,16*z,16*z);g.restore();g.fillStyle='#1a1a1a';g.font=`900 ${Math.round(12*z)}px Commissioner,sans-serif`;g.textAlign='center';g.fillText('!',x,y-35*z)}
