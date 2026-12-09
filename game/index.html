@@ -1077,8 +1077,55 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 @media (max-width:380px){.mdTtl b{font-size:20px}#modes .hCur b{font-size:14px;min-width:0}#modes .hGemI{width:22px;margin-left:-8px}.mdBack{width:40px;height:40px}#modes .hGear{width:36px;height:36px}.modeCard .mcTx b{font-size:15px}}
 @media (min-width:900px){#modes .modeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#modes .homeWrap{max-width:1240px;margin:0 auto}}
 #home[hidden],#modes[hidden]{display:none!important}
+
+/* ---- LOBBY 2.0: painted mode card, bright windows, glossy buttons ---- */
+#menu{--lc1:#5cc8ff;--lc2:#0d2a6a;background:linear-gradient(#0a2a7a30,#08164aa0)!important;backdrop-filter:blur(3px) saturate(1.15);-webkit-backdrop-filter:blur(3px) saturate(1.15);font-family:Rubik,Commissioner,sans-serif}
+#menu .menuWrap{max-width:560px;justify-content:flex-start;gap:12px;padding-top:max(10px,env(safe-area-inset-top))}
+#menu .lobbyBar{gap:10px}
+#menu .lobbyBack.mdBack{width:46px;height:46px;font-size:0;color:transparent;background:radial-gradient(circle at 50% 30%,#4aa8ff,#1450c8 70%);box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #9ad4ff,0 0 0 3px #0c2a7acc,0 4px 10px #0007}
+#menu .lobbyBar b#lobbyName{flex:1;min-width:0;font:900 26px/1.05 Rubik,sans-serif;letter-spacing:0;color:#fff;-webkit-text-stroke:1px #1a2a7a;text-shadow:0 3px 0 #1a2a7a,0 5px 10px #0008;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu .hCur{margin-left:auto}
+#menu .modeTabs,#menu .logo{display:none!important}
+#menu .stage{flex:none;min-height:0!important;width:100%;display:flex;align-items:center;justify-content:center}
+.lbArt{position:relative;width:100%;aspect-ratio:2/1;border-radius:24px;overflow:hidden;border:3px solid var(--lc1);background:#0a1640;box-shadow:0 0 0 2px #ffffff30 inset,0 0 22px color-mix(in srgb,var(--lc1) 80%,transparent),0 10px 24px #0009;animation:lbIn .5s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes lbIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.lbArt img{width:100%;height:100%;object-fit:cover;display:block;animation:lbKen 16s ease-in-out infinite alternate}
+@keyframes lbKen{from{transform:scale(1.03)}to{transform:scale(1.12) translate(-2%,1.5%)}}
+.lbShine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 48%,transparent 60%);transform:translateX(-120%);animation:lbSh 5s ease-in-out infinite 1s;pointer-events:none}
+@keyframes lbSh{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.lbTag{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--lc2) 88%,transparent);box-shadow:0 0 0 2px var(--lc1),0 3px 8px #0008;font:800 12px/1.1 Rubik,sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbTag:empty{display:none}
+#menu .menuBottom{flex:1;justify-content:flex-end;gap:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#menu .heroSel{position:relative;width:100%;gap:8px;padding:12px 10px;border-radius:22px;background:linear-gradient(color-mix(in srgb,var(--lc2) 92%,#000),#0a1440f0);border:3px solid var(--lc1);box-shadow:0 0 0 2px #ffffff22 inset,0 0 16px color-mix(in srgb,var(--lc1) 55%,transparent),0 8px 18px #0008}
+#lbHero{display:none;width:84px;height:84px;flex:none;margin:-6px -4px -6px 0}
+#menu.lbEcho #lbHero{display:block}
+#menu .heroInfo{gap:4px}#menu.lbEcho .heroInfo{text-align:left}
+#menu .heroInfo b{font:900 21px/1.1 Rubik,sans-serif;letter-spacing:0;color:#fff;text-shadow:0 2px 0 #0007}
+#menu .heroInfo span{font:800 11.5px/1.2 Rubik,sans-serif;letter-spacing:.06em;color:var(--lc1)!important}
+#menu .heroInfo small,#menu #heroDesc{font:500 13px/1.35 Rubik,sans-serif!important;color:#e4ecff;min-height:0}
+#menu .arrow{width:38px;height:38px;font:900 22px/1 Rubik,sans-serif;color:#fff;background:radial-gradient(circle at 50% 30%,#4aa8ff,#1450c8 70%);box-shadow:inset 0 -3px 0 #0a2a80,0 0 0 2px #0c2a7acc,0 3px 6px #0007}
+#menu .bestLine{padding:6px 14px;border-radius:999px;background:#0a1640cc;box-shadow:0 0 0 1.5px #ffffff30;font:700 12.5px Rubik,sans-serif;letter-spacing:.02em;color:#fff}
+#menu .bestLine:empty{display:none}
+#menu .playBtn{position:relative;width:min(84vw,360px);height:clamp(60px,8.6vh,76px);padding:0!important;border-radius:999px;border:0;background:linear-gradient(#fff2a0 0,#ffd23a 38%,#ffad14 70%,#f08a0a 100%)!important;box-shadow:inset 0 -6px 0 #c4600a,inset 0 4px 0 #fffbe0,0 0 0 3px #7a3a08,0 0 28px #ffc93a88!important;font:900 clamp(24px,7vw,32px)/1 Rubik,sans-serif!important;letter-spacing:.02em!important;color:#4a2408!important;text-shadow:0 2px 0 #ffe9a0!important;animation:hpPulse 2.2s ease-in-out infinite!important;clip-path:none!important}
+#menu .playBtn::before,#menu .playBtn::after{display:none!important}
+#menu .menuRow{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px;justify-items:center}
+#menu .mBtn{gap:6px;font:700 11.5px/1.15 Rubik,sans-serif!important;letter-spacing:0!important;color:#fff;text-shadow:0 1px 3px #000a;text-align:center}
+#menu .medal{width:54px!important;height:54px!important;border-radius:18px!important;display:grid;place-items:center;background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--ring) 70%,#fff),color-mix(in srgb,var(--ring) 85%,#000) 75%)!important;box-shadow:inset 0 -4px 0 #0005,inset 0 2px 0 #fff8,0 0 0 2.5px #0a1640,0 4px 10px #0007!important}
+#menu .medal svg{width:28px!important;height:28px!important;stroke:#fff!important;stroke-width:2.2!important;filter:drop-shadow(0 2px 0 #0006)}
+#menu .qBadge{top:-6px;right:0;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;font:900 11px/1 Rubik,sans-serif;border-radius:999px;background:#ff4a5a;color:#fff;box-shadow:0 0 0 2px #0a1640}
+@media (orientation:landscape) and (max-height:560px){
+ #menu .menuWrap{max-width:none}
+ #menu .stage{align-self:center}.lbArt{max-height:calc(100vh - 90px);width:auto;height:min(calc(100vh - 90px),calc((50vw - 40px)/2))}
+ #menu .heroSel{padding:8px}#menu .playBtn{height:52px;font-size:24px!important}#menu .medal{width:42px!important;height:42px!important;border-radius:14px!important}#menu .medal svg{width:22px!important;height:22px!important}
+ #menu .heroInfo small,#menu #heroDesc{font-size:12px!important}
+}
+#lbHero{position:static!important;inset:auto!important}
+#menu .stage{flex:1;align-items:center}
+.lbArt{aspect-ratio:1.6/1}
+#menu .menuBottom{flex:none}
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
 <canvas id="cv" aria-label="Игровое поле"></canvas>
 
 <div id="hud" hidden>
@@ -1167,7 +1214,7 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 <div class="overlay homeO" id="home">
   <header class="hTop">
     <div class="hProf"><span class="hAva"><canvas id="hAvaC" width="120" height="120"></canvas><i class="hLvl" id="hLvl">1</i></span><span class="hPinfo"><button class="hName" id="hNameB"><b id="hName">Игрок</b><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z M14 6l3 3"/></svg></button><span class="hXp"><i id="hXpBar"></i><em id="hXpT">0 / 100 XP</em></span></span></div>
-    <div class="hCur" id="hCur"><svg class="hGemI" viewBox="0 0 40 34"><defs><linearGradient id="gmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs><path d="M8 2h24l7 10-19 21L1 12z" fill="url(#gmA)" stroke="#0a3a8a" stroke-width="2" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#e8fdff" stroke-opacity=".7" stroke-width="1.3"/></svg><b id="hGems">0</b><span class="hPlus">+</span></div>
+    <div class="hCur" id="hCur"><svg class="hGemI" viewBox="0 0 40 34"><defs><linearGradient id="gmA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs><path d="M8 2h24l7 10-19 21L1 12z" fill="url(#gmB)" stroke="#0a3a8a" stroke-width="2" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#e8fdff" stroke-opacity=".7" stroke-width="1.3"/></svg><b id="hGems">0</b><span class="hPlus">+</span></div>
     <button class="hGear" id="homeSet" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/><path d="M19.4 13.5l1.8 1.4-2 3.4-2.2-.8a7 7 0 01-2 1.2L14.6 21h-4l-.4-2.3a7 7 0 01-2-1.2l-2.2.8-2-3.4 1.8-1.4a7 7 0 010-2.6L4 9.6l2-3.4 2.2.8a7 7 0 012-1.2L10.6 3h4l.4 2.3a7 7 0 012 1.2l2.2-.8 2 3.4-1.8 1.4a7 7 0 010 2.6z"/></svg></button>
   </header>
   <div class="hLogo2" id="hLogo2">
@@ -1198,7 +1245,7 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
   <div class="homeWrap">
     <div class="mdTop"><button class="mdBack" id="modesBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="mdTtl"><b>Режимы</b><svg class="mdSpark" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg></div>
-      <div class="hCur" id="mdCur"><svg class="hGemI" viewBox="0 0 40 34"><path d="M8 2h24l7 10-19 21L1 12z" fill="url(#gmA)" stroke="#0a3a8a" stroke-width="2" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#e8fdff" stroke-opacity=".7" stroke-width="1.3"/></svg><b id="mdGems">0</b><span class="hPlus">+</span></div>
+      <div class="hCur" id="mdCur"><svg class="hGemI" viewBox="0 0 40 34"><path d="M8 2h24l7 10-19 21L1 12z" fill="url(#gmB)" stroke="#0a3a8a" stroke-width="2" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#e8fdff" stroke-opacity=".7" stroke-width="1.3"/></svg><b id="mdGems">0</b><span class="hPlus">+</span></div>
       <button class="hGear" id="mdSet" aria-label="Настройки"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z"/><path d="M19.4 13.5l1.8 1.4-2 3.4-2.2-.8a7 7 0 01-2 1.2L14.6 21h-4l-.4-2.3a7 7 0 01-2-1.2l-2.2.8-2-3.4 1.8-1.4a7 7 0 010-2.6L4 9.6l2-3.4 2.2.8a7 7 0 012-1.2L10.6 3h4l.4 2.3a7 7 0 012 1.2l2.2-.8 2 3.4-1.8 1.4a7 7 0 010 2.6z"/></svg></button></div>
     <p class="modesSub mdSub">Выбери игру. Люм встретит тебя и всё покажет.<svg class="mdSpark sm" viewBox="0 0 20 20"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg></p>
     <div class="modeGrid" id="modeGrid"></div>
@@ -1221,7 +1268,7 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 
 <div class="overlay" id="menu" hidden>
   <div class="menuWrap">
-    <div class="lobbyBar"><button class="lobbyBack" id="menuBack">‹</button><b id="lobbyName">Эхо</b></div>
+    <div class="lobbyBar"><button class="lobbyBack mdBack" id="menuBack" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="lobbyName">Эхо</b><div class="hCur" id="lbCur"><svg class="hGemI" viewBox="0 0 40 34"><path d="M8 2h24l7 10-19 21L1 12z" fill="url(#gmB)" stroke="#0a3a8a" stroke-width="2" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#e8fdff" stroke-opacity=".7" stroke-width="1.3"/></svg><b id="lbGems">0</b><span class="hPlus">+</span></div></div>
     <div class="modeTabs" role="tablist" aria-label="Режим">
       <button class="mTab" role="tab" data-mode="echo">Эхо</button>
       <button class="mTab" role="tab" data-mode="immune">Иммунитет</button>
@@ -1234,11 +1281,11 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
       <h1 class="logoT" id="logoT" aria-label="Эхо Петли"><span class="g g2" aria-hidden="true">ЭХО</span><span class="g g1" aria-hidden="true">ЭХО</span><span class="main">ЭХО</span></h1>
       <div class="logoSub" id="logoSub">ПЕТЛИ</div>
     </div>
-    <div class="stage" aria-hidden="true"></div>
+    <div class="stage" aria-hidden="true"><div class="lbArt" id="lbArt"><img id="lbArtImg" alt=""><span class="lbShine"></span><span class="lbTag" id="lbTag"></span></div></div>
     <div class="menuBottom">
       <div class="heroSel">
         <button class="arrow" id="heroPrev" aria-label="Предыдущий герой">‹</button>
-        <div class="heroInfo"><b id="heroName">Дух</b><span id="heroTitle">Лесной дух</span><small id="heroDesc"></small></div>
+        <canvas id="lbHero" width="200" height="200"></canvas><div class="heroInfo"><b id="heroName">Дух</b><span id="heroTitle">Лесной дух</span><small id="heroDesc"></small></div>
         <button class="arrow" id="heroNext" aria-label="Следующий герой">›</button>
       </div>
       <p class="bestLine" id="bestLine"></p>
@@ -3126,6 +3173,7 @@ function drawBoss(e,t){
 function render(){
   cx.setTransform(DPR,0,0,DPR,0,0);
   attract+=1/60;
+  if(!S&&HOME_ART.complete&&HOME_ART.naturalWidth){homeRenderArt(attract);lobbyHero(attract);return}
   if(!S){if(menuMode==='immune')drawImMenu(attract);else if(menuMode==='deep')drawDeepMenu(attract);else if(menuMode==='cascade')drawCascadeMenu(attract);else if(menuMode==='kitchen')drawKitchenMenu(attract);else if(menuMode==='diner')drawDinerMenu(attract);else if(menuMode==='bike')drawBikeMenu(attract);else if(menuMode==='zen')drawZenMenu(attract);else drawForest(attract);return}
   cx.fillStyle='#020b0f';cx.fillRect(0,0,W,H);
   cam.x+=(S.p.x+(S.p.vx||0)*.22-cam.x)*.1;cam.y+=(S.p.y+(S.p.vy||0)*.22-cam.y)*.1;
@@ -8371,6 +8419,12 @@ function frame(now){
   else acc=0;
   render();requestAnimationFrame(frame);
 }
+function lobbyStyle(m){try{const mn=$('menu'),cc=MODE_CC[m]||['#5cc8ff','#0d2a6a'];mn.style.setProperty('--lc1',cc[0]);mn.style.setProperty('--lc2',cc[1]);mn.classList.toggle('lbEcho',m==='echo');
+  $('lbArtImg').src=MODE_ART[m]||modeThumb(m);$('lbTag').textContent=m==='echo'?L('Рогалик · петли времени','Roguelite · time loops'):($('heroTitle').textContent||'').trim();$('lbGems').textContent=load('echoloop_shards',0).toLocaleString('ru-RU')}catch(e){}}
+function lobbyHero(t){const c=$('lbHero');if(!c||$('menu').hidden||menuMode!=='echo')return;const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,200,200);const h=HEROES[heroIdx]||HEROES[0];
+  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(100,176,46,9,0,0,TAU);g.fill();g.save();g.translate(108,124+Math.sin(t*2)*2);drawHero(g,46,h.pal,t,0,h.id);g.restore()}
+{const _sm=setMode;setMode=function(m){_sm(m);lobbyStyle(m)}}
+$('lbCur').onclick=()=>{initAudio();sfx('click');$('hCur').click()};
 updateHeroUI();setMode(menuMode);openHome();document.documentElement.style.setProperty('--lum',`url(${lumIcon()})`);
 requestAnimationFrame(frame);
 window.__echo={zn:()=>({Z:ZN,znLay,znStonePos,seenTips}),IMLV,BLD,imOpenMap,enterMode,openGuide,goMode:m=>{setMode(m);showOnly('menu')},get KT(){return KT},ktTick:dt=>ktTick(dt),ktOpenMap,ktOpenLevel,ktTryPlace,ktCfg,ktSave,ktSwat,drawSubX:(...a)=>drawSub(...a),finishRun:w=>finish(w),playStory,storyNext,storyEnd,gainFrag,openLore,get ST(){return ST},get DN(){return DN},dnStart,dnUpdate,dnRender,get BK(){return BK},bkStart,bkUpdate,bkRender:()=>bkRender(),trDev:()=>({trBikePic,TR_BIKES,trLook,trSave0}),bkOpenGarage,trSave0,trBoost,crBrew,crPick,crCardDone,crMatch,CR_ING,crDishDraw:(g,id,x,y,s,t)=>crDish(g,id,x,y,s,t,{still:1}),crOpenBook,crOpenBag,crOpenShop,crCloseSheet,crMerge,crSave0,crLayout,CR_DISH,CR_KEYS,CR_D,crDishURL,crIngURL,get music(){return music},get AC(){return AC},sfx,get KT(){return KT},ktGrab,ktStart,ktUpdate,ktPlace,ktRender,KIT,KBUG,metaEnd,openQuests,renderMetaRecords,fpsWatch,get CB(){return CB},cbStart,cbUpdate,cbHard,cbMove,cbRotate,get S(){return S},get IM(){return IM},get DP(){return DP},dStart,dUpdate,openDock,newGame,update,imStart,imUpdate,imPlace,BLD,GW,GH};
