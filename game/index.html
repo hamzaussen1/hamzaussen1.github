@@ -924,6 +924,93 @@ body.inGame #bkHud{padding-left:54px!important}
 .hBtn,.mBtn,.modeCard,.lobbyBack,.playBtn,.homeCont,.gBtns button,.arrow{-webkit-tap-highlight-color:transparent}
 .mBtn:active .medal,.lobbyBack:active{animation:none}.uiPop{animation:uiPop .32s cubic-bezier(.2,1.8,.4,1)!important}@keyframes uiPop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.overlay:not([hidden]),.uiPop{animation:none!important}}
+/* ===================== UI v4: Play Market polish =====================
+   Same "Лес Петли" look, but sized for thumbs: text >= 12px, taps >= 44px,
+   menus that fit landscape, a resource bar, a bottom dock and springy taps. */
+:root{--uCard:linear-gradient(180deg,#0f3438f2,#071c20f7);--uEdge:#8ff5e344}
+/* screens slide in instead of popping */
+.overlay:not([hidden]){animation:uOvIn .24s ease-out}
+@keyframes uOvIn{from{opacity:0}}
+#home:not([hidden]){animation:none}
+.uSpr{animation:uSpr .34s cubic-bezier(.2,1.9,.4,1)!important}
+@keyframes uSpr{0%{transform:scale(.9)}100%{transform:scale(1)}}
+
+/* ---- resource bar (home + lobby) ---- */
+#uTop{position:absolute;z-index:3;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:8px;pointer-events:none}
+#uTop>*{pointer-events:auto}
+.uPill{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px 0 6px;border-radius:999px;background:#041416d9;box-shadow:inset 0 0 0 1.5px var(--uEdge),0 4px 12px #0006;font:800 15px/1 Commissioner,sans-serif;color:#eafff9;font-variant-numeric:tabular-nums}
+.uPill svg{width:26px;height:26px;flex:none}
+.uPill.gem svg{filter:drop-shadow(0 0 6px #8ff5e3aa)}
+.uGift{position:relative;margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#041416d9;box-shadow:inset 0 0 0 1.5px #ffd36b66,0 4px 12px #0006}
+.uGift svg{width:26px;height:26px}
+.uGift i{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:999px;display:none;place-items:center;font:900 12px/1 Commissioner,sans-serif;font-style:normal;background:#ff5a6a;color:#fff;box-shadow:0 0 0 2px #04121a}
+.uGift.ready{animation:uGlow 1.6s ease-in-out infinite}.uGift.ready i{display:grid}
+@keyframes uGlow{50%{box-shadow:inset 0 0 0 1.5px #ffd36b,0 0 22px #ffd36b88}}
+.lobbyBar .uPill{margin-left:auto;height:34px;font-size:14px}
+
+/* ---- home: logo room for the bar, no clipping, dock instead of a button tower ---- */
+.hLogo{margin-top:calc(clamp(18px,6vh,60px) + 36px)}
+.hT1{font-size:clamp(56px,19vw,132px)}
+html[lang=en] .hT1{font-size:clamp(48px,15vw,120px)}
+#homeQuest,#homeRec,#homeSet,.hFoot{display:none!important}
+.hMenu{padding-bottom:calc(min(40vw,190px,22vh)*.78 + 40px)}
+#uDock{position:absolute;z-index:3;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border-radius:26px;background:#041416e0;box-shadow:inset 0 0 0 1.5px var(--uEdge),0 8px 24px #0008}
+.uDockB{position:relative;width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 4px;border-radius:18px;color:#cfeee8;font:700 12px/1 Commissioner,sans-serif}
+.uDockB svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.uDockB:active{background:#8ff5e31a}
+.uDockB i{position:absolute;top:-2px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;display:grid;place-items:center;font:900 11px/1 Commissioner,sans-serif;font-style:normal;background:#f4a640;color:#1a0e02;box-shadow:0 0 0 2px #041416}
+.uDockB i.gift{background:#ff5a6a;color:#fff}.uDockB i.full{background:#5cff9d}.uDockB i:empty{display:none}
+
+/* ---- lobby ---- */
+.menuRow{gap:clamp(2px,1.6vw,22px)}
+.mBtn{min-width:62px;font-size:12px!important;letter-spacing:.02em!important;font-weight:700}
+.mBtn .medal{width:50px!important;height:50px!important}
+.qBadge{top:-6px;right:2px;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center;font-size:11px;box-shadow:0 0 0 2px #04121a}
+.bestLine{font-size:13px}
+.heroInfo span{font-size:11px}.heroInfo small,#heroDesc{font-size:13px!important}
+.lobbyBack,.uClose{min-width:46px;min-height:46px}
+
+/* ---- mode picker cards: progress + bigger text ---- */
+.modeCard small{font-size:13px}
+.mcProg{display:flex;flex-direction:column;gap:5px;width:100%;margin-top:4px}
+.mcProg b{font:700 12px/1.2 Commissioner,sans-serif!important;color:#eafff9!important;opacity:.9}
+.mcBar{height:6px;border-radius:3px;background:#ffffff1a;overflow:hidden}
+.mcBar u{display:block;height:100%;width:var(--p);border-radius:3px;background:var(--c1);box-shadow:0 0 8px var(--c1)}
+.modeCard em{font-size:11px!important}
+
+/* ---- menu sheets become game windows with a close cross ---- */
+.overlay.sheet{background:#020a0ed0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:is(#settings,#quests,#rec,#how,#tree,#echoPick,#lore,#pause,#over,#victory)>.panel{position:relative;background:var(--uCard);border-radius:28px;padding:22px 18px 18px;box-shadow:inset 0 0 0 1.5px var(--uEdge),0 24px 60px #000b;animation:uPanIn .34s cubic-bezier(.2,1.35,.4,1)}
+@keyframes uPanIn{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.uClose{position:absolute;top:12px;right:12px;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#bff8ee;box-shadow:0 4px 0 #2a7a6a}
+.uClose svg{width:20px;height:20px;fill:none;stroke:#04161c;stroke-width:3;stroke-linecap:round}
+.uClose:active{transform:translateY(3px);box-shadow:0 1px 0 #2a7a6a}
+:is(#settings,#quests,#rec,#how,#tree,#echoPick,#lore)>.panel>.lbl:first-child{padding-right:56px}
+/* settings: thumb-sized controls */
+.setList{gap:6px}
+.setRow{font-size:16px;min-height:48px}
+.seg button{padding:10px 14px;font-size:14px}
+.tgl{width:60px;height:34px}.tgl::after{width:28px;height:28px}.tgl.on::after{transform:translateX(26px)}
+.mini{padding:12px 16px;font-size:14px}
+.privacy summary{font-size:14px;padding:6px 0}.ver{font-size:12px}
+/* records: readable achievements */
+.ach{opacity:.75;background:#ffffff06}.ach b{font-size:12px}.ach small{font-size:11px}
+
+/* ---- in-game tips: a small toast at the very top, never over the playfield centre ---- */
+#tip{top:calc(env(safe-area-inset-top,0px) + 62px)!important;left:0!important;right:0!important;margin:0 auto;transform:none!important;width:fit-content!important;max-width:min(calc(100vw - 24px),460px)!important;font-size:13px!important;z-index:8;animation:uTipIn .3s ease-out!important}
+@keyframes uTipIn{from{opacity:0;translate:0 -8px}}
+
+/* ---- landscape phones: everything fits without hunting for buttons ---- */
+@media (orientation:landscape) and (max-height:500px){
+  #home{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;column-gap:16px;padding-top:max(52px,env(safe-area-inset-top))}
+  .hLogo{margin:0;align-self:center}
+  .hT1{font-size:min(24vh,12vw)}.hT2{font-size:min(6.4vh,3.4vw)}.hSwoosh{width:min(40vw,380px);height:20px}
+  .hMenu{padding:0 0 70px;height:100%;justify-content:center}
+  #uDock{left:auto;right:max(12px,env(safe-area-inset-right))}
+  #menu .menuBottom{border-radius:32px;background:radial-gradient(closest-side,#020a0ebb,#020a0e66 70%,transparent)}
+  :is(#settings,#quests,#rec,#how,#tree,#echoPick,#lore)>.panel{max-width:620px}
+}
+@media (prefers-reduced-motion:reduce){.overlay:not([hidden]),.uSpr,.uGift.ready,:is(#settings,#quests,#rec,#how,#tree,#echoPick,#lore)>.panel{animation:none!important}}
 </style>
 
 <canvas id="cv" aria-label="Игровое поле"></canvas>
@@ -7922,6 +8009,52 @@ function frame(now){
 }
 updateHeroUI();setMode(menuMode);openHome();document.documentElement.style.setProperty('--lum',`url(${lumIcon()})`);
 requestAnimationFrame(frame);
-window.__echo={zn:()=>({Z:ZN,znLay,znStonePos,seenTips}),IMLV,BLD,imOpenMap,enterMode,openGuide,goMode:m=>{setMode(m);showOnly('menu')},get KT(){return KT},ktTick:dt=>ktTick(dt),ktOpenMap,ktOpenLevel,ktTryPlace,ktCfg,ktSave,ktSwat,drawSubX:(...a)=>drawSub(...a),finishRun:w=>finish(w),playStory,storyNext,storyEnd,gainFrag,openLore,get ST(){return ST},get DN(){return DN},dnStart,dnUpdate,dnRender,get BK(){return BK},bkStart,bkUpdate,bkRender:()=>bkRender(),trDev:()=>({trBikePic,TR_BIKES,trLook,trSave0}),bkOpenGarage,trSave0,trBoost,crBrew,crPick,crCardDone,crMatch,CR_ING,crDishDraw:(g,id,x,y,s,t)=>crDish(g,id,x,y,s,t,{still:1}),crOpenBook,crOpenBag,crOpenShop,crCloseSheet,crMerge,crSave0,crLayout,CR_DISH,CR_KEYS,CR_D,crDishURL,crIngURL,get music(){return music},get AC(){return AC},sfx,get KT(){return KT},ktGrab,ktStart,ktUpdate,ktPlace,ktRender,KIT,KBUG,metaEnd,openQuests,renderMetaRecords,fpsWatch,get CB(){return CB},cbStart,cbUpdate,cbHard,cbMove,cbRotate,get S(){return S},get IM(){return IM},get DP(){return DP},dStart,dUpdate,openDock,newGame,update,imStart,imUpdate,imPlace,BLD,GW,GH};
+/* ===================== UI v4: resource bar, dock, progress cards, close crosses, springy taps ===================== */
+{const SV={gem:'<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#8ff5e3"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12" fill="none" stroke="#04161c" stroke-width="1.2" opacity=".45"/></svg>',
+  cup:'<svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0z" fill="#ffd36b"/><path d="M7 6H4c0 3 1.5 4.5 3.5 4.5M17 6h3c0 3-1.5 4.5-3.5 4.5M12 13v4M8 20h8M10 17h4v3h-4z" fill="none" stroke="#ffd36b" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  gift:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#ffd36b"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ffe9a8"/><path d="M12 7v14" stroke="#c43a6a" stroke-width="2.4"/><path d="M12 7C9 2 5 4 7.5 7M12 7c3-5 7-3 4.5 0" fill="none" stroke="#c43a6a" stroke-width="1.8"/></svg>',
+  quest:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/></svg>',
+  rec:'<svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 01-10 0zM7 6H4c0 3 1.5 4.5 3.5 4.5M17 6h3c0 3-1.5 4.5-3.5 4.5M12 13v4M8 20h8M10 17h4v3h-4z"/></svg>',
+  set:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+ const home=$('home'),top=document.createElement('div');top.id='uTop';
+ top.innerHTML=`<span class="uPill gem" id="uGem">${SV.gem}<b>0</b></span><button class="uPill" id="uCup" aria-label="${L('Достижения','Achievements')}">${SV.cup}<b>0</b></button><button class="uGift" id="uGift" aria-label="${L('Подарок дня','Daily gift')}">${SV.gift}<i>!</i></button>`;
+ home.appendChild(top);
+ const dock=document.createElement('nav');dock.id='uDock';
+ dock.innerHTML=[['homeQuest',SV.quest,L('Задания','Quests'),'<i id="uQB"></i>'],['homeRec',SV.rec,L('Рекорды','Records'),''],['homeSet',SV.set,L('Настройки','Settings'),'']].map(([id,ic,t,b])=>`<button class="uDockB" data-go="${id}">${ic}<span>${t}</span>${b}</button>`).join('');
+ home.appendChild(dock);
+ dock.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){sfx('click');$(b.dataset.go).click()}});
+ $('uCup').onclick=()=>{sfx('click');$('homeRec').click()};$('uGift').onclick=()=>{sfx('click');$('homeQuest').click()};
+ const lp=document.createElement('span');lp.className='uPill gem';lp.id='uGem2';lp.innerHTML=SV.gem+'<b>0</b>';document.querySelector('#menu .lobbyBar').appendChild(lp);
+ const uRefresh=()=>{try{const sh=load('echoloop_shards',0),m=metaLoad(),got=ACH.filter(a=>m.ach[a.id]).length,gr=giftState(m).ready,n=dailyGet(m).q.filter(s=>s.done).length;
+   $('uGem').querySelector('b').textContent=sh;$('uGem2').querySelector('b').textContent=sh;$('uCup').querySelector('b').textContent=got+'/'+ACH.length;
+   $('uGift').classList.toggle('ready',gr);const q=$('uQB');q.textContent=gr?'!':n<3?n+'/3':'✓';q.className=gr?'gift':n===3?'full':''}catch(e){}};
+ /* progress line on each mode card */
+ const modeProg=m=>{try{
+   if(m==='echo'){const b=loadBest();return b&&b.loop?[L(`Петля ${b.loop} из 15`,`Loop ${b.loop} of 15`),b.win?1:b.loop/15]:null}
+   if(m==='immune'){const n=imLvSave().done.filter(Boolean).length;return n?[L(`Болезней ${n} из 15`,`${n} of 15 diseases`),n/15]:null}
+   if(m==='deep'){const d=load('echoloop_deep',{});return d.best?[L(`Рекорд ${d.best} м`,`Best ${d.best} m`)]:null}
+   if(m==='cascade'){const c=load('echoloop_cascade',{});return c.best?[L(`Рекорд ${c.best}`,`Best ${c.best}`)]:null}
+   if(m==='kitchen'){const n=(load('echoloop_kitchen',{}).done||[]).filter(Boolean).length;return n?[L(`Уровней ${n} из 72`,`${n} of 72 levels`),n/72]:null}
+   if(m==='diner'){const c=load('echoloop_cauldron',null),n=c&&c.book?Object.keys(c.book).length:0;return n?[L(`Рецептов ${n} из 120`,`${n} of 120 recipes`),n/120]:null}
+   if(m==='bike'){const t=load('echoloop_trail',null);return t&&t.runs?[L(`Рекорд ${t.best} м`,`Best ${t.best} m`)]:null}
+ }catch(e){}return null};
+ const _openModes=openModes;openModes=function(){_openModes();const ms=['echo','immune','deep','cascade','kitchen','diner','bike','zen'];
+   document.querySelectorAll('#modeGrid .modeCard').forEach((c,i)=>{const p=modeProg(ms[i]);if(!p)return;const s=document.createElement('span');s.className='mcProg';
+     s.innerHTML=(p[1]!=null?`<span class="mcBar"><u style="--p:${Math.max(4,Math.round(p[1]*100))}%"></u></span>`:'')+`<b>${p[0]}</b>`;c.appendChild(s)})};
+ /* close cross on menu windows: does exactly what the bottom back button does */
+ for(const id of ['settings','quests','rec','how','tree','echoPick','lore']){const pn=$(id)&&$(id).querySelector('.panel');if(!pn)continue;
+   const back=pn.querySelector('[data-back],#setDone');if(!back)continue;const x=document.createElement('button');x.className='uClose';x.setAttribute('aria-label',L('Закрыть','Close'));x.innerHTML=SV.x;
+   x.onclick=()=>{sfx('click');back.click()};pn.prepend(x)}
+ /* refresh the bar whenever a menu screen opens */
+ const _showOnly=showOnly;showOnly=function(id){_showOnly(id);if(id==='home'||id==='menu'||id==='modes')uRefresh()};
+ /* springy, buzzing taps on menu buttons (not on in-game controls) */
+ const SPR='.strip,.uDockB,.uPill,.uGift,.uClose,.seg button,.mini,.tgl,.pcBtn,.pickCard'; /* .hBtn/.mBtn/.playBtn etc. already pop via uiPop */
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest(SPR);if(!b)return;b.classList.remove('uSpr');void b.offsetWidth;b.classList.add('uSpr');
+   if(SET.vibe&&navigator.vibrate)try{navigator.vibrate(8)}catch(_){}},{passive:true});
+ document.addEventListener('animationend',e=>{if(e.animationName==='uSpr')e.target.classList.remove('uSpr')});
+ uRefresh();}
+
+window.__echo={zn:()=>({Z:ZN,znLay,znStonePos,seenTips}),IMLV,BLD,imOpenMap,enterMode,openGuide,goMode:m=>{setMode(m);showOnly('menu');$('lobbyName').textContent=L(...MODE_N[m])},get KT(){return KT},ktTick:dt=>ktTick(dt),ktOpenMap,ktOpenLevel,ktTryPlace,ktCfg,ktSave,ktSwat,drawSubX:(...a)=>drawSub(...a),finishRun:w=>finish(w),playStory,storyNext,storyEnd,gainFrag,openLore,get ST(){return ST},get DN(){return DN},dnStart,dnUpdate,dnRender,get BK(){return BK},bkStart,bkUpdate,bkRender:()=>bkRender(),trDev:()=>({trBikePic,TR_BIKES,trLook,trSave0}),bkOpenGarage,trSave0,trBoost,crBrew,crPick,crCardDone,crMatch,CR_ING,crDishDraw:(g,id,x,y,s,t)=>crDish(g,id,x,y,s,t,{still:1}),crOpenBook,crOpenBag,crOpenShop,crCloseSheet,crMerge,crSave0,crLayout,CR_DISH,CR_KEYS,CR_D,crDishURL,crIngURL,get music(){return music},get AC(){return AC},sfx,get KT(){return KT},ktGrab,ktStart,ktUpdate,ktPlace,ktRender,KIT,KBUG,metaEnd,openQuests,renderMetaRecords,fpsWatch,get CB(){return CB},cbStart,cbUpdate,cbHard,cbMove,cbRotate,get S(){return S},get IM(){return IM},get DP(){return DP},dStart,dUpdate,openDock,newGame,update,imStart,imUpdate,imPlace,BLD,GW,GH};
 })();
 </script>
