@@ -1076,6 +1076,7 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 @media (max-width:420px){.modeCard .mcTx b{font-size:16.5px}}
 @media (max-width:380px){.mdTtl b{font-size:20px}#modes .hCur b{font-size:14px;min-width:0}#modes .hGemI{width:22px;margin-left:-8px}.mdBack{width:40px;height:40px}#modes .hGear{width:36px;height:36px}.modeCard .mcTx b{font-size:15px}}
 @media (min-width:900px){#modes .modeGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#modes .homeWrap{max-width:1240px;margin:0 auto}}
+#home[hidden],#modes[hidden]{display:none!important}
 </style>
 
 <canvas id="cv" aria-label="Игровое поле"></canvas>
