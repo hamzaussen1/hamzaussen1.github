@@ -7434,7 +7434,7 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
   const susp=.8+.25*B.susp;let nCont=0,bott=0;
   for(let k=0;k<2;k++){const an=G.anc[k],W=D.Wh[k];const rx=an.x*c-an.y*s,ry=an.x*s+an.y*c;const axx=an.ax*c-an.ay*s,axy=an.ax*s+an.ay*c;
    const tr=an.tr*susp+4,eMax=an.L0+3;// travel incl. tyre squish; 3px of sag
-   if(alive&&inp.gas&&k===0){const wmax=430*B.spd*boost/B.r,tmax=5200*B.pow*boost;if(W.w<wmax)W.w+=Math.min(tmax*dt/Iw,wmax-W.w)}
+   if(alive&&inp.gas&&k===0){const wmax=560*B.spd*boost/B.r,tmax=7800*B.pow*boost;if(W.w<wmax)W.w+=Math.min(tmax*dt/Iw,wmax-W.w)}
    if(alive&&inp.brake){W.w-=Math.sign(W.w)*Math.min(Math.abs(W.w),(k?9000:7000)*dt/Iw)}
    // wheel at full extension, then slide it up the fork/shock axis until it sits on the rolling envelope
    const px0=C.x+rx+axx*eMax,py0=C.y+ry+axy*eMax;let x=-99,ok=false,ev=null;const e0=trEnv(T,px0,B.r);
@@ -7462,27 +7462,26 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
    W.ang+=W.w*dt}
   const air=nCont===0;
   // pedalling: a little extra push on climbs/at low speed so the bike never stalls in a dip
-  if(alive&&inp.gas&&!air){const v=C.vx*Math.cos(C.a)+C.vy*Math.sin(C.a),f=(380*B.pow*boost)*clamp(1-v/320,0,1);fx+=Math.cos(C.a)*f;fy+=Math.sin(C.a)*f}
+  if(alive&&inp.gas&&!air){const v=C.vx*Math.cos(C.a)+C.vy*Math.sin(C.a),f=(620*B.pow*boost)*clamp(1-v/440,0,1);fx+=Math.cos(C.a)*f;fy+=Math.sin(C.a)*f}
   // rider weight shift: moving the hips fore/aft moves the centre of mass over the contact patches
-  if(alive){if(!air){D.lh=0;tq+=D.leanS*4300*(B.lean||B.flip);
+  if(alive){if(!air){D.lh=0;tq+=D.leanS*9800*(B.lean||B.flip);
      const rear=D.Wh[0].cont,front=D.Wh[1].cont,w=rear||front,sa=Math.atan2(w.nx,-w.ny);let da=C.a-sa;while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;
      // keep the front down under power unless the rider pulls a wheelie (anti-loop helper)
-     if(rear&&!front&&!inp.lb&&da<-.12)tq+=(-da-.12)*9000+Math.max(0,-C.w)*300;
-     if(!inp.lb&&!inp.lf&&front&&!rear&&da>.15)tq-=(da-.15)*6000;
-     if(rear&&front&&!leanIn)tq-=C.w*120}
-   else{const wmax=11*B.flip;if(Math.abs(D.leanS)>.05){// angular acceleration, not a set speed: taps correct, holding builds a flip
-      D.lh=(D.lh||0)+dt;const ramp=clamp(.35+D.lh*1.6,.35,1);// short taps = fine corrections, holding = a fast flip
-      const want=D.leanS*wmax;if(Math.sign(want-C.w)===Math.sign(D.leanS))tq+=D.leanS*I*(Math.sign(C.w)===Math.sign(D.leanS)?30:34)*ramp*B.flip}
+     if(rear&&!front&&!inp.lb&&da<-.85)tq+=(-da-.85)*6000;
+     if(rear&&front&&!leanIn)tq-=C.w*60}
+   else{const wmax=14*B.flip;if(Math.abs(D.leanS)>.05){// angular acceleration, not a set speed: taps correct, holding builds a flip
+      D.lh=(D.lh||0)+dt;const ramp=clamp(.6+D.lh*2.2,.6,1);// short taps = fine corrections, holding = a fast flip
+      const want=D.leanS*wmax;if(Math.sign(want-C.w)===Math.sign(D.leanS))tq+=D.leanS*I*(Math.sign(C.w)===Math.sign(D.leanS)?44:56)*ramp*B.flip}
      else if((D.lh=0)||Math.abs(C.w)<3.2){// hands off in the air: the rider settles the bike and lets the nose follow the trajectory
-      let ta=trLandAng(D)-C.a;ta=((ta%TAU)+TAU*1.5)%TAU-Math.PI;if(Math.abs(ta)<1.9)tq+=ta*8500-C.w*2600}
-     else tq-=C.w*I*2.2;// let go mid-flip: the rotation bleeds off so the landing can be caught
+      let ta=trLandAng(D)-C.a;ta=((ta%TAU)+TAU*1.5)%TAU-Math.PI;if(Math.abs(ta)<1.2)tq+=ta*1800-C.w*500}
+     else tq-=C.w*I*.35;// let go mid-flip: the rotation bleeds off so the landing can be caught
    }}
   // leaving a lip: the rider soaks up the kick (only after a real stretch on the ground, not a graze mid-air)
-  if(air&&alive&&(D.gT||0)>.15)C.w=clamp(C.w,-1.1,1.1);D.gT=air?0:(D.gT||0)+dt;
+  if(air&&alive&&(D.gT||0)>.15)C.w=clamp(C.w,-3,3);D.gT=air?0:(D.gT||0)+dt;
   if(bott>0&&alive&&D.inv<=0){D.bott=Math.max(D.bott||0,bott);if(bott>760*(.8+.3*B.susp)*(B.land||1)){trCrash(D,'hard');trPop(D,L('ЖЁСТКАЯ ПОСАДКА','HARD LANDING'),L('садись на склон двумя колёсами','land on a slope, both wheels'),'#ff8a6a')}}
   // rider legs over logs: the hips stay level while the bike rises over the log (no launch off small obstacles)
   {const Lg=T.logs;let li=D._lg||0;while(li<Lg.length-1&&Lg[li].x<C.x-B.wb*1.5)li++;D._lg=li;const lg=Lg[li];
-   if(lg&&Math.abs(lg.x-C.x)<B.wb*1.4+lg.r*3&&(!air||D.air<.12)&&C.vy<-35&&!inp.lb){fy+=(-35-C.vy)*38;tq-=C.w*500}}
+   if(lg&&Math.abs(lg.x-C.x)<B.wb*1.4+lg.r*3&&(!air||D.air<.12)&&C.vy<-35&&!inp.lb){fy+=(-35-C.vy)*14;tq-=C.w*150}}
   // bash guard under the bottom bracket: a soft bumper (spring + damper + slide), never a position snap
   {const p=trLocal(C,G.bb.x,G.bb.y),g2=trGround(T,p.x,p.y,7);if(g2&&g2.d<7){const pen=7-g2.d,rx=p.x-C.x,ry=p.y-C.y,vpx=C.vx-C.w*ry,vpy=C.vy+C.w*rx,vn=vpx*g2.nx+vpy*g2.ny;
     const F=clamp(pen*700+Math.max(0,-vn)*9,0,6000);fx+=g2.nx*F;fy+=g2.ny*F;tq+=(rx*g2.ny-ry*g2.nx)*F*.5;const tx=-g2.ny,ty=g2.nx,vt=vpx*tx+vpy*ty;fx-=tx*Math.sign(vt)*F*.25;fy-=ty*Math.sign(vt)*F*.25;
@@ -7491,7 +7490,7 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
   C.x+=C.vx*dt;C.y+=C.vy*dt;C.a+=C.w*dt;
   // frame points touching the ground: head and seat = crash, bottom bracket slides
   if(alive&&D.inv<=0){for(const pt of[G.head,G.seat]){const p=trLocal(C,pt.x,pt.y),g2=trGround(T,p.x,p.y,8);if(g2&&g2.d<8){trCrash(D,'head');break}}}
-  const sp=Math.hypot(C.vx,C.vy);if(sp>950){C.vx*=950/sp;C.vy*=950/sp}}
+  const sp=Math.hypot(C.vx,C.vy);if(sp>1150){C.vx*=1150/sp;C.vy*=1150/sp}}
 // where will we land? match the bike to that slope (gaps/unknown: a gentle nose-down along the arc)
 function trLandAng(D){const C=D.C,T=D.T;let x=C.x,y=C.y,vx=C.vx,vy=C.vy;for(let i=0;i<40;i++){x+=vx*.03;y+=vy*.03;vy+=TR_G*.03;const gy=trH(T,x);if(!isNaN(gy)&&y>gy-26){const h0=trH(T,x-20),h1=trH(T,x+20);if(!isNaN(h0)&&!isNaN(h1))return clamp(Math.atan2(h1-h0,40),-.7,.9);break}}
   return clamp(Math.atan2(C.vy,C.vx)*.5,-.4,.5)}
@@ -8523,6 +8522,6 @@ function lobbyHero(t){const c=$('lbHero');if(!c||$('menu').hidden||menuMode!=='e
 $('lbCur').onclick=()=>{initAudio();sfx('click');$('hCur').click()};
 updateHeroUI();setMode(menuMode);openHome();document.documentElement.style.setProperty('--lum',`url(${lumIcon()})`);
 requestAnimationFrame(frame);
-window.__echo={zn:()=>({Z:ZN,znLay,znStonePos,seenTips}),IMLV,BLD,imOpenMap,enterMode,openGuide,goMode:m=>{setMode(m);showOnly('menu')},get KT(){return KT},ktTick:dt=>ktTick(dt),ktOpenMap,ktOpenLevel,ktTryPlace,ktCfg,ktSave,ktSwat,drawSubX:(...a)=>drawSub(...a),finishRun:w=>finish(w),playStory,storyNext,storyEnd,gainFrag,openLore,get ST(){return ST},get DN(){return DN},dnStart,dnUpdate,dnRender,get BK(){return BK},bkStart,bkUpdate,bkRender:()=>bkRender(),trDev:()=>({trBikePic,TR_BIKES,trLook,trSave0}),bkOpenGarage,trSave0,trBoost,crBrew,crPick,crCardDone,crMatch,CR_ING,crDishDraw:(g,id,x,y,s,t)=>crDish(g,id,x,y,s,t,{still:1}),crOpenBook,crOpenBag,crOpenShop,crCloseSheet,crMerge,crSave0,crLayout,CR_DISH,CR_KEYS,CR_D,crDishURL,crIngURL,get music(){return music},get AC(){return AC},sfx,get KT(){return KT},ktGrab,ktStart,ktUpdate,ktPlace,ktRender,KIT,KBUG,metaEnd,openQuests,renderMetaRecords,fpsWatch,get CB(){return CB},cbStart,cbUpdate,cbHard,cbMove,cbRotate,get S(){return S},get IM(){return IM},get DP(){return DP},dStart,dUpdate,openDock,newGame,update,imStart,imUpdate,imPlace,BLD,GW,GH};
+window.__echo={zn:()=>({Z:ZN,znLay,znStonePos,seenTips}),IMLV,BLD,imOpenMap,enterMode,openGuide,goMode:m=>{setMode(m);showOnly('menu')},get KT(){return KT},ktTick:dt=>ktTick(dt),ktOpenMap,ktOpenLevel,ktTryPlace,ktCfg,ktSave,ktSwat,drawSubX:(...a)=>drawSub(...a),finishRun:w=>finish(w),playStory,storyNext,storyEnd,gainFrag,openLore,get ST(){return ST},get DN(){return DN},dnStart,dnUpdate,dnRender,get BK(){return BK},bkStart,bkUpdate,bkRender:()=>bkRender(),trDev:()=>({trBikePic,TR_BIKES,trLook,trSave0,trLandAng}),bkOpenGarage,trSave0,trBoost,crBrew,crPick,crCardDone,crMatch,CR_ING,crDishDraw:(g,id,x,y,s,t)=>crDish(g,id,x,y,s,t,{still:1}),crOpenBook,crOpenBag,crOpenShop,crCloseSheet,crMerge,crSave0,crLayout,CR_DISH,CR_KEYS,CR_D,crDishURL,crIngURL,get music(){return music},get AC(){return AC},sfx,get KT(){return KT},ktGrab,ktStart,ktUpdate,ktPlace,ktRender,KIT,KBUG,metaEnd,openQuests,renderMetaRecords,fpsWatch,get CB(){return CB},cbStart,cbUpdate,cbHard,cbMove,cbRotate,get S(){return S},get IM(){return IM},get DP(){return DP},dStart,dUpdate,openDock,newGame,update,imStart,imUpdate,imPlace,BLD,GW,GH};
 })();
 </script>
