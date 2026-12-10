@@ -7737,15 +7737,18 @@ function trBikeLocal(g,B,look,wl,wf,angR,angF,pose,rider){const r=B.r,wb=B.wb,P=
   if(!rider){trTube(g,bb,pA,2.6,'#2a2a2e');return}
   // rider: attack position, weight shifts with lean and landings
   const L=pose.lean,C=pose.comp,J=look.jersey,Hm=look.helmet;// attack position: hips back over the saddle, knees and elbows bent, chest low over the bars
-  const hip=[hipD[0]-wb*.2-L*(L<0?13:6)-(S==='city'?2:0),hipD[1]-r-25-(S==='city'?7:0)+C*8+Math.abs(L)*3-(pose.stand?2:0)],sh=S==='city'?[hip[0]+wb*.2+L*7,hip[1]-26+C*3]:S==='gravel'?[hip[0]+wb*.38+L*9,hip[1]-17+C*4]:[hip[0]+wb*.37+L*9,hip[1]-21+C*4+(L>0?L*4:-L*-1)],head=[sh[0]+(S==='city'?5:8)+L*3,sh[1]-10];
-  const thigh=wb*.33,shin=wb*.33;
-  if(look.fig&&look.fig.spr&&trRdrOK()){trRdrFig(g,look,{head,sh,hip,kA:trIK(hip,pA,thigh,shin,-1),pA,kB:trIK(hip,pB,thigh,shin,-1),pB,eA:trIK(sh,grip,wb*.24,wb*.24,1),grip,armL:wb*.25},-1.3+L*.18);trTube(g,bb,pA,2.6,'#2a2a2e');return}
-  if(look.fig&&look.fig.line){trLineFig(g,look.fig,{head,sh,hip,kA:trIK(hip,pA,thigh,shin,-1),pA,kB:trIK(hip,pB,thigh,shin,-1),pB,eA:trIK(sh,grip,wb*.24,wb*.24,1),grip},1,L);trTube(g,bb,pA,2.6,'#2a2a2e');return}
+  // seat on the saddle, legs sized so the low pedal almost straightens the knee, shoulders placed so the elbows keep a natural bend
+  const Lf=Math.max(0,L),Lb=Math.max(0,-L),seat=[hipD[0]-wb*.2-3,hipD[1]-r-31];
+  const hip=[seat[0]+1+Lf*4-Lb*8,seat[1]-1+C*6+Lb*2-(pose.stand?1.5:0)],arm=wb*.26,Tl=wb*.46;
+  const legL=(Math.hypot(hip[0]-bb[0],hip[1]-bb[1])+r*.62)*.985,thigh=legL*.5,shin=legL*.5;
+  const sh=(()=>{const dx=grip[0]-hip[0],dy=grip[1]-hip[1],D=Math.hypot(dx,dy)||1,ux=dx/D,uy=dy/D,dd=arm*(1.6-Lf*.3+Lb*.22-C*.15),a=(Tl*Tl-dd*dd+D*D)/(2*D),h=Math.sqrt(Math.max(0,Tl*Tl-a*a)),aa=Math.min(a,Tl);return[hip[0]+ux*aa+uy*h,hip[1]+uy*aa-ux*h]})(),head=[sh[0]+5+Lf*2,sh[1]-10];
+  if(look.fig&&look.fig.spr&&trRdrOK()){trRdrFig(g,look,{head,sh,hip,kA:trIK(hip,pA,thigh,shin,-1),pA,kB:trIK(hip,pB,thigh,shin,-1),pB,eA:trIK(sh,grip,arm,arm,1),grip,armL:arm},-1.3+L*.18);trTube(g,bb,pA,2.6,'#2a2a2e');return}
+  if(look.fig&&look.fig.line){trLineFig(g,look.fig,{head,sh,hip,kA:trIK(hip,pA,thigh,shin,-1),pA,kB:trIK(hip,pB,thigh,shin,-1),pB,eA:trIK(sh,grip,arm,arm,1),grip},1,L);trTube(g,bb,pA,2.6,'#2a2a2e');return}
   const leg=(p,far)=>{const kn=trIK(hip,p,thigh,shin,-1);const pc=far?crShade(J.p,-.25):J.p;trLimb(g,[hip,kn,p],far?7.4:8.4,pc);g.fillStyle=far?'#202226':'#2a2c30';g.beginPath();g.ellipse(kn[0]+1,kn[1],3.6,3,0,0,TAU);g.fill();
    g.fillStyle=far?'#141416':'#1e1e22';g.beginPath();g.ellipse(p[0]+1.5,p[1]-1,5.2,2.6,0,0,TAU);g.fill();g.fillStyle=J.c2;g.fillRect(p[0]-2,p[1]-2.4,2,1.4)};
   leg(pB,1);trTube(g,bb,pB,2.4,'#3a3e44');
   // far arm
-  const elF=trIK(sh,grip,wb*.24,wb*.24,1);trLimb(g,[sh,elF,grip],4.6,crShade(J.c,-.25));
+  const elF=trIK(sh,grip,arm,arm,1);trLimb(g,[sh,elF,grip],4.6,crShade(J.c,-.25));
   // torso + jersey, hydration pack
   const tg=g.createLinearGradient(hip[0],hip[1],sh[0]+6,sh[1]-6);tg.addColorStop(0,crShade(J.c,-.25));tg.addColorStop(.6,J.c);tg.addColorStop(1,crShade(J.c,.2));g.strokeStyle=tg;g.lineWidth=14;g.lineCap='round';g.beginPath();g.moveTo(hip[0],hip[1]);g.quadraticCurveTo((hip[0]+sh[0])/2-3,(hip[1]+sh[1])/2-4,sh[0],sh[1]);g.stroke();
   if(J.camo){g.fillStyle=crRGBA(J.c2,.8);for(let k=0;k<4;k++){const t2=.2+k*.2;g.beginPath();g.ellipse(hip[0]+(sh[0]-hip[0])*t2,hip[1]+(sh[1]-hip[1])*t2,2.4,1.6,k,0,TAU);g.fill()}}
@@ -7755,7 +7758,7 @@ function trBikeLocal(g,B,look,wl,wf,angR,angF,pose,rider){const r=B.r,wb=B.wb,P=
   // helmet with chin bar and goggles
   trHelmet(g,Hm,head[0],head[1],L*.15-.05,1.18);
   // near arm and glove
-  const elN=trIK(sh,grip,wb*.24,wb*.24,1);trLimb(g,[sh,elN,grip],6.2,J.c);g.fillStyle='#1e1e22';g.beginPath();g.arc(grip[0],grip[1],2.8,0,TAU);g.fill();
+  const elN=trIK(sh,grip,arm,arm,1);trLimb(g,[sh,elN,grip],6.2,J.c);g.fillStyle='#1e1e22';g.beginPath();g.arc(grip[0],grip[1],2.8,0,TAU);g.fill();
   if(S!=='city'&&S!=='gravel')trTube(g,[grip[0]-2,grip[1]-1],[grip[0]+3,grip[1]+1],2.4,'#2a2a2e')}
 /* original stick riders: one skeleton of smooth ink limbs, many heads and accessories (skins) */
 function trLineFig(g,F,P,z,lean){const ink=F.ink,w=3.4*z,K=F.kind||'cap',t=performance.now()/1000;g.save();g.lineCap='round';g.lineJoin='round';
