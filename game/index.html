@@ -7704,23 +7704,38 @@ function trBikeLocal(g,B,look,wl,wf,angR,angF,pose,rider){const r=B.r,wb=B.wb,P=
   // near arm and glove
   const elN=trIK(sh,grip,wb*.24,wb*.24,1);trLimb(g,[sh,elN,grip],6.2,J.c);g.fillStyle='#1e1e22';g.beginPath();g.arc(grip[0],grip[1],2.8,0,TAU);g.fill();
   if(S!=='city'&&S!=='gravel')trTube(g,[grip[0]-2,grip[1]-1],[grip[0]+3,grip[1]+1],2.4,'#2a2a2e')}
-/* original minimalist stick rider: thin ink limbs, round head with a cap peak */
-function trLineFig(g,F,P,z,lean){const w=3.2*z,ink=F.ink;g.save();g.lineCap='round';g.lineJoin='round';
-  if(F.glow){g.shadowColor=ink;g.shadowBlur=8*z}
-  const ln=(pts,lw,a)=>{g.globalAlpha=a;g.strokeStyle=ink;g.lineWidth=lw;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.stroke();g.globalAlpha=1};
-  ln([P.hip,P.kB,P.pB],w*.9,.55);// far leg
-  ln([P.sh,P.eA,P.grip],w*.85,.55);// far arm
-  ln([P.hip,P.sh],w*1.25,1);// spine
-  ln([P.hip,P.kA,P.pA],w,1);// near leg
-  const nk=[P.sh[0]+(P.head[0]-P.sh[0])*.45,P.sh[1]+(P.head[1]-P.sh[1])*.45];ln([P.sh,nk],w,1);
-  const hr=6.2*z,dx=P.head[0]-P.sh[0],dy=P.head[1]-P.sh[1],d=Math.hypot(dx,dy)||1,hc=[P.sh[0]+dx/d*(d+hr*.35),P.sh[1]+dy/d*(d+hr*.35)];
-  g.fillStyle=F.glow?'rgba(0,0,0,.25)':'#ffffff';g.beginPath();g.arc(hc[0],hc[1],hr,0,TAU);g.fill();g.strokeStyle=ink;g.lineWidth=w;g.stroke();
-  const ux=dx/d,uy=dy/d,fx=-uy,fy=ux,a0=Math.atan2(uy,ux);// up and forward
-  g.fillStyle=ink;g.beginPath();g.arc(hc[0],hc[1],hr,a0-Math.PI/2+.25,a0+Math.PI/2-.05);g.closePath();g.fill();// cap
-  g.lineWidth=w;g.beginPath();g.moveTo(hc[0]+fx*hr*.4+ux*hr*.15,hc[1]+fy*hr*.4+uy*hr*.15);g.lineTo(hc[0]+fx*hr*1.65+ux*hr*.05,hc[1]+fy*hr*1.65+uy*hr*.05);g.stroke();// peak
-  g.beginPath();g.arc(hc[0]+fx*hr*.45-ux*hr*.15,hc[1]+fy*hr*.45-uy*hr*.15,w*.45,0,TAU);g.fill();// eye
-  ln([P.sh,P.eA,P.grip],w,1);// near arm
-  g.fillStyle=ink;g.beginPath();g.arc(P.grip[0],P.grip[1],w*.75,0,TAU);g.fill();g.beginPath();g.ellipse(P.pA[0]+1.5*z,P.pA[1]-.5*z,4*z,1.8*z,0,0,TAU);g.fill();
+/* original minimalist stick rider: tapered ink limbs, curved back, solid round head with a cap */
+function trLineFig(g,F,P,z,lean){const ink=F.ink,w=3.4*z;g.save();g.lineCap='round';g.lineJoin='round';
+  const hip=[P.hip[0],P.hip[1]+3*z];
+  if(F.glow){g.shadowColor=ink;g.shadowBlur=10*z}else{g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=3*z;g.shadowOffsetY=1.5*z}
+  const shade=a=>F.glow?crRGBA(ink,a):(a<1?crShade(ink,.35):ink);
+  const seg=(p0,p1,w1,w2,col)=>{g.strokeStyle=col;g.lineWidth=(w1+w2)/2;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(p1[0],p1[1]);g.stroke()};
+  const limb=(p0,k,p1,w1,w2,w3,col)=>{g.strokeStyle=col;g.lineWidth=(w1+w2)/2;g.beginPath();g.moveTo(p0[0],p0[1]);g.lineTo(k[0],k[1]);g.stroke();g.lineWidth=(w2+w3)/2;g.beginPath();g.moveTo(k[0],k[1]);g.lineTo(p1[0],p1[1]);g.stroke()};
+  const shoe=(p,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(p[0]-2.5*z,p[1]+1.6*z);g.quadraticCurveTo(p[0]-2.8*z,p[1]-2.4*z,p[0]+1*z,p[1]-2.2*z);g.quadraticCurveTo(p[0]+5.5*z,p[1]-1.2*z,p[0]+5.8*z,p[1]+1.6*z);g.closePath();g.fill()};
+  const far=shade(.55);
+  limb(hip,P.kB,P.pB,w*1.35,w*1.05,w*.85,far);shoe(P.pB,far);// far leg
+  limb(P.sh,P.eA,P.grip,w*1.05,w*.85,w*.75,far);// far arm
+  // torso: curved back, thicker at the chest
+  const dx=P.sh[0]-hip[0],dy=P.sh[1]-hip[1],d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,bend=-3.5*z;
+  const mid=[(hip[0]+P.sh[0])/2+nx*bend,(hip[1]+P.sh[1])/2+ny*bend];
+  g.strokeStyle=ink;g.lineWidth=w*1.7;g.beginPath();g.moveTo(hip[0],hip[1]);g.quadraticCurveTo(mid[0],mid[1],P.sh[0],P.sh[1]);g.stroke();
+  limb(hip,P.kA,P.pA,w*1.5,w*1.15,w*.9,ink);shoe(P.pA,ink);// near leg
+  // neck + head
+  const hdx=P.head[0]-P.sh[0],hdy=P.head[1]-P.sh[1],hd=Math.hypot(hdx,hdy)||1,ux=hdx/hd,uy=hdy/hd,fx=-uy,fy=ux,hr=6.4*z;
+  const nl=hd*.4,hc=[P.sh[0]+ux*(nl+hr*.85)+fx*1*z,P.sh[1]+uy*(nl+hr*.85)+fy*1*z];
+  seg(P.sh,[P.sh[0]+ux*(nl+2*z),P.sh[1]+uy*(nl+2*z)],w*1.1,w*.9,ink);
+  const hg=g.createRadialGradient(hc[0]+fx*hr*.35-ux*hr*.2,hc[1]+fy*hr*.35-uy*hr*.2,hr*.1,hc[0],hc[1],hr);
+  if(F.glow){hg.addColorStop(0,'#ffffff');hg.addColorStop(1,ink)}else{hg.addColorStop(0,crShade(ink,.4));hg.addColorStop(1,ink)}
+  g.fillStyle=hg;g.beginPath();g.arc(hc[0],hc[1],hr,0,TAU);g.fill();g.shadowBlur=0;g.shadowOffsetY=0;
+  const a0=Math.atan2(uy,ux),capC=F.glow?'#ffffff':crShade(ink,.18);
+  // cap dome over the top of the head, band, and a long peak forward
+  g.fillStyle=capC;g.beginPath();g.arc(hc[0],hc[1],hr+.6*z,a0-Math.PI/2-.15,a0+Math.PI/2+.15);g.closePath();g.fill();
+  g.strokeStyle=F.glow?ink:'#ff4a3a';g.lineWidth=1.6*z;g.beginPath();g.moveTo(hc[0]-fx*(hr+.4*z)+ux*.6*z,hc[1]-fy*(hr+.4*z)+uy*.6*z);g.lineTo(hc[0]+fx*(hr+.4*z)+ux*.6*z,hc[1]+fy*(hr+.4*z)+uy*.6*z);g.stroke();
+  g.fillStyle=capC;const b0=[hc[0]+fx*hr*.7+ux*.4*z,hc[1]+fy*hr*.7+uy*.4*z];g.beginPath();g.moveTo(b0[0]+ux*1.8*z,b0[1]+uy*1.8*z);g.quadraticCurveTo(b0[0]+fx*hr*.9+ux*1.4*z,b0[1]+fy*hr*.9+uy*1.4*z,b0[0]+fx*hr*1.25-ux*.4*z,b0[1]+fy*hr*1.25-uy*.4*z);g.lineTo(b0[0]-ux*.8*z,b0[1]-uy*.8*z);g.closePath();g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.ellipse(hc[0]+fx*hr*.52-ux*hr*.22,hc[1]+fy*hr*.52-uy*hr*.22,1.5*z,1.1*z,a0,0,TAU);g.fill();
+  // near arm + glove
+  if(F.glow){g.shadowColor=ink;g.shadowBlur=10*z}
+  limb(P.sh,P.eA,P.grip,w*1.25,w*1,w*.85,ink);g.fillStyle=ink;g.beginPath();g.arc(P.grip[0],P.grip[1],w*.7,0,TAU);g.fill();
   g.restore()}
 function trBikeDraw(g,D,look){const C=D.C,B=D.spec,[sx,sy,z]=trW(D);const c=Math.cos(C.a),s=Math.sin(C.a);const toL=w=>{const dx=w.x-C.x,dy=w.y-C.y;return[dx*c+dy*s,-dx*s+dy*c]};
   const comp=Math.max(0,((D.Wh[0].comp||0)+(D.Wh[1].comp||0))/2),lean=D.crash?0:((D.inp.lf?1:0)-(D.inp.lb?1:0));D.poseL=(D.poseL||0)+(lean-(D.poseL||0))*.2;
