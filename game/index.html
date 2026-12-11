@@ -486,7 +486,7 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 @media (orientation:landscape) and (max-height:620px) and (pointer:coarse){#cbCtl{display:grid;grid-template-columns:repeat(3,60px) 1fr repeat(3,60px);gap:8px;padding:0 max(14px,env(safe-area-inset-left)) 0 max(14px,env(safe-area-inset-right))}#cbCtl button{max-width:none;width:60px;height:60px;grid-row:1}#cbLeft{grid-column:1}#cbDown{grid-column:2}#cbRight{grid-column:3}#cbHoldBtn{grid-column:5}#cbRot{grid-column:6}#cbDrop{grid-column:7}}
 .modeTabs{flex:none;flex-shrink:0;max-width:calc(100vw - 24px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.modeTabs::-webkit-scrollbar{display:none}
 @media (max-width:420px){.mTab{padding:9px 9px;font-size:10px}}
-#toast{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 54px);z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;min-width:240px;max-width:calc(100vw - 32px);border-radius:999px;background:#04121af2;box-shadow:0 0 0 1px #ffd77a88,0 10px 30px #000a;pointer-events:none;color:#e9fbf8}
+#toast{position:fixed;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 4px);z-index:60;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;min-width:240px;max-width:calc(100vw - 32px);border-radius:999px;background:#04121af2;box-shadow:0 0 0 1px #ffd77a88,0 10px 30px #000a;pointer-events:none;color:#e9fbf8}
 #toast.show{transform:translate(-50%,0)}@media (orientation:landscape) and (max-height:620px){#toast{left:auto;right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));transform:translate(0,-160%)}#toast.show{transform:translate(0,0)}}
 #toast .medal{width:40px;height:40px;flex:none}#toast b{display:block;font-size:13px;letter-spacing:.04em;color:#ffd77a}#toast small{display:block;font-size:11px;color:#a9cfc9;margin-top:2px;line-height:1.3}
 .quest{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -1717,7 +1717,7 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),cx=cv.getContext('2d');
 const STEP=1/60,ARENA=820,FINAL_LOOP=15,CELL=64,TAU=Math.PI*2;
 let W=0,H=0,DPR=1,ZOOM=1;
-function resize(){DPR=Math.min((typeof LOWFX!=='undefined'&&LOWFX)?1:2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ZOOM=Math.max(.5,Math.min(1.1,Math.min(W,H)/720));}
+function resize(){DPR=Math.min((typeof LOWFX!=='undefined'&&LOWFX)?1:2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ZOOM=Math.max(.55,Math.min(1.1,Math.sqrt(W*H)/800));}
 addEventListener('resize',resize);resize();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -3250,11 +3250,16 @@ const stones=Array.from({length:26},()=>{const a=rnd(0,TAU),d=rnd(120,ARENA-80);
 const shrooms=Array.from({length:40},()=>{const a=rnd(0,TAU),d=rnd(80,ARENA-40);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(3,6),c:Math.random()<.7?'rgba(110,240,205,1)':'rgba(175,235,120,1)'}});
 const ringTrees=Array.from({length:84},(_,i)=>{const a=i/84*TAU+rnd(-.03,.03),d=ARENA+rnd(20,140);return{x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(26,58)}});
 const tufts=Array.from({length:260},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-20);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(4,9),r:rnd(-.4,.4)}});
+const flowers=Array.from({length:110},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-30);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(2.2,3.6),k:Math.floor(Math.random()*4),r:rnd(0,TAU)}});
+const leaves=Array.from({length:110},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-30);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(3,6),r:rnd(0,TAU),k:Math.random()<.5}});
 const patches=Array.from({length:40},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-60);return{x:Math.cos(a)*d,y:Math.sin(a)*d,rx:rnd(50,140),ry:rnd(30,80),r:rnd(0,3)}});
 function drawFloor(vw,vh,time){
   const vis=(x,y,m)=>Math.abs(x-cam.x)<vw+m&&Math.abs(y-cam.y)<vh+m;
   const B=biome();cx.fillStyle=B.floor;cx.beginPath();cx.arc(0,0,ARENA+60,0,TAU);cx.fill();
   cx.fillStyle=B.patch;for(const q of patches){if(!vis(q.x,q.y,q.rx))continue;cx.beginPath();cx.ellipse(q.x,q.y,q.rx,q.ry,q.r,0,TAU);cx.fill()}
+  {const lit=B===BIOMES[0]||B===BIOMES[1];// sun dapples and moss
+   for(const m of moss){if(!vis(m.x,m.y,m.s))continue;cx.globalAlpha=lit?.07:.05;cx.fillStyle=m.c;cx.beginPath();cx.ellipse(m.x,m.y,m.s,m.s*.62,0,0,TAU);cx.fill()}cx.globalAlpha=1;
+   for(const l of leaves){if(!vis(l.x,l.y,8))continue;cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.fillStyle=B===BIOMES[2]?'rgba(150,140,210,.55)':l.k?'rgba(214,170,74,.55)':'rgba(176,104,60,.5)';cx.beginPath();cx.ellipse(0,0,l.s,l.s*.45,0,0,TAU);cx.fill();cx.strokeStyle='rgba(60,40,20,.35)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-l.s,0);cx.lineTo(l.s,0);cx.stroke();cx.restore()}}
   cx.strokeStyle=B.tuft;cx.lineWidth=1.5;cx.beginPath();
   for(const t of tufts){if(!vis(t.x,t.y,10))continue;cx.moveTo(t.x-t.s*.5,t.y);cx.lineTo(t.x-t.s*.7+t.r*4,t.y-t.s);cx.moveTo(t.x,t.y);cx.lineTo(t.x+t.r*3,t.y-t.s*1.2);cx.moveTo(t.x+t.s*.5,t.y);cx.lineTo(t.x+t.s*.7+t.r*4,t.y-t.s)}
   cx.stroke();
@@ -3262,6 +3267,13 @@ function drawFloor(vw,vh,time){
   if(B===BIOMES[2]){for(const q of patches){if(!vis(q.x,q.y,60))continue;cx.fillStyle='rgba(0,0,0,.25)';cx.fillRect(q.x-9,q.y-2,22,8);cx.fillStyle='#4a4470';cx.fillRect(q.x-10,q.y-22,20,24);cx.fillStyle='#5f5890';cx.fillRect(q.x-10,q.y-24,20,5)}}
   for(const s of stones){if(!vis(s.x,s.y,20))continue;cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(s.x+2,s.y+3,s.r,s.r*.6*s.sh,0,0,TAU);cx.fill();
     cx.fillStyle=B.stone;cx.beginPath();cx.ellipse(s.x,s.y,s.r,s.r*.65*s.sh,0,0,TAU);cx.fill();cx.fillStyle=B.hi;cx.beginPath();cx.ellipse(s.x-s.r*.2,s.y-s.r*.2,s.r*.5,s.r*.28,0,0,TAU);cx.fill()}
+  {const FC=B===BIOMES[3]?['#ffd6e6','#ffe9a8','#c8a8ff','#fff']:B===BIOMES[2]?['#d8d0ff','#a8e8ff','#ffe0a0','#fff']:['#fff4c8','#ffb6c8','#b8d8ff','#ffe066'];
+   cx.globalAlpha=.8;for(const f of flowers){if(!vis(f.x,f.y,8))continue;const c=FC[f.k];cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(f.x+1,f.y+2,f.s*1.4,f.s*.6,0,0,TAU);cx.fill();cx.fillStyle=c;
+    for(let k=0;k<5;k++){const a=f.r+k*TAU/5;cx.beginPath();cx.arc(f.x+Math.cos(a)*f.s*.75,f.y+Math.sin(a)*f.s*.75,f.s*.55,0,TAU);cx.fill()}cx.fillStyle='#f0a020';cx.beginPath();cx.arc(f.x,f.y,f.s*.4,0,TAU);cx.fill()}cx.globalAlpha=1;
+   for(const m of shrooms){if(!vis(m.x,m.y,14))continue;const x=m.x,y=m.y,z=m.s,gl=.55+.45*Math.sin(time*2+x*.05);
+    cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x+1,y+1,z*1.3,z*.5,0,0,TAU);cx.fill();cx.fillStyle='#e8f4e8';cx.fillRect(x-z*.25,y-z*1.2,z*.5,z*1.2);
+    cx.globalAlpha=.25*gl;cx.fillStyle=m.c;cx.beginPath();cx.arc(x,y-z*1.3,z*2.4,0,TAU);cx.fill();cx.globalAlpha=1;
+    cx.fillStyle=m.c;cx.beginPath();cx.ellipse(x,y-z*1.25,z*1.15,z*.75,0,Math.PI,0);cx.fill();cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(x-z*.4,y-z*1.55,z*.18,0,TAU);cx.arc(x+z*.3,y-z*1.7,z*.13,0,TAU);cx.fill()}}
   cx.strokeStyle='rgba(143,245,227,.1)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,110,0,TAU);cx.stroke();
   const g=cx.createRadialGradient(0,0,ARENA-120,0,0,ARENA+40);g.addColorStop(0,'rgba(11,58,110,0)');g.addColorStop(1,'rgba(11,58,110,.85)');
   cx.fillStyle=g;cx.beginPath();cx.arc(0,0,ARENA+40,0,TAU);cx.fill();
