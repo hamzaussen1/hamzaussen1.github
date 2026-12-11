@@ -7484,7 +7484,7 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
   const leanIn=alive?(inp.lb?-1:0)+(inp.lf?1:0):0;D.leanS+=(leanIn-D.leanS)*Math.min(1,dt*9);
   const susp=.8+.25*B.susp;let nCont=0,bott=0;
   for(let k=0;k<2;k++){const an=G.anc[k],W=D.Wh[k];const rx=an.x*c-an.y*s,ry=an.x*s+an.y*c;const axx=an.ax*c-an.ay*s,axy=an.ax*s+an.ay*c;
-   const tr=an.tr*susp+4,eMax=an.L0+3;// travel incl. tyre squish; 3px of sag
+   const FSr=k===0&&(B.rt||3)>=6,tr=an.tr*susp+4,eMax=an.L0+(FSr?1.2:3);// travel incl. tyre squish; 3px of sag
    if(alive&&inp.gas&&k===0){const wmax=560*B.spd*boost/B.r,tmax=7800*B.pow*boost;if(W.w<wmax)W.w+=Math.min(tmax*dt/Iw,wmax-W.w)}
    if(alive&&inp.brake){W.w-=Math.sign(W.w)*Math.min(Math.abs(W.w),(k?9000:7000)*dt/Iw)}
    // wheel at full extension, then slide it up the fork/shock axis until it sits on the rolling envelope
@@ -7496,7 +7496,7 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
    if(ok){nCont++;ev=trEnvN(T,W.x,B.r);const n=ev;const si=Math.max(0,Math.floor(W.x/TR_DX)),sfc=T.s[si]||0,sf=TR_SURF[sfc];W.cont={nx:n.nx,ny:n.ny,s:sfc};
     const crx=W.x-n.nx*B.r-C.x,cry=W.y-n.ny*B.r-C.y;// contact patch relative to C
     const vcx=C.vx-C.w*cry,vcy=C.vy+C.w*crx,vn=vcx*n.nx+vcy*n.ny;// <0 = compressing
-    if(x>0){const ks=(k?95:(B.rt||3)>=6?78:105)*(.85+.3*B.susp)*(B.ks||1),cs=(k?7.2:7.8)*(.85+.25*B.susp)*(B.cd||1),q=Math.min(xc,tr)/tr,prog=1+2.2*q*q;
+    if(x>0){const ks=(k?95:(B.rt||3)>=6?78:105)*(.85+.3*B.susp)*(B.ks||1),cs=(k?7.2:FSr?6:7.8)*(.85+.25*B.susp)*(B.cd||1),q=Math.min(xc,tr)/tr,prog=1+2.2*q*q;
      // digressive compression damping (soaks sharp hits instead of kicking), stronger rebound damping (no pogo)
      const cv=-vn;let Fd=B.mag?(cv>0?cs*cv*(1+.9*q):cs*2.3*cv):cv>0?(cv<240?cs*cv:cs*240+cs*.3*(cv-240)):cs*1.7*cv;// magnetic: damping stiffens as the stroke goes deeper, rebound is critically damped
      let N=ks*Math.min(xc,tr)*prog+Fd;
@@ -7521,8 +7521,8 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
      if(rear&&!front&&!inp.lb&&da<-.85)tq+=(-da-.85)*6000;
      if(rear&&front&&!leanIn)tq-=C.w*60}
    else{// air: lean buttons set a spin speed (not a torque), so the rotation is steady and stops when you let go
-     const wmax=5.6*B.flip;let tw=0,kk=7;
-     if(leanIn){D.lh=(D.lh||0)+dt;tw=leanIn*wmax*clamp(.45+D.lh*1.4,.45,1)}// a tap turns slowly, holding reaches full speed
+     const wmax=7.2*B.flip;let tw=0,kk=7;
+     if(leanIn){D.lh=(D.lh||0)+dt;tw=leanIn*wmax*clamp(.5+D.lh*2,.5,1)}// a tap turns slowly, holding reaches full speed
      else{D.lh=0;let ta=trLandAng(D)-C.a;ta=((ta%TAU)+TAU*1.5)%TAU-Math.PI;if(Math.abs(ta)<.9){tw=clamp(ta*2.2,-1.6,1.6);kk=5}else kk=7}// hands off: the spin dies out and the nose eases toward the landing
      tq+=(tw-C.w)*I*kk}}
   // leaving a lip: the rider soaks up the kick (only after a real stretch on the ground, not a graze mid-air)
@@ -7735,7 +7735,7 @@ function trBikeLocal(g,B,look,wl,wf,angR,angF,pose,rider){const r=B.r,wb=B.wb,P=
     const wd=(w,an)=>{g.save();g.translate(w[0],w[1]);g.rotate(an);g.drawImage(TR_SPRW,-r*1.02,-r*1.02,r*2.04,r*2.04);g.restore()};
     // actual axles back in sprite px: the fork lowers slide to the front axle, the rear triangle swings to the rear axle
     const inv=q=>{const dx=q[0]-rR[0],dy=q[1]-rR[1],c2=Math.cos(-rot)/sc,s2=Math.sin(-rot)/sc;return[K.R[0]+dx*c2-dy*s2,K.R[1]+dx*s2+dy*c2]},iF=inv(wf),iR=inv(wl),U=TR_SPFU;
-    const slide=Math.max(-80,Math.min(30,(iF[0]-K.F[0])*U[0]+(iF[1]-K.F[1])*U[1])),FS=(B.rt||3)>=6,PV=TR_SPPV,th=FS?Math.max(-.12,Math.min(.6,Math.atan2(iR[1]-PV[1],iR[0]-PV[0])-Math.atan2(K.R[1]-PV[1],K.R[0]-PV[0]))):0;
+    const slide=Math.max(-80,Math.min(30,(iF[0]-K.F[0])*U[0]+(iF[1]-K.F[1])*U[1])),FS=(B.rt||3)>=6,PV=TR_SPPV,th=FS?Math.max(-.2,Math.min(.95,Math.atan2(iR[1]-PV[1],iR[0]-PV[0])-Math.atan2(K.R[1]-PV[1],K.R[0]-PV[0]))):0;
     // wheels sit exactly on the dropouts and the fork axle the frame layers ended up at
     {const c3=Math.cos(th),s3=Math.sin(th),dR=[PV[0]+(K.R[0]-PV[0])*c3-(K.R[1]-PV[1])*s3,PV[1]+(K.R[0]-PV[0])*s3+(K.R[1]-PV[1])*c3];wd(FS?map(dR):wl,angR);wd(map([K.F[0]+U[0]*slide,K.F[1]+U[1]*slide]),angF)}
     const L3=trSprFrame(P);g.save();g.translate(rR[0],rR[1]);g.rotate(rot);g.scale(sc,sc);g.translate(-K.R[0],-K.R[1]);
