@@ -4358,7 +4358,7 @@ function armsUpdate(D,dt){
 }
 function dSurface(){if(!DP||DP.mode!=='play')return;DP.mode='ascend';DP.asc=1.4;sfx('level')}
 function dProgress(){const D=DP;for(const c of D.contracts){if(c.done)continue;let p=0;
-    if(c.k==='reach')p=D.maxD>=c.n?1:0;else if(c.k==='pearl')p=D.stats.pearl;else if(c.k==='hunt')p=D.stats.hunt[c.t]||0;else if(c.k==='chest')p=D.stats.chest;else if(c.k==='relic')p=D.stats.relic;
+    if(c.k==='reach')p=Math.min(D.maxD,c.n);else if(c.k==='pearl')p=D.stats.pearl;else if(c.k==='hunt')p=D.stats.hunt[c.t]||0;else if(c.k==='chest')p=D.stats.chest;else if(c.k==='relic')p=D.stats.relic;
     if(c.k!=='safe'){c.p=Math.min(p,c.n);if(c.p>=c.n&&!c.ok){c.ok=1;banner('КОНТРАКТ ВЫПОЛНЕН');sfx('level')}}}
   dContractsHud()}
 function dContractsHud(){const D=DP;if(!D)return;const h=D.contracts.map(c=>{const n=c.k==='reach'||c.k==='safe'?'':` ${c.p}/${c.n}`;return `<li class="${c.ok?'ok':''}"><i></i>${c.txt}${n}</li>`}).join('');if(hudCache.ctr!==h){hudCache.ctr=h;$('dpContracts').innerHTML=h}}
