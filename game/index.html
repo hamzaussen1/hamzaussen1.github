@@ -376,6 +376,7 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .imsCap{margin-left:auto;margin-right:8px;font:700 11px "JetBrains Mono",monospace;color:#5cff9d}.imsCap.full{color:#ff6b8a}
 .imStat.cells b{color:#9ae8ff}
 .imStat b{font:700 16px/1 var(--display);color:#eafff3;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:520px){.imTop{gap:6px}.imStat b{font-size:clamp(12px,3.7vw,16px)}.imStat span{letter-spacing:.1em;font-size:8.5px}.imStat.heart{flex:1.5}}
 .imStat.heart b{color:#5cff9d;text-shadow:0 0 12px #5cff9d88}.imStat.atp b{color:#ffd36b;text-shadow:0 0 12px #ffd36b66}
 #imHud.low .imStat.heart b{color:#ff6b6b}
 #imHud.low .imStat.heart b{animation:beat .85s ease-in-out infinite;display:inline-block}
@@ -5162,8 +5163,8 @@ const ACH=[
 ];
 // toast queue
 const toastQ=[];let toastBusy=false;
-function toast(title,sub,ring,ic){toastQ.push({title,sub,ring,ic});if(!toastBusy)toastNext()}
-function toastNext(){if((S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')){toastBusy=true;setTimeout(toastNext,800);return}const t=toastQ.shift();if(!t){toastBusy=false;return}toastBusy=true;const el=$('toast');
+function toast(title,sub,ring,ic){toastQ.push({title,sub,ring,ic});if(!toastBusy){toastBusy=true;setTimeout(toastNext,80)}}
+function toastNext(){if(!$('over').hidden||!$('bkSum').hidden||(S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')){toastBusy=true;setTimeout(toastNext,800);return}const t=toastQ.shift();if(!t){toastBusy=false;return}toastBusy=true;const el=$('toast');
   el.innerHTML=`<span class="medal" style="--ring:${t.ring||'#ffd77a'}"><svg viewBox="0 0 24 24">${t.ic||'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><span><b>${t.title}</b><small>${t.sub||''}</small></span>`;
   el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');sfx('level');vibe(30);setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{el.hidden=true;toastNext()},350)},toastQ.length>1?1500:2600)}
 // called by every mode when a game ends; returns extra lines for the results screen
