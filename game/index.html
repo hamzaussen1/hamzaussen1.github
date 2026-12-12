@@ -4991,7 +4991,7 @@ function cbFinish(){
   const C=CB;C.mode='over';C.phase='over';cbHideHud();
   const best=load('echoloop_cascade',{best:0}),rec=C.score>best.best;save('echoloop_cascade',{best:Math.max(best.best,C.score)});
   const earn=Math.floor(C.score/400);save('echoloop_shards',load('echoloop_shards',0)+earn);
-  $('newRec').hidden=!rec;setLbl('overEyebrow','ИГРА ОКОНЧЕНА');$('overTitle').textContent=rec?'Новый рекорд!':'Кристаллы до потолка';
+  $('newRec').hidden=!rec;setLbl('overEyebrow','ИГРА ОКОНЧЕНА');$('overTitle').textContent=rec?L('Новый рекорд!','New record!'):L('Кристаллы до потолка','Crystals hit the ceiling');
   $('overText').textContent='Совет: оставляй колодец у края для длинных фигур и собирай одинаковые цвета рядом, чтобы запускать каскады.';
   setStatLabels(['Счёт','Ряды','Уровень','Время']);$('sLoop').textContent=C.score;$('sKills').textContent=C.lines;$('sLvl').textContent=C.level;$('sTime').textContent=fmtTime(C.time);
   $('buildO').innerHTML='';$('shardLine').innerHTML=`+<b>${earn}</b> монет`;$('againBtn').textContent='Ещё раз';$('shardLine').innerHTML+=metaEnd({mode:'cascade',score:C.score,lines:C.lines,level:C.level,chain:C.maxChain||0,clean:!!C.clean,time:C.time});showOnly('over');refreshBest();sfx('boss');
@@ -5000,7 +5000,7 @@ function cbPause(){if(!CB||CB.mode!=='play')return;CB.mode='pause';CB.rep=null;d
   $('buildP').innerHTML=`<div class="bItem"><span class="medal" style="--ring:#ffcf5a"><svg viewBox="0 0 24 24"><path d="M12 3l7 6-7 12-7-12z"/></svg></span><span><b>${CB.score}</b><small>счёт</small></span></div><div class="bItem"><span class="medal" style="--ring:#b07cff"><svg viewBox="0 0 24 24"><path d="M4 18h16M4 13h16M4 8h16"/></svg></span><span><b>${CB.level}</b><small>уровень</small></span></div>`;showOnly('pause')}
 function cbResume(){if(!CB||CB.mode!=='pause')return;CB.mode='play';duck(false);showOnly(null)}
 // layout
-function cbLayout(){const land=W>H*1.25&&H<620;if(land){const top=62,bot=14,side=isTouch?230:190;const cs=Math.floor(Math.min((W-2*side)/CBW,(H-top-bot)/CBH));const bw=cs*CBW,bh=cs*CBH;return{cs,ox:Math.round((W-bw)/2),oy:Math.round(top+((H-top-bot)-bh)/2),bw,bh,land}}
+function cbLayout(){const land=W>H*1.25;if(land){const top=H<620?62:84,bot=H<620?14:40,side=isTouch&&H<620?230:200;const cs=Math.floor(Math.min((W-2*side)/CBW,(H-top-bot)/CBH,46));const bw=cs*CBW,bh=cs*CBH;return{cs,ox:Math.round((W-bw)/2),oy:Math.round(top+((H-top-bot)-bh)/2),bw,bh,land}}
   const top=Math.max(118,H*.15),bot=isTouch?150:70;const cs=Math.floor(Math.min((W-32)/CBW,(H-top-bot)/CBH,46));const bw=cs*CBW,bh=cs*CBH;return{cs,ox:Math.round((W-bw)/2),oy:Math.round(top+((H-top-bot)-bh)/2),bw,bh}}
 // input: gestures on the board
 cv.addEventListener('pointerdown',e=>{if(!CB||CB.mode!=='play')return;initAudio();CB.ptr={id:e.pointerId,x0:e.clientX,y0:e.clientY,ax:e.clientX,ay:e.clientY,t0:performance.now(),moved:false,last:[e.clientY,performance.now()]};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -5073,13 +5073,13 @@ function cbRender(){
 function cbSidePanels(L,C){// landscape: hold + score on the left of the board, queue on the right
   const ps=Math.max(10,Math.round(L.cs*.62)),pw=ps*4.4,ph=ps*3,g=14,lx=L.ox-g-pw,rx=L.ox+L.bw+g,ty=L.oy+18;
   const box=(x,y,w,h,a)=>{cx.fillStyle='rgba(18,10,46,.72)';cx.strokeStyle=`rgba(201,162,74,${a})`;cx.lineWidth=1.5;cx.beginPath();cx.roundRect(x-4,y-4,w+8,h+8,10);cx.fill();cx.stroke()};
-  cx.font='700 10px "JetBrains Mono",ui-monospace,monospace';cx.textBaseline='alphabetic';cx.fillStyle='#ffcf5a';
+  const fz=Math.max(10,Math.round(ps*.42));cx.font=`700 ${fz}px "JetBrains Mono",ui-monospace,monospace`;cx.textBaseline='alphabetic';cx.fillStyle='#ffcf5a';
   cx.textAlign='right';cx.fillText('ЗАПАС',lx+pw,ty-10);box(lx,ty,pw,ph,.6);if(C.hold)cbDrawFit(C.hold,lx,ty,pw,ph,C.canHold?1:.4);
   cx.textAlign='left';cx.fillText('ДАЛЕЕ',rx,ty-10);let y=ty;for(let i=0;i<3;i++){const q=C.next[i];if(!q)break;const sc=i?ps*.7:ps,w=4.4*sc,h=sc*3;box(rx,y,w,h,i?.3:.6);cbDrawFit(q,rx,y,w,h,i?.7:1);y+=h+14}
   const sx=lx+pw,sy=ty+ph+40;cx.textAlign='right';cx.fillStyle='rgba(255,207,90,.7)';cx.fillText('СЧЁТ',sx,sy);
   cx.fillStyle='#fff3d6';cx.font='800 '+Math.round(ps*1.6)+'px Commissioner, sans-serif';cx.fillText(String(C.score),sx,sy+ps*1.7);
-  cx.font='600 10px "JetBrains Mono",ui-monospace,monospace';cx.fillStyle='#b8a4ff';cx.fillText(`УРОВЕНЬ ${C.level}`,sx,sy+ps*1.7+20);cx.fillText(`РЯДЫ ${C.lines}`,sx,sy+ps*1.7+36);
-  cx.fillStyle='rgba(255,207,90,.6)';cx.fillText(`РЕКОРД ${Math.max(C.best,C.score)}`,sx,sy+ps*1.7+52)}
+  cx.font=`600 ${fz}px "JetBrains Mono",ui-monospace,monospace`;cx.fillStyle='#b8a4ff';cx.fillText(`УРОВЕНЬ ${C.level}`,sx,sy+ps*1.7+fz*2);cx.fillText(`РЯДЫ ${C.lines}`,sx,sy+ps*1.7+fz*3.6);
+  cx.fillStyle='rgba(255,207,90,.6)';cx.fillText(`РЕКОРД ${Math.max(C.best,C.score)}`,sx,sy+ps*1.7+fz*5.2)}
 function drawCascadeMenu(t){cx.setTransform(DPR,0,0,DPR,0,0);cbBg(t);
   const st=document.querySelector('.stage');let cyy=H*.52,hh=H*.3;if(st){const r=st.getBoundingClientRect();if(r.height>40){cyy=r.top+r.height*.5;hh=r.height}}
   const cs=Math.round(clamp(hh/7,20,46)),cols=6,rows=5,ox=stageCX()-cols*cs/2,oy=cyy-rows*cs/2+cs*.6;
