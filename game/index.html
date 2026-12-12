@@ -1224,6 +1224,7 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 #exitX svg{filter:drop-shadow(0 1.5px 0 #8a0a20)}
 #tip{background:linear-gradient(#1f3384f2,#131d58f2)!important;border:2px solid #7ab8ff!important;border-radius:18px!important;color:#fff!important;font:600 13.5px/1.35 Rubik,sans-serif!important;box-shadow:0 0 16px #4a9aff55,0 6px 14px #0009!important}
 #tip::after{color:#fff;opacity:.8}
+@media (orientation:landscape) and (max-height:620px){body.dnOn #tip{top:calc(env(safe-area-inset-top,0px) + 52px)!important}body.dnOn.dnCook #tip{top:calc(env(safe-area-inset-top,0px) + 112px)!important}#crCard{left:auto;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));margin:0;width:min(440px,54vw);max-height:calc(100vh - 62px);overflow-y:auto;padding:10px 12px}}
 #exitAsk .exCard{background:linear-gradient(180deg,#1f3384,#131d58 45%,#0c1442)!important;border:3px solid #7ab8ff;border-radius:26px!important;color:#fff;font-family:Rubik,sans-serif;box-shadow:0 0 24px #4a9aff55,0 14px 30px #000a!important}
 #exitAsk .exCard b{font:900 24px Rubik,sans-serif;color:#fff}#exitAsk .exCard p{color:#dfe8ff}
 #exitAsk .exBtns button{border-radius:999px!important;font:900 16px Rubik,sans-serif!important;border:0;padding:14px 0}
@@ -2920,7 +2921,7 @@ let homeSayT=0;function homeSayShow(){const e=$('homeSay');e.classList.remove('o
 let fromHome=false;
 // exit cross in the top-left corner while any game runs
 const playingNow=()=>(S&&(S.mode==='play'||S.mode==='pause'||S.mode==='levelup'))||(IM&&(IM.mode==='play'||IM.mode==='pause'))||(DP&&(DP.mode==='play'||DP.mode==='pause'))||(CB&&(CB.mode==='play'||CB.mode==='pause'))||(KT&&(KT.mode==='play'||KT.mode==='pause'))||(DN&&(DN.mode==='play'||DN.mode==='pause'))||(BK&&(BK.mode==='play'||BK.mode==='pause'));
-setInterval(()=>{const on=!!playingNow()&&$('over').hidden;if($('exitX').hidden===on)$('exitX').hidden=!on;document.body.classList.toggle('inGame',on)},250);
+setInterval(()=>{const on=!!playingNow()&&$('over').hidden;if($('exitX').hidden===on)$('exitX').hidden=!on;document.body.classList.toggle('inGame',on);document.body.classList.toggle('dnOn',!!(DN&&on));document.body.classList.toggle('dnCook',!!(DN&&on&&DN.ph==='cook'))},250);
 function pauseAny(){if(S&&S.mode==='play')pauseGame();else if(IM&&IM.mode==='play')imPause();else if(DP&&DP.mode==='play')dPause();else if(CB&&CB.mode==='play')cbPause();else if(KT&&KT.mode==='play')ktPause();else if(DN&&DN.mode==='play')dnPause();else if(BK&&BK.mode==='play')bkPause()}
 $('exitX').onclick=e=>{e.stopPropagation();initAudio();exPaused=!!(playingNow()&&!['pause','levelup'].includes((S||IM||DP||CB||KT||DN||BK).mode));pauseAny();$('exitAsk').hidden=false;sfx('click')};
 let exPaused=false;
@@ -7214,8 +7215,8 @@ function crCookHud(){const D=DN,[lo,hi]=crZone(D.t);const st=(id,p,v)=>{const e=
   if(crCkC.msg!==D.msg){crCkC.msg=D.msg;const M={ok:[L('Отлично! Так держать','Perfect! Keep it up'),'ok'],cold:[L('Огонь слабый — подбрось дров','Fire is low — add wood'),'cold'],hot:[L('Слишком жарко!','Too hot!'),'hot'],stir:[L('Помешивай! Води пальцем по котлу','Stir! Draw circles on the pot'),'stir'],burn:[L('Пригорает! Мешай быстрее!','It\'s burning! Stir faster!'),'burn']}[D.msg];$('ckMsg').textContent=M[0];$('ckMsg').className=M[1]}
   $('crCook').classList.toggle('burning',D.B>.55)}
 function crCamTarget(L2){const D=DN,ph=D.ph;
-  if(ph==='cook')return{z:Math.min(1.75,W/(L2.cs*1.55)),fx:L2.cx,fy:L2.rimY+L2.cs*.32,ax:W/2,ay:H*.44,k:.5};
-  if(ph==='reveal'||ph==='card'){const z=Math.min(1.75,W/(L2.cs*2.1));return{z,fx:(L2.cx+L2.px*2)/3,fy:L2.py-L2.cs*.25,ax:W/2,ay:H*.3,k:.42}}
+  if(ph==='cook')return{z:Math.min(1.75,W/(L2.cs*1.55),H/(L2.cs*2.05)),fx:L2.cx,fy:L2.rimY+L2.cs*.32,ax:W/2,ay:H*.44,k:.5};
+  if(ph==='reveal'||ph==='card'){const z=Math.min(1.75,W/(L2.cs*2.1),H/(L2.cs*2.6));const side=W>H*1.25&&H<620;return{z,fx:(L2.cx+L2.px*2)/3,fy:L2.py-L2.cs*.25,ax:side?W*.24:W/2,ay:side?H*.46:H*.3,k:.42}}
   return{z:1,fx:W/2,fy:H/2,ax:W/2,ay:H/2,k:.34}}
 function crCamStep(dt,L2){const D=DN,T=crCamTarget(L2);T.fx=clamp(T.fx,T.ax/T.z,W-(W-T.ax)/T.z);T.fy=clamp(T.fy,T.ay/T.z,H-(H-T.ay)/T.z);if(!D.cam){D.cam=Object.assign({},T);return}const c=D.cam,a=Math.min(1,dt*3.2);for(const k in T)c[k]+=(T[k]-c[k])*a}
 /* ---------- result card ---------- */
