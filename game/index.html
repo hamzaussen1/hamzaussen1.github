@@ -3939,23 +3939,35 @@ function drawParasite(g,x,y,r,a,t){
 /* ---------- art: bio-tech hologram look ---------- */
 const PLEX=Array.from({length:46},()=>({x:rnd(-20,IMW+20),y:rnd(-20,IMH+20),ph:rnd(0,TAU),a:rnd(6,16)}));
 const BOKEH=Array.from({length:20},()=>({x:Math.random(),y:Math.random(),r:rnd(18,80),ph:rnd(0,TAU),c:Math.random()<.6?'rgba(92,255,157,1)':'rgba(63,214,192,1)',a:rnd(.05,.14)}));
+// painted living tissue: warm plum plasma, soft blood cells, collagen fibres, vessels
+let imTisC=null;const imRbcC={};
+function imRbc(sz,dark){const k=sz+'_'+(dark?1:0);if(imRbcC[k])return imRbcC[k];const c=document.createElement('canvas');c.width=c.height=sz;const g=c.getContext('2d'),r=sz/2-1;
+  g.fillStyle=dark?'#5a1426':'#8a1a30';g.beginPath();g.arc(sz/2,sz/2,r,0,TAU);g.fill();
+  let gr=g.createRadialGradient(sz/2,sz/2,r*.2,sz/2,sz/2,r);gr.addColorStop(0,dark?'#6a1a2e':'#a82a40');gr.addColorStop(.45,dark?'#7a2034':'#c23a4e');gr.addColorStop(.8,dark?'#9a3446':'#e8596a');gr.addColorStop(1,dark?'#5a1426':'#8a1a30');g.fillStyle=gr;g.beginPath();g.arc(sz/2,sz/2,r*.94,0,TAU);g.fill();
+  g.fillStyle='rgba(60,0,20,.35)';g.beginPath();g.ellipse(sz/2+r*.06,sz/2+r*.08,r*.42,r*.38,0,0,TAU);g.fill();
+  g.strokeStyle='rgba(255,210,210,.45)';g.lineWidth=r*.08;g.beginPath();g.arc(sz/2,sz/2,r*.78,Math.PI*1.05,Math.PI*1.6);g.stroke();
+  g.fillStyle='rgba(255,235,235,.55)';g.beginPath();g.ellipse(sz/2-r*.42,sz/2-r*.48,r*.2,r*.08,-.7,0,TAU);g.fill();return imRbcC[k]=c}
+function imPaintTissue(w,h){const d=Math.min(2,DPR),c=document.createElement('canvas');c.width=Math.ceil(w*d);c.height=Math.ceil(h*d);const g=c.getContext('2d');g.scale(d,d);let sd=4242;const R=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
+  let gr=g.createRadialGradient(w/2,h*.45,0,w/2,h*.45,Math.max(w,h)*.75);gr.addColorStop(0,'#5a2440');gr.addColorStop(.55,'#341328');gr.addColorStop(1,'#1a0814');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  // soft tissue cells (big, faint polygons with nuclei) as a far layer
+  for(let i=0;i<46;i++){const x=R()*w,y=R()*h,r=30+R()*46;g.fillStyle=`rgba(${120+R()*40|0},${50+R()*20|0},${80+R()*30|0},.16)`;g.beginPath();for(let k=0;k<7;k++){const a=k/7*TAU+R()*.4,rr2=r*(.8+R()*.3);g.lineTo(x+Math.cos(a)*rr2,y+Math.sin(a)*rr2)}g.closePath();g.fill();g.strokeStyle='rgba(255,170,200,.06)';g.lineWidth=2;g.stroke();g.fillStyle='rgba(40,8,30,.25)';g.beginPath();g.arc(x+(R()-.5)*r*.4,y+(R()-.5)*r*.4,r*.18,0,TAU);g.fill()}
+  // collagen fibres
+  g.lineCap='round';for(let i=0;i<14;i++){const y0=R()*h,amp=20+R()*50,ph=R()*6;for(const [lw,a] of [[10,.035],[4,.06],[1.2,.14]]){g.strokeStyle=`rgba(255,200,215,${a})`;g.lineWidth=lw;g.beginPath();for(let x=-20;x<=w+20;x+=24){const y=y0+Math.sin(x/140+ph)*amp+Math.sin(x/37+ph*2)*4;x<0?g.moveTo(x,y):g.lineTo(x,y)}g.stroke()}}
+  // out-of-focus blood cells drifting in front
+  for(let i=0;i<22;i++){const sz=24+R()*70|0,img=imRbc(sz,1);g.globalAlpha=.22+R()*.2;g.save();g.translate(R()*w,R()*h);g.scale(1,.55+R()*.45);g.rotate(R()*3);g.drawImage(img,-sz/2,-sz/2);g.restore()}g.globalAlpha=1;
+  for(let i=0;i<500;i++){g.fillStyle=R()<.5?'rgba(255,220,230,.04)':'rgba(0,0,0,.08)';g.fillRect(R()*w,R()*h,1+R()*2,1+R()*2)}
+  gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(10,0,8,.55)');g.fillStyle=gr;g.fillRect(0,0,w,h);return c}
 function imTissue(g,w,h,t){
-  t=t||0;const gr=g.createRadialGradient(w/2,h*.45,0,w/2,h*.45,Math.max(w,h)*.8);gr.addColorStop(0,'#0b2a20');gr.addColorStop(.55,'#05160f');gr.addColorStop(1,'#010806');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  t=t||0;if(!imTisC||imTisC.w!==w||imTisC.h!==h||imTisC.d!==DPR)imTisC={w,h,d:DPR,c:imPaintTissue(w,h)};g.drawImage(imTisC.c,0,0,w,h);
   g.globalCompositeOperation='lighter';
-  for(const b of BOKEH){const x=b.x*w+Math.sin(t*.15+b.ph)*20,y=b.y*h+Math.cos(t*.12+b.ph)*16;g.globalAlpha=b.a;g.drawImage(glow(b.c),x-b.r,y-b.r,b.r*2,b.r*2)}
+  for(const b of BOKEH){const x=b.x*w+Math.sin(t*.15+b.ph)*20,y=b.y*h+Math.cos(t*.12+b.ph)*16;g.globalAlpha=b.a*.7;g.drawImage(glow('rgba(255,150,170,1)'),x-b.r,y-b.r,b.r*2,b.r*2)}
   g.globalAlpha=1;g.globalCompositeOperation='source-over';
 }
-function imCells(g,t){
-  const pts=PLEX.map(p=>[p.x+Math.sin(t*.25+p.ph)*p.a,p.y+Math.cos(t*.2+p.ph)*p.a]);
-  g.lineWidth=.8;
-  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i][0]-pts[j][0],dy=pts[i][1]-pts[j][1],d=Math.hypot(dx,dy);if(d<78){g.strokeStyle=`rgba(92,255,157,${(1-d/78)*.22})`;g.beginPath();g.moveTo(pts[i][0],pts[i][1]);g.lineTo(pts[j][0],pts[j][1]);g.stroke()}}
-  g.globalCompositeOperation='lighter';for(const [x,y] of pts){g.globalAlpha=.5;g.drawImage(glow('rgba(92,255,157,1)'),x-5,y-5,10,10)}g.globalAlpha=1;g.globalCompositeOperation='source-over';
-  g.fillStyle='rgba(200,255,225,.7)';for(const [x,y] of pts){g.fillRect(x-.8,y-.8,1.6,1.6)}
-}
-function imCapillaries(g,t){g.lineCap='round';g.lineJoin='round';for(const pts of DECOR.caps){g.strokeStyle='rgba(63,214,192,.12)';g.lineWidth=3;g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
-  g.strokeStyle='rgba(63,214,192,.35)';g.lineWidth=.8;g.stroke();
-  for(let s=0;s<2;s++){const k=((t*.18)+s*.5)%1,i=Math.floor(k*(pts.length-1)),f=k*(pts.length-1)-i;const [ax,ay]=pts[i],[bx,by]=pts[i+1];const x=ax+(bx-ax)*f,y=ay+(by-ay)*f;
-    g.globalCompositeOperation='lighter';g.drawImage(glow('rgba(63,214,192,1)'),x-6,y-6,12,12);g.globalCompositeOperation='source-over'}}}
+function imCells(g,t){// blood cells tumbling through the plasma
+  const img=imRbc(32,0);for(let i=0;i<PLEX.length;i++){const p=PLEX[i],x=p.x+Math.sin(t*.25+p.ph)*p.a*2,y=p.y+Math.cos(t*.2+p.ph)*p.a*2,sz=9+(i%4)*2;g.save();g.globalAlpha=.42;g.translate(x,y);g.rotate(p.ph+t*.2);g.scale(1,.6+.35*Math.abs(Math.sin(t*.4+p.ph)));g.drawImage(img,-sz,-sz,sz*2,sz*2);g.restore()}g.globalAlpha=1}
+function imCapillaries(g,t){g.lineCap='round';g.lineJoin='round';const img=imRbc(32,0);for(const pts of DECOR.caps){const path=()=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))};
+  path();g.strokeStyle='rgba(30,4,14,.45)';g.lineWidth=11;g.stroke();g.strokeStyle='#6a1a30';g.lineWidth=8;g.stroke();g.strokeStyle='rgba(200,60,80,.55)';g.lineWidth=5;g.stroke();g.save();g.translate(-1.2,-1.6);g.strokeStyle='rgba(255,190,200,.35)';g.lineWidth=1.4;path();g.stroke();g.restore();
+  for(let s=0;s<4;s++){const k=((t*.12)+s*.25)%1,i=Math.floor(k*(pts.length-1)),f=k*(pts.length-1)-i;const [ax,ay]=pts[i],[bx,by]=pts[i+1];const x=ax+(bx-ax)*f,y=ay+(by-ay)*f;g.save();g.translate(x,y);g.rotate(Math.atan2(by-ay,bx-ax));g.scale(.55,1);g.drawImage(img,-4,-4,8,8);g.restore()}}}
 function glassBall(g,x,y,r,tint,edge){
   const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,`rgba(${tint},.28)`);gr.addColorStop(.7,`rgba(${tint},.08)`);gr.addColorStop(1,`rgba(${tint},.42)`);
   g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.strokeStyle=edge||`rgba(${tint},.85)`;g.lineWidth=1;g.stroke();
@@ -4239,7 +4251,7 @@ function imRender(){
   imTissue(cx,W,H,M.time);
   const sh=shakeOn?M.shake:0;cx.save();cx.translate(ox+(sh?rnd(-sh,sh):0),oy+(sh?rnd(-sh,sh):0));cx.scale(k,k);
   imCells(cx,M.time);imCapillaries(cx,M.time);
-  cx.strokeStyle='rgba(92,255,157,.25)';cx.lineWidth=1;cx.setLineDash([2,6]);cx.strokeRect(0,0,IMW,IMH);cx.setLineDash([]);
+  cx.strokeStyle='rgba(255,190,210,.22)';cx.lineWidth=1;cx.setLineDash([2,6]);cx.strokeRect(0,0,IMW,IMH);cx.setLineDash([]);
   // glucose pools
   for(const [c,r] of GLU){if(M.grid[c][r].b)continue;const [x,y]=cellC(c,r);cx.globalCompositeOperation='lighter';cx.globalAlpha=.7+Math.sin(M.time*2+x)*.2;cx.drawImage(glow('rgba(255,211,107,1)'),x-22,y-22,44,44);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
     glassBall(cx,x,y,8,'255,211,107');cx.strokeStyle='rgba(255,240,200,.8)';cx.lineWidth=1;cx.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/4+M.time*.5;cx.moveTo(x+Math.cos(a)*3,y+Math.sin(a)*3);cx.lineTo(x+Math.cos(a)*13,y+Math.sin(a)*13)}cx.stroke()}
@@ -4247,7 +4259,7 @@ function imRender(){
   // build grid hints
   const showGrid=M.brush||(M.sel&&M.sel.b===undefined);
   for(let c=0;c<GW;c++)for(let r=0;r<GH;r++){const g=M.grid[c][r];if(g.b||g.block)continue;const [x,y]=cellC(c,r);
-    if(showGrid){cx.strokeStyle='rgba(92,255,157,.22)';cx.lineWidth=.8;cx.strokeRect(x-14,y-14,28,28)}else{cx.fillStyle='rgba(92,255,157,.22)';cx.fillRect(x-1,y-1,2,2)}}
+    if(showGrid){cx.strokeStyle='rgba(180,255,210,.3)';cx.lineWidth=.8;cx.strokeRect(x-14,y-14,28,28)}else{cx.fillStyle='rgba(255,220,230,.22)';cx.fillRect(x-1,y-1,2,2)}}
   if(M.sel&&M.sel.b===undefined){const [x,y]=cellC(M.sel.c,M.sel.r);cx.strokeStyle='#ffd36b';cx.lineWidth=2;cx.strokeRect(x-14,y-14,28,28)}
   // wounds
   for(let i=0;i<WOUNDS.length;i++){const w=WOUNDS[i],[x,y]=cellC(w.c,w.r),on=M.inWave&&M.open.includes(i);const px=x+w.dx*14,py=y+w.dy*14;
