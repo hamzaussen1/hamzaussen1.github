@@ -540,11 +540,14 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .kmHead{display:flex;align-items:center;gap:10px}.kmTitle{flex:1;text-align:center}.kmTitle small{font:700 10px "JetBrains Mono",monospace;letter-spacing:.2em;color:#ffd36b}
 .kmArr{width:44px;height:44px;border-radius:50%;background:#fff3d6;color:#3a2418;font:900 26px/1 Commissioner,sans-serif;box-shadow:0 3px 0 #3a2418,inset 0 0 0 2px #3a2418}.kmArr:disabled{opacity:.3}.kmArr:active{transform:translateY(2px)}
 #kmArt{position:static;inset:auto;width:100%;height:auto;aspect-ratio:12/5;border-radius:18px;box-shadow:0 0 0 2px #3a2418,0 6px 0 #140c08;display:block}
-.ktMapSheet #kmInfo .strip{width:100%}
+.ktMapSheet #kmInfo .strip{width:100%}.kmL,.kmR{display:contents}#ktMap .kmL>[data-back]{order:9}
 @media (orientation:landscape) and (max-height:900px) and (min-width:700px){
-#ktMap .panel{max-width:940px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;grid-template-areas:"head nodes" "art nodes" "tw info" "tube back";align-items:start}
-#ktMap .kmHead{grid-area:head}#ktMap #kmArt{grid-area:art;width:100%;height:auto}#ktMap .kmTwist{grid-area:tw}#ktMap .kmTube{grid-area:tube;align-self:center}#ktMap .kmNodes{grid-area:nodes;gap:8px 6px}#ktMap #kmInfo{grid-area:info}#ktMap [data-back]{grid-area:back}
+#ktMap .panel{max-width:940px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;grid-template-areas:"lbl lbl" "l r";align-items:start}#ktMap .panel>.lbl{grid-area:lbl;justify-self:center}#ktMap .kmL,#ktMap .kmR{display:flex;flex-direction:column;gap:10px;min-width:0}#ktMap .kmL{grid-area:l}#ktMap .kmR{grid-area:r}
+#ktPick .panel{max-width:960px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:22px;row-gap:8px;grid-template-areas:"lbl lbl" "t sel" "sub sel" "grid fuse" "grid go" "grid back";grid-template-rows:auto auto auto 1fr auto auto;align-items:start}
+#ktPick .panel>.lbl{grid-area:lbl;justify-self:center}#ktPick #kpTitle{grid-area:t;margin:0}#ktPick #kpSub{grid-area:sub;text-align:left}#ktPick .kpSel{grid-area:sel;align-self:center}#ktPick .kpGrid{grid-area:grid;max-height:calc(100vh - 150px)}#ktPick .kpFuse{grid-area:fuse;align-self:start}#ktPick #kpGo{grid-area:go}#ktPick #kpBack{grid-area:back}
+#ktMap #kmArt{width:100%;height:auto}#ktMap .kmNodes{gap:8px 6px}
 #ktMap .kmNode{max-width:min(64px,11vh);font-size:15px}#ktMap .kmNode img{width:22px;height:22px}#ktMap .kmCard{margin-bottom:8px;padding:9px 12px}#ktMap h2{font-size:clamp(20px,3.2vw,30px)!important;white-space:nowrap}#ktMap #kmArt{max-height:38vh;object-fit:contain}#ktMap .strip,#bkGarage .strip{padding-block:11px!important}
+@media (max-height:520px){#ktMap #kmArt{max-height:30vh}#ktMap .kmNode{max-width:9.5vh;font-size:13px}#ktMap .kmNodes{gap:4px 6px}#ktMap .kmCard{padding:6px 10px;margin-bottom:6px}#ktMap .kmL,#ktMap .kmR{gap:6px}#ktMap .panel,#ktPick .panel{row-gap:6px;padding-top:26px;padding-bottom:14px}#ktMap .kmHead .kmArr{width:36px;height:36px;font-size:22px}#ktPick .kpGrid img{width:34px;height:34px}#ktPick .kpGrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}#ktPick #kpTitle{font-size:24px}}
 #bkGarage .panel{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:22px;row-gap:10px;grid-template-areas:"top tabs" "prev list" "go list" "back list";align-items:start}
 #bkGarage .bkGTop{grid-area:top}#bkGarage #tgPrev{grid-area:prev;height:min(170px,calc(100vh - 210px));margin:0}#bkGarage #tgTabs{grid-area:tabs}#bkGarage #bkGList{grid-area:list;max-height:calc(100vh - 100px);overflow-y:auto}#bkGarage .panel{grid-template-rows:auto 1fr auto auto}#bkGarage #bkGo{grid-area:go}#bkGarage #bkGBack{grid-area:back}
 }
@@ -568,7 +571,7 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .kpSel{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.kpSel>*{aspect-ratio:1;border-radius:10px;background:#3a2418;box-shadow:inset 0 0 0 2px #5a3a2a}.kpSel button{background:#fff3d6;box-shadow:0 2px 0 #1f1411,inset 0 0 0 2px #3a2418}.kpSel img{width:100%;height:100%}
 .kpGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;max-height:44vh;overflow:auto;padding:2px}
 .kpGrid button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border-radius:12px;background:#5a3a2a;color:#e8d4b8;box-shadow:0 3px 0 #1f1411}.kpGrid button.on{background:#fff3d6;color:#3a2418;box-shadow:0 3px 0 #1f1411,inset 0 0 0 3px #ff6b4a}
-.kpGrid img{width:48px;height:48px}.kpGrid b{font:800 10px/1.15 Commissioner,sans-serif;text-align:center}.kpGrid small{font:700 10px "JetBrains Mono",monospace;color:#ffd36b}.kpGrid button.on small{color:#a8501a}
+.kpGrid img{width:48px;height:48px}.kpGrid b{font:800 10px/1.15 Commissioner,sans-serif;text-align:center}.kpGrid small{font:700 10px "JetBrains Mono",monospace;color:#ffd36b}.kpGrid button.on small{color:#a8501a!important}.kpGrid button.on b{color:#3a2418!important;text-shadow:none!important}
 .kpFuse b{font:800 12px Commissioner,sans-serif;color:#ffd36b}.kpFuse div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.kpFuse span{display:flex;align-items:center;gap:1px;padding:2px 6px;border-radius:10px;background:#3a2418;font:900 12px Commissioner,sans-serif;color:#ffd36b}.kpFuse img{width:26px;height:26px}
 .ktCard.tray span{background:#7ad3ff}
 #ktRotate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#1f1411d9;backdrop-filter:blur(4px)}
@@ -1478,13 +1481,13 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 <div class="overlay sheet ktMapSheet" id="ktMap" hidden>
   <div class="panel">
     <span class="lbl" data-echo="КУХНЯ · КАРТА">КУХНЯ · КАРТА</span>
-    <div class="kmHead"><button class="kmArr" id="kmPrev" aria-label="Назад">‹</button><div class="kmTitle"><small id="kmNum">1 / 6</small><h2 id="kmName">Доска</h2></div><button class="kmArr" id="kmNext" aria-label="Вперёд">›</button></div>
+    <div class="kmL"><div class="kmHead"><button class="kmArr" id="kmPrev" aria-label="Назад">‹</button><div class="kmTitle"><small id="kmNum">1 / 6</small><h2 id="kmName">Доска</h2></div><button class="kmArr" id="kmNext" aria-label="Вперёд">›</button></div>
     <canvas id="kmArt" width="720" height="300"></canvas>
     <p class="kmTwist" id="kmTwist"></p>
     <div class="kmTube"><i id="kmProg"></i></div>
-    <div class="kmNodes" id="kmNodes"></div>
-    <div id="kmInfo"></div>
-    <button class="strip quiet" data-back>В меню</button>
+    <button class="strip quiet" data-back>В меню</button></div>
+    <div class="kmR"><div class="kmNodes" id="kmNodes"></div>
+    <div id="kmInfo"></div></div>
   </div>
 </div>
 <div class="overlay sheet ktMapSheet" id="ktPick" hidden>
