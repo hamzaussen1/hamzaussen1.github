@@ -6570,21 +6570,44 @@ function ktLocDeco(g,L,t){const id=KT&&KT.Lc?KT.Lc.id:'board',K=KT;
   if(id==='fridge'){g.strokeStyle='rgba(200,235,255,.55)';g.lineWidth=1.2;for(let i=0;i<4;i++){const x=i%2?L.ox+L.bw-6:L.ox+6,y=i<2?L.oy+6:L.oy+L.bh-6,sx=i%2?-1:1,sy=i<2?1:-1;for(let k=0;k<5;k++){g.beginPath();g.moveTo(x,y);g.lineTo(x+sx*(12+k*7),y+sy*(18-k*3));g.stroke()}}}
   if(id==='pantry'){g.save();g.globalCompositeOperation='lighter';const lx=L.ox+L.bw*.25,ly=L.oy-L.ch*.4;const lg=g.createRadialGradient(lx,ly,4,lx,ly,L.bw*.6);lg.addColorStop(0,`rgba(255,200,110,${.22+.03*Math.sin(t*7)})`);lg.addColorStop(1,'rgba(255,200,110,0)');g.fillStyle=lg;g.fillRect(L.ox-L.cw,L.oy-L.ch,L.bw+L.cw*2,L.bh+L.ch*2);g.restore()}
   if(id==='feast'){g.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<8;i++){const x=L.ox+L.bw*((i*.137+.05)%1),y=L.oy+L.bh*((i*.291+.1)%1);kStar(g,x,y,3+Math.sin(t*3+i)*2,'rgba(255,230,160,.6)')}}}
-function ktBg(L,t){const g=cx,P=KPAL[KT&&KT.Lc?KT.Lc.id:'board'];
+// painted, cached kitchen backdrop: brick wall, wooden counter frame, glazed ceramic tiles
+let ktBgC=null;
+function ktPaintBg(L,P,id){const d=Math.min(2,DPR),c=document.createElement('canvas');c.width=Math.ceil(W*d);c.height=Math.ceil(H*d);const g=c.getContext('2d');g.scale(d,d);let s=1234+id.length*77;const R=()=>{s=(s*16807)%2147483647;return(s-1)/2147483646};
   const wg=g.createLinearGradient(0,0,0,H);wg.addColorStop(0,P.bg[0]);wg.addColorStop(1,P.bg[1]);g.fillStyle=wg;g.fillRect(0,0,W,H);
-  const tw=30;for(let y=0;y<H;y+=tw)for(let x=((y/tw)%2)*tw/2-tw;x<W;x+=tw){g.fillStyle=((x/tw+y/tw)|0)%3===0?'rgba(255,230,200,.035)':'rgba(255,230,200,.015)';g.fillRect(x+1,y+1,tw-2,tw-2)}
-  g.save();g.globalCompositeOperation='lighter';const lx=W*.15+Math.sin(t*.15)*W*.08;const lg=g.createLinearGradient(lx,0,lx+W*.4,H);lg.addColorStop(0,'rgba(255,190,110,.10)');lg.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=lg;g.beginPath();g.moveTo(lx,0);g.lineTo(lx+W*.3,0);g.lineTo(lx+W*.6,H);g.lineTo(lx+W*.2,H);g.closePath();g.fill();g.restore();
-  const pad=10,x0=L.ox-L.cw*1.3,x1=L.ox+L.bw+L.cw*.62;
-  const cg=g.createLinearGradient(0,L.oy-pad,0,L.oy+L.bh+pad);cg.addColorStop(0,P.frame[0]);cg.addColorStop(1,P.frame[1]);g.fillStyle=cg;rr(g,x0-pad,L.oy-pad-4,x1-x0+pad*2,L.bh+pad*2+8,16);g.fill();g.strokeStyle='#3a2418';g.lineWidth=3;g.stroke();
-  g.strokeStyle='rgba(58,30,14,.35)';g.lineWidth=1.5;for(let i=0;i<7;i++){const y=L.oy-pad+i*(L.bh+pad*2)/6;g.beginPath();g.moveTo(x0-pad+8,y);g.bezierCurveTo(x0+(x1-x0)*.3,y+5*Math.sin(i),x0+(x1-x0)*.7,y-5*Math.cos(i),x1+pad-8,y+2);g.stroke()}
-  for(let i=0;i<KR;i++)for(let j=0;j<KC;j++){const x=L.ox+i*L.cw,y=L.oy+j*L.ch,odd=(i+j)%2;const tg=g.createLinearGradient(x,y,x+L.cw,y+L.ch);tg.addColorStop(0,P.tile[odd][0]);tg.addColorStop(1,P.tile[odd][1]);g.fillStyle=tg;g.fillRect(x,y,L.cw,L.ch);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(x+2,y+2,L.cw-4,2)}
-  g.strokeStyle=P.line;g.lineWidth=1.5;for(let i=0;i<=KR;i++){g.beginPath();g.moveTo(L.ox+i*L.cw,L.oy);g.lineTo(L.ox+i*L.cw,L.oy+L.bh);g.stroke()}for(let j=0;j<=KC;j++){g.beginPath();g.moveTo(L.ox,L.oy+j*L.ch);g.lineTo(L.ox+L.bw,L.oy+j*L.ch);g.stroke()}
-  // lane stripes so each lane reads clearly
+  // brick wall with soft per-brick shading
+  const bw=46,bh=22;for(let y=-bh,row=0;y<H;y+=bh,row++)for(let x=(row%2?-bw/2:0)-bw;x<W;x+=bw){const v=R(),bg=g.createLinearGradient(0,y,0,y+bh);bg.addColorStop(0,crRGBA(crShade(P.bg[0],.25+v*.15),.55));bg.addColorStop(1,crRGBA(crShade(P.bg[0],-.1),.55));g.fillStyle=bg;rr(g,x+2,y+2,bw-4,bh-4,4);g.fill();g.fillStyle='rgba(255,240,220,.07)';g.fillRect(x+4,y+3,bw-8,2);g.fillStyle='rgba(0,0,0,.18)';g.fillRect(x+4,y+bh-5,bw-8,2);if(v<.25){g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.arc(x+bw*R(),y+bh*R(),1.5+R()*2,0,TAU);g.fill()}}
+  // warm ceiling lamp pool
+  let lg=g.createRadialGradient(W*.5,-H*.05,10,W*.5,-H*.05,Math.max(W,H)*.75);lg.addColorStop(0,'rgba(255,214,150,.32)');lg.addColorStop(.5,'rgba(255,180,110,.08)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.fillRect(0,0,W,H);
+  const pad=10,x0=L.ox-L.cw*1.3,x1=L.ox+L.bw+L.cw*.62,fx=x0-pad,fy=L.oy-pad-4,fw=x1-x0+pad*2,fh=L.bh+pad*2+8;
+  // counter: thick wooden slab with grain, bevel and cast shadow
+  g.save();g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=22;g.shadowOffsetY=10;rr(g,fx-6,fy-6,fw+12,fh+12,20);g.fillStyle=P.frame[1];g.fill();g.restore();
+  let cg=g.createLinearGradient(0,fy-6,0,fy+fh+6);cg.addColorStop(0,crShade(P.frame[0],.25));cg.addColorStop(.12,P.frame[0]);cg.addColorStop(.9,P.frame[1]);cg.addColorStop(1,crShade(P.frame[1],-.3));g.fillStyle=cg;rr(g,fx-6,fy-6,fw+12,fh+12,20);g.fill();
+  g.save();rr(g,fx-6,fy-6,fw+12,fh+12,20);g.clip();g.strokeStyle='rgba(40,20,8,.22)';g.lineWidth=1.4;for(let i=0;i<26;i++){const y=fy-6+(fh+12)*i/26+R()*4;g.beginPath();g.moveTo(fx-10,y);for(let x=fx;x<fx+fw+16;x+=40)g.quadraticCurveTo(x+20,y+(R()-.5)*7,x+40,y+(R()-.5)*3);g.stroke()}
+  for(let i=0;i<5;i++){const kx=fx+R()*fw,ky=fy+R()*fh;g.strokeStyle='rgba(40,20,8,.3)';g.beginPath();g.ellipse(kx,ky,6+R()*6,3+R()*2,0,0,TAU);g.stroke();g.beginPath();g.ellipse(kx,ky,3,1.5,0,0,TAU);g.stroke()}g.restore();
+  g.lineWidth=3;g.strokeStyle='#2a160c';rr(g,fx-6,fy-6,fw+12,fh+12,20);g.stroke();g.lineWidth=2;g.strokeStyle='rgba(255,236,200,.35)';rr(g,fx-3,fy-3,fw+6,fh+6,17);g.stroke();
+  // inset well for the tiles
+  g.fillStyle='rgba(0,0,0,.4)';rr(g,L.ox-4,L.oy-4,L.bw+8,L.bh+8,8);g.fill();
+  // glazed tiles: per-tile tone shift, glossy top-left sheen, crazing, dark grout
+  const grout=crShade(P.tile[1][1],-.35);g.fillStyle=grout;g.fillRect(L.ox,L.oy,L.bw,L.bh);
+  for(let i=0;i<KR;i++)for(let j=0;j<KC;j++){const x=L.ox+i*L.cw,y=L.oy+j*L.ch,odd=(i+j)%2,v=(R()-.5)*.08,gp=Math.max(1.5,L.cw*.035);
+   let tg=g.createLinearGradient(x,y,x+L.cw,y+L.ch);tg.addColorStop(0,crShade(P.tile[odd][0],.06+v));tg.addColorStop(1,crShade(P.tile[odd][1],v-.04));g.fillStyle=tg;rr(g,x+gp,y+gp,L.cw-gp*2,L.ch-gp*2,Math.min(L.cw,L.ch)*.12);g.fill();
+   g.save();g.clip();g.fillStyle='rgba(255,255,255,.32)';g.beginPath();g.moveTo(x,y);g.lineTo(x+L.cw*.75,y);g.quadraticCurveTo(x+L.cw*.3,y+L.ch*.18,x,y+L.ch*.6);g.closePath();g.fill();
+   g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x,y+L.ch-gp*3.2,L.cw,gp*3.2);g.fillStyle='rgba(0,0,0,.06)';g.fillRect(x+L.cw-gp*3,y,gp*3,L.ch);
+   if(R()<.3){g.strokeStyle='rgba(90,60,30,.18)';g.lineWidth=.8;g.beginPath();let px=x+R()*L.cw,py=y+R()*L.ch;g.moveTo(px,py);for(let k=0;k<3;k++){px+=(R()-.5)*L.cw*.4;py+=(R()-.5)*L.ch*.4;g.lineTo(px,py)}g.stroke()}
+   g.restore();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1;g.beginPath();g.moveTo(x+gp*2,y+gp+.5);g.lineTo(x+L.cw-gp*2,y+gp+.5);g.stroke()}
+  // lane tint so each row still reads
   for(let j=0;j<KC;j++){if(j%2)continue;g.fillStyle='rgba(120,80,40,.05)';g.fillRect(L.ox,L.oy+j*L.ch,L.bw,L.ch)}
-  if(!ktDeco){ktDeco=Array.from({length:26},()=>({x:Math.random(),y:Math.random(),r:Math.random(),k:Math.random()<.3}))}
-  for(const d of ktDeco){const x=L.ox+d.x*L.bw,y=L.oy+d.y*L.bh;if(d.k){g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(x,y,L.cw*.16*(.6+d.r),L.ch*.08*(.6+d.r),d.r*3,0,TAU);g.fill()}else{g.fillStyle='rgba(180,120,60,.35)';g.beginPath();g.arc(x,y,1.5+d.r*1.5,0,TAU);g.fill()}}
+  // crumbs and flour smudges
+  for(let k=0;k<26;k++){const x=L.ox+R()*L.bw,y=L.oy+R()*L.bh,r=R();if(r<.3){g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.ellipse(x,y,L.cw*.16*(.6+r),L.ch*.08*(.6+r),r*9,0,TAU);g.fill()}else{g.fillStyle='rgba(160,100,50,.45)';g.beginPath();g.arc(x,y,1.3+r*1.6,0,TAU);g.fill();g.fillStyle='rgba(255,230,190,.5)';g.beginPath();g.arc(x-.5,y-.6,.6,0,TAU);g.fill()}}
+  // inner shadow along the top of the well
+  const ig=g.createLinearGradient(0,L.oy,0,L.oy+L.ch*.5);ig.addColorStop(0,'rgba(0,0,0,.28)');ig.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=ig;g.fillRect(L.ox,L.oy,L.bw,L.ch*.5);
+  return c}
+function ktBg(L,t){const g=cx,id=KT&&KT.Lc?KT.Lc.id:'board',P=KPAL[id],key=[id,W,H,DPR,L.ox,L.oy,L.cw,L.ch].join();
+  if(!ktBgC||ktBgC.key!==key)ktBgC={key,c:ktPaintBg(L,P,id)};g.drawImage(ktBgC.c,0,0,W,H);
+  g.save();g.globalCompositeOperation='lighter';const lx=W*.15+Math.sin(t*.15)*W*.08;const lg=g.createLinearGradient(lx,0,lx+W*.4,H);lg.addColorStop(0,'rgba(255,190,110,.10)');lg.addColorStop(1,'rgba(255,190,110,0)');g.fillStyle=lg;g.beginPath();g.moveTo(lx,0);g.lineTo(lx+W*.3,0);g.lineTo(lx+W*.6,H);g.lineTo(lx+W*.2,H);g.closePath();g.fill();g.restore();
   // the crack on the right where bugs come from, eyes glinting inside
-  ktLocDeco(g,L,t);const gx=L.ox+L.bw+4,gw=L.cw*.5;g.fillStyle=P.crack;rr(g,gx,L.oy-4,gw,L.bh+8,10);g.fill();g.strokeStyle='#3a2418';g.lineWidth=2;g.stroke();
+  ktLocDeco(g,L,t);const gx=L.ox+L.bw+4,gw=L.cw*.5;g.beginPath();const n=Math.max(8,Math.round(L.bh/14));for(let i=0;i<=n;i++){const y=L.oy-4+(L.bh+8)*i/n;g.lineTo(gx+gw*(.12+.1*Math.sin(i*2.3)),y)}for(let i=n;i>=0;i--){const y=L.oy-4+(L.bh+8)*i/n;g.lineTo(gx+gw*(.88+.1*Math.sin(i*1.7+1)),y)}g.closePath();
+  {const cg2=g.createLinearGradient(gx,0,gx+gw,0);cg2.addColorStop(0,'#000');cg2.addColorStop(.5,P.crack);cg2.addColorStop(1,'#000');g.fillStyle=cg2;g.fill();g.strokeStyle='#2a160c';g.lineWidth=2.5;g.stroke();g.strokeStyle='rgba(255,230,190,.25)';g.lineWidth=1;g.save();g.translate(1,1);g.stroke();g.restore()}
   for(let j=0;j<KC;j++){if(((t*.5+j*.37)%3)<.12)continue;const ex=gx+gw*.5,ey=L.oy+(j+.5)*L.ch+Math.sin(t*.7+j)*L.ch*.15;g.fillStyle=`rgba(255,220,120,${.35+.25*Math.sin(t*2+j)})`;g.beginPath();g.arc(ex,ey-4,2,0,TAU);g.arc(ex,ey+4,2,0,TAU);g.fill()}
   const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=vg;g.fillRect(0,0,W,H)}
 function ktCake(L,K,t){const g=cx,cxm=L.ox-L.cw*.66,w=L.cw*1.15,n=3,sh=Math.min(L.bh/3.3,w*.95),y0=L.oy+L.bh/2-sh*n/2;
