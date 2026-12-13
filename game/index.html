@@ -178,7 +178,7 @@ body #tip{padding-left:46px!important;min-height:40px}#tip::before{content:"";po
 .exCard b{display:block;font:900 20px Commissioner,sans-serif}.exCard p{margin:8px 0 16px;font-size:14px;line-height:1.4;color:#6a4a30}
 .exBtns{display:flex;gap:10px}.exBtns button{flex:1;padding:15px 0;border-radius:16px;font:800 16px Commissioner,sans-serif}#exStay{background:#f0e2c0;color:#7a5a30}#exGo{background:#c43a3a;color:#fff;box-shadow:0 4px 0 #7a1a1a}
 body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.inGame #cbHud,body.inGame #dnHud,body.inGame #bkHud{padding-left:54px!important}body.inGame #imHud{padding-left:calc(max(12px,env(safe-area-inset-left,0px)) + 52px)!important;padding-right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px)!important}
-#tip{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + var(--hudH,150px));z-index:6;width:min(calc(100vw - 32px),440px);
+#tip{position:fixed;box-sizing:border-box;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + var(--hudH,150px));z-index:6;width:min(calc(100vw - 32px),440px);
   text-align:center;font-size:14px;line-height:1.45;color:var(--mist);padding:12px 22px;pointer-events:none;
   background:linear-gradient(90deg,transparent,#0d3b42f0 12%,#0d3b42f0 88%,transparent);animation:tipIn .35s ease-out}
 .evChip{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9cfcc;max-width:420px;min-width:0}
@@ -7531,6 +7531,68 @@ function crCup(g,u,t,L){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,3
   g.beginPath();g.ellipse(0,top,tw,5*u,0,0,TAU);g.strokeStyle='rgba(230,250,255,.9)';g.lineWidth=1.6*u;g.stroke();
   g.save();g.rotate(.25);g.fillStyle='#ff5a7a';g.fillRect(4*u,-52*u,5*u,44*u);g.fillStyle='#fff';for(let i=0;i<5;i++)g.fillRect(4*u,(-52+i*9)*u,5*u,3*u);g.restore();
   crSpec(g,-18*u,0,2.6*u,22*u,.65,.05);crTop(g,'herb',12*u,-30*u,u*1.2,t)}
+
+/* ---- drinks: each its own vessel ---- */
+function crSteam2(g,u,t,x,y,n){g.save();g.lineCap='round';for(let i=0;i<(n||3);i++){const ph=(t*.55+i/(n||3))%1;g.strokeStyle=`rgba(255,255,255,${.95*Math.min(1,Math.sin(ph*Math.PI)*1.6)})`;g.lineWidth=(5.2-ph*2.2)*u;g.beginPath();const x0=x+(i-1)*9*u;for(let k=0;k<=10;k++){const yy=y-ph*14*u-k*2.6*u,xx=x0+Math.sin(k*.7+t*2+i*2)*3.2*u;k?g.lineTo(xx,yy):g.moveTo(xx,yy)}g.stroke()}g.restore()}
+function crMug(g,u,t,c1,c2,liq,deco,top){
+  g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(2*u,36*u,32*u,7*u,0,0,TAU);g.fill();
+  const W=24*u,T=-20*u,B=34*u;
+  // handle
+  g.lineCap='round';g.strokeStyle=crShade(c1,-.45);g.lineWidth=10*u;g.beginPath();g.ellipse(W+2*u,7*u,11*u,13*u,0,-1.45,1.45);g.stroke();
+  g.strokeStyle=c1;g.lineWidth=7*u;g.stroke();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.6*u;g.beginPath();g.ellipse(W+2*u,7*u,12.5*u,14.5*u,0,-1.2,.2);g.stroke();
+  // body (cylinder shading)
+  g.beginPath();g.moveTo(-W,T);g.lineTo(-W*.94,B-6*u);g.quadraticCurveTo(-W*.94,B,-W*.8,B);g.lineTo(W*.8,B);g.quadraticCurveTo(W*.94,B,W*.94,B-6*u);g.lineTo(W,T);g.closePath();
+  const bg=g.createLinearGradient(-W,0,W,0);bg.addColorStop(0,crShade(c1,-.3));bg.addColorStop(.22,crShade(c1,.25));bg.addColorStop(.45,c1);bg.addColorStop(1,crShade(c2,-.35));g.fillStyle=bg;g.fill();
+  g.save();g.clip();if(deco)deco(W,T,B);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(-W,B-9*u,W*2,9*u);g.restore();
+  g.strokeStyle=crO;g.lineWidth=1.6*u;g.stroke();
+  // rim + drink surface
+  g.beginPath();g.ellipse(0,T,W,6*u,0,0,TAU);g.fillStyle=crShade(c1,.35);g.fill();g.strokeStyle=crO;g.lineWidth=1.3*u;g.stroke();
+  g.beginPath();g.ellipse(0,T+1*u,W-3*u,4.4*u,0,0,TAU);const lg=g.createRadialGradient(-6*u,T-1*u,1*u,0,T,W);lg.addColorStop(0,crShade(liq,.3));lg.addColorStop(1,crShade(liq,-.25));g.fillStyle=lg;g.fill();
+  g.save();g.beginPath();g.ellipse(0,T+1*u,W-3*u,4.4*u,0,0,TAU);g.clip();if(top)top(T);g.restore();
+  crSpec(g,-15*u,4*u,2.8*u,15*u,.55,.04);crSpec(g,-12*u,22*u,1.4*u,4*u,.4,.04)}
+function crTallGlass(g,u,t,liq,inside,garnish){
+  g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(0,38*u,26*u,6*u,0,0,TAU);g.fill();
+  const tw=22*u,bw=17*u,top=-38*u,bot=36*u;const path=()=>{g.beginPath();g.moveTo(-tw,top);g.lineTo(-bw,bot-3*u);g.quadraticCurveTo(-bw,bot,-bw+4*u,bot);g.lineTo(bw-4*u,bot);g.quadraticCurveTo(bw,bot,bw,bot-3*u);g.lineTo(tw,top);g.closePath()};
+  path();g.fillStyle='rgba(210,240,255,.18)';g.fill();g.save();path();g.clip();const ly=-24*u;
+  const lg=g.createLinearGradient(-tw,0,tw,0);lg.addColorStop(0,crShade(liq,.3));lg.addColorStop(.45,liq);lg.addColorStop(1,crShade(liq,-.4));g.fillStyle=lg;g.fillRect(-tw,ly,tw*2,bot-ly);
+  const vg=g.createLinearGradient(0,ly,0,bot);vg.addColorStop(0,'rgba(255,255,255,.18)');vg.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=vg;g.fillRect(-tw,ly,tw*2,bot-ly);
+  if(inside)inside(ly,bot,tw);
+  g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<8;i++){const yy=bot-((t*16+i*11)%(bot-ly))-2*u;g.beginPath();g.arc(((i*7)%26-13)*u,yy,(1+i%2*.6)*u,0,TAU);g.fill()}
+  g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(0,ly,tw*.93,3.6*u,0,0,TAU);g.fill();g.restore();
+  // thick glass base
+  g.beginPath();g.moveTo(-bw+1*u,bot-6*u);g.lineTo(bw-1*u,bot-6*u);g.lineTo(bw-3*u,bot-1*u);g.lineTo(-bw+3*u,bot-1*u);g.closePath();g.fillStyle='rgba(230,250,255,.35)';g.fill();
+  path();g.strokeStyle=crO;g.lineWidth=1.6*u;g.stroke();g.beginPath();g.ellipse(0,top,tw,4.6*u,0,0,TAU);g.strokeStyle='rgba(235,250,255,.95)';g.lineWidth=1.5*u;g.stroke();
+  crSpec(g,-15*u,-4*u,2.4*u,26*u,.6,.07);crSpec(g,13*u,4*u,1.2*u,18*u,.3,-.07);if(garnish)garnish(top,tw)}
+function crCitrus(g,u,x,y,r,rot,peel,flesh){g.save();g.translate(x,y);g.rotate(rot);g.beginPath();g.arc(0,0,r,0,TAU);g.fillStyle=peel;g.fill();g.strokeStyle=crO;g.lineWidth=1.2*u;g.stroke();
+  g.beginPath();g.arc(0,0,r*.84,0,TAU);g.fillStyle='#fffbe8';g.fill();for(let i=0;i<8;i++){g.beginPath();g.moveTo(0,0);g.arc(0,0,r*.76,i*TAU/8+.08,(i+1)*TAU/8-.08);g.closePath();g.fillStyle=flesh;g.fill()}
+  g.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<8;i++){const a=i*TAU/8+.4;g.beginPath();g.ellipse(Math.cos(a)*r*.45,Math.sin(a)*r*.45,r*.08,r*.18,a,0,TAU);g.fill()}g.restore()}
+function crStraw(g,u,x,y,a,c){g.save();g.translate(x,y);g.rotate(a);g.beginPath();rr(g,-2.6*u,-48*u,5.2*u,46*u,2*u);g.fillStyle='#fff';g.fill();g.save();g.clip();g.fillStyle=c;for(let i=-6;i<6;i++){g.beginPath();g.moveTo(-3*u,(-48+i*8)*u);g.lineTo(3*u,(-52+i*8)*u);g.lineTo(3*u,(-48+i*8)*u);g.lineTo(-3*u,(-44+i*8)*u);g.fill()}g.restore();g.strokeStyle=crO;g.lineWidth=1*u;g.stroke();g.restore()}
+function crIce(g,u,x,y,s,a){g.save();g.translate(x,y);g.rotate(a);g.beginPath();rr(g,-s,-s,s*2,s*2,s*.35);g.fillStyle='rgba(240,252,255,.55)';g.fill();g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1*u;g.stroke();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();rr(g,-s*.7,-s*.7,s*.7,s*.45,s*.2);g.fill();g.restore()}
+function crMint(g,u,x,y,a){g.save();g.translate(x,y);g.rotate(a);for(const [dx,ra] of[[-5,-.6],[5,.6],[0,0]]){g.save();g.translate(dx*u,0);g.rotate(ra);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-6*u,-7*u,0,-15*u);g.quadraticCurveTo(6*u,-7*u,0,0);const lg=g.createLinearGradient(-5*u,0,5*u,0);lg.addColorStop(0,'#3a9a3a');lg.addColorStop(1,'#7ad86a');g.fillStyle=lg;g.fill();g.strokeStyle='#1f5a1f';g.lineWidth=.8*u;g.stroke();g.beginPath();g.moveTo(0,-1*u);g.lineTo(0,-13*u);g.stroke();g.restore()}g.restore()}
+function crDrink(g,u,t,L){const k=L.k;
+  if(k==='cocoa')return crMug(g,u,t,'#d8463a','#8a1e18','#6a3218',(W,T,B)=>{g.fillStyle='rgba(255,255,255,.85)';for(let r=0;r<3;r++)for(let i=0;i<6;i++){const x=(-W+5*u+i*9*u+(r%2)*4.5*u),y=T+10*u+r*12*u;g.beginPath();g.arc(x,y,1.8*u,0,TAU);g.fill()}
+     g.fillStyle='#fff';g.beginPath();rr(g,-W,B-14*u,W*2,4*u,1*u);g.fill()},T=>{for(const [x,y,a] of[[-9,-1,.3],[2,1,-.2],[10,-1,.6],[-2,-2,1]]){g.save();g.translate(x*u,T+y*u);g.rotate(a);g.beginPath();rr(g,-4*u,-3.4*u,8*u,6.8*u,2.2*u);g.fillStyle='#fff6f0';g.fill();g.strokeStyle='rgba(180,120,110,.6)';g.lineWidth=.8*u;g.stroke();g.fillStyle='#ffd0d8';g.fillRect(-4*u,1*u,8*u,2.4*u);g.restore()}
+     g.fillStyle='#3a1608';for(let i=0;i<6;i++){g.beginPath();g.arc(((i*7)%22-11)*u,T+((i*5)%4-1.5)*u,.9*u,0,TAU);g.fill()}});
+  if(k==='milk')return crMug(g,u,t,'#eaf2ff','#7a9ad0','#fbf4e4',(W,T,B)=>{g.strokeStyle='#4a78c8';g.lineWidth=2*u;g.beginPath();g.moveTo(-W,T+14*u);for(let x=-W;x<=W;x+=6*u)g.lineTo(x,T+14*u+Math.sin(x/u*.35)*2.4*u);g.stroke();
+     g.fillStyle='#4a78c8';for(const x of[-14,0,14]){g.save();g.translate(x*u,T+28*u);for(let i=0;i<5;i++){g.rotate(TAU/5);g.beginPath();g.ellipse(0,-3.2*u,1.8*u,3*u,0,0,TAU);g.fill()}g.fillStyle='#ffd060';g.beginPath();g.arc(0,0,1.4*u,0,TAU);g.fill();g.fillStyle='#4a78c8';g.restore()}},
+     T=>{g.strokeStyle='#e8a020';g.lineWidth=1.8*u;g.lineCap='round';g.beginPath();for(let i=0;i<=40;i++){const a=i*.42,r=(1+i*.38)*u;const x=Math.cos(a+t*.3)*r,y=T+Math.sin(a+t*.3)*r*.2;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}),
+     // honey dipper
+     (g.save(),g.translate(-14*u,-26*u),g.rotate(-.5),g.fillStyle='#b07a3a',g.fillRect(-1.6*u,-30*u,3.2*u,30*u),g.strokeStyle=crO,g.lineWidth=.8*u,g.strokeRect(-1.6*u,-30*u,3.2*u,30*u),g.restore());
+  if(k==='juice')return crTallGlass(g,u,t,'#ff9a1a',(ly,bot,tw)=>{g.fillStyle='rgba(255,220,120,.55)';for(let i=0;i<14;i++){g.beginPath();g.ellipse(((i*13)%36-18)*u,ly+((i*17)%50+4)*u,1.6*u,.8*u,i,0,TAU);g.fill()}},
+     (top,tw)=>{crStraw(g,u,8*u,-8*u,.22,'#ff8a2a');crCitrus(g,u,-tw+2*u,top+2*u,12*u,.3,'#ff8a10','#ffb040');g.fillStyle='#ffb040'});
+  if(k==='lemon')return crTallGlass(g,u,t,'#fff0a0',(ly,bot,tw)=>{crIce(g,u,-6*u,ly+8*u,7*u,.3);crIce(g,u,7*u,ly+16*u,6.4*u,-.4);crIce(g,u,-3*u,ly+27*u,6*u,.8);crCitrus(g,u,6*u,ly+38*u,9*u,.6,'#f4d020','#ffee80')},
+     (top,tw)=>{crStraw(g,u,-6*u,-6*u,-.2,'#3ab0e0');crCitrus(g,u,tw-3*u,top+3*u,12*u,-.3,'#f4d020','#fff08a');crMint(g,u,-tw+6*u,top+2*u,-.5)});
+  if(k==='tea'){ // glass in a metal holder
+     g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(2*u,38*u,32*u,7*u,0,0,TAU);g.fill();
+     crTallGlass(g,u,t,'#c8641a',(ly,bot,tw)=>{crCitrus(g,u,-3*u,ly+5*u,9*u,.2,'#f4d020','#ffe880')},(top,tw)=>{g.save();g.translate(10*u,top+4*u);g.rotate(.25);const sg=g.createLinearGradient(-2*u,0,2*u,0);sg.addColorStop(0,'#fff');sg.addColorStop(1,'#8a96a4');g.fillStyle=sg;g.fillRect(-1.4*u,-26*u,2.8*u,48*u);g.beginPath();g.ellipse(0,-27*u,3.6*u,5*u,0,0,TAU);g.fill();g.restore()});
+     const hy=4*u,hb=37*u,hw=21*u;const met=g.createLinearGradient(-hw,0,hw,0);met.addColorStop(0,'#5a626e');met.addColorStop(.25,'#f4f8fc');met.addColorStop(.5,'#b8c2cc');met.addColorStop(.8,'#7a8490');met.addColorStop(1,'#3a4048');
+     g.lineCap='round';g.strokeStyle='#4a525c';g.lineWidth=7*u;g.beginPath();g.ellipse(hw+3*u,18*u,10*u,12*u,0,-1.5,1.5);g.stroke();g.strokeStyle='#c8d0d8';g.lineWidth=4*u;g.stroke();
+     g.beginPath();g.moveTo(-hw,hy);g.lineTo(-hw+2*u,hb-3*u);g.quadraticCurveTo(-hw+2*u,hb,-hw+6*u,hb);g.lineTo(hw-6*u,hb);g.quadraticCurveTo(hw-2*u,hb,hw-2*u,hb-3*u);g.lineTo(hw,hy);g.closePath();g.fillStyle=met;g.fill();
+     g.save();g.clip();g.strokeStyle='rgba(40,46,54,.55)';g.lineWidth=1.2*u;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(i*7*u,hy+4*u);g.quadraticCurveTo(i*7*u+5*u,hy+15*u,i*7*u,hy+26*u);g.quadraticCurveTo(i*7*u-5*u,hy+15*u,i*7*u,hy+4*u);g.stroke()}
+     g.fillStyle='rgba(255,255,255,.5)';g.fillRect(-hw*.55,hy,3*u,hb-hy);g.restore();g.strokeStyle=crO;g.lineWidth=1.4*u;g.stroke();
+     g.fillStyle=met;g.beginPath();rr(g,-hw-1*u,hy-2*u,hw*2+2*u,4.4*u,2*u);g.fill();g.stroke();g.beginPath();rr(g,-hw+3*u,hb-2*u,hw*2-6*u,4*u,2*u);g.fill();g.stroke();
+     return}
+  return crCup(g,u,t,L)}
 function crGoblet(g,u,t){crGlow(g,'#ffd060',0,-14*u,70*u,.55+.15*Math.sin(t*2));
   for(let i=0;i<8;i++){const a=-Math.PI/2+(i-3.5)*.22+Math.sin(t*.8)*.04;g.save();g.translate(0,-28*u);g.rotate(a+Math.PI/2);g.globalCompositeOperation='lighter';const rg=g.createLinearGradient(0,0,0,-70*u);rg.addColorStop(0,'rgba(255,230,140,.35)');rg.addColorStop(1,'rgba(255,230,140,0)');g.fillStyle=rg;g.beginPath();g.moveTo(-3*u,0);g.lineTo(-8*u,-70*u);g.lineTo(8*u,-70*u);g.lineTo(3*u,0);g.fill();g.restore()}
   g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,40*u,26*u,6*u,0,0,TAU);g.fill();
@@ -7655,7 +7717,7 @@ function crJar(g,u,t){g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,40*
 function crSteam(g,u,t,n){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<(n||3);i++){const ph=(t*.45+i/(n||3))%1;g.strokeStyle=`rgba(255,255,255,${.38*Math.sin(ph*Math.PI)})`;g.lineWidth=(4+ph*5)*u;g.beginPath();const x0=(i-1)*14*u;for(let k=0;k<=8;k++){const yy=-30*u-k*6*u-ph*24*u;g.lineTo(x0+Math.sin(k*.8+t*2+i)*5*u,yy)}g.stroke()}g.restore()}
 function crDishRaw(g,id,s,t,o){o=o||{};const D=CR_D[id],L=D.look,u=s/100;g.save();g.lineJoin='round';g.lineCap='round';
   if(L.v==='plate'){crPlate(g,u,L.plateC);if(L.fire)crFireAura(g,u,t,L.fire);g.save();g.translate(0,2*u);CR_PI[L.it](g,u,t);g.restore()}
-  else if(L.v==='bowl')crBowl(g,u,t,L);else if(L.v==='cup')crCup(g,u,t,L);else if(L.v==='goblet')crGoblet(g,u,t);else if(L.v==='loaf')crLoaf(g,u,t);else if(L.v==='pie')crPie(g,u,t,L);else if(L.v==='stack')crStack(g,u,t);
+  else if(L.v==='bowl')crBowl(g,u,t,L);else if(L.v==='cup')crDrink(g,u,t,L);else if(L.v==='goblet')crGoblet(g,u,t);else if(L.v==='loaf')crLoaf(g,u,t);else if(L.v==='pie')crPie(g,u,t,L);else if(L.v==='stack')crStack(g,u,t);
   else if(L.v==='skewer')crSkewer(g,u,t);else if(L.v==='cake')crCake(g,u,t,L);else if(L.v==='pud')crPud(g,u,t);else if(L.v==='ramen')crRamen(g,u,t);else if(L.v==='pan')crPan(g,u,t,L);else if(L.v==='fondue')crFondue(g,u,t,L);else if(L.v==='jar')crJar(g,u,t);
   if(L.hot&&!o.still)crSteam(g,u,t,3);g.restore()}
 let crBuf=null,crBuf2=null;
@@ -7675,6 +7737,7 @@ function crDish(g,id,x,y,s,t,o){o=o||{};const L=CR_D[id].look;
    // ink outline around the whole dish
    copy();b2.globalCompositeOperation='source-in';b2.fillStyle='#3a1c0e';b2.fillRect(0,0,N,N);const w=Math.max(1,s*.014*sc);b.globalCompositeOperation='destination-over';for(let k=0;k<8;k++){const a=k/8*TAU;b.drawImage(crBuf2,Math.cos(a)*w,Math.sin(a)*w)}}
   b.globalCompositeOperation='source-over';g.drawImage(crBuf,0,0,N,N,x-N/2/sc,y-N/2/sc,N/sc,N/sc);
+  if(!o.sil&&L.v==='cup'&&/milk|cocoa|tea/.test(L.k||'')){const su=s/100;g.save();g.shadowColor='rgba(120,70,40,.35)';g.shadowBlur=3*su;crSteam2(g,su,t||0,x,y+(L.k==='tea'?-36:-28)*su,3);g.restore()}
   if(!o.sil){const sd=crRand(CR_D[id].i||1);for(let i=0;i<5;i++){const tw=Math.max(0,Math.sin((t||0)*2.2+i*1.9+sd*9));if(tw<.2)continue;crStar(g,x+(crRand(i+sd*40)-.5)*s*.6,y+(crRand(i+sd*40+9)-.62)*s*.4,s*.022*tw,'rgba(255,255,245,.95)',4,.28)}}
   if(L.hot&&!o.still&&!o.sil){g.save();g.translate(x,y);crSteam(g,s/100,t||0,3);g.restore()}
   if(o.gold&&!o.sil)for(let i=0;i<4;i++){const a=(t||0)*1.3+i*1.6;crStar(g,x+Math.cos(a)*s*.48,y-s*.1+Math.sin(a)*s*.2,s*(.03+.015*Math.sin((t||0)*5+i)),'#fff6c0',4,.3)}}
@@ -8347,7 +8410,7 @@ const CR_MORE=[
  ['boiledegg','Варёные яйца','Boiled eggs',0,'egg','greenonion dill',{v:'plate',v2:1,p:{egg:4,onion:4},spr:['pepperD']}],
  ['grainside','Гарнир из злаков','Grain side dish',0,'#grain','butter dill',{v:'plate',v2:1,base:'rice',baseC:'#e8d8b0',p:{herb:2},top:['butter'],mound:12,hot:1}],
  ['caramel','Карамель','Caramel',0,'sugar','butter cream honey',{v:'plate',v2:1,base:'sauce',baseC:'#d8901a',p:{nut:3},mound:2}],
- ['warmmilk','Тёплое молоко с мёдом','Warm milk & honey',0,'milk','honey cinnamon vanilla',{v:'cup',liq:'#fbf4e4'}],
+ ['warmmilk','Тёплое молоко с мёдом','Warm milk & honey',0,'milk','honey cinnamon vanilla',{v:'cup',liq:'#fbf4e4',k:'milk'}],
  ['friedpot','Жареная картошка','Fried potatoes',0,'potato butter','onion dill garlic',{v:'pan',v2:1,p:{potato:14,onion:5},spr:['parsleyD'],hot:1}],
  ['grecha','Гречка с маслом','Buckwheat with butter',0,'buckwheat','butter milk',{v:'plate',v2:1,base:'rice',baseC:'#8a5a30',top:['butter'],mound:12,hot:1}],
  ['grechamush','Гречка с грибами','Buckwheat with mushrooms',0,'buckwheat #mush','onion butter',{v:'pan',v2:1,base:'rice',baseC:'#8a5a30',p:{mush:8,onion:4},mound:6,hot:1}],
@@ -8355,15 +8418,15 @@ const CR_MORE=[
  ['toastegg','Тост с яйцом','Egg on toast',0,'bread egg','butter cheese tomato',{v:'plate',v2:1,p:{toast:2,egg:2,tomato:2},spr:['pepperD','parsleyD']}],
  ['sandwich','Бутерброд с сыром','Cheese sandwich',0,'bread cheese','butter tomato cucumber',{v:'plate',v2:1,p:{toast:3,tomato:3},spr:['cheeseD','parsleyD']}],
  ['corncob','Варёная кукуруза','Boiled corn',0,'corn','butter',{v:'plate',v2:1,p:{corn:30},top:['butter'],hot:1}],
- ['lemonade','Лимонад','Lemonade',0,'lemon sugar','mint orange',{v:'cup',liq:'#ffe880'}],
- ['cocoa','Какао','Hot cocoa',0,'choco milk','sugar vanilla cinnamon',{v:'cup',liq:'#7a3a1a'}],
+ ['lemonade','Лимонад','Lemonade',0,'lemon sugar','mint orange',{v:'cup',liq:'#ffe880',k:'lemon'}],
+ ['cocoa','Какао','Hot cocoa',0,'choco milk','sugar vanilla cinnamon',{v:'cup',liq:'#7a3a1a',k:'cocoa'}],
  ['sausmash','Сосиски с пюре','Sausages & mash',0,'sausage potato','butter milk',{v:'plate',v2:1,base:'mash',p:{sausage:4},mound:10,spr:['parsleyD'],hot:1}],
  ['syrniki','Сырники','Syrniki',0,'tvorog egg flour','sugar sourcream berry strawberry',{v:'plate',v2:1,p:{syrnik:5,berry:4},top:['cream'],spr:['cheeseD']}],
- ['juice','Апельсиновый сок','Orange juice',0,'orange','mint sugar',{v:'cup',liq:'#ff9a1a'}],
+ ['juice','Апельсиновый сок','Orange juice',0,'orange','mint sugar',{v:'cup',liq:'#ff9a1a',k:'juice'}],
  ['greensauce','Зелёный соус','Green herb sauce',0,'#green','garlic nuts cheese butter',{v:'plate',v2:1,base:'sauce',baseC:'#4a9a3a',p:{herb:6,nut:3},spr:['parsleyD'],mound:2}],
  ['creamsauce','Сливочный соус','Creamy sauce',0,'#dairy','garlic dill cheese',{v:'bowl',v2:1,liq:'#fbf2dc',p:{herb:3},spr:['pepperD','parsleyD']}],
  ['sweetdessert','Сладкий десерт','Sweet treat',0,'#sweet','cream berry nuts',{v:'plate',v2:1,base:'sauce',baseC:'#e8a050',p:{nut:4,berry:4,cherry:2},top:['cream']}],
- ['spiceteа','Пряный чай','Spiced tea',0,'#spice','honey lemon mint',{v:'cup',liq:'#c8701a'}],
+ ['spiceteа','Пряный чай','Spiced tea',0,'#spice','honey lemon mint',{v:'cup',liq:'#c8701a',k:'tea'}],
  ['mushbroth','Грибной бульон','Mushroom broth',0,'#mush','onion dill potato',{v:'bowl',v2:1,liq:'#b88a50',p:{mush:6,onion:4},spr:['parsleyD'],hot:1}],
  ['fruitpuree','Фруктовое пюре','Fruit puree',0,'#fruit','sugar honey mint',{v:'bowl',v2:1,liq:'#ffb050',p:{berry:3,banana:3},bowlC:'#f4efe6',band:'#e8608a'}],
  ['magicbrew','Волшебный отвар','Magic brew',1,'#magic','honey mint',{v:'goblet'}],
