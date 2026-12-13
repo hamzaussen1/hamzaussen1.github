@@ -1485,6 +1485,31 @@ body #imHud .imStat.heart{--ac:#5cff9d}body #imHud .imStat.atp{--ac:#ffd36b}body
 body #imHud.low .imStat.heart{--ac:#ff6b6b;border-color:#ff6b6b;animation:imLowB 1s ease-in-out infinite}
 @keyframes imLowB{50%{box-shadow:inset 0 0 0 2px rgba(120,20,60,.9),0 0 0 2px rgba(40,6,20,.8),0 0 18px #ff6b6b}}
 @media (max-width:520px){body #imHud .imTop{gap:4px}body #imHud .imStat{padding:4px 3px 5px 7px;border-radius:13px}body #imHud .imStat::before{left:3px;width:3px}body #imHud .imStat::after{display:none}body #imHud .imStat span,body #imHud .imStat b{padding-left:2px}body #imHud .imStat span{letter-spacing:0;font-size:7.5px}body #imHud .imStat b{font-size:clamp(10.5px,3.2vw,15px);letter-spacing:-.02em}body #imHud .imStat:first-child{flex:.8}body #imHud .imStat.heart{flex:1.75}body #imHud .imStat.heart b{letter-spacing:-.05em}}
+
+/* deep HUD: brass instrument panel + logbook */
+body #dpHud .dpRead{position:relative;padding:5px 10px 6px;border-radius:10px;background:
+ radial-gradient(ellipse 70% 50% at 30% 10%,rgba(120,255,230,.14),transparent 70%),
+ repeating-linear-gradient(0deg,rgba(111,214,192,.06) 0 1px,transparent 1px 4px),
+ linear-gradient(180deg,#0f3a40,#082429 70%,#05181c);border:2px solid #c9934a;
+ box-shadow:inset 0 0 0 1.5px #5a3a14,inset 0 0 14px rgba(0,0,0,.55),0 0 0 2px #3a2208,0 3px 0 2px #2a1804,0 8px 14px rgba(0,0,0,.45)}
+body #dpHud .dpRead::before,body #dpHud .dpRead::after{content:"";position:absolute;top:4px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe2a8,#b07a30 55%,#4a2c08);box-shadow:0 1px 0 rgba(0,0,0,.5)}
+body #dpHud .dpRead::before{left:4px}body #dpHud .dpRead::after{right:4px}
+body #dpHud .dpRead span{padding-left:4px;color:#f0b878;text-shadow:0 1px 0 #000}
+body #dpHud .dpRead.r span{padding:0 4px 0 0}
+body #dpHud .dpRead small{letter-spacing:0;font-size:9.5px}body #dpHud .dpTop{gap:8px}body #dpHud .dpRead:not(.r){flex:1.4;padding:5px 8px 6px}
+body #dpHud .dpRead b{text-shadow:0 0 12px #6fffe099,0 2px 0 #021012}
+body #dpHud .dpBar{padding:3px 7px;border-radius:9px;background:linear-gradient(180deg,#4a2e10,#2e1a06);border:1.5px solid #c9934a;box-shadow:inset 0 1px 0 rgba(255,220,160,.3),0 2px 0 #1a0e02,0 4px 8px rgba(0,0,0,.35)}
+body #dpHud .dpBar span{color:#ffd9a0;text-shadow:0 1px 0 #000}
+body #dpHud .dpBar em{text-shadow:0 1px 0 #000}
+body #dpHud .dpContracts{position:relative;margin-top:4px;padding:7px 10px 7px 12px;gap:4px;border-radius:4px 10px 10px 4px;background:
+ repeating-linear-gradient(180deg,transparent 0 15px,rgba(120,80,40,.18) 15px 16px),
+ radial-gradient(ellipse 80% 70% at 50% 40%,#f6e4bc,#e6cc94 80%,#c9a868);border:1.5px solid #7a5428;border-left:6px solid #8a3a24;
+ box-shadow:inset 0 0 12px rgba(120,70,20,.35),0 3px 0 #3a2208,0 6px 12px rgba(0,0,0,.4);transform:rotate(-.6deg);width:max-content;max-width:min(340px,92vw)}
+body #dpHud .dpContracts:empty{display:none}
+body #dpHud .dpContracts li{color:#4a2c10;text-shadow:none;font-weight:700}
+body #dpHud .dpContracts li i{width:11px;height:11px;border-radius:2px;background:#fff6dc;box-shadow:inset 0 0 0 1.5px #7a5428}
+body #dpHud .dpContracts li.ok{color:#2e6a3a;text-decoration:line-through;text-decoration-color:rgba(46,106,58,.6)}
+body #dpHud .dpContracts li.ok i{background:linear-gradient(135deg,#9fffb0,#2fae6a);box-shadow:inset 0 0 0 1.5px #1e5a32,0 0 5px #6fffb0}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
