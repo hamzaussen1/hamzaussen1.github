@@ -1233,6 +1233,13 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 #exStay{background:linear-gradient(#fff2a0 0,#ffd23a 40%,#ffad14 75%,#f08a0a 100%)!important;color:#4a2408!important;box-shadow:inset 0 -4px 0 #c4600a,0 0 0 2.5px #7a3a08!important}
 #exGo{background:linear-gradient(#ff9a9a,#ff4a5a 45%,#c81e3a)!important;color:#fff!important;box-shadow:inset 0 -4px 0 #8a0a20,0 0 0 2.5px #5a0614!important}
 .medal img.cellIc,#ipSel img.cellIc{width:124%;height:124%;margin:-12%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
+/* cascade controls: cut amethyst keys set in gold */
+body #cbCtl button{background:linear-gradient(135deg,#9a6ae8 0,#6a3ac8 30%,#4a2498 55%,#2e1470 100%)!important;color:#f6eeff!important;border-radius:14px!important;
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -4px 0 rgba(20,6,60,.55),inset 6px 0 10px -6px rgba(255,255,255,.25),0 0 0 2px #e8b440,0 0 0 3.5px #5a3a08,0 5px 0 #3a2406,0 8px 14px #0009!important;
+ clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 10px)}
+body #cbCtl button:active{transform:translateY(3px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(20,6,60,.55),0 0 0 2px #e8b440,0 0 0 3.5px #5a3a08,0 2px 0 #3a2406!important}
+body #cbCtl svg{stroke:#ffe9a8!important;filter:drop-shadow(0 1px 0 #2a0a5a)}
+body #cbCtl .drop{background:linear-gradient(135deg,#fff0a0,#ffc838 40%,#e89010 75%,#b06008)!important}body #cbCtl .drop svg{stroke:#4a2404!important;filter:none}
 /* kitchen map + prep: a scrubbed butcher-block board with copper rivets */
 body :is(#ktMap,#ktPick){background:radial-gradient(ellipse at 50% 25%,#6a3a20c8,#160b06f0 75%)!important}
 body :is(#ktMap,#ktPick)>.panel{background:radial-gradient(circle at 14px 14px,#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 14px) 14px,#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),radial-gradient(circle at 14px calc(100% - 14px),#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),
@@ -5778,6 +5785,14 @@ function cbPaintBoard(L){const pad=18,w=L.bw+pad*2,h=L.bh+pad*2,c=document.creat
   g.lineWidth=5;g.strokeStyle='#6a4a12';rr(g,pad-5,pad-5,L.bw+10,L.bh+10,10);g.stroke();g.lineWidth=3;let tg=g.createLinearGradient(0,0,0,h);tg.addColorStop(0,'#fff0a8');tg.addColorStop(.5,'#e8b440');tg.addColorStop(1,'#a8741a');g.strokeStyle=tg;g.stroke();
   // the well: deep glassy violet with carved sockets
   rr(g,pad-2,pad-2,L.bw+4,L.bh+4,8);let wg=g.createLinearGradient(0,pad,0,pad+L.bh);wg.addColorStop(0,'#24185a');wg.addColorStop(1,'#0e0828');g.fillStyle=wg;g.fill();
+  // depth: cold light falling from the top, crystal veins growing out of the back wall
+  g.save();rr(g,pad-2,pad-2,L.bw+4,L.bh+4,8);g.clip();
+  {const lg=g.createRadialGradient(pad+L.bw/2,pad-cs,cs,pad+L.bw/2,pad+L.bh*.3,L.bh*.7);lg.addColorStop(0,'rgba(170,140,255,.28)');lg.addColorStop(1,'rgba(170,140,255,0)');g.fillStyle=lg;g.fillRect(pad,pad,L.bw,L.bh)}
+  for(let k=0;k<7;k++){const side=k%2,bx=side?pad+L.bw:pad,by=pad+L.bh*(.25+R()*.75),n=2+Math.floor(R()*3),hue=R()<.5?[150,120,255]:[90,220,230];
+   for(let j=0;j<n;j++){const len=cs*(1.4+R()*2.2),wd=cs*(.35+R()*.3),a=(side?Math.PI:0)+(R()-.5)*1.1-(side?-.35:.35);g.save();g.translate(bx,by+(R()-.5)*cs);g.rotate(a);
+    const cg=g.createLinearGradient(0,-wd,0,wd);cg.addColorStop(0,`rgba(${hue},.20)`);cg.addColorStop(.5,`rgba(${hue},.09)`);cg.addColorStop(1,`rgba(${hue},.03)`);g.fillStyle=cg;g.beginPath();g.moveTo(0,-wd);g.lineTo(len*.82,-wd*.7);g.lineTo(len,0);g.lineTo(len*.82,wd*.7);g.lineTo(0,wd);g.closePath();g.fill();
+    g.strokeStyle=`rgba(${hue},.22)`;g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(len,0);g.stroke();g.restore()}}
+  g.restore();
   for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const X=pad+x*cs,Y=pad+y*cs,q=cs*.08;rr(g,X+q,Y+q,cs-q*2,cs-q*2,cs*.18);g.fillStyle='rgba(6,2,20,.45)';g.fill();g.strokeStyle='rgba(160,140,255,.1)';g.lineWidth=1;g.stroke();g.fillStyle='rgba(255,255,255,.035)';g.fillRect(X+q*2,Y+cs-q*2.6,cs-q*4,1.2)}
   const ig=g.createLinearGradient(0,pad,0,pad+cs*1.4);ig.addColorStop(0,'rgba(0,0,0,.5)');ig.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=ig;g.fillRect(pad-2,pad-2,L.bw+4,cs*1.4);
   // corner jewels
@@ -5797,6 +5812,7 @@ function cbRender(){
   cx.save();cx.translate(sx,sy);
   // board frame
   {const k=[L.ox,L.oy,L.bw,L.bh,cs,DPR].join();if(!cbBoardC||cbBoardC.key!==k)cbBoardC=cbPaintBoard(L);const pd=cbBoardC.pad;cx.drawImage(cbBoardC.c,L.ox-pd,L.oy-pd,L.bw+pd*2,L.bh+pd*2)}
+  {const T=C.time||0;cx.save();cx.beginPath();cx.rect(L.ox,L.oy,L.bw,L.bh);cx.clip();cx.globalCompositeOperation='lighter';for(let i=0;i<14;i++){const ph=(T*.04+i*.137)%1,x=L.ox+L.bw*((i*.618+Math.sin(T*.3+i)*.04)%1),y=L.oy+L.bh*(1-ph),a=Math.sin(ph*Math.PI)*.5,r=cs*(.05+((i*7)%5)*.012);cx.fillStyle=i%3?`rgba(190,170,255,${a})`:`rgba(140,240,240,${a})`;cx.beginPath();cx.arc(x,y,r,0,TAU);cx.fill()}cx.restore()}
   // cells
   for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const c=C.grid[y][x];if(!c)continue;const fy=(c.fv||0)*cs;let img=gemSprite(c.c,cs);
     if(C.marks&&C.marks.has(y*CBW+x)){const k=C.phT/.28;cx.globalAlpha=1;cx.drawImage(img,L.ox+x*cs,L.oy+y*cs,cs,cs);cx.globalCompositeOperation='lighter';cx.globalAlpha=.4+(1-k)*.6;cx.fillStyle='#ffffff';cx.fillRect(L.ox+x*cs+2,L.oy+y*cs+2,cs-4,cs-4);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;continue}
