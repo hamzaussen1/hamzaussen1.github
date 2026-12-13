@@ -1233,6 +1233,24 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 #exStay{background:linear-gradient(#fff2a0 0,#ffd23a 40%,#ffad14 75%,#f08a0a 100%)!important;color:#4a2408!important;box-shadow:inset 0 -4px 0 #c4600a,0 0 0 2.5px #7a3a08!important}
 #exGo{background:linear-gradient(#ff9a9a,#ff4a5a 45%,#c81e3a)!important;color:#fff!important;box-shadow:inset 0 -4px 0 #8a0a20,0 0 0 2.5px #5a0614!important}
 .medal img.cellIc,#ipSel img.cellIc{width:124%;height:124%;margin:-12%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
+/* diner bottom panel: a wooden pantry shelf */
+body #dnPanel{background:linear-gradient(180deg,rgba(40,18,6,0),rgba(40,18,6,.6) 10px,transparent 11px),repeating-linear-gradient(92deg,rgba(0,0,0,.0) 0 38px,rgba(0,0,0,.08) 38px 40px,rgba(255,220,170,.04) 40px 70px),linear-gradient(180deg,#6a3a1c 14px,#5a2e14 30%,#46220c 80%,#3a1a08);box-shadow:inset 0 2px 0 #a86a3a,inset 0 14px 0 -11px #2a1206,0 -6px 18px #0008}
+body #dnPanel::before{left:0;right:0;top:0;height:6px;background:linear-gradient(180deg,#c08050,#7a4220);box-shadow:0 2px 0 #2a1206}
+body #crFilt button{color:#f6dfb8;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,210,150,.25),inset 0 2px 3px rgba(0,0,0,.35)}
+body #crFilt button.on{color:#4a2408;background:linear-gradient(#fff1c8,#f0cf88);box-shadow:inset 0 -2px 0 #b08040,0 0 0 1px #2a1206,0 2px 4px #0006}
+body #crTray button{background:linear-gradient(180deg,#fdf2d8,#ecd3a2 70%,#ddbc84);color:#4a2a10;box-shadow:inset 0 0 0 1px #fff6dc,inset 0 -3px 0 rgba(140,90,40,.35),0 0 0 1.5px #2a1206,0 4px 0 #2a1206,0 6px 10px #0007;border-radius:12px}
+body #crTray button::before{top:5px;left:9px;margin:0;width:8px;height:8px;box-shadow:0 0 0 1.5px #fff6dc,0 1px 2px #0006}
+body #crTray b{color:#fff;background:#b0461a;border-radius:8px;padding:0 5px;top:4px;right:5px;font-size:10px;line-height:16px;box-shadow:0 1px 0 #6a2008}
+body #crTray span{font-weight:800}body #crTray img{filter:drop-shadow(0 3px 2px rgba(60,30,10,.45))}
+body #crSlots button{background:radial-gradient(circle at 50% 38%,#8a5428,#5a2e12 62%,#3a1a08);box-shadow:inset 0 3px 5px #000a,inset 0 0 0 2px #a8703c,0 0 0 1.5px #2a1206,0 2px 0 #2a1206}
+body #crSlots button:not(.on):not(.lock)::after{color:rgba(255,220,170,.55)}
+body #crSlots button.on{box-shadow:inset 0 3px 5px #000a,inset 0 0 0 2px var(--rc),0 0 0 1.5px #2a1206,0 0 12px var(--rc)}
+body #crSlots button.lock svg{stroke:#e8c090}
+body #crSide .med{background:radial-gradient(circle at 35% 30%,#ffe8a8,#d8a040 45%,#8a5a14 80%);box-shadow:inset 0 2px 0 #fff4c8,inset 0 -3px 4px #5a3000,0 0 0 2px #3a1e02,0 0 0 5px #6a3416,0 0 0 6.5px #2a1206,0 6px 12px #000a}
+body #crSide .med svg{stroke:#4a2400;stroke-width:1.9}
+body #crSide button{color:#ffe8c0;text-shadow:0 1px 0 #2a1206,0 0 4px #000}
+body #crSide i{box-shadow:0 0 0 2px #2a1206}
+body .ckMeters{background:linear-gradient(180deg,#6a3416f0,#3e1c08f0);box-shadow:inset 0 1px 0 #a86a3a,0 0 0 1.5px #1a0a02,0 4px 10px #0008}body .ckMeters span{color:#ffe0b0}
 /* diner HUD plaques: oiled leather with brass stitching */
 body #dnHud .crPill,body #dnHud .crLvl{background:linear-gradient(180deg,#7a3e1a,#4a2008 70%,#3a1806)!important;box-shadow:inset 0 1px 0 #b0703a,inset 0 0 0 1px #2a1206,0 0 0 1.5px #1a0a02,0 4px 10px #0009!important;color:#ffd890}
 body #dnHud .crPill b{color:#ffe6b0;text-shadow:0 1px 0 #2a1206}body #dnHud .crPill.luck b{color:#b8f5a0}
