@@ -1233,6 +1233,26 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 #exStay{background:linear-gradient(#fff2a0 0,#ffd23a 40%,#ffad14 75%,#f08a0a 100%)!important;color:#4a2408!important;box-shadow:inset 0 -4px 0 #c4600a,0 0 0 2.5px #7a3a08!important}
 #exGo{background:linear-gradient(#ff9a9a,#ff4a5a 45%,#c81e3a)!important;color:#fff!important;box-shadow:inset 0 -4px 0 #8a0a20,0 0 0 2.5px #5a0614!important}
 .medal img.cellIc,#ipSel img.cellIc{width:124%;height:124%;margin:-12%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
+/* kitchen map + prep: a scrubbed butcher-block board with copper rivets */
+body :is(#ktMap,#ktPick){background:radial-gradient(ellipse at 50% 25%,#6a3a20c8,#160b06f0 75%)!important}
+body :is(#ktMap,#ktPick)>.panel{background:radial-gradient(circle at 14px 14px,#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 14px) 14px,#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),radial-gradient(circle at 14px calc(100% - 14px),#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),#f0b070 0 3px,#7a3a10 3.5px 5px,transparent 5.5px),
+ repeating-linear-gradient(90deg,rgba(255,220,170,.05) 0 2px,transparent 2px 9px,rgba(60,25,5,.06) 9px 10px,transparent 10px 23px),repeating-linear-gradient(90deg,transparent 0 62px,rgba(40,15,0,.22) 62px 64px),linear-gradient(180deg,#8a5230,#74421f 45%,#5e3417)!important;
+ border:4px solid #2a1408!important;box-shadow:inset 0 2px 0 #b8784a,inset 0 0 0 7px rgba(255,210,150,.06),inset 0 -40px 60px rgba(20,8,0,.35),0 0 0 2px #c08040,0 20px 50px #000c!important}
+body :is(#ktMap,#ktPick)>.panel h2{color:#fff3d6!important;-webkit-text-stroke:0!important;text-shadow:0 3px 0 #2a1408,0 6px 10px #0008!important}
+body :is(#ktMap,#ktPick)>.panel>.lbl:first-child{background:linear-gradient(#fff6e0,#f0d8a8)!important;color:#5a2a10!important;box-shadow:inset 0 -3px 0 #c8a068,0 0 0 2.5px #2a1408,0 4px 8px #0008!important}
+body :is(#ktMap,#ktPick) .kmTwist,body :is(#ktMap,#ktPick) #kmNum{color:#f6e0b8!important}
+body :is(#ktMap,#ktPick) .kmTube{background:#2a1408;box-shadow:inset 0 1px 2px #000a,0 1px 0 rgba(255,220,170,.2)}
+body #ktMap .kmTitle{flex:1;min-width:0;text-align:center}body #ktMap .kmTitle h2{white-space:normal!important;line-height:1.05!important;font-size:clamp(22px,7.2vw,30px)!important}@media (orientation:landscape){body #ktMap .kmTitle h2{font-size:clamp(18px,2.6vw,26px)!important}}body #ktMap #kmArt{border-radius:14px;box-shadow:0 0 0 3px #2a1408,0 6px 0 #2a1408,0 10px 16px #0008}
+body #ktMap .kmNode{background:radial-gradient(circle at 40% 30%,#7a4a2a,#4a2814 75%);color:#f0dcc0;box-shadow:0 4px 0 #1a0c04,inset 0 0 0 2px #2a1408,inset 0 2px 0 rgba(255,210,160,.25)}
+body #ktMap .kmNode.open{background:radial-gradient(circle at 40% 30%,#fffaf0,#f0dcb0);color:#3a2418}
+body #ktMap .kmNode.done{background:radial-gradient(circle at 40% 30%,#ffe89a,#e8b040);color:#3a2418}
+body #ktMap .kmNode.mini.open,body #ktMap .kmNode.mini.done{background:radial-gradient(circle at 40% 30%,#c0ecff,#5ab8ec)}
+body #ktMap .kmNode.boss.open,body #ktMap .kmNode.boss.done{background:radial-gradient(circle at 40% 30%,#ffc0a8,#e8603a)}
+body #ktMap .kmNode .ring{border-color:rgba(255,220,160,.3)}
+body #ktMap .kmArr{flex:none;aspect-ratio:1;min-width:36px;padding:0;display:grid;place-items:center;background:linear-gradient(#fff6e0,#ecd09a)!important;color:#5a2a10!important;box-shadow:inset 0 -3px 0 #b88a4a,0 0 0 2px #2a1408,0 3px 0 #2a1408!important}
+body #ktPick .kpGrid button{background:linear-gradient(#6a3c20,#4a2612);box-shadow:inset 0 1px 0 rgba(255,210,160,.3),0 3px 0 #1a0c04}
+body #ktPick .kpSel>*{background:rgba(20,8,0,.45);box-shadow:inset 0 2px 4px #000a,inset 0 0 0 1.5px rgba(255,210,160,.18)}
+body #ktPick .kpSel button{background:linear-gradient(#fffaf0,#f0dcb0);box-shadow:0 2px 0 #1a0c04,inset 0 0 0 2px #3a2418}
 /* diner bottom panel: a wooden pantry shelf */
 body #dnPanel{background:linear-gradient(180deg,rgba(40,18,6,0),rgba(40,18,6,.6) 10px,transparent 11px),repeating-linear-gradient(92deg,rgba(0,0,0,.0) 0 38px,rgba(0,0,0,.08) 38px 40px,rgba(255,220,170,.04) 40px 70px),linear-gradient(180deg,#6a3a1c 14px,#5a2e14 30%,#46220c 80%,#3a1a08);box-shadow:inset 0 2px 0 #a86a3a,inset 0 14px 0 -11px #2a1206,0 -6px 18px #0008}
 body #dnPanel::before{left:0;right:0;top:0;height:6px;background:linear-gradient(180deg,#c08050,#7a4220);box-shadow:0 2px 0 #2a1206}
