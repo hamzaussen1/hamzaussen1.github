@@ -1388,6 +1388,20 @@ body :is(#bkLoc,#bkGarage,#bkSum){background:radial-gradient(ellipse at 50% 20%,
 body :is(#bkLoc,#bkGarage,#bkSum)>.panel .lbl{color:#ffe07a!important}
 body :is(#bkLoc,#bkGarage,#bkSum)>.panel .bkPill{background:linear-gradient(#f4e6c2,#dcc490)!important;color:#3a2410!important;box-shadow:inset 0 0 0 2px #5a3a18,0 2px 0 #0008!important}
 body :is(#bkLoc,#bkGarage,#bkSum)>.panel .bkPill b{color:#7a3a10!important}
+
+/* kitchen HUD: wave label as a hanging wooden sign, candy-striped tube */
+body #ktHud .ktWave span{font:800 11px Commissioner,system-ui,sans-serif!important;letter-spacing:.1em;color:#fff3d6!important;padding:5px 14px 6px;border-radius:9px;background:repeating-linear-gradient(90deg,#ffffff08 0 2px,transparent 2px 9px),linear-gradient(#8a5230,#5e3417);box-shadow:inset 0 1.5px 0 #c08a5a,inset 0 -2px 0 #3a1c0a,0 0 0 1.5px #2a1408,0 3px 0 #1a0c04,0 5px 10px #0006;text-shadow:0 1px 0 #2a1408!important;position:relative}
+body #ktHud .ktWave span::before,body #ktHud .ktWave span::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe2a8,#b07a2a 60%,#5a3a10);box-shadow:0 1px 0 #0006}
+body #ktHud .ktWave span::before{left:5px}body #ktHud .ktWave span::after{right:5px}
+body #ktHud .ktWave .tube{height:9px!important;border-radius:6px!important;background:#2a1408!important;box-shadow:inset 0 2px 3px #000a,0 0 0 2px #fff3d6,0 0 0 3.5px #3a2418!important}
+body #ktHud .ktWave .tube i{border-radius:6px!important;background:repeating-linear-gradient(-45deg,#fff6 0 5px,transparent 5px 10px),linear-gradient(#ffd36b,#ff8a3a 60%,#e8582a)!important;background-size:14px 14px,auto!important;animation:ktTube 1s linear infinite}
+@keyframes ktTube{to{background-position:14px 0,0 0}}
+/* rotate prompt as a recipe card */
+#ktRotate{background:radial-gradient(ellipse at 50% 35%,#5a3420d9,#160b06f0 75%)!important}
+#ktRotate .rotCard{padding:22px 20px 20px;border-radius:20px;background:repeating-linear-gradient(0deg,transparent 0 23px,#c8a87a33 23px 24px),linear-gradient(#fffaf0,#f0dcb0);box-shadow:0 0 0 3px #3a2418,0 6px 0 #1a0c04,0 18px 40px #000a;color:#3a2418;position:relative}
+#ktRotate .rotCard::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#d02a2a 55%,#7a0a0a);box-shadow:0 3px 4px #0007}
+#ktRotate .rotCard b{color:#5a2a14}#ktRotate .rotCard p{color:#6a4a32}#ktRotate .rotCard svg{stroke:#c06a1a}
+#ktRotate .rotCard button{background:linear-gradient(#ffd36b,#f0a030)!important;color:#3a1c0a!important;box-shadow:0 0 0 2px #3a2418,0 4px 0 #1a0c04!important;border:0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
