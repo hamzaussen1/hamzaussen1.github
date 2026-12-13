@@ -1233,6 +1233,57 @@ body:has(#modes:not([hidden])) #home{visibility:hidden}
 #exStay{background:linear-gradient(#fff2a0 0,#ffd23a 40%,#ffad14 75%,#f08a0a 100%)!important;color:#4a2408!important;box-shadow:inset 0 -4px 0 #c4600a,0 0 0 2.5px #7a3a08!important}
 #exGo{background:linear-gradient(#ff9a9a,#ff4a5a 45%,#c81e3a)!important;color:#fff!important;box-shadow:inset 0 -4px 0 #8a0a20,0 0 0 2.5px #5a0614!important}
 .medal img.cellIc,#ipSel img.cellIc{width:124%;height:124%;margin:-12%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));pointer-events:none}
+/* diner HUD plaques: oiled leather with brass stitching */
+body #dnHud .crPill,body #dnHud .crLvl{background:linear-gradient(180deg,#7a3e1a,#4a2008 70%,#3a1806)!important;box-shadow:inset 0 1px 0 #b0703a,inset 0 0 0 1px #2a1206,0 0 0 1.5px #1a0a02,0 4px 10px #0009!important;color:#ffd890}
+body #dnHud .crPill b{color:#ffe6b0;text-shadow:0 1px 0 #2a1206}body #dnHud .crPill.luck b{color:#b8f5a0}
+body #dnHud .crLvl{color:#ffd890!important;text-shadow:0 1px 0 #2a1206}
+/* dish result: a recipe card pinned on paper */
+body #crCard{background:radial-gradient(ellipse 50% 40% at 88% 0%,rgba(160,100,40,.18),transparent 70%),repeating-linear-gradient(180deg,transparent 0 23px,rgba(120,80,40,.08) 23px 24px),linear-gradient(180deg,#fdf3dc,#f1dfba 60%,#e8d0a4);color:#3e230e;border:4px solid #6a3416;box-shadow:inset 0 0 0 2px #c89a5a,inset 0 0 30px rgba(120,70,20,.22),0 0 0 2px #2a1206,0 0 0 5px var(--rc),0 0 34px var(--rcg),0 18px 44px #000c}
+body #crCard::before{content:'';position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8a,#d0302a 55%,#7a1010);box-shadow:0 3px 4px #0007,inset 0 -2px 2px #0004}
+body #crCard .crRib{color:color-mix(in srgb,var(--rc) 55%,#3e230e);text-shadow:none}body #crCard .crRib::before,body #crCard .crRib::after{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--rc) 60%,#3e230e))}
+body #crCard .crHead h3{color:#3e1e08;text-shadow:0 1px 0 #fff6dc}body #crCard.r4 h3{background:linear-gradient(90deg,#b0307a,#c08010,#2a7ab0);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+body #crCard .crFlags .why{color:#7a5534}body #crCard .crFlags em{background:#2a8a6a;color:#f4fff8}body #crCard .crFlags em.rec{background:#e07a20;color:#fff4dc}
+body #crCard .crRank{background:radial-gradient(circle,#fffaf0,#f0dcb4);color:color-mix(in srgb,var(--kc) 70%,#2a1206);text-shadow:0 1px 0 #fff;box-shadow:inset 0 0 0 2px var(--kc),0 0 0 3px #fff6dc,0 0 0 5px var(--kc),0 3px 8px #0005;transform:rotate(-8deg)}
+body #crCard .crSt .nm{color:#4a2a10}body #crCard .crSt .nm small{color:#8a6844}
+body #crCard .crSt .bar{background:rgba(90,50,20,.16);box-shadow:inset 0 1px 2px rgba(60,30,10,.3)}body #crCard .crSt .bar u{background:rgba(90,50,20,.12)}body #crCard .crSt .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 80%,#000),var(--sc));box-shadow:none}
+body #crCard .crSt>b{color:#b0461a;text-shadow:0 1px 0 #fff6dc}
+body #crCard .crBtns button{color:#4a2a10;background:linear-gradient(#fffaf0,#efd9ac);box-shadow:inset 0 0 0 1.5px #b88a4a,0 3px 0 #9a6a34}body #crCard .crBtns button small{color:#2a7a3a}
+body #crCard .crBtns button:active{transform:translateY(3px);box-shadow:inset 0 0 0 1.5px #b88a4a}
+body #crCard .crBtns #crSell{background:linear-gradient(180deg,#ffe6a8,#ffb35a 55%,#e0761c);color:#2a1404;box-shadow:inset 0 -3px 0 #b0500a,0 3px 0 #7a3a08}body #crCard .crBtns #crSell small{color:#5a2a04}
+/* Diner sheets: leather-bound cookbook with parchment pages */
+body :is(#crBook,#crBag,#crShop){background:radial-gradient(ellipse at 50% 30%,#5a2e14c0,#120804ee 75%)!important}
+body :is(#crBook,#crBag,#crShop)>.panel{--ink:#3e230e;--ink2:#7a5534;--paper:#f6e7c6;
+ background:radial-gradient(ellipse 60% 40% at 82% 12%,rgba(160,100,40,.16),transparent 70%),radial-gradient(ellipse 50% 30% at 12% 78%,rgba(140,80,30,.12),transparent 70%),repeating-linear-gradient(180deg,transparent 0 27px,rgba(120,80,40,.07) 27px 28px),linear-gradient(180deg,#fbf0d6,#f1deb6 55%,#e6cc9c)!important;
+ background-attachment:local!important;border:6px solid #5a2a10!important;border-radius:22px!important;color:var(--ink)!important;
+ box-shadow:inset 0 0 0 2px #c08a4a,inset 0 0 0 7px #f6e7c6,inset 0 0 0 8.5px rgba(122,70,30,.45),inset 0 0 40px rgba(120,70,20,.28),0 0 0 2px #2a1206,0 3px 0 6px #3a1a08,0 22px 50px #000c!important;
+ outline:2px dashed #e0b06a;outline-offset:-3px}
+body :is(#crBook,#crBag,#crShop)>.panel>.lbl:first-child{background:linear-gradient(#e0483a,#b02a20 60%,#8a1a14)!important;color:#fff4dc!important;box-shadow:inset 0 2px 0 #ff8a7a,inset 0 -3px 0 #6a0e0a,0 0 0 2.5px #4a0a06,0 4px 8px #0008!important;text-shadow:0 1px 0 #6a0e0a;border-radius:6px!important;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);padding:8px 26px!important}
+body :is(#crBook,#crBag,#crShop)>.panel h2{color:#4a240c!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #fff6dc,0 -1px 0 rgba(90,40,10,.25)!important;letter-spacing:.01em!important}
+body :is(#crBook,#crBag,#crShop)>.panel :is(b,strong){color:var(--ink)}
+body :is(#crBook,#crBag,#crShop)>.panel :is(small,p,.crHint){color:var(--ink2)!important}body :is(#crBook,#crBag,#crShop) .crPill b{color:#ffe0a0!important}body :is(#crBook,#crBag,#crShop) .crBasket small{color:#0e4a20!important}body :is(#crBook,#crBag,#crShop) .crBasket b{color:#08321a!important}
+body :is(#crBook,#crBag,#crShop) .crProg{background:linear-gradient(180deg,rgba(255,250,236,.7),rgba(240,220,180,.55));box-shadow:inset 0 0 0 1.5px rgba(140,90,40,.4),0 2px 0 rgba(140,90,40,.25);color:var(--ink)}
+body :is(#crBook,#crBag,#crShop) .crProg>div:first-child b{color:#b0461a;text-shadow:0 1px 0 #fff6dc}
+body :is(#crBook,#crBag,#crShop) .crLuckL{color:#2a7a3a}body :is(#crBook,#crBag,#crShop) .crLuckL small{color:#6a8a5a}
+body :is(#crBook,#crBag,#crShop) .crProg .bar{background:rgba(90,50,20,.18);box-shadow:inset 0 1px 2px rgba(60,30,10,.35)}
+body :is(#crBook,#crBag,#crShop) .crProg .bar i{background:linear-gradient(90deg,#4aa060,#e0a830)}body :is(#crBook,#crBag,#crShop) .crProg .bar u{background:#b0461a}
+body :is(#crBook,#crBag,#crShop) .crSteps span{background:rgba(120,70,30,.12);color:var(--ink2)}body :is(#crBook,#crBag,#crShop) .crSteps span b{color:#b0461a}
+body :is(#crBook,#crBag,#crShop) .crSteps span.on{background:#e8c25a;color:#4a2a00;box-shadow:inset 0 -1px 0 #b08020}
+body :is(#crBook,#crBag,#crShop) .crProg p,body :is(#crBook,#crBag,#crShop) .crHint{color:var(--ink2)}
+body :is(#crBook,#crBag,#crShop) .crSec{color:color-mix(in srgb,var(--rc) 60%,#3e230e)}body :is(#crBook,#crBag,#crShop) .crSec small{color:var(--ink2)}
+body :is(#crBook,#crBag,#crShop) .crSec::after{background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 60%,#3e230e),transparent)}
+body :is(#crBook,#crBag,#crShop) .crCell{background:radial-gradient(circle at 50% 38%,#fffaf0,#f0dcb4 72%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 55%,#8a5a2a),0 2px 0 rgba(120,70,30,.3);color:var(--ink)}
+body :is(#crBook,#crBag,#crShop) .crCell.unk{background:radial-gradient(circle at 50% 38%,#efe0c0,#dcc49a 72%)}body :is(#crBook,#crBag,#crShop) .crCell.unk img{opacity:.55;filter:sepia(1) brightness(.5)}
+body :is(#crBook,#crBag,#crShop) .crCell.unk b{color:#9a7a54}body :is(#crBook,#crBag,#crShop) .crCell.sel{box-shadow:inset 0 0 0 2.5px var(--rc),0 0 0 2px #fff6dc,0 0 14px var(--rc)}
+body :is(#crBook,#crBag,#crShop) .crInfo{background:linear-gradient(180deg,#fffaf0,#f3e2c0);box-shadow:inset 0 0 0 1.5px var(--rc),0 3px 0 rgba(120,70,30,.3)}body :is(#crBook,#crBag,#crShop) .crInfo p{color:var(--ink2)}
+body :is(#crBook,#crBag,#crShop) .crRow{background:linear-gradient(180deg,rgba(255,252,242,.85),rgba(246,230,198,.85));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc,#a07040) 45%,#b08a5a),0 2px 0 rgba(120,70,30,.28)}
+body :is(#crBook,#crBag,#crShop) .crRow>img{filter:drop-shadow(0 3px 2px rgba(80,40,10,.35))}
+body :is(#crBook,#crBag,#crShop) .crRow .nm b{color:var(--ink)}body :is(#crBook,#crBag,#crShop) .crRow .nm small{color:var(--ink2)}
+body :is(#crBook,#crBag,#crShop) .crRow .act button{background:linear-gradient(#fffaf0,#f0dcb0);color:#5a3010;box-shadow:inset 0 0 0 1.5px #b88a4a,0 2px 0 #9a6a34}
+body :is(#crBook,#crBag,#crShop) .crRow .act button:active{transform:translateY(2px);box-shadow:inset 0 0 0 1.5px #b88a4a}
+body :is(#crBook,#crBag,#crShop) .crRow .act button.sell{background:linear-gradient(180deg,#ffe6a8,#ffb35a 55%,#e0761c);box-shadow:inset 0 -2px 0 #b0500a,0 2px 0 #7a3a08}
+body :is(#crBook,#crBag,#crShop) .crMini i{background:linear-gradient(90deg,var(--sc) var(--w),rgba(120,70,30,.16) var(--w))}
+body :is(#crBook,#crBag,#crShop) .crPill{background:linear-gradient(#6a3416,#3e1c08);box-shadow:inset 0 1px 0 #a0603a,0 0 0 1.5px #2a1206,0 3px 6px #0006;color:#ffe0a0}
+body :is(#crBook,#crBag,#crShop) .crMerge{color:#4a2a00;background:linear-gradient(90deg,#ffe8a0,#fff6d8)}body :is(#crBook,#crBag,#crShop) .crMerge small{color:#8a5a10}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
