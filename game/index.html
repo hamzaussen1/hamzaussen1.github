@@ -1349,6 +1349,19 @@ body :is(#crBook,#crBag,#crShop) .crRow .act button.sell{background:linear-gradi
 body :is(#crBook,#crBag,#crShop) .crMini i{background:linear-gradient(90deg,var(--sc) var(--w),rgba(120,70,30,.16) var(--w))}
 body :is(#crBook,#crBag,#crShop) .crPill{background:linear-gradient(#6a3416,#3e1c08);box-shadow:inset 0 1px 0 #a0603a,0 0 0 1.5px #2a1206,0 3px 6px #0006;color:#ffe0a0}
 body :is(#crBook,#crBag,#crShop) .crMerge{color:#4a2a00;background:linear-gradient(90deg,#ffe8a0,#fff6d8)}body :is(#crBook,#crBag,#crShop) .crMerge small{color:#8a5a10}
+
+/* immune: empty vitamin holders */
+#vitBar span.vSlot{position:relative;background:radial-gradient(circle at 38% 30%,#2a1220cc,#12060ccc 70%);box-shadow:inset 0 2px 6px #0009,inset 0 -2px 4px #ff9cc022,0 0 0 2px #ff8fb855,0 3px 10px #0007;border:2px dashed #ffb3d066;animation:vEmpty 3.2s ease-in-out infinite}
+#vitBar span.vSlot::before{content:"";position:absolute;width:28px;height:12px;border-radius:7px;transform:rotate(-35deg);background:linear-gradient(90deg,#ffffff1c 50%,#ffffff0d 50%);box-shadow:inset 0 0 0 1.5px #ffd0e244}
+#vitBar span.vSlot::after{content:"+";position:absolute;right:6px;bottom:2px;font:700 13px/1 var(--fontH,system-ui);color:#ffc4da88}
+@keyframes vEmpty{50%{box-shadow:inset 0 2px 6px #0009,inset 0 -2px 4px #ff9cc033,0 0 0 2px #ff8fb899,0 0 14px #ff6fa344}}
+
+/* immune windows: petri-dish / tissue */
+body[data-m=immune] :is(#over,#pause){background:radial-gradient(ellipse at 50% 25%,#6a1a3aa0,#14040cee 75%)!important}
+body[data-m=immune] :is(#over,#pause)>.panel{background:radial-gradient(circle at 20% 15%,#ffffff14 0 6%,transparent 7%),radial-gradient(circle at 82% 70%,#ffd0e012 0 9%,transparent 10%),radial-gradient(circle at 65% 22%,#ff8fb81a 0 4%,transparent 5%),radial-gradient(ellipse at 50% 0%,#a8325e,#7a1c44 45%,#4a0e2a)!important;border-color:#2a0614!important;box-shadow:inset 0 2px 0 #ff9cc0aa,inset 0 0 0 6px #ffffff10,inset 0 -40px 60px #1a0410aa,0 0 0 3px #5cffb0,0 0 24px #5cffb066,0 20px 50px #000c!important}
+body[data-m=immune] :is(#over,#pause)>.panel h2{-webkit-text-stroke:0;color:#fff!important;text-shadow:0 3px 0 #2a0614,0 0 18px #5cffb088!important}
+body[data-m=immune] :is(#over,#pause)>.panel :is(.stats>div,.setRow){background:radial-gradient(circle at 30% 25%,#ffffff22,transparent 60%),linear-gradient(#3a0c22,#260616)!important;box-shadow:inset 0 0 0 2px #ff8fb866,0 3px 0 #12030a!important;border-radius:999px!important}
+body[data-m=immune] :is(#over,#pause)>.panel .lbl:not(:first-child){color:#8fffc6!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -4272,11 +4285,22 @@ function drawTcell(g,x,y,r,t,hpf){
   g.fillStyle='rgba(120,220,255,.8)';g.beginPath();g.arc(x+r*.1,y+r*.1,r*.35,0,TAU);g.fill();
   if(hpf!==undefined&&hpf<1){g.strokeStyle='#5cff9d';g.lineWidth=1.4;g.beginPath();g.arc(x,y,r+3,-Math.PI/2,-Math.PI/2+TAU*hpf);g.stroke()}
 }
+// adipocyte: one big lipid droplet in a thin membrane, the nucleus squeezed into a crescent at the rim
+let FATSPR=null;function fatSpr(){if(FATSPR)return FATSPR;const S=96,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);const r=40;
+  g.fillStyle='rgba(60,10,30,.35)';g.beginPath();g.ellipse(2,5,r,r*.92,0,0,TAU);g.fill();
+  let mg=g.createRadialGradient(-10,-12,4,0,0,r);mg.addColorStop(0,'#ffe8ee');mg.addColorStop(.75,'#f2b8c8');mg.addColorStop(1,'#c87a98');g.fillStyle=mg;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
+  const lr=r*.84;let lg=g.createRadialGradient(-lr*.35,-lr*.4,lr*.08,0,0,lr);lg.addColorStop(0,'#fffbe6');lg.addColorStop(.45,'#fde9a8');lg.addColorStop(.85,'#f0c870');lg.addColorStop(1,'#d8a050');g.fillStyle=lg;g.beginPath();g.arc(-2,1,lr,0,TAU);g.fill();
+  g.save();g.beginPath();g.arc(-2,1,lr,0,TAU);g.clip();g.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<7;i++){const a=i*.9,d=lr*.5;g.beginPath();g.arc(-2+Math.cos(a)*d,1+Math.sin(a)*d,3+i%3*2,0,TAU);g.fill()}
+  g.strokeStyle='rgba(180,120,40,.25)';g.lineWidth=2;g.beginPath();g.arc(-2,1,lr-3,.2,1.6);g.stroke();g.restore();
+  g.beginPath();g.ellipse(r*.66,r*.36,r*.3,r*.15,-.95,0,TAU);let ng=g.createRadialGradient(r*.6,r*.3,1,r*.66,r*.36,r*.3);ng.addColorStop(0,'#a888e8');ng.addColorStop(1,'#5a3aa0');g.fillStyle=ng;g.fill();g.strokeStyle='rgba(40,20,80,.6)';g.lineWidth=1.2;g.stroke();
+  g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(-lr*.42,-lr*.48,lr*.2,lr*.1,-.6,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.arc(-lr*.1,-lr*.62,lr*.05,0,TAU);g.fill();
+  g.strokeStyle='rgba(120,30,70,.55)';g.lineWidth=1.6;g.beginPath();g.arc(0,0,r-.8,0,TAU);g.stroke();g.strokeStyle='rgba(255,230,240,.6)';g.lineWidth=1.2;g.beginPath();g.arc(0,0,r-3,3.5,4.9);g.stroke();
+  return FATSPR=c}
 function drawFat(g,group){
-  g.lineCap='round';
-  for(let i=0;i<group.length-1;i++){const [ax,ay]=cellC(...group[i]),[bx,by]=cellC(...group[i+1]);g.strokeStyle='rgba(160,240,200,.35)';g.lineWidth=7;g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1.5;g.stroke()}
-  const fs=cellSpr('fat');for(const [c,r] of group){const [x,y]=cellC(c,r);if(fs){g.globalAlpha=.78;g.drawImage(fs,x-16,y-16,32,32);g.globalAlpha=1;continue}glassBall(g,x,y,14,'120,230,180');
-    g.strokeStyle='rgba(200,255,225,.35)';g.lineWidth=.8;g.beginPath();g.arc(x,y,9,.3,2.4);g.stroke()}
+  g.lineCap='round';const t=performance.now()/1000;
+  for(let i=0;i<group.length-1;i++){const [ax,ay]=cellC(...group[i]),[bx,by]=cellC(...group[i+1]),nx=-(by-ay),ny=bx-ax,nl=Math.hypot(nx,ny)||1;
+   for(let k=-1;k<=1;k++){const o=k*3.2,w=Math.sin(t*1.5+i+k)*1.5;g.strokeStyle=k?'rgba(220,120,160,.55)':'rgba(250,170,200,.7)';g.lineWidth=k?2:3;g.beginPath();g.moveTo(ax+nx/nl*o,ay+ny/nl*o);g.quadraticCurveTo((ax+bx)/2+nx/nl*(o+w*2),(ay+by)/2+ny/nl*(o+w*2),bx+nx/nl*o,by+ny/nl*o);g.stroke()}}
+  const fs=fatSpr();for(const [c,r] of group){const [x,y]=cellC(c,r),br=1+Math.sin(t*1.1+c*1.7+r)*.025;g.drawImage(fs,x-17*br,y-17*br,34*br,34*br)}
 }
 function hexPath(g,x,y,r){g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
 
