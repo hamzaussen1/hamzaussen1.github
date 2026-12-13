@@ -8405,6 +8405,32 @@ Object.assign(CR_IF,{
   V(g,PB(q=>{q.moveTo(-15,18);q.bezierCurveTo(-18,-8,-12,-36,0,-46);q.bezierCurveTo(12,-36,18,-8,15,18);q.quadraticCurveTo(0,23,-15,18);q.closePath()}),'#f4d4cc',{b:[-18,-46,36,69],gloss:.8,tex:()=>{crTxDots(g,34,'rgba(200,80,90,.45)',1.4,-15,-40,30,56,17);const sg=g.createLinearGradient(-15,0,15,0);sg.addColorStop(0,'rgba(220,120,140,.25)');sg.addColorStop(.5,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(160,80,110,.25)');g.fillStyle=sg;g.fillRect(-18,-46,36,69)}});
   for(const sd of[-1,1]){g.fillStyle='#fff';g.beginPath();g.ellipse(sd*7,8,4.2,4.6,0,0,TAU);g.fill();g.fillStyle='#1a1418';g.beginPath();g.arc(sd*7+.6,8.6,2.6,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(sd*7-.4,7.2,1,0,TAU);g.fill()}}});
 Object.assign(CR_IF,{
+ cilantro(g){ // coriander: round scalloped leaves on fine stems
+  const lobe=(x,y,r,c)=>{const P=PB(q=>{for(let i=0;i<=40;i++){const an=i/40*TAU,rr2=r*(1+Math.sin(an*7)*.1);const px=x+Math.cos(an)*rr2,py=y+Math.sin(an)*rr2*.9;i?q.lineTo(px,py):q.moveTo(px,py)}q.closePath()});V(g,P,c,{b:[x-r,y-r,r*2,r*2],gloss:.7,lw:.8});g.strokeStyle='rgba(220,255,200,.5)';g.lineWidth=.6;g.beginPath();for(let k=0;k<3;k++){g.moveTo(x,y+r*.8);g.lineTo(x+(k-1)*r*.55,y-r*.5)}g.stroke()};
+  const st=[[-24,-14],[24,-12],[-8,-32],[10,-30],[0,-10],[-30,6],[30,8]];
+  g.strokeStyle='#7ab858';g.lineWidth=1.8;for(const [x,y] of st){g.beginPath();g.moveTo(0,42);g.quadraticCurveTo(x*.2,14,x,y+8);g.stroke()}
+  st.forEach(([x,y],i)=>{const c=['#3a9a3a','#46a842','#52b04a'][i%3];lobe(x-6,y+2,6.4,c);lobe(x+6,y+2,6.4,c);lobe(x,y-5,7.4,crShade(c,.08))})},
+ dill(g){ // a lush feathery bunch tied with twine
+  const fr=(x0,y0,a,L,c)=>{g.save();g.translate(x0,y0);g.rotate(a);g.strokeStyle=crShade(c,-.2);g.lineWidth=1.6;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-3,-L*.5,0,-L);g.stroke();
+   for(let i=2;i<12;i++){const y=-L*i/12,l=(12-i)*1.6+4;for(const sd of[-1,1]){g.strokeStyle=c;g.lineWidth=1;g.beginPath();g.moveTo(0,y);g.quadraticCurveTo(sd*l*.5,y-3,sd*l,y-6);g.stroke();for(let k=1;k<4;k++){g.beginPath();g.moveTo(sd*l*k/4,y-1.5*k);g.lineTo(sd*(l*k/4+2.4),y-1.5*k-3.4);g.stroke()}}}g.restore()};
+  for(const [x,a,L,c] of[[-4,-.42,62,'#3a8a3a'],[4,.4,60,'#3a8a3a'],[-2,-.18,70,'#4ea84a'],[2,.16,68,'#5ab450'],[0,0,74,'#6ac05a']])fr(x,40,a,L,c);
+  g.strokeStyle='#4a8a2a';g.lineWidth=2.4;for(const dx of[-4,-1,2,5]){g.beginPath();g.moveTo(dx,24);g.lineTo(dx*.6,44);g.stroke()}
+  g.strokeStyle='#7a5420';g.lineWidth=4;g.beginPath();g.moveTo(-7,30);g.lineTo(7,30);g.stroke();g.strokeStyle='#d8b878';g.lineWidth=2.6;g.stroke();g.beginPath();g.moveTo(6,30);g.quadraticCurveTo(14,34,12,42);g.stroke()},
+ parsley(g){ // flat-leaf parsley sprigs with serrated three-lobed leaves
+  const leaf=(x,y,a,sz,c)=>{g.save();g.translate(x,y);g.rotate(a);for(const [la,ls] of[[-.7,.8],[0,1],[.7,.8]]){g.save();g.rotate(la);const P=PB(q=>{q.moveTo(0,0);q.lineTo(-sz*.45*ls,-sz*.5*ls);q.lineTo(-sz*.3*ls,-sz*.65*ls);q.lineTo(-sz*.38*ls,-sz*.85*ls);q.lineTo(-sz*.12*ls,-sz*.85*ls);q.lineTo(0,-sz*1.05*ls);q.lineTo(sz*.12*ls,-sz*.85*ls);q.lineTo(sz*.38*ls,-sz*.85*ls);q.lineTo(sz*.3*ls,-sz*.65*ls);q.lineTo(sz*.45*ls,-sz*.5*ls);q.closePath()});V(g,P,c,{b:[-sz*.45,-sz,sz*.9,sz],gloss:.6,lw:.8});g.strokeStyle='rgba(220,255,190,.55)';g.lineWidth=.7;g.beginPath();g.moveTo(0,-1);g.lineTo(0,-sz*.9*ls);g.stroke();g.restore()}g.restore()};
+  const st=[[-26,-18,'#2f8a34'],[24,-16,'#3a9a3a'],[-12,-34,'#3a9a3a'],[12,-36,'#46a842'],[0,-22,'#2f8a34']];
+  g.strokeStyle='#6aa84a';g.lineWidth=2;for(const [x,y] of st){g.beginPath();g.moveTo(0,40);g.quadraticCurveTo(x*.3,10,x,y+6);g.stroke()}
+  for(const [x,y,c] of st)leaf(x,y+6,Math.atan2(x,40-y)*.6,20,c)},
+ basil(g){ // glossy cupped basil leaves on a stem
+  g.strokeStyle='#5a8a2a';g.lineWidth=3;g.beginPath();g.moveTo(0,42);g.lineTo(0,-30);g.stroke();
+  const L=[[0,-30,0,22,'#3aa040'],[-2,-12,-1.1,26,'#2f9038'],[2,-14,1.1,26,'#36983c'],[-2,8,-1.35,30,'#2a8030'],[2,6,1.35,30,'#2f8838'],[0,-40,-.25,16,'#5ac050'],[0,-40,.25,16,'#5ac050']];
+  for(const [x,y,a,l,c] of L){g.save();g.translate(x,y);g.rotate(a-Math.PI/2);const w=l*.42;const P=PB(q=>{q.moveTo(0,0);q.bezierCurveTo(l*.25,-w,l*.8,-w*.9,l,0);q.bezierCurveTo(l*.8,w*.9,l*.25,w,0,0)});V(g,P,c,{b:[0,-w,l,w*2],gloss:1.1,lw:.9});
+   g.strokeStyle='rgba(20,70,20,.35)';g.lineWidth=1.2;g.beginPath();g.moveTo(2,w*.2);g.quadraticCurveTo(l*.5,w*.35,l*.95,w*.05);g.stroke();
+   g.strokeStyle='rgba(220,255,200,.55)';g.lineWidth=.9;g.beginPath();g.moveTo(1,0);g.lineTo(l*.92,0);for(let k=1;k<5;k++){g.moveTo(l*k*.18,0);g.quadraticCurveTo(l*k*.18+l*.06,-w*.3,l*k*.18+l*.14,-w*.6);g.moveTo(l*k*.18,0);g.quadraticCurveTo(l*k*.18+l*.06,w*.3,l*k*.18+l*.14,w*.6)}g.stroke();g.restore()}},
+ vanilla(g){ // two glossy pods and a vanilla orchid
+  for(const [dx,a] of[[-6,-.5],[6,-.36]]){g.save();g.translate(dx,6);g.rotate(a);V(g,PB(q=>{q.moveTo(-44,0);q.bezierCurveTo(-30,-8,30,-8,44,-1);q.bezierCurveTo(30,8,-30,8,-44,0);q.closePath()}),'#5a3014',{b:[-44,-7,88,14],gloss:.45,hl:.25,lw:.8,tex:()=>{g.strokeStyle='rgba(140,90,50,.45)';g.lineWidth=.6;for(let i=0;i<9;i++){g.beginPath();g.moveTo(-38+i*9,-2);g.quadraticCurveTo(-34+i*9,0,-38+i*9,2.5);g.stroke()}}});g.restore()}
+  g.save();g.translate(-18,-20);for(let i=0;i<5;i++){g.save();g.rotate(i*TAU/5-.3);V(g,PB(q=>{q.moveTo(0,0);q.bezierCurveTo(6,-6,5,-16,0,-19);q.bezierCurveTo(-5,-16,-6,-6,0,0);q.closePath()}),'#fff4d0',{b:[-6,-19,12,19],gloss:.8,lw:.7});g.restore()}
+  V(g,PB(q=>{q.moveTo(-5,-2);q.bezierCurveTo(-7,8,7,8,5,-2);q.quadraticCurveTo(0,2,-5,-2);q.closePath()}),'#f4c850',{b:[-7,-2,14,10],gloss:.6,lw:.7});g.fillStyle='#e89a2a';g.beginPath();g.arc(0,1,2,0,TAU);g.fill();g.restore()},
  noodles(g){ // a dried egg-noodle nest
   g.fillStyle='rgba(120,70,10,.35)';g.beginPath();g.ellipse(0,6,40,26,0,0,TAU);g.fill();
   for(let layer=0;layer<3;layer++)for(let i=0;i<9;i++){const k=layer*9+i,R=14+crRand(k*3.1)*22,cx=(crRand(k*5.3)-.5)*14,cy=4+(crRand(k*7.9)-.5)*8-layer*3,ph=crRand(k*2.2)*TAU;
