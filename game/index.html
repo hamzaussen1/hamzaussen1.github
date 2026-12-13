@@ -1408,6 +1408,11 @@ body[data-m=diner] #tip{background:repeating-linear-gradient(0deg,transparent 0 
 body[data-m=diner] #tip::after{color:#6a3a1e}
 body[data-m=bike] #tip{background:linear-gradient(#4e7a2c,#2c4c16)!important;border:2px solid #b8e07a!important;color:#f4ffe0!important;box-shadow:0 0 0 2px #4a2c12,0 5px 14px #0009!important}
 body[data-m=zen] #tip{background:linear-gradient(#3e7a6c,#1f4840)!important;border:2px solid #b8f0de!important;color:#eafff8!important;box-shadow:0 0 0 2px #2a4a40,0 5px 14px #0009!important}
+
+body[data-m=cascade] #tip{background:linear-gradient(#3a1f78,#1f0f4a)!important;border:2px solid #e8c060!important;color:#f4eaff!important;box-shadow:0 0 0 2px #2a1450,0 0 18px #a070ff55,0 6px 14px #0009!important}
+body[data-m=kitchen] #tip{background:linear-gradient(#8a5230,#5e3417)!important;border:2px solid #ffd36b!important;color:#fff3d6!important;box-shadow:0 0 0 2px #2a1408,0 6px 14px #0009!important}
+body[data-m=immune] #tip{background:linear-gradient(#0c3a2a,#06261b)!important;border:2px solid #5cffb0!important;color:#eafff4!important;box-shadow:0 0 0 2px #04140e,0 0 16px #5cffb044,0 6px 14px #0009!important}
+body[data-m=deep] #tip{background:linear-gradient(#14628a,#0b3e5e)!important;border:2px solid #c89a4a!important;color:#eaf8ff!important;box-shadow:0 0 0 2px #06243a,0 6px 14px #0009!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -5936,7 +5941,7 @@ function cbSidePanels(L,C){// landscape: hold + score on the left of the board, 
   const fz=Math.max(10,Math.round(ps*.42));cx.font=`800 ${fz}px Commissioner, sans-serif`;cx.textBaseline='alphabetic';cx.fillStyle='#ffcf5a';
   cx.textAlign='right';cx.fillText('ЗАПАС',lx+pw,ty-13);box(lx,ty,pw,ph,.6);if(C.hold)cbDrawFit(C.hold,lx,ty,pw,ph,C.canHold?1:.4);
   cx.textAlign='left';cx.fillText('ДАЛЕЕ',rx,ty-13);let y=ty;for(let i=0;i<3;i++){const q=C.next[i];if(!q)break;const sc=i?ps*.7:ps,w=4.4*sc,h=sc*3;box(rx,y,w,h,i?.3:.6);cbDrawFit(q,rx,y,w,h,i?.7:1);y+=h+14}
-  const sx=lx+pw,sy=ty+ph+40;cx.textAlign='right';cx.fillStyle='rgba(255,207,90,.7)';cx.fillText('СЧЁТ',sx,sy);
+  const sy=ty+ph+40,sx=lx+pw/2;{const py=sy-fz-12,phh=ps*1.7+fz*5.2+fz+26;cbPanel(lx,py,pw,phh,0);cx.save();cx.strokeStyle='rgba(255,207,90,.35)';cx.lineWidth=1;cx.beginPath();cx.moveTo(lx+12,sy+ps*1.7+fz*.9);cx.lineTo(lx+pw-12,sy+ps*1.7+fz*.9);cx.stroke();cx.restore()}cx.font=`800 ${fz}px Commissioner, sans-serif`;cx.textAlign='center';cx.fillStyle='rgba(255,207,90,.85)';cx.fillText('СЧЁТ',sx,sy);
   cx.fillStyle='#fff3d6';cx.font='800 '+Math.round(ps*1.6)+'px Commissioner, sans-serif';cx.fillText(String(C.score),sx,sy+ps*1.7);
   cx.font=`700 ${fz}px Commissioner, sans-serif`;cx.fillStyle='#b8a4ff';cx.fillText(`УРОВЕНЬ ${C.level}`,sx,sy+ps*1.7+fz*2);cx.fillText(`РЯДЫ ${C.lines}`,sx,sy+ps*1.7+fz*3.6);
   cx.fillStyle='rgba(255,207,90,.6)';cx.fillText(`РЕКОРД ${Math.max(C.best,C.score)}`,sx,sy+ps*1.7+fz*5.2)}
