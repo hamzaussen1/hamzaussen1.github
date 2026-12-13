@@ -1441,6 +1441,33 @@ body #dpSurface:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #fff4c
 #bkGarage :is(.bkCard,.tgSw).on{box-shadow:inset 0 1.5px 0 #b07a4a,0 0 0 2px #ffe07a,0 0 0 3.5px #2a1408,0 0 14px #ffe07a55!important}
 #bkGarage .bkCard .nm small,#bkGarage .bkSt{color:#e8cfa8!important}
 #bkGarage .tgLv i{background:#2a1408;box-shadow:inset 0 1px 1px #0008}
+
+/* echo HUD forest plaques */
+body #hud .loopInfo{position:relative;padding:6px 12px 7px 14px;border-radius:14px 18px 16px 12px;background:
+ radial-gradient(ellipse 30% 40% at 12% 8%,rgba(150,210,110,.55),transparent 70%),
+ radial-gradient(ellipse 22% 30% at 78% 4%,rgba(130,190,90,.45),transparent 70%),
+ repeating-linear-gradient(97deg,rgba(255,255,255,.03) 0 3px,rgba(0,0,0,.05) 3px 7px),
+ linear-gradient(180deg,#5a4026,#3f2b18 60%,#2e1f11);border:2px solid #1d130a;
+ box-shadow:inset 0 2px 0 rgba(255,220,160,.25),inset 0 -3px 0 rgba(0,0,0,.35),inset 0 0 0 2px rgba(120,84,48,.6),0 4px 0 #1a1008,0 8px 14px rgba(0,0,0,.35);pointer-events:auto}
+body #hud .loopInfo::before{content:"";position:absolute;left:8px;right:8px;top:-5px;height:9px;border-radius:9px;background:
+ radial-gradient(circle at 8% 60%,#7cc456 0 4px,transparent 5px),radial-gradient(circle at 20% 40%,#5fa83e 0 5px,transparent 6px),radial-gradient(circle at 34% 70%,#8fd463 0 3px,transparent 4px),
+ radial-gradient(circle at 63% 50%,#5fa83e 0 4px,transparent 5px),radial-gradient(circle at 80% 60%,#7cc456 0 5px,transparent 6px),radial-gradient(circle at 93% 40%,#8fd463 0 3px,transparent 4px),radial-gradient(circle at 48% 55%,#6bb84a 0 4px,transparent 5px),radial-gradient(ellipse 22% 55% at 22% 75%,#4f9a35 0 90%,transparent),radial-gradient(ellipse 18% 50% at 72% 75%,#4f9a35 0 90%,transparent);filter:drop-shadow(0 1px 0 #2b5a1c);pointer-events:none}
+body #hud .loopInfo::after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;right:7px;bottom:7px;background:radial-gradient(circle at 35% 35%,#e9cf98,#8a6a3a 60%,#3a2810);box-shadow:-0px -0px 0 0 transparent;opacity:.9}
+body #hud .loopTitle{color:#fff3d6;text-shadow:0 2px 0 #1a1008,0 0 8px rgba(255,200,120,.25);letter-spacing:.08em}
+body #hud .loopTitle #loopMax{color:#cdb48a}
+body #hud .loopSub{color:#e8d6b0;text-shadow:0 1px 0 #1a1008}
+body #hud .echoRow .tag{color:#9ff0d8;text-shadow:0 1px 0 #10301f}
+body #hud #echoDots span{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);border:1.5px solid #1a1008;background:linear-gradient(135deg,#2c2416,#4a3a22);box-shadow:inset 0 1px 0 rgba(255,220,160,.2)}
+body #hud #echoDots span.on{background:linear-gradient(135deg,#e6fff8 0%,#8ff5e3 35%,#2fb8a6 75%,#16786c);border-color:#0d4a42;box-shadow:0 0 8px #8ff5e3,inset 0 1px 0 #fff;animation:edGlow 1.6s ease-in-out infinite}
+@keyframes edGlow{50%{box-shadow:0 0 14px #8ff5e3,inset 0 1px 0 #fff}}
+body #hud .loopDial{border-radius:50%;background:radial-gradient(circle at 40% 35%,#2a5a4a,#12302a 60%,#0a1d18);border:3px solid #3a2814;box-shadow:inset 0 0 0 2px #7a5634,inset 0 3px 6px rgba(0,0,0,.5),0 4px 0 #1a1008,0 8px 14px rgba(0,0,0,.35)}
+body #hud .loopDial .n{color:#eafff9;text-shadow:0 0 10px #8ff5e3,0 2px 0 #0a1d18}
+body #hud .hpRow{position:relative;padding:4px 10px 4px 6px;border-radius:12px;background:linear-gradient(180deg,#4e3720,#33230f);border:2px solid #1d130a;box-shadow:inset 0 1px 0 rgba(255,220,160,.22),0 3px 0 #1a1008,0 6px 10px rgba(0,0,0,.3)}
+body #hud .hpRow svg{width:22px;height:22px;fill:#ff5a4a;stroke:#5a1010;stroke-width:1.6;filter:drop-shadow(0 0 5px #ff6b5a99)}
+body #hud #hpLine{height:12px;border-radius:7px;background:linear-gradient(180deg,#1a0f08,#2c1c10);border:1.5px solid #120a04;box-shadow:inset 0 2px 3px rgba(0,0,0,.6);overflow:hidden}
+body #hud #hpLine i{border-radius:6px;background:linear-gradient(180deg,#ffb38a 0%,#ff6b5a 40%,#d63a30 75%,#a8261f);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.25)}
+body #hud #hpLine::before,body #hud #hpLine::after{display:none}
+body #hud #hpNum{font:800 13px/1 var(--display);color:#fff3d6;text-shadow:0 2px 0 #1a1008;min-width:58px;text-align:right}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
