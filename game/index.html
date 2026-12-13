@@ -1468,6 +1468,23 @@ body #hud #hpLine{height:12px;border-radius:7px;background:linear-gradient(180de
 body #hud #hpLine i{border-radius:6px;background:linear-gradient(180deg,#ffb38a 0%,#ff6b5a 40%,#d63a30 75%,#a8261f);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.25)}
 body #hud #hpLine::before,body #hud #hpLine::after{display:none}
 body #hud #hpNum{font:800 13px/1 var(--display);color:#fff3d6;text-shadow:0 2px 0 #1a1008;min-width:58px;text-align:right}
+
+/* immune HUD: membrane capsules */
+body #imHud .imTop{gap:5px}
+body #imHud .imStat{--ac:#9ae8ff;position:relative;padding:5px 7px 6px 9px;gap:3px;border-radius:16px;background:
+ radial-gradient(ellipse 60% 45% at 30% 18%,rgba(255,255,255,.18),transparent 70%),
+ radial-gradient(circle at 82% 70%,rgba(255,170,200,.12) 0 3px,transparent 4px),radial-gradient(circle at 66% 30%,rgba(255,170,200,.10) 0 2px,transparent 3px),
+ linear-gradient(180deg,#5a1a36,#3a0e22 70%,#2a0818);border:2px solid #ff9ec0;
+ box-shadow:inset 0 0 0 2px rgba(120,20,60,.9),inset 0 -3px 6px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,220,235,.25),0 0 0 2px rgba(40,6,20,.8),0 4px 10px rgba(0,0,0,.4),0 0 12px color-mix(in srgb,var(--ac) 35%,transparent);overflow:hidden}
+body #imHud .imStat::before{content:"";position:absolute;left:5px;top:6px;width:4px;height:calc(100% - 12px);border-radius:3px;background:linear-gradient(180deg,#fff,var(--ac));box-shadow:0 0 6px var(--ac);opacity:.85}
+body #imHud .imStat::after{content:"";position:absolute;right:5px;top:4px;width:10px;height:5px;border-radius:50%;background:rgba(255,255,255,.35);transform:rotate(-20deg)}
+body #imHud .imStat span{padding-left:4px;color:#ffc4da;text-shadow:0 1px 0 #2a0818;font-weight:800}
+body #imHud .imStat b{padding-left:4px;text-shadow:0 2px 0 #1a0410,0 0 10px color-mix(in srgb,var(--ac) 50%,transparent)}
+body #imHud .imStat:first-child{--ac:#ffb0d0}body #imHud .imStat:first-child b{color:#ffe6f0}
+body #imHud .imStat.heart{--ac:#5cff9d}body #imHud .imStat.atp{--ac:#ffd36b}body #imHud .imStat.cells{--ac:#9ae8ff}
+body #imHud.low .imStat.heart{--ac:#ff6b6b;border-color:#ff6b6b;animation:imLowB 1s ease-in-out infinite}
+@keyframes imLowB{50%{box-shadow:inset 0 0 0 2px rgba(120,20,60,.9),0 0 0 2px rgba(40,6,20,.8),0 0 18px #ff6b6b}}
+@media (max-width:520px){body #imHud .imTop{gap:4px}body #imHud .imStat{padding:4px 3px 5px 7px;border-radius:13px}body #imHud .imStat::before{left:3px;width:3px}body #imHud .imStat::after{display:none}body #imHud .imStat span,body #imHud .imStat b{padding-left:2px}body #imHud .imStat span{letter-spacing:0;font-size:7.5px}body #imHud .imStat b{font-size:clamp(10.5px,3.2vw,15px);letter-spacing:-.02em}body #imHud .imStat:first-child{flex:.8}body #imHud .imStat.heart{flex:1.75}body #imHud .imStat.heart b{letter-spacing:-.05em}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
