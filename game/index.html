@@ -5445,7 +5445,7 @@ function cbLock(){const p=CB.cur;if(!p)return;
   if(p.bomb){const bx=p.x,by=p.y;CB.cur=null;const m=new Set();for(let y=by-1;y<=by+1;y++)for(let x=bx-1;x<=bx+1;x++)if(y>=0&&y<CBH&&x>=0&&x<CBW&&CB.grid[y][x])m.add(y*CBW+x);
     CB.shake=10;sfx('boss');vibe(60);cbBurstCell(bx,by,'#ffb070',30);cbTip('cb_bomb','Кристалл-бомба взрывает всё вокруг себя. Бросай её туда, где завал.');
     CB.chain=0;if(m.size){CB.marks=m;CB.phase='clear';CB.phT=.28;CB.score+=m.size*20*CB.level;CB.texts.push({x:bx,y:by,txt:'БУМ!',life:1,col:'#ffb070'})}else{CB.phase='fall';CB.phT=0;cbAfterClear()}return}
-  for(let i=0;i<p.cells.length;i++){const [cx2,cy2]=p.cells[i],gx=p.x+cx2,gy=p.y+cy2;if(gy<0){CB.cur=null;cbFinish();return}CB.grid[gy][gx]={c:p.cols[i],f:0,zap:p.zap===i}}
+  for(let i=0;i<p.cells.length;i++){const [cx2,cy2]=p.cells[i],gx=p.x+cx2,gy=p.y+cy2;if(gy<0){CB.cur=null;cbFinish();return}CB.grid[gy][gx]={c:p.cols[i],f:0,zap:p.zap===i,lt:CB.time}}
   CB.cur=null;sfx('gem');CB.chain=0;cbResolve();
 }
 function cbResolve(){
@@ -5588,6 +5588,26 @@ cbBind('cbLeft',()=>cbMove(-1),true);cbBind('cbRight',()=>cbMove(1),true);cbBind
 $('cbPause').onclick=()=>{initAudio();cbPause()};
 // art
 const gemCache={};
+// faceted cuts: emerald octagon, round brilliant, hexagon, diamond (shape tells colours apart)
+function gemCut(g,c,G,s,ci){const n=[0,8,12,6,4][ci],rot=[0,Math.PI/8,0,Math.PI/6,0][ci],R=s*(ci===4?.5:ci===2?.46:.47),cx0=s/2,cy0=s/2;
+  const pts=(rad,dy)=>{const a=[];for(let i=0;i<n;i++){const t=rot+i/n*TAU-Math.PI/2;a.push([cx0+Math.cos(t)*rad,cy0+(dy||0)+Math.sin(t)*rad])}return a};
+  const path=P=>{g.beginPath();P.forEach((q,k)=>k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath()};
+  const O=pts(R),I=pts(R*.9),T=pts(R*(n===12?.5:.48));
+  g.fillStyle='rgba(0,0,0,.35)';path(pts(R,s*.05));g.fill();
+  path(O);g.fillStyle=crShade(G.d,-.45);g.fill();
+  path(I);let gr=g.createRadialGradient(s*.38,s*.32,s*.05,s*.5,s*.55,s*.6);gr.addColorStop(0,G.l);gr.addColorStop(.4,G.c);gr.addColorStop(1,G.d);g.fillStyle=gr;g.fill();
+  // crown facets between the girdle and the table, lit from the top-left
+  for(let i=0;i<n;i++){const j=(i+1)%n,mx=(I[i][0]+I[j][0])/2-cx0,my=(I[i][1]+I[j][1])/2-cy0,l=Math.hypot(mx,my)||1,lit=(-mx-my)/(l*1.414);
+    g.fillStyle=lit>0?`rgba(255,255,255,${.08+lit*.3})`:`rgba(0,0,0,${-lit*.3})`;g.beginPath();g.moveTo(I[i][0],I[i][1]);g.lineTo(I[j][0],I[j][1]);g.lineTo(T[j][0],T[j][1]);g.lineTo(T[i][0],T[i][1]);g.closePath();g.fill()}
+  path(T);let tg=g.createLinearGradient(cx0-R*.5,cy0-R*.5,cx0+R*.5,cy0+R*.5);tg.addColorStop(0,G.l);tg.addColorStop(.5,G.c);tg.addColorStop(1,crShade(G.c,-.15));g.fillStyle=tg;g.fill();
+  if(n===12){// star facets of a brilliant
+    g.fillStyle='rgba(255,255,255,.22)';for(let i=0;i<n;i+=2){g.beginPath();g.moveTo(cx0,cy0);g.lineTo(T[i][0],T[i][1]);g.lineTo(T[(i+1)%n][0],T[(i+1)%n][1]);g.closePath();g.fill()}}
+  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=Math.max(.8,s*.022);g.beginPath();for(let i=0;i<n;i++){g.moveTo(I[i][0],I[i][1]);g.lineTo(T[i][0],T[i][1])}g.stroke();path(T);g.stroke();
+  g.save();path(T);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.beginPath();g.moveTo(cx0-R,cy0-R);g.lineTo(cx0+R*.1,cy0-R);g.lineTo(cx0-R,cy0+R*.1);g.closePath();g.fill();g.restore();
+  g.strokeStyle=crRGBA(G.l,.7);g.lineWidth=Math.max(1,s*.03);path(I);g.stroke();
+  g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(cx0-R*.45,cy0-R*.5,s*.08,s*.035,-.7,0,TAU);g.fill();
+  const sx=cx0+R*.42,sy=cy0-R*.42,sr=s*.1;g.fillStyle='#ffffff';g.beginPath();g.moveTo(sx,sy-sr);g.quadraticCurveTo(sx,sy,sx+sr*.6,sy);g.quadraticCurveTo(sx,sy,sx,sy+sr);g.quadraticCurveTo(sx,sy,sx-sr*.6,sy);g.quadraticCurveTo(sx,sy,sx,sy-sr);g.fill();
+  return c}
 function gemSprite(ci,cs,bomb){const key=(bomb?'b':ci)+'_'+cs;let c=gemCache[key];if(c)return c;c=document.createElement('canvas');c.width=c.height=Math.ceil(cs*DPR);const g=c.getContext('2d');g.scale(DPR,DPR);const s=cs,p=s*.06;
   if(ci===9){let gr;try{gr=g.createConicGradient(0,s/2,s/2);['#ff5d7a','#ffcf5a','#3ddc97','#5aa8ff','#b07cff','#ff5d7a'].forEach((col,i)=>gr.addColorStop(i/5,col))}catch(e){gr=g.createLinearGradient(0,0,s,s);gr.addColorStop(0,'#ff5d7a');gr.addColorStop(.5,'#3ddc97');gr.addColorStop(1,'#b07cff')}
     g.fillStyle=gr;rr(g,p,p,s-2*p,s-2*p,s*.2);g.fill();g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.moveTo(s/2,s*.18);g.lineTo(s*.78,s/2);g.lineTo(s/2,s*.82);g.lineTo(s*.22,s/2);g.closePath();g.fill();g.fillStyle='#fff';g.beginPath();g.arc(s*.32,s*.3,s*.07,0,TAU);g.fill();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.5;rr(g,p,p,s-2*p,s-2*p,s*.2);g.stroke();return gemCache[key]=c}
@@ -5599,6 +5619,7 @@ function gemSprite(ci,cs,bomb){const key=(bomb?'b':ci)+'_'+cs;let c=gemCache[key
     g.strokeStyle='#ffb070';g.lineWidth=s*.06;g.beginPath();g.moveTo(s*.62,s*.22);g.quadraticCurveTo(s*.75,s*.05,s*.86,s*.12);g.stroke();g.fillStyle='#fff3c8';g.beginPath();g.arc(s*.87,s*.11,s*.06,0,TAU);g.fill();
     g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(s*.38,s*.34,s*.1,s*.06,-.6,0,TAU);g.fill();return gemCache[key]=c}
   const G=GEMS[ci],r=s*.2,o=s*.045;
+  if(ci>=1&&ci<=4)return gemCache[key]=gemCut(g,c,G,s,ci);
   // drop shadow + dark cut outline
   g.fillStyle='rgba(0,0,0,.35)';rr(g,p+o*.5,p+o*1.4,s-2*p,s-2*p,r);g.fill();
   rr(g,p,p,s-2*p,s-2*p,r);g.fillStyle=crShade(G.d,-.45);g.fill();
@@ -5690,9 +5711,12 @@ function cbRender(){
   // cells
   for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const c=C.grid[y][x];if(!c)continue;const fy=(c.fv||0)*cs;let img=gemSprite(c.c,cs);
     if(C.marks&&C.marks.has(y*CBW+x)){const k=C.phT/.28;cx.globalAlpha=1;cx.drawImage(img,L.ox+x*cs,L.oy+y*cs,cs,cs);cx.globalCompositeOperation='lighter';cx.globalAlpha=.4+(1-k)*.6;cx.fillStyle='#ffffff';cx.fillRect(L.ox+x*cs+2,L.oy+y*cs+2,cs-4,cs-4);cx.globalCompositeOperation='source-over';cx.globalAlpha=1;continue}
-    cx.drawImage(img,L.ox+x*cs,L.oy+y*cs-fy,cs,cs);if(c.zap)cbBolt(cx,L.ox+x*cs,L.oy+y*cs-fy,cs)}
+    {const ag=c.lt!=null?C.time-c.lt:9,X=L.ox+x*cs,Y=L.oy+y*cs-fy;if(ag<.22){const k=ag/.22,sq=Math.sin(k*Math.PI)*.12,w2=cs*(1+sq),h2=cs*(1-sq);cx.drawImage(img,X+(cs-w2)/2,Y+(cs-h2),w2,h2);cx.globalCompositeOperation='lighter';cx.globalAlpha=(1-k)*.55;cx.drawImage(img,X+(cs-w2)/2,Y+(cs-h2),w2,h2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}else cx.drawImage(img,X,Y,cs,cs);
+     const tw=(C.time*.35+x*.37+y*.61)%1;if(tw<.08&&c.c>=0&&c.c<5){const a=Math.sin(tw/.08*Math.PI),gx2=X+cs*.3+((x*7+y*3)%5)*cs*.1,gy2=Y+cs*.3+((x*3+y*5)%4)*cs*.1,sr=cs*.22*a;cx.fillStyle='rgba(255,255,255,'+(.9*a)+')';cx.beginPath();cx.moveTo(gx2,gy2-sr);cx.quadraticCurveTo(gx2,gy2,gx2+sr*.35,gy2);cx.quadraticCurveTo(gx2,gy2,gx2,gy2+sr);cx.quadraticCurveTo(gx2,gy2,gx2-sr*.35,gy2);cx.quadraticCurveTo(gx2,gy2,gx2,gy2-sr);cx.fill()}
+     if(c.zap)cbBolt(cx,X,Y,cs)}}
+  {let top=CBH;for(let x=0;x<CBW;x++)top=Math.min(top,cbTopRow(x));if(top<5){const k=(5-top)/5,a=k*(.35+.25*Math.sin(C.time*6)),dg=cx.createLinearGradient(0,L.oy,0,L.oy+cs*4);dg.addColorStop(0,`rgba(255,60,80,${a})`);dg.addColorStop(1,'rgba(255,60,80,0)');cx.fillStyle=dg;cx.fillRect(L.ox,L.oy,L.bw,cs*4)}}
   // ghost + current piece
-  const p=C.cur;if(p){const gy=cbGhostY();cx.globalAlpha=.25;for(let i=0;i<p.cells.length;i++){const [a,b]=p.cells[i];if(gy+b<0)continue;cx.strokeStyle=p.bomb?'#ffb070':(GEMS[p.cols[i]]||{c:'#ffffff'}).c;cx.lineWidth=2;cx.strokeRect(L.ox+(p.x+a)*cs+3,L.oy+(gy+b)*cs+3,cs-6,cs-6)}cx.globalAlpha=1;
+  const p=C.cur;if(p){const gy=cbGhostY();for(let i=0;i<p.cells.length;i++){const [a,b]=p.cells[i];if(gy+b<0)continue;const X=L.ox+(p.x+a)*cs,Y=L.oy+(gy+b)*cs,col=p.bomb?'#ffb070':(GEMS[p.cols[i]]||{c:'#ffffff'}).c;cx.globalAlpha=.16;cx.drawImage(gemSprite(p.cols[i],cs,p.bomb),X,Y,cs,cs);cx.globalAlpha=.55+.2*Math.sin(C.time*5);cx.strokeStyle=col;cx.lineWidth=2;cx.setLineDash([cs*.18,cs*.1]);cx.beginPath();cx.roundRect(X+3,Y+3,cs-6,cs-6,cs*.18);cx.stroke();cx.setLineDash([])}cx.globalAlpha=1;
     cx.save();cx.beginPath();cx.rect(L.ox,L.oy,L.bw,L.bh);cx.clip();cbDrawPiece(cx,p,L.ox+p.x*cs,L.oy+p.y*cs,cs,1);cx.restore();
     if(p.bomb){cx.globalCompositeOperation='lighter';cx.globalAlpha=.5+Math.sin(C.time*12)*.3;cx.drawImage(glow('rgba(255,176,112,1)'),L.ox+(p.x+.5)*cs-cs,L.oy+(p.y+.5)*cs-cs,cs*2,cs*2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}}
   // particles (gem shards)
