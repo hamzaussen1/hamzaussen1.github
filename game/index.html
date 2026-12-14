@@ -5876,7 +5876,8 @@ function unlockAll(){
   {const il=imLab();for(let i=0;i<IMLV.length;i++){il.done[i]=1;il.stars[i]=3}save('echoloop_imlv',il)}
   const k=ktSave();for(let i=0;i<72;i++)k.done[i]=1;save('echoloop_kitchen',k);
   const n=crSave0();n.coins=Math.max(n.coins,99999);for(const d of CR_DISH){const hi=CR_R[d[3]].band[1];if(!n.book[d[0]])n.book[d[0]]={best:[hi,hi,hi,hi],n:1,g:0}}for(const k of CR_KEYS)n.inv[k]=Math.max(n.inv[k],20);save('echoloop_cauldron',n);
-  {const b=trSave0();b.coins=Math.max(b.coins,99999);b.owned=TR_BIKES.map(x=>x.id);for(const k of TR_BIKES)b.up[k.id]={spd:5,pow:5,grip:5,susp:5};b.skins=[...TR_PAINT.map(x=>'p:'+x.id),...TR_JERSEY.map(x=>'j:'+x.id),...TR_HELMET.map(x=>'h:'+x.id)];b.best=Math.max(b.best,3000);b.runs=Math.max(b.runs,1);save('echoloop_trail',b)}
+  {const b=trSave0();b.coins=Math.max(b.coins,99999);b.owned=TR_BIKES.map(x=>x.id);for(const k of TR_BIKES)b.up[k.id]={spd:5,pow:5,grip:5,susp:5};b.skins=[...TR_PAINT.map(x=>'p:'+x.id),...TR_JERSEY.map(x=>'j:'+x.id),...TR_HELMET.map(x=>'h:'+x.id),...TR_FIG.map(x=>'f:'+x.id)];b.best=Math.max(b.best,6000);b.total=Math.max(b.total||0,60000);b.bestScore=Math.max(b.bestScore||0,20000);b.runs=Math.max(b.runs,1);save('echoloop_trail',b)}
+  {const z=znSave0();z.d=Math.max(z.d,5e9);z.f=Math.max(z.f,ZN_MAX);for(const u of ZN_UP)z.up[u.id]=Math.max(z.up[u.id]||0,u.max);z.s=Array.from({length:12+z.up.shal},(_,i)=>1+i%Math.max(1,ZN_MAX-1));save('echoloop_zen',z)}
   save('echoloop_shards',Math.max(load('echoloop_shards',0),99999));
   setMode(menuMode);refreshBest();banner(kTr('ВСЁ ОТКРЫТО','EVERYTHING UNLOCKED'));sfx('level')}
 $('ipGo').onclick=()=>{initAudio();duck(false);if(!ipDeck.length)return;const sv=imLvSave();sv.deck=ipDeck.slice();save('echoloop_imlv',sv);imStart(ipLv,ipDeck.slice())};
@@ -5909,7 +5910,8 @@ try{history.replaceState({pm:0},'');history.pushState({pm:1},'');addEventListene
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.sItem,.bTab,.gClaim,.wkClaim,.bBig,.hPlay,.hNavB,.hWid,.hPromo,.hGear,.hCur,.hBtn,.mBtn,.modeCard,.lobbyBack,.playBtn,.arrow,.gBtns button,.exCard button');if(!b||b.disabled)return;try{initAudio();sfx('click')}catch(_){}vibe(8);b.classList.remove('uiPop');void b.offsetWidth;b.classList.add('uiPop');b.addEventListener('animationend',()=>b.classList.remove('uiPop'),{once:true})},{passive:true});
 
-if(!/[?&]dev\b/.test(location.search))$('setAll').hidden=true;
+// TEMP for testing: the unlock-all button is visible to everyone; restore the ?dev check before release
+//if(!/[?&]dev\b/.test(location.search))$('setAll').hidden=true;
 function shareText(){const en=SET.lang==='en',v=$('sLoop').textContent;
   if(lastMode==='immune')return en?`I held ${v} waves in Immunity!`:`Я отбил ${v} волн в «Иммунитете»!`;
   if(lastMode==='bike')return en?`I rode the forest trail and did a flip!`:`Я проехал лесную тропу и сделал сальто!`;
