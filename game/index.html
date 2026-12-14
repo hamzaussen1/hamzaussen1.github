@@ -1641,6 +1641,30 @@ body #cbCtl .drop{background:
 body #cbCtl .drop svg{stroke:#4a2002!important;filter:drop-shadow(0 1px 0 #fff8)!important}
 @keyframes cbDropG{50%{filter:brightness(1.12) drop-shadow(0 0 8px #ffc84088)}}
 body #cbCtl button:active{transform:translateY(4px)!important;box-shadow:inset 0 0 0 1.5px rgba(255,236,190,.35),inset 0 4px 8px rgba(16,2,50,.6),0 0 0 2.5px #f0c050,0 0 0 4px #7a4e10,0 0 0 5px #2a1606,0 1px 0 1px #2a1606!important}
+
+/* v136 trail route cards: framed trail-sign boards */
+body .tlC{border-radius:14px!important;background:#3a2412!important;padding:5px!important;
+ box-shadow:inset 0 0 0 1.5px #8a5a2c,inset 0 2px 0 #c08a50,inset 0 -3px 0 #22130a,0 0 0 2px #1e1008,0 5px 0 #1e1008,0 8px 16px #0008!important;
+ background-image:repeating-linear-gradient(92deg,rgba(255,220,170,.06) 0 2px,transparent 2px 7px),linear-gradient(180deg,#6a4220,#4a2c14)!important}
+body .tlC canvas{border-radius:10px 10px 0 0;box-shadow:0 0 0 1.5px #22130a}
+body .tlC.on{box-shadow:inset 0 0 0 1.5px #ffe08a,inset 0 2px 0 #fff0b8,inset 0 -3px 0 #6a3a08,0 0 0 2.5px #ffc030,0 0 0 4px #5a3006,0 5px 0 #3a1e04,0 0 22px rgba(255,200,60,.45)!important;
+ background-image:repeating-linear-gradient(92deg,rgba(255,240,190,.08) 0 2px,transparent 2px 7px),linear-gradient(180deg,#a8702c,#7a4a18)!important}
+body .tlI{margin-top:0!important;border-radius:0 0 10px 10px;padding:9px 12px 10px 14px!important;
+ background:radial-gradient(ellipse 80% 120% at 15% 0,rgba(255,240,200,.35),transparent 60%),repeating-linear-gradient(0deg,rgba(120,70,20,.10) 0 1px,transparent 1px 5px),linear-gradient(180deg,#f3e2bc,#e2c890 70%,#d4b478)!important;
+ box-shadow:inset 0 2px 0 #fff6dc,inset 0 -2px 0 #a8834a,0 0 0 1.5px #22130a;color:#3a2410}
+body .tlI::before,body .tlI::after{content:"";position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8e0d0,#8a7a60 55%,#3a3020);box-shadow:0 1px 0 #fff8}
+body .tlI::before{left:5px}body .tlI::after{right:6px}
+body .tlI b{color:#3a1e08!important;text-shadow:0 1px 0 #fff8!important;font-size:17px!important}
+body .tlI small{color:#6a4a28!important}
+body .tlTags span{background:linear-gradient(180deg,#7a4e24,#5a3416)!important;color:#ffe9c0!important;border-radius:4px 10px 10px 4px!important;padding:2px 9px 2px 12px!important;position:relative;
+ box-shadow:inset 0 1px 0 #b07a44,0 1px 0 #2a1608!important;text-shadow:0 1px 0 #2a1608}
+body .tlTags span::before{content:"";position:absolute;left:4px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#f3e2bc;box-shadow:inset 0 1px 1px #0006}
+body .tlRec{display:inline-block;padding:2px 10px;border-radius:10px;background:linear-gradient(180deg,#ffd860,#f0a820);color:#4a2404!important;box-shadow:inset 0 1px 0 #fff6,0 1px 0 #7a4a08;font-size:11px!important}
+body .tlLock{padding:3px 10px 3px 7px;border-radius:8px;background:linear-gradient(180deg,#5a5048,#3a322c);color:#ffd0c0!important;box-shadow:inset 0 1px 0 #8a8078,0 1px 0 #1a1410}
+body .tlC.lock canvas{filter:grayscale(.6) brightness(.6) sepia(.25)!important}
+body .tlC.lock .tlI{filter:saturate(.55) brightness(.92)}
+body .tlC.lock::after{inset:5px 5px auto 5px!important;height:120px;border-radius:10px 10px 0 0;
+ background:linear-gradient(28deg,transparent 47.2%,#5a5048 47.5%,#a09890 48.4%,#4a4038 49.2%,transparent 49.5%),linear-gradient(-28deg,transparent 47.2%,#5a5048 47.5%,#a09890 48.4%,#4a4038 49.2%,transparent 49.5%),repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 10px,transparent 10px 20px)!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
