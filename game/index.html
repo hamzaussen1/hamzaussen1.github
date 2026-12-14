@@ -1707,6 +1707,18 @@ body #crFilt button.on{color:#3a1c06!important;text-shadow:0 1px 0 #fff8;transfo
 body #crFilt button.on::after{content:"";position:absolute;left:50%;top:-6px;width:14px;height:7px;margin-left:-7px;border:1.5px solid #c09050;border-bottom:none;border-radius:8px 8px 0 0}
 body #crFilt button:active{transform:translateY(2px)}
 body #crFilt button[data-f="all"]{--gc:#f0c060}body #crFilt button[data-f="veg"]{--gc:#e8643a}body #crFilt button[data-f="green"]{--gc:#5cc050}body #crFilt button[data-f="mush"]{--gc:#b08060}body #crFilt button[data-f="spice"]{--gc:#d84030}body #crFilt button[data-f="grain"]{--gc:#e8c060}body #crFilt button[data-f="dairy"]{--gc:#f4f0e0}body #crFilt button[data-f="meat"]{--gc:#d05060}body #crFilt button[data-f="fish"]{--gc:#58a8e0}body #crFilt button[data-f="fruit"]{--gc:#f08ac0}body #crFilt button[data-f="sweet"]{--gc:#c070e0}
+
+/* v139 immune progress: glass test tube with bubbling serum */
+body .imLvTube{position:relative;height:16px!important;margin:4px 14px 2px 10px;border-radius:3px 9px 9px 3px!important;overflow:visible!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.05) 40%,rgba(0,0,0,.25) 75%,rgba(255,255,255,.12)),#0a1838!important;
+ box-shadow:inset 0 0 0 1.5px rgba(200,230,255,.55),inset 0 -3px 4px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.4)}
+body .imLvTube::before{content:"";position:absolute;left:-7px;top:-3px;bottom:-3px;width:7px;border-radius:3px 0 0 3px;background:linear-gradient(180deg,#e8f2ff,#9ab4d8 50%,#5a7298);box-shadow:inset 0 0 0 1px #2a3a5a}
+body .imLvTube::after{content:"";position:absolute;z-index:2;inset:3px 12px auto 6px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.15));pointer-events:none}
+body .imLvTube i{position:relative;min-width:6px;border-radius:2px 8px 8px 2px!important;
+ background:radial-gradient(circle at 20% 60%,rgba(255,255,255,.7) 0 1.5px,transparent 2px) 0 0/22px 11px,radial-gradient(circle at 60% 35%,rgba(255,255,255,.55) 0 1.2px,transparent 1.7px) 0 0/31px 13px,
+  linear-gradient(180deg,#b8ffd8,#5cff9d 35%,#22c07a 70%,#0e8a58)!important;
+ box-shadow:0 0 10px #5cff9d88,inset 0 -2px 0 rgba(0,60,30,.4);animation:imTubeB 3s linear infinite}
+@keyframes imTubeB{to{background-position:22px -11px,31px -13px,0 0}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
