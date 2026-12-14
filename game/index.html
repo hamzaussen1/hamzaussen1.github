@@ -1719,6 +1719,30 @@ body .imLvTube i{position:relative;min-width:6px;border-radius:2px 8px 8px 2px!i
   linear-gradient(180deg,#b8ffd8,#5cff9d 35%,#22c07a 70%,#0e8a58)!important;
  box-shadow:0 0 10px #5cff9d88,inset 0 -2px 0 rgba(0,60,30,.4);animation:imTubeB 3s linear infinite}
 @keyframes imTubeB{to{background-position:22px -11px,31px -13px,0 0}}
+
+/* v140 kitchen map nodes: porcelain plates, locked = wooden coasters */
+body #ktMap .kmNode{isolation:isolate;opacity:1!important;
+ background:radial-gradient(circle at 38% 30%,rgba(255,230,190,.18),transparent 45%),repeating-radial-gradient(circle at 50% 50%,#5a3418 0 2px,#4a2a12 2px 4px,#553016 4px 7px)!important;
+ color:#c8a882!important;box-shadow:inset 0 0 0 2.5px #2a1406,inset 0 3px 0 rgba(255,200,150,.2),inset 0 -3px 4px rgba(0,0,0,.4),0 4px 0 #1a0c04,0 6px 8px #0006!important}
+body #ktMap .kmNode b{position:relative;z-index:1;text-shadow:0 1px 0 #1a0c04!important}
+body #ktMap .kmNode.lock b{opacity:.75}
+body #ktMap .kmNode::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:0;pointer-events:none;opacity:0}
+body #ktMap .kmNode:is(.open,.done){color:#3a2418!important;
+ background:radial-gradient(circle at 40% 34%,#fffefa 0,#f7efe0 40%,#ece0c8 56%,#d8c6a4 59%,#fbf6ec 62%,#fffdf8 74%,#e8dcc4 90%,#c8b48c 100%)!important;
+ box-shadow:inset 0 0 0 1.5px #b09870,inset 0 -3px 5px rgba(120,90,50,.35),0 0 0 2px #3a2418,0 4px 0 #1a0c04,0 7px 10px #0007!important}
+body #ktMap .kmNode:is(.open,.done)::before{opacity:1;inset:3px;
+ background:radial-gradient(circle closest-side,transparent 0 75%,var(--pc,#3a6cc0) 75.5% 77.5%,transparent 78% 85.5%,var(--pc,#3a6cc0) 86% 88%,transparent 88.5%),radial-gradient(circle closest-side,transparent 0 79.5%,#fff0 79.5%,transparent 84%),repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--pc,#3a6cc0) 75%,transparent) 0 3deg,transparent 3deg 10deg);
+ -webkit-mask:radial-gradient(circle closest-side,transparent 0 75%,#000 75.5% 88%,transparent 88.5%);mask:radial-gradient(circle closest-side,transparent 0 75%,#000 75.5% 88%,transparent 88.5%)}
+body #ktMap .kmNode.done{--pc:#c89020}
+body #ktMap .kmNode.done::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2.5px solid #e8b840;box-shadow:0 0 10px #ffd36b88,inset 0 0 0 1px #fff6}
+body #ktMap .kmNode.mini:is(.open,.done){--pc:#2a6ad0;background:radial-gradient(circle at 40% 34%,#fbfdff 0,#e8f2fc 45%,#c8dcf0 58%,#f4f9ff 62%,#fff 74%,#d4e2f2 90%,#9ab4d4 100%)!important}
+body #ktMap .kmNode.boss:is(.open,.done){--pc:#c83a1a;color:#7a1a08!important}
+body #ktMap .kmNode.boss.lock{box-shadow:inset 0 0 0 2.5px #8a2a10,inset 0 3px 0 rgba(255,200,150,.2),inset 0 -3px 4px rgba(0,0,0,.4),0 4px 0 #1a0c04,0 6px 8px #0006!important;color:#e88a6a!important}
+body #ktMap .kmNode.mini.lock{border-radius:50%!important;background:radial-gradient(circle at 38% 30%,rgba(255,230,190,.18),transparent 45%),repeating-radial-gradient(circle at 50% 50%,#5a3418 0 2px,#4a2a12 2px 4px,#553016 4px 7px)!important;color:#8ac8f0!important;box-shadow:inset 0 0 0 2.5px #2a5a8a,inset 0 3px 0 rgba(255,200,150,.2),inset 0 -3px 4px rgba(0,0,0,.4),0 4px 0 #1a0c04,0 6px 8px #0006!important}
+body #ktMap .kmNode.open{animation:kmPlate 1.8s ease-in-out infinite}
+@keyframes kmPlate{50%{filter:brightness(1.06) drop-shadow(0 0 8px rgba(255,220,140,.7))}}
+body #ktMap .kmNode .ring{inset:-6px;border:1.5px dashed rgba(255,220,160,.28)}
+body #ktMap .kmNode.cur{transform:scale(1.12)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
