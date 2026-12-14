@@ -1510,6 +1510,28 @@ body #dpHud .dpContracts li{color:#4a2c10;text-shadow:none;font-weight:700}
 body #dpHud .dpContracts li i{width:11px;height:11px;border-radius:2px;background:#fff6dc;box-shadow:inset 0 0 0 1.5px #7a5428}
 body #dpHud .dpContracts li.ok{color:#2e6a3a;text-decoration:line-through;text-decoration-color:rgba(46,106,58,.6)}
 body #dpHud .dpContracts li.ok i{background:linear-gradient(135deg,#9fffb0,#2fae6a);box-shadow:inset 0 0 0 1.5px #1e5a32,0 0 5px #6fffb0}
+
+/* trail in-run HUD: forest wood */
+body #bkHud .tsL{background:radial-gradient(ellipse 40% 30% at 15% 6%,rgba(150,210,110,.5),transparent 70%),repeating-linear-gradient(93deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.06) 2px 6px,transparent 6px 11px),linear-gradient(180deg,#6a4a28,#4a3018 65%,#36220f)!important;border:2px solid #22150a!important;border-radius:14px!important;
+ box-shadow:inset 0 2px 0 rgba(255,225,170,.28),inset 0 -3px 0 rgba(0,0,0,.35),inset 0 0 0 2px rgba(140,100,56,.55),0 4px 0 #1c1108,0 9px 16px rgba(0,0,0,.35)!important;backdrop-filter:none!important;transform:none!important}
+body #bkHud .tsSpeed b{color:#fff6dc!important;text-shadow:0 3px 0 #1c1108,0 0 12px rgba(255,210,120,.35)!important}
+body #bkHud .tsSpeed small{color:#ffd040!important;text-shadow:0 1px 0 #1c1108}
+body #bkHud .tsDist b{color:#fff3d6!important;text-shadow:0 2px 0 #1c1108}
+body #bkHud .tsDist small,body #bkHud .tsDist em{color:#e8cf9e!important;text-shadow:0 1px 0 #1c1108}
+body #bkHud :is(.tsCoin,.tsScore){background:repeating-linear-gradient(93deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.06) 2px 6px,transparent 6px 11px),linear-gradient(180deg,#6a4a28,#45301a)!important;border:2px solid #22150a!important;box-shadow:inset 0 1px 0 rgba(255,225,170,.3),0 3px 0 #1c1108,0 6px 10px rgba(0,0,0,.3)!important;backdrop-filter:none!important}
+body #bkHud .tsScore small{color:#e8cf9e!important}
+body #bkHud :is(.tsCoin,.tsScore) b{color:#ffd040!important;text-shadow:0 2px 0 #1c1108!important}
+body #bkTasks{opacity:.96;gap:5px}
+body #bkTasks>div{position:relative;padding:4px 8px 5px 12px;border-radius:4px 10px 10px 4px;background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(120,80,40,.14) 13px 14px),radial-gradient(ellipse 90% 80% at 50% 40%,#fbedc8,#ead3a0 85%,#d6b878);border:1.5px solid #7a5428;border-left:5px solid #5a9a3a;box-shadow:inset 0 0 10px rgba(120,70,20,.25),0 3px 0 #3a2208,0 5px 10px rgba(0,0,0,.3);color:#4a2c10;backdrop-filter:none}
+body #bkTasks>div::before{content:"";position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe2a8,#b07a30 55%,#4a2c08)}
+body #bkTasks>div span{color:#4a2c10;text-shadow:none}
+body #bkTasks>div b{color:#2f7a2a;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body #bkTasks>div i{height:5px;border-radius:3px;background:#c8a870;box-shadow:inset 0 1px 2px rgba(60,30,0,.45)}
+body #bkTasks>div u{border-radius:3px;background:linear-gradient(180deg,#a8f078,#4fae3a)}
+body #bkTasks>div.done{background:radial-gradient(ellipse 90% 80% at 50% 40%,#e8ffd0,#bfe89a 85%,#8cc868);border-left-color:#ffd040;box-shadow:0 0 14px rgba(160,240,110,.55),0 3px 0 #3a2208}
+body #bkCtl :is(#bkLB,#bkLF){background:repeating-linear-gradient(93deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.06) 2px 6px,transparent 6px 11px),linear-gradient(180deg,#6a4a28,#45301a)!important;border:2px solid #22150a!important;box-shadow:inset 0 2px 0 rgba(255,225,170,.3),inset 0 0 0 2px rgba(140,100,56,.5),0 5px 0 #1c1108,0 9px 14px rgba(0,0,0,.35)!important;color:#fff3d6!important;backdrop-filter:none!important}
+body #bkCtl :is(#bkLB,#bkLF) svg{stroke:#ffd040!important;filter:drop-shadow(0 2px 0 #1c1108)}
+body #bkCtl :is(#bkLB,#bkLF) span{color:#fff3d6!important;text-shadow:0 1px 0 #1c1108}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
