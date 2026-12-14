@@ -10290,8 +10290,14 @@ function znReeds(g,L,t){const bases=L.land?[[6,H],[L.P.x-6,H]]:[[4,L.P.y+6],[W-4
   for(const [bx,by] of bases){const dir=bx<W/2?1:-1,rng=znRng(Math.floor(bx)+7);for(let k=0;k<9;k++){const x=bx+dir*k*5,h=(H*.16)*(.6+rng()*.6),sw=Math.sin(t*.9+k*.7)*.06+dir*(.05+rng()*.1),tx=x+Math.sin(sw)*h,ty=by-Math.cos(sw)*h;
     g.strokeStyle=k%3?'#1e5236':'#2e6e40';g.lineWidth=2.2-k*.1;g.beginPath();g.moveTo(x,by);g.quadraticCurveTo(x+Math.sin(sw)*h*.3,by-h*.6,tx,ty);g.stroke();
     if(k%3===1){g.save();g.translate(x+Math.sin(sw)*h*.82,by-Math.cos(sw)*h*.82);g.rotate(sw);const gr=g.createLinearGradient(-3,0,3,0);gr.addColorStop(0,'#6a3a1a');gr.addColorStop(.5,'#9a5a2a');gr.addColorStop(1,'#4a2410');g.fillStyle=gr;rr(g,-3,-11,6,20,3);g.fill();g.restore()}}}}
-function znMedal(g,x,y,r,col,draw,on){g.save();g.beginPath();g.arc(x,y,r,0,TAU);const gr=g.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);gr.addColorStop(0,'rgba(30,80,84,.95)');gr.addColorStop(1,'rgba(4,24,28,.95)');g.fillStyle=gr;g.fill();g.strokeStyle=col;g.globalAlpha=on?1:.5;g.lineWidth=1.2;g.stroke();
-  g.globalAlpha=.25;g.beginPath();g.arc(x,y,r+3.5,0,TAU);g.stroke();g.globalAlpha=on?1:.55;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1.5;draw(g,x,y,r);g.restore()}
+function znMedal(g,x,y,r,col,draw,on){g.save();
+  g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=6;g.shadowOffsetY=3;let gr=g.createRadialGradient(x-r*.4,y-r*.45,1,x,y,r+4);gr.addColorStop(0,'#7e968e');gr.addColorStop(.55,'#45584f');gr.addColorStop(1,'#1e2b28');g.fillStyle=gr;g.beginPath();g.arc(x,y,r+3.5,0,TAU);g.fill();g.shadowColor='transparent';
+  for(let i=0;i<7;i++){const a=crRand(i*3.3+r)*TAU,d=r+1.5;g.fillStyle=i%2?'rgba(255,255,255,.12)':'rgba(0,0,0,.25)';g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,.8,0,TAU);g.fill()}
+  g.beginPath();g.arc(x,y,r-.5,0,TAU);gr=g.createRadialGradient(x+r*.25,y+r*.3,1,x,y,r);gr.addColorStop(0,'rgba(22,60,62,.95)');gr.addColorStop(1,'rgba(4,20,22,.98)');g.fillStyle=gr;g.fill();
+  g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=1.5;g.stroke();g.strokeStyle='rgba(200,255,240,.22)';g.lineWidth=1;g.beginPath();g.arc(x,y,r+3,Math.PI*1.05,Math.PI*1.6);g.stroke();
+  if(on){g.globalCompositeOperation='lighter';g.globalAlpha=.35;g.fillStyle=col;g.beginPath();g.arc(x,y,r*.7,0,TAU);g.fill();g.globalCompositeOperation='source-over'}
+  g.fillStyle='#8ccc5a';g.globalAlpha=1;g.beginPath();g.ellipse(x+r*.55,y-r*.85,r*.35,r*.14,.5,0,TAU);g.fill();
+  g.strokeStyle=col;g.globalAlpha=on?.9:.45;g.lineWidth=1;g.beginPath();g.arc(x,y,r-2.5,0,TAU);g.stroke();g.globalAlpha=on?1:.55;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1.5;draw(g,x,y,r);g.restore()}
 const ZN_ICON={cur:(g,x,y,r)=>{for(let k=-1;k<=1;k++){g.beginPath();for(let j=0;j<=10;j++){const px=x-r*.55+j*r*.11,py=y+k*r*.3+Math.sin(j*1.2)*r*.08;j?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}},
   shine:(g,x,y,r)=>{const s=r*.55;g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill()},
   shal:(g,x,y,r)=>{g.beginPath();g.ellipse(x,y+r*.1,r*.5,r*.22,0,0,TAU);g.stroke();g.beginPath();g.ellipse(x,y-r*.02,r*.32,r*.13,0,Math.PI,TAU);g.fill();g.beginPath();g.moveTo(x-r*.65,y+r*.42);g.lineTo(x+r*.65,y+r*.42);g.stroke()},
@@ -10356,6 +10362,8 @@ function znHud(g,Z,L,t){const sv=Z.sv,H2=[];Z.hits=H2;const FT='Commissioner,san
     const lvW=g.measureText(nm).width;g.fillStyle=u.col;for(let k=0;k<Math.min(u.max,12);k++){g.globalAlpha=k<lv*Math.min(u.max,12)/u.max?.95:.2;g.beginPath();g.arc(nx+lvW+8+k*5,cy-rh*.17,1.6,0,TAU);g.fill()}g.globalAlpha=1;
     g.font=`600 9px ${FT}`;const right=mx?ZL('МАКС','MAX'):znFmt(c);g.font=`900 13px ${FT}`;const cw=g.measureText(right).width+14;
     g.font=`500 9px ${FT}`;znText(g,znFit(g,ZL(...u.d),rw-cw-4),nx,cy+rh*.17,`500 9px ${FT}`,'rgba(191,230,222,.6)');
+    {const bx=P.x+P.w-pad-cw-4,bw=cw+10;znSlab(g,bx,cy-12,bw,24,12,0);if(ok){g.save();g.strokeStyle='rgba(255,179,90,.85)';g.lineWidth=1.5;g.shadowColor='#ffb35a';g.shadowBlur=8;rr(g,bx+.5,cy-11.5,bw-1,23,11.5);g.stroke();g.restore()}}
+    g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=1;g.beginPath();g.moveTo(nx,y+rh-.5);g.lineTo(P.x+P.w-pad,y+rh-.5);g.stroke();g.strokeStyle='rgba(200,255,240,.06)';g.beginPath();g.moveTo(nx,y+rh+.5);g.lineTo(P.x+P.w-pad,y+rh+.5);g.stroke();
     if(!mx){znDropIcon(g,P.x+P.w-pad-cw+4,cy,5.5)}znText(g,right,P.x+P.w-pad,cy,`900 13px ${FT}`,mx?'#8ff5e3':ok?'#ffb35a':'rgba(255,179,90,.4)','right');g.restore();
     H2.push({x:P.x+6,y,w:P.w-12,h:rh,f:()=>znUpBuy(u)});y+=rh}
   // collection of found stones
