@@ -7263,7 +7263,16 @@ function ktBg(L,t){const g=cx,id=KT&&KT.Lc?KT.Lc.id:'board',P=KPAL[id],key=[id,W
 function ktCake(L,K,t){const g=cx,cxm=L.ox-L.cw*.66,w=L.cw*1.15,n=3,sh=Math.min(L.bh/3.3,w*.95),y0=L.oy+L.bh/2-sh*n/2;
   // a tall plate along the left edge with three stacked slices (one per life)
   g.fillStyle='rgba(0,0,0,.25)';rr(g,cxm-w*.62,y0-sh*.18,w*1.24,sh*n+sh*.36,w*.3);g.fill();
-  const pg=g.createLinearGradient(cxm-w*.6,0,cxm+w*.6,0);pg.addColorStop(0,'#fbf7f0');pg.addColorStop(1,'#d8cfc2');g.fillStyle=pg;rr(g,cxm-w*.58,y0-sh*.14,w*1.16,sh*n+sh*.28,w*.28);g.fill();g.strokeStyle=OUT;g.lineWidth=2;g.stroke();
+  {const bx=cxm-w*.58,by=y0-sh*.14,bw=w*1.16,bh=sh*n+sh*.28,br=w*.28;
+   let pg=g.createLinearGradient(bx,0,bx+bw,0);pg.addColorStop(0,'#a8743e');pg.addColorStop(.5,'#c8925a');pg.addColorStop(1,'#8a5a2c');g.fillStyle=pg;rr(g,bx,by,bw,bh,br);g.fill();
+   g.save();rr(g,bx,by,bw,bh,br);g.clip();g.strokeStyle='rgba(90,50,20,.28)';g.lineWidth=1;for(let k=0;k<7;k++){const gx=bx+bw*(.08+k*.14);g.beginPath();g.moveTo(gx,by);for(let j=0;j<=12;j++){g.lineTo(gx+Math.sin(j*.9+k)*2.2,by+bh*j/12)}g.stroke()}
+    g.fillStyle='rgba(255,230,180,.18)';g.fillRect(bx,by,bw*.18,bh);g.restore();
+   g.strokeStyle=OUT;g.lineWidth=2;rr(g,bx,by,bw,bh,br);g.stroke();
+   // lace doily
+   const dx=bx+bw*.1,dy=by+bh*.035,dw=bw*.8,dh=bh*.93,dr=Math.max(4,dw*.09);g.fillStyle='#fffaf0';
+   g.beginPath();rr(g,dx,dy,dw,dh,dw*.2);g.fill();for(let k=0;k<=Math.floor(dh/(dr*1.6));k++){const yy=dy+dw*.18+k*dr*1.6;if(yy>dy+dh-dw*.18)break;for(const xx of [dx,dx+dw]){g.beginPath();g.arc(xx,yy,dr,0,TAU);g.fill()}}
+   g.fillStyle='rgba(200,170,130,.45)';for(let k=0;k<=Math.floor(dh/(dr*1.6));k++){const yy=dy+dw*.18+k*dr*1.6;if(yy>dy+dh-dw*.18)break;for(const xx of [dx+dr*.15,dx+dw-dr*.15]){g.beginPath();g.arc(xx,yy,dr*.32,0,TAU);g.fill()}}
+   g.strokeStyle='rgba(200,170,130,.5)';g.setLineDash([2,3]);rr(g,dx+dr*.9,dy+dr*.6,dw-dr*1.8,dh-dr*1.2,dw*.15);g.stroke();g.setLineDash([]);g.strokeStyle=OUT;}
   for(let i=0;i<n;i++){const sy=y0+i*sh,on=i<K.lives,hit=K.cakeHit&&K.cakeHit.idx===i?K.cakeHit.t:-1,sx=cxm-w*.45,ww=w*.9,hh=sh*.82;
     if(!on&&(hit<0||hit>.6)){g.fillStyle='rgba(138,74,42,.35)';for(let j=0;j<5;j++){g.beginPath();g.arc(sx+ww*(.15+j*.17),sy+hh*.7+Math.sin(j*3)*3,2.2,0,TAU);g.fill()}continue}
     g.save();if(hit>=0){g.globalAlpha=clamp(1-hit/.6,0,1);g.translate(sx+ww/2,sy+hh/2);g.translate(Math.sin(hit*60)*3,0);g.scale(1-hit*.4,1-hit*.4);g.translate(-(sx+ww/2),-(sy+hh/2))}
