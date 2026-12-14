@@ -1563,6 +1563,17 @@ body #bkCtl #bkBoost svg{fill:#c8a070;filter:drop-shadow(0 2px 0 #1c1108);positi
 body #bkCtl #bkBoost.ready{background:radial-gradient(circle at 40% 34%,#fff2b0,#ffc030 45%,#c07010 66%,transparent 69%),conic-gradient(#ffd040 100%,#2a1a0a 0);box-shadow:inset 0 0 0 2px #fff0a0,0 4px 0 #1c1108,0 0 20px rgba(255,208,64,.7)}
 body #bkCtl #bkBoost.ready svg{fill:#fff;filter:drop-shadow(0 2px 0 #8a4a08) drop-shadow(0 0 6px #fff6c0)}
 body #bkCtl #bkBoost.act{box-shadow:inset 0 0 0 2px #fff0a0,0 4px 0 #1c1108,0 0 30px #ffd040}
+
+/* diner brew button: copper plate */
+body #crBrew{position:relative;overflow:hidden;padding:0 22px 0 40px;color:#3a1804;text-shadow:0 1px 0 rgba(255,240,200,.6);border:2px solid #5a2a0a;
+ background:radial-gradient(ellipse 60% 40% at 35% 18%,rgba(255,255,255,.55),transparent 70%),linear-gradient(180deg,#ffd9a0,#f0a050 40%,#c8642a 75%,#8a3a14);
+ box-shadow:inset 0 0 0 2px #ffcf90,inset 0 -4px 0 rgba(90,30,0,.35),0 0 0 2px #3a1804,0 5px 0 #3a1804,0 10px 18px rgba(255,140,40,.35)}
+body #crBrew::before{content:"";position:absolute;left:13px;top:50%;width:18px;height:22px;margin-top:-12px;background:radial-gradient(ellipse 40% 45% at 50% 70%,#fff6c0,#ffb030 55%,transparent 60%),radial-gradient(ellipse 55% 75% at 50% 62%,#ff7a20 0 60%,transparent 62%);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;filter:drop-shadow(0 0 4px #ff9a30);animation:crFlame .5s ease-in-out infinite alternate}
+@keyframes crFlame{to{transform:scaleY(1.12) translateY(-1px)}}
+body #crBrew::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8px 50%,#5a2a0a 0 2px,transparent 2.5px),radial-gradient(circle at calc(100% - 8px) 50%,#5a2a0a 0 2px,transparent 2.5px);pointer-events:none}
+body #crBrew:disabled{filter:none;color:#d8b07a;text-shadow:0 -1px 0 rgba(0,0,0,.6);background:radial-gradient(ellipse 60% 40% at 35% 18%,rgba(255,220,170,.14),transparent 70%),linear-gradient(180deg,#6a4026,#4a2a14 55%,#32190a);
+ box-shadow:inset 0 0 0 2px rgba(200,140,80,.35),inset 0 3px 6px rgba(0,0,0,.45),0 0 0 2px #24110a,0 4px 0 #24110a}
+body #crBrew:disabled::before{background:radial-gradient(ellipse 50% 60% at 50% 70%,#5a2a14 0 60%,transparent 62%);filter:none;animation:none;opacity:.8}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
