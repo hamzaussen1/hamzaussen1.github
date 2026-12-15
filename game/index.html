@@ -1977,6 +1977,13 @@ body #imLvList .imLv.lock:is(#_#_#_,.imLv) .imLvI b{color:#c8d4f4}
 #bkGarage .tbBuy.on:is(#_#_#_,.tbBuy)::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 13px/1 Rubik,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#b8f088,#4a9a28 60%,#2a6a14);box-shadow:inset 0 -2px 0 #1e5010,0 0 0 1.5px #1a3a0a}
 #bkGarage .tbBuy.own:not(.on):is(#_#_#_,.tbBuy){background:linear-gradient(#bfe8ff,#5aa8f0 50%,#2f74c8)!important;color:#06203e!important;box-shadow:inset 0 2px 0 #eaf8ff,inset 0 -3px 0 #1e4a8a,0 0 0 2px #2a1408,0 4px 0 #1a0c04!important}
 #bkGarage .tbBuy:is(#_#_#_,.tbBuy) .coin{width:18px;height:18px}
+/* v173 trail locked location: boarded-up planks + tag */
+body .tlC.lock:is(#_#_#_,.tlC)::after{background:
+ linear-gradient(-9deg,transparent 30%,#2a1408 30.3%,#b8783e 31.5%,#d89a5a 33%,#a8693a 36%,#8a5028 39.5%,#5a2c14 40.6%,#1a0c0466 41.5%,transparent 43%),
+ linear-gradient(8deg,transparent 55%,#2a1408 55.3%,#a8693a 56.5%,#c8884a 58%,#9a5a30 61%,#7a4220 64.5%,#4a2410 65.6%,#1a0c0466 66.5%,transparent 68%),
+ linear-gradient(#0000,#0003)!important}
+body .tlC.lock:is(#_#_#_,.tlC) .tlLock{padding:5px 12px 5px 8px;border-radius:999px;font:900 12px/1 Rubik,sans-serif;background:linear-gradient(#a8693a,#7a4220 55%,#5a2c14)!important;color:#ffe7b8!important;box-shadow:inset 0 1px 0 #e0a46a,inset 0 -2px 0 #3a1c0a,0 0 0 1.5px #2a1408,0 2px 0 #1a0c04!important;text-shadow:0 1px 0 #2a1408}
+body .tlC.lock:is(#_#_#_,.tlC) .tlLock svg{stroke:#ffd23a;width:16px;height:16px}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
