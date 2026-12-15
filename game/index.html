@@ -1929,6 +1929,9 @@ body #bkTasks>div b:is(#_#_#_,b){font:900 10.5px Rubik,sans-serif}
 .diamonds:is(#_#_#_,.diamonds) i.next{background:#3a4a7a;box-shadow:inset 0 0 0 1.5px #ffd23a;animation:pip 1s ease-in-out infinite}
 body:is([data-m=diner],[data-m=kitchen],[data-m=bike]) .diamonds:is(#_#_#_,.diamonds){background:#1a0c04b0;box-shadow:inset 0 1px 2px #000a,0 0 0 1px #ffd8a033}
 body:is([data-m=diner],[data-m=kitchen],[data-m=bike]) .diamonds:is(#_#_#_,.diamonds) i{background:#3a2414}
+/* v165: maxed upgrades read as an earned gold badge, not a dead button */
+:is(.buy,.imLabB).max:is(#_#_#_,button):disabled,:is(.buy,.imLabB).max:is(#_#_#_,button){opacity:1!important;filter:none!important;cursor:default;position:relative;padding-left:24px!important;font:900 12px Rubik,sans-serif!important;letter-spacing:.08em;color:#5a2a00!important;text-shadow:0 1px 0 #fff8!important;background:linear-gradient(180deg,#fff1a8,#ffd23a 50%,#e8a018)!important;box-shadow:inset 0 2px 0 #fffb,inset 0 -3px 0 #b8700a,0 0 0 2px #8a4a00,0 0 12px #ffd23a66!important}
+:is(.buy,.imLabB).max::before{content:"★";position:absolute;left:8px;top:50%;transform:translateY(-52%);font-size:13px;color:#b85a00;text-shadow:0 1px 0 #fff8}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -4949,7 +4952,7 @@ const labLv=k=>{const s=load('echoloop_imlv',{});return (s.lab&&s.lab[k])||0};
 function imOpenLab(){const s=imLab(),free=imStarsTotal(s)-imStarsSpent(s),box=$('imLabList');$('imLabStars').textContent=free;box.innerHTML='';
   for(const u of IMLAB){const l=s.lab[u.id]||0,c=IMLABC[l];const row=document.createElement('div');row.className='imLab';row.style.setProperty('--lc',u.col);
     row.innerHTML=`<span class="imLabI"><svg viewBox="0 0 24 24">${u.ic}</svg></span><span class="imLvI"><b>${kTr(u.n,u.en)}</b><small>${kTr(u.d,u.de)}</small><span class="imLabLv">${[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}<em>${kTr('Ур.','Lv')} ${l}/3</em></span></span>`;
-    const b=document.createElement('button');b.className='imLabB';b.textContent=l>=3?kTr('МАКС','MAX'):c+' ★';b.disabled=l>=3||free<c;
+    const b=document.createElement('button');b.className='imLabB'+(l>=3?' max':'');b.textContent=l>=3?kTr('МАКС','MAX'):c+' ★';b.disabled=l>=3||free<c;
     b.onclick=()=>{const s2=imLab(),f2=imStarsTotal(s2)-imStarsSpent(s2),ll=s2.lab[u.id]||0;if(ll>=3||f2<IMLABC[ll])return;s2.lab[u.id]=ll+1;save('echoloop_imlv',s2);sfx('level');imOpenLab()};
     row.appendChild(b);box.appendChild(row)}
   showOnly('imLabSheet')}
