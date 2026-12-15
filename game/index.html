@@ -1743,6 +1743,40 @@ body #ktMap .kmNode.open{animation:kmPlate 1.8s ease-in-out infinite}
 @keyframes kmPlate{50%{filter:brightness(1.06) drop-shadow(0 0 8px rgba(255,220,140,.7))}}
 body #ktMap .kmNode .ring{inset:-6px;border:1.5px dashed rgba(255,220,160,.28)}
 body #ktMap .kmNode.cur{transform:scale(1.12)}
+/* v145: painted coin medals, stat chips, toast card, exit button */
+.medal:is(#_#_#_,.medal){--rc:var(--ring,#7ab8ff);background:radial-gradient(circle at 50% 28%,color-mix(in srgb,var(--rc) 45%,#fff) 0,var(--rc) 48%,color-mix(in srgb,var(--rc) 52%,#000) 100%)!important;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--rc) 45%,#000),inset 0 2px 0 #ffffffa0,0 0 0 2.5px #1a0f2acc,0 3px 0 #0006,0 4px 10px #0004!important;overflow:hidden;isolation:isolate}
+.medal:is(#_#_#_,.medal)::after{content:"";position:absolute;left:16%;right:16%;top:7%;height:34%;border-radius:50%;background:linear-gradient(#ffffffb0,#ffffff10);pointer-events:none;z-index:-1}
+.medal:is(#_#_#_,.medal) svg{stroke:#fff!important;stroke-width:2.3!important;fill:none;filter:drop-shadow(0 1.5px 0 color-mix(in srgb,var(--rc) 35%,#000))!important;overflow:visible}
+.mBtn:hover .medal:is(#_#_#_,.medal){box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--rc) 45%,#000),inset 0 2px 0 #ffffffa0,0 0 0 2.5px #1a0f2a,0 0 16px var(--rc)!important}
+.build:is(#_#_#_,.build){padding:6px 4px;gap:10px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.bItem:is(#_#_#_,.bItem){padding:8px 10px 8px 8px;border-radius:16px;background:linear-gradient(#ffffff1c,#ffffff08);box-shadow:inset 0 0 0 1.5px #ffffff26,0 2px 0 #0003;gap:10px}
+.bItem:is(#_#_#_,.bItem) .medal{width:36px;height:36px}.bItem:is(#_#_#_,.bItem) .medal svg{width:17px;height:17px}
+.bItem:is(#_#_#_,.bItem)>span:last-child{min-width:0;overflow:hidden}
+.bItem:is(#_#_#_,.bItem) b{font:900 15.5px/1.1 Rubik,sans-serif!important;margin-bottom:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bItem:is(#_#_#_,.bItem) small{display:block;font:800 9.5px/1.2 Rubik,sans-serif!important;letter-spacing:.08em}
+body[data-m=kitchen] .bItem:is(#_#_#_,.bItem){background:linear-gradient(#2a140a66,#2a140a33);box-shadow:inset 0 0 0 1.5px #e8b86066,0 2px 0 #0004}
+body[data-m=diner] .bItem:is(#_#_#_,.bItem){background:linear-gradient(#fffaf0,#f3e2c0);box-shadow:inset 0 0 0 1.5px #b08a5a,0 2px 0 rgba(120,70,30,.3)}
+body[data-m=diner] .bItem:is(#_#_#_,.bItem) small{color:#8a4a1a!important}
+#toast:is(#_#_#_,#toast){padding:8px 22px 8px 8px;border-radius:20px;background:linear-gradient(180deg,#3456c8,#1c2c86 55%,#141f62);box-shadow:inset 0 2px 0 #8ab8ff80,inset 0 -3px 0 #0a1240,0 0 0 3px #ffd23a,0 0 0 5.5px #5a2a00,0 10px 24px #000a;gap:12px;min-width:250px;overflow:hidden}
+#toast:is(#_#_#_,#toast)::before{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-18deg);pointer-events:none}
+#toast.show:is(#_#_#_,#toast)::before{animation:tShine 1.1s .35s ease-out}
+@keyframes tShine{to{left:110%}}
+#toast:is(#_#_#_,#toast) .medal{width:46px;height:46px}#toast:is(#_#_#_,#toast) .medal svg{width:22px;height:22px}
+#toast.show:is(#_#_#_,#toast) .medal{animation:tPop .55s .15s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tPop{from{transform:scale(.3) rotate(-30deg)}to{transform:none}}
+#toast:is(#_#_#_,#toast) b{font:900 15px/1.15 Rubik,sans-serif;letter-spacing:.01em;color:#ffe27a;-webkit-text-stroke:.6px #5a2a00;text-shadow:0 2px 0 #5a2a00}
+#toast:is(#_#_#_,#toast) small{font:700 11.5px/1.3 Rubik,sans-serif;color:#d8e6ff;margin-top:3px}
+body:is([data-m=diner],[data-m=kitchen]) #toast:is(#_#_#_,#toast){background:repeating-linear-gradient(180deg,transparent 0 17px,rgba(120,80,40,.08) 17px 18px),linear-gradient(#fbf0d6,#ecd6a6);box-shadow:inset 0 2px 0 #fffaf0,inset 0 -3px 0 #c8a068,0 0 0 3px #6a3a1e,0 0 0 5.5px #e8c890,0 10px 24px #000a}
+body:is([data-m=diner],[data-m=kitchen]) #toast:is(#_#_#_,#toast) b{color:#8a2a10;-webkit-text-stroke:0;text-shadow:0 1.5px 0 #fff6dc}
+body:is([data-m=diner],[data-m=kitchen]) #toast:is(#_#_#_,#toast) small{color:#5a3a1e}
+body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet:is(#_#_#_,.strip){background:linear-gradient(#a8693a,#7a4220 55%,#5a2c14)!important;box-shadow:inset 0 3px 0 #d09a62,inset 0 -5px 0 #3a1a08,0 0 0 3px #2a1206,0 5px 12px #0007!important;color:#ffe9c0!important;text-shadow:0 2px 0 #3a1a08!important}
+#toast:is(#_#_#_,#toast){min-width:min(300px,calc(100vw - 32px))}
+#exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
+#exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
+#exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
+body:is([data-m=diner],[data-m=kitchen]) :is(#exitX,#dnPause,#ktPause):is(#_#_#_,#exitX,#dnPause,#ktPause){background:radial-gradient(circle at 50% 30%,#8a5230,#4a2412 72%)!important;box-shadow:inset 0 2px 0 #c08a5a,inset 0 -3px 0 #2a1006,0 0 0 2.5px #e8b860,0 0 0 4.5px #3a1a08,0 4px 10px #0008!important}
+body:is([data-m=diner],[data-m=kitchen]) :is(#exitX,#dnPause,#ktPause) svg{fill:#ffe0a0!important;filter:drop-shadow(0 1.5px 0 #2a1006)!important}
+body:is([data-m=diner],[data-m=kitchen]) #exitX svg{fill:none!important;stroke:#ffe0a0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -1871,7 +1905,7 @@ body #ktMap .kmNode.cur{transform:scale(1.12)}
     <div class="modeGrid" id="modeGrid"></div>
   </div>
 </div>
-<button id="exitX" hidden aria-label="Выйти"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button id="exitX" hidden aria-label="Выйти"><svg viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l-4 4 4 4M11 12h10"/></svg></button>
 <div id="exitAsk" hidden><div class="exCard"><b>Выйти из игры?</b><p>Этот забег не сохранится. Звёзды и прогресс, которые ты уже получил, останутся.</p><div class="exBtns"><button id="exStay">Остаться</button><button id="exGo">Выйти</button></div></div></div>
 <div id="guide" hidden>
   <div class="gPanel">
@@ -8444,7 +8478,7 @@ function dnTip(key,text){if(key&&seenTips[key])return;if(key){seenTips[key]=1;sa
 function dnEnd(){const D=DN;if(!D)return;if(D.ph==='idle')D.sel=[];if(D.ph==='cook'){for(const k of D.list)D.sv.inv[k]++}
   if(D.res){if(D.sv.bag.length<30)D.sv.bag.push(D.res);else D.sv.coins+=crPrice(D.res);D.res=null}crSv();
   if(D.stat.brews>0)metaEnd({mode:'diner',brews:D.stat.brews,earned:D.stat.earned,top:D.stat.top,rankS:D.stat.rankS,time:(Date.now()-D.t0)/1000})}
-function dnPause(){if(!DN||DN.mode!=='play')return;DN.mode='pause';duck(true);const sv=DN.sv;$('buildP').innerHTML=`<div class="bItem"><span class="medal" style="--ring:#ffb35a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><span><b>${Math.floor(sv.coins)}</b><small>${L('монет','coins')}</small></span></div><div class="bItem"><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><path d="M5 5h10a4 4 0 014 4v10H9a4 4 0 01-4-4z"/></svg></span><span><b>${crDisc(sv)} / ${CR_DISH.length}</b><small>${L('рецептов в книге','recipes in the book')}</small></span></div>`;showOnly('pause')}
+function dnPause(){if(!DN||DN.mode!=='play')return;DN.mode='pause';duck(true);const sv=DN.sv;$('buildP').innerHTML=`<div class="bItem"><span class="medal" style="--ring:#ffb35a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><span><b>${String(Math.floor(sv.coins)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f')}</b><small>${L('монет','coins')}</small></span></div><div class="bItem"><span class="medal" style="--ring:#8ff5e3"><svg viewBox="0 0 24 24"><path d="M5 5h10a4 4 0 014 4v10H9a4 4 0 01-4-4z"/></svg></span><span><b>${crDisc(sv)} / ${CR_DISH.length}</b><small>${L('рецептов в книге','recipes in the book')}</small></span></div>`;showOnly('pause')}
 function dnResume(){if(!DN||DN.mode!=='pause')return;DN.mode='play';duck(false);showOnly(null)}
 /* ---------- HUD, tray, slots ---------- */
 let crHudC={};
