@@ -1872,6 +1872,20 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #ktPick .kpFuse b:is(#_#_#_,b){font:800 12.5px Rubik,sans-serif;color:#ffe27a}
 #ktPick .kpFuse span:is(#_#_#_,span){padding:3px 8px;border-radius:12px;font:900 13px Rubik,sans-serif;color:#ffd23a;background:linear-gradient(180deg,#4a2612,#2a1408);box-shadow:0 0 0 1.5px #ffd8a033,inset 0 1px 0 #ffd8a033}
 #ktPick #kpSub:is(#_#_#_,#kpSub){font:700 13px Rubik,sans-serif}
+/* v156: daily gift strips: painted gems, check medals, day-7 chest glow */
+.gGem{width:20px;height:17px;display:block;}button .gGem{display:inline-block;vertical-align:-3px;width:22px;height:19px;}.gGem{filter:drop-shadow(0 1.5px 0 #0a1434)}
+.gChk{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;font:900 11px Rubik,sans-serif;font-style:normal;color:#fff;background:radial-gradient(circle at 35% 30%,#8af07a,#2aa83a 60%,#14702a);box-shadow:0 0 0 1.5px #0a3a14}
+.gDay:is(#_#_#_,.gDay){padding:7px 0 6px;gap:3px;background:linear-gradient(180deg,#23408a,#16295e);box-shadow:0 0 0 1.5px #7ab8ff44,inset 0 1px 0 #ffffff22,0 3px 0 #0a1434}
+.gDay:is(#_#_#_,.gDay) i{display:grid;place-items:center;height:20px}
+.gDay:is(#_#_#_,.gDay) b{color:#ffe27a;font:900 12.5px Rubik,sans-serif}
+.gDay.got:is(#_#_#_,.gDay){opacity:.7}
+.gDay.now:is(#_#_#_,.gDay){background:linear-gradient(180deg,#fff1a8,#ffd23a 55%,#f0a818);box-shadow:0 0 0 2px #8a4a00,0 3px 0 #8a4a00,0 0 14px #ffd23a99}
+.gDay.now:is(#_#_#_,.gDay) b{color:#5a2a00}
+.gDay.big:is(#_#_#_,.gDay):not(.now){background:radial-gradient(circle at 50% 40%,#9a6aff,#5a2ab0 60%,#2a1270);box-shadow:0 0 0 2px #e0c8ff,0 3px 0 #1a0a50,0 0 12px #b08aff88}
+.gDay.big .gGem{width:24px;height:20px;filter:drop-shadow(0 0 5px #9ae8ff) drop-shadow(0 1.5px 0 #0a1434)}
+#quests .gdays span:is(#_#_#_,span){display:flex;flex-direction:column;align-items:center;gap:2px}
+#quests .gdays span .gGem,#quests .gdays span .gChk{margin:1px auto}
+#quests .gdays u{text-decoration:none;font:900 11px Rubik,sans-serif}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -6527,11 +6541,12 @@ function metaEnd(r){const m=metaLoad(),lines=[];let coins=0;
   save('echoloop_meta',m);refreshDailyBadge();
   return coins?` · <b>+${coins}</b> ${L('за задания и достижения','from quests & achievements')}`:''}
 function refreshDailyBadge(){const m=metaLoad(),D=dailyGet(m),n=D.q.filter(s=>s.done).length;save('echoloop_meta',m);const b=$('qBadge');if(b){const gr=giftState(m).ready;b.textContent=gr?'!':n+'/3';b.classList.toggle('full',n===3&&!gr);b.classList.toggle('gift',gr)}}
+const GEMI='<svg class="gGem" viewBox="0 0 40 34"><path d="M8 2h24l7 10-19 21L1 12z" fill="#3ad0ff" stroke="#0a3a8a" stroke-width="2.5" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#0a3a8a" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/><path d="M9 4h9l-4 7H4z" fill="#fff" opacity=".55"/></svg>';
 const GIFTS=[20,30,40,50,60,80,150];
 function giftState(m){const day=todayKey(),y=new Date(Date.now()-864e5),yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();const g=m.gift||{last:'',streak:0};const ready=g.last!==day;const next=ready?(g.last===yk?g.streak%7+1:1):g.streak;return{ready,next,g,day}}
 function claimGift(){const m=metaLoad(),G=giftState(m);if(!G.ready)return;const v=GIFTS[G.next-1];m.gift={last:G.day,streak:G.next};save('echoloop_meta',m);save('echoloop_shards',load('echoloop_shards',0)+v);sfx('level');toast(L('Подарок дня','Daily gift'),'+'+v+' ◆','#ffd36b');openQuests();refreshDailyBadge();refreshBest()}
 function openQuests(){const m=metaLoad(),D=dailyGet(m);save('echoloop_meta',m);
-  const G=giftState(m);const giftHTML=`<div class="gift"><b>${L('Подарок дня','Daily gift')}</b><div class="gdays">${GIFTS.map((v,i)=>`<span class="${i<(G.ready?G.next-1:G.next)?'got':''}${G.ready&&i===G.next-1?' now':''}"><i>${i+1}</i>${v}◆</span>`).join('')}</div><button class="giftBtn" id="giftBtn" ${G.ready?'':'disabled'}>${G.ready?L('Забрать','Claim')+' +'+GIFTS[G.next-1]+' ◆':L('Приходи завтра','Come back tomorrow')}</button></div>`;
+  const G=giftState(m);const giftHTML=`<div class="gift"><b>${L('Подарок дня','Daily gift')}</b><div class="gdays">${GIFTS.map((v,i)=>`<span class="${i<(G.ready?G.next-1:G.next)?'got':''}${G.ready&&i===G.next-1?' now':''}"><i>${i+1}</i>${G.ready&&i===G.next-1||i>=(G.ready?G.next-1:G.next)?GEMI:'<em class="gChk">✓</em>'}<u>${v}</u></span>`).join('')}</div><button class="giftBtn" id="giftBtn" ${G.ready?'':'disabled'}>${G.ready?L('Забрать','Claim')+' +'+GIFTS[G.next-1]+' '+GEMI:L('Приходи завтра','Come back tomorrow')}</button></div>`;
   $('questList').innerHTML=giftHTML+D.q.map(s=>{const q=QUESTS.find(x=>x.id===s.id),p=Math.min(q.n,Math.floor(s.p)),pc=Math.round(p/q.n*100);const mn=q.m==='any'?L('любой режим','any mode'):L(...MODE_N[q.m]);
     return `<div class="quest${s.done?' done':''}"><span class="medal" style="--ring:${s.done?'#ffd77a':'#8ff5e3'}"><svg viewBox="0 0 24 24">${s.done?'<path d="M6 12l4 4 8-9"/>':'<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>'}</svg></span><div><b>${q.t(q.n)}</b><small>${mn} · ${s.done?L('готово','done'):p+' / '+q.n} · +${Q_REWARD} ◆</small><i class="qbar"><i style="width:${pc}%"></i></i></div></div>`}).join('');
   const h=new Date(),left=Math.max(0,Math.ceil((new Date(h.getFullYear(),h.getMonth(),h.getDate()+1)-h)/36e5));
@@ -6596,10 +6611,10 @@ function giftsReady(m){const X=homeXP();return giftState(m).ready||chestLeft(m)=
 function fmtLeft(ms){const s=Math.ceil(ms/1000),p=v=>String(v).padStart(2,'0');return p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)}
 function openGifts(){fromHome=true;giftsRender();showOnly('gifts')}
 function giftsRender(){const m=metaLoad(),G=giftState(m),X=homeXP(),cl=chestLeft(m),lvc=m.lvc||1;$('giftGems').textContent=load('echoloop_shards',0).toLocaleString('ru-RU');
-  const days=GIFTS.map((v,i)=>{const got=i<(G.ready?G.next-1:G.next),now=G.ready&&i===G.next-1;return `<span class="gDay${got?' got':''}${now?' now':''}${i===6?' big':''}"><small>${L('День','Day')} ${i+1}</small><i>${got?'✓':'◆'}</i><b>${v}</b></span>`}).join('');
+  const days=GIFTS.map((v,i)=>{const got=i<(G.ready?G.next-1:G.next),now=G.ready&&i===G.next-1;return `<span class="gDay${got?' got':''}${now?' now':''}${i===6?' big':''}"><small>${L('День','Day')} ${i+1}</small><i>${got?'<em class="gChk">✓</em>':GEMI}</i><b>${v}</b></span>`}).join('');
   let lv='';for(let l=lvc+1;l<=X.lv;l++)lv+=`<div class="gRow"><span class="gLv">${l}</span><div><b>${L('Новый уровень','New level')} ${l}</b><small>${L('Награда за рост','Level-up reward')}</small></div><button class="gClaim" data-lv="${l}">+${lvReward(l)} ◆</button></div>`;
   if(!lv)lv=`<div class="gRow dim"><span class="gLv">${X.lv+1}</span><div><b>${L('Следующий уровень','Next level')}: ${X.lv+1}</b><small>${X.xp} / ${X.need} XP · ${L('играй, выполняй задания и открывай достижения','play, do quests, earn achievements')}</small></div><span class="gSoon">+${lvReward(X.lv+1)} ◆</span></div>`;
-  $('giftBody').innerHTML=`<section class="gCard"><h3>${L('Подарок дня','Daily gift')}</h3><p>${L('Заходи каждый день: на 7-й день большой подарок','Come back daily: a big gift on day 7')}</p><div class="gDays">${days}</div><button class="bBig" id="gDayBtn" ${G.ready?'':'disabled'}>${G.ready?L('Забрать','Claim')+' +'+GIFTS[G.next-1]+' ◆':L('Завтра снова','Back tomorrow')}</button></section>
+  $('giftBody').innerHTML=`<section class="gCard"><h3>${L('Подарок дня','Daily gift')}</h3><p>${L('Заходи каждый день: на 7-й день большой подарок','Come back daily: a big gift on day 7')}</p><div class="gDays">${days}</div><button class="bBig" id="gDayBtn" ${G.ready?'':'disabled'}>${G.ready?L('Забрать','Claim')+' +'+GIFTS[G.next-1]+' '+GEMI:L('Завтра снова','Back tomorrow')}</button></section>
   <section class="gCard gChest"><canvas id="chestC" width="200" height="160"></canvas><div><h3>${L('Сундук Люма','Lum\'s chest')}</h3><p>${L('Люм собирает алмазы в лесу. Открывай сундук каждые 4 часа','Lum gathers gems in the woods. Open the chest every 4 hours')}</p><button class="bBig" id="gChestBtn" ${cl?'disabled':''}>${cl?'⏱ '+fmtLeft(cl):L('Открыть','Open')}</button></div></section>
   <section class="gCard"><h3>${L('Награды за уровень','Level rewards')}</h3>${lv}</section>`;
   $('gDayBtn').onclick=()=>{claimGift();showOnly('gifts');giftsRender();homeFill()};
