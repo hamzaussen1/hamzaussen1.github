@@ -1955,6 +1955,12 @@ body[data-m=kitchen] #tip:is(#_#_#_,#tip){--tR:#8a4a20;--tA:#fff4d8;--tB:#e0b878
 body[data-m=bike] #tip:is(#_#_#_,#tip){--tR:#d8f0a0;--tA:#7aa848;--tB:#2a4a14}
 body[data-m=zen] #tip:is(#_#_#_,#tip){--tR:#b8f0de;--tA:#5aa894;--tB:#163e36}
 body[data-m=cascade] #tip:is(#_#_#_,#tip){--tR:#e8c060;--tA:#7a50d0;--tB:#240e58}
+/* v169 immune progress vial */
+#imLvMap .imLvTube:is(#_#_#_,.imLvTube),.imLvTube:is(#_#_#_,.imLvTube){position:relative;height:16px!important;margin:4px 2px 12px!important;border-radius:999px!important;overflow:hidden;background:linear-gradient(#0a1238,#1a2a6a)!important;box-shadow:inset 0 0 0 1.5px #7ab8ff66,inset 0 3px 5px #000a,0 1px 0 #fff2!important}
+.imLvTube:is(#_#_#_,.imLvTube)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1.5px),#7ab8ff40 calc(100%/15 - 1.5px) calc(100%/15)),linear-gradient(#ffffff38,transparent 45%)}
+.imLvTube:is(#_#_#_,.imLvTube) i{position:relative;display:block;height:100%!important;min-width:12px;border-radius:inherit!important;background:radial-gradient(circle at 20% 60%,#fff8 0 1.5px,transparent 2px) 0 0/18px 16px,radial-gradient(circle at 70% 35%,#fff6 0 1px,transparent 1.5px) 0 0/13px 16px,linear-gradient(#b8ffb0,#4ed068 45%,#1e8a3a)!important;box-shadow:inset 0 -2px 0 #0b5a22,0 0 10px #5aff8a88!important;animation:imBub 3s linear infinite;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes imBub{to{background-position:0 -32px,0 -32px,0 0}}
+#imLvCount:is(#_#_#_,#imLvCount){display:inline-block;padding:1px 8px;border-radius:999px;background:linear-gradient(#fff2a0,#ffd23a 50%,#f09a0a);color:#5a2a00!important;font:900 12px/1.4 Rubik,sans-serif;box-shadow:inset 0 -2px 0 #c4600a,0 0 0 1.2px #7a3a08}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
