@@ -2440,7 +2440,7 @@ body:is([data-m=diner],[data-m=kitchen]) #exitX svg{fill:none!important;stroke:#
     <span class="lbl" data-echo="ВРЕМЯ ОСТАНОВЛЕНО">ВРЕМЯ ОСТАНОВЛЕНО</span>
     <h2>Пауза</h2>
     <div class="rule"></div>
-    <span class="lbl" data-echo="ТВОЯ СБОРКА">ТВОЯ СБОРКА</span>
+    <span class="lbl" id="pauseLbl" data-echo="ТВОЯ СБОРКА">ТВОЯ СБОРКА</span>
     <div class="build" id="buildP"></div>
     <button class="strip" id="resumeBtn">Дальше</button>
       <button class="strip quiet" id="saveQuitBtn" hidden>Сохранить и выйти</button>
@@ -2726,7 +2726,7 @@ function newGame(){
   banner('ПЕТЛЯ 1');
   tip('move',isTouch?'Веди пальцем по экрану, чтобы бегать. Стрельба автоматическая.':'WASD или стрелки: бег. Стрельба автоматическая.');
 }
-function showOnly(id){if(id==='over'){const t=$('overText');t.classList.toggle('ovTip',/^(Совет|Tip):/.test(t.textContent.trim()))}for(const o of ['home','modes','menu','levelup','pause','over','how','rec','victory','tree','dock','settings','quests','crBook','crShop','crBag','bkSum','bkGarage','bkLoc','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick','shop','gifts'])$(o).hidden=(o!==id);}
+function showOnly(id){if(id==='pause'){const m=menuMode,t=({echo:L('ТВОЯ СБОРКА','YOUR BUILD'),immune:L('ТВОЯ ОБОРОНА','YOUR DEFENSE'),deep:L('ЭТО ПОГРУЖЕНИЕ','THIS DIVE'),cascade:L('ЭТА ПАРТИЯ','THIS GAME'),kitchen:L('ЭТА СМЕНА','THIS SHIFT'),diner:L('ТВОЯ КУХНЯ','YOUR KITCHEN'),bike:L('ЭТОТ ЗАЕЗД','THIS RIDE'),zen:L('ТВОЙ РУЧЕЙ','YOUR STREAM')})[m]||L('ТВОЯ СБОРКА','YOUR BUILD'),e=$('pauseLbl');if(e){e.textContent=t;e.dataset.echo=t}}if(id==='over'){const t=$('overText');t.classList.toggle('ovTip',/^(Совет|Tip):/.test(t.textContent.trim()))}for(const o of ['home','modes','menu','levelup','pause','over','how','rec','victory','tree','dock','settings','quests','crBook','crShop','crBag','bkSum','bkGarage','bkLoc','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick','shop','gifts'])$(o).hidden=(o!==id);}
 
 /* ---------- tips for new players ---------- */
 let tipTimer=0;
