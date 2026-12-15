@@ -1891,6 +1891,14 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #echoPick .pcBtn:is(#_#_#_,.pcBtn){font:900 16px Rubik,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 1px 0 #fff8}
 #echoPick .pc em:is(#_#_#_,em){font:800 11.5px Rubik,sans-serif;font-style:normal}
 #echoPick .pc small:is(#_#_#_,small){font:600 13px/1.4 Rubik,sans-serif}
+/* v160: trail garage: chunky stat bars, wooden quiet buttons in trail sheets */
+#bkGarage .tbSt:is(#_#_#_,.tbSt){display:flex;align-items:center;gap:6px}
+#bkGarage .tbSt span{font:700 11px Rubik,sans-serif;color:#f6e0b8;min-width:68px}
+#bkGarage .tbSt i:is(#_#_#_,i){display:flex;gap:2px;padding:2px;border-radius:5px;background:#1a0c04;box-shadow:inset 0 1px 2px #000a,0 1px 0 #ffdca022}
+#bkGarage .tbSt u:is(#_#_#_,u){display:block;width:10px;height:8px;border-radius:2px;background:#3a2414;box-shadow:inset 0 1px 0 #ffffff10}
+#bkGarage .tbSt u.on:is(#_#_#_,u){background:linear-gradient(180deg,#c8ff9a,#5cd05a 55%,#2a8a2a);box-shadow:inset 0 1px 0 #fff8,0 0 4px #7aff6a88}
+#bkGarage .tbSt em.up{color:#7aff6a;font-style:normal;font-size:10px}#bkGarage .tbSt em.dn{color:#ff7a5a;font-style:normal;font-size:10px}
+:is(#bkGarage,#bkLoc,#bkSum) .strip.quiet:is(#_#_#_,.strip){color:#fff3d6!important;background:linear-gradient(180deg,#a8693a,#7a4220 55%,#5a2c14)!important;box-shadow:inset 0 2px 0 #ffd8a055,inset 0 -4px 0 #3a1a08,0 0 0 2.5px #2a1408,0 5px 0 #2a1408,0 8px 12px #0007!important;text-shadow:0 2px 0 #2a1408!important}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
