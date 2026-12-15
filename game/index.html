@@ -1887,6 +1887,10 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #quests .gdays span .gGem,#quests .gdays span .gChk{margin:1px auto}
 #quests .gdays u{text-decoration:none;font:900 11px Rubik,sans-serif}
 .gIn{display:inline-block;vertical-align:-.18em;margin:0 .08em}.gIn .gGem{width:1.15em;height:1em;display:inline-block}
+/* v158: echo pick: Rubik on buttons and progress pills */
+#echoPick .pcBtn:is(#_#_#_,.pcBtn){font:900 16px Rubik,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 1px 0 #fff8}
+#echoPick .pc em:is(#_#_#_,em){font:800 11.5px Rubik,sans-serif;font-style:normal}
+#echoPick .pc small:is(#_#_#_,small){font:600 13px/1.4 Rubik,sans-serif}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -2277,7 +2281,7 @@ body:is([data-m=diner],[data-m=kitchen]) #exitX svg{fill:none!important;stroke:#
     <div class="pickCard" id="pickStoryCard"><img id="pickStoryImg" alt=""><span class="pc"><b>Сюжет</b><small>15 петель, три главы со сценками и финал. Прогресс сохраняется в начале каждой петли.</small><em id="pickStoryProg"></em></span>
       <div class="pcAct"><button class="pcBtn main" id="pickContinue" hidden>Продолжить</button><button class="pcBtn" id="pickStory">Начать</button></div></div>
     <button class="pickCard endless" id="pickEndless"><img id="pickEndlessImg" alt=""><span class="pc"><b>Бесконечный</b><small>Без сюжета и без финала. Петли идут без конца, враги крепнут, каждые 5 петель проклятие.</small><em id="pickEndlessProg"></em></span></button>
-    <button class="strip" data-back>Назад</button>
+    <button class="strip quiet" data-back>Назад</button>
   </div>
 </div>
 <div class="overlay sheet" id="lore" hidden>
