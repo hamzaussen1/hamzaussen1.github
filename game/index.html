@@ -1803,6 +1803,16 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 .newRec:is(#_#_#_,.newRec){align-self:center;position:relative;display:inline-flex;align-items:center;gap:8px;margin:-4px auto -6px;padding:7px 22px;border-radius:999px;background:linear-gradient(#fff6b0,#ffd23a 45%,#f0900a)!important;color:#6a2a00!important;font:900 13px/1 Rubik,sans-serif!important;letter-spacing:.08em!important;box-shadow:inset 0 2px 0 #fffbe0,inset 0 -3px 0 #c4600a,0 0 0 2.5px #7a3a08,0 0 22px #ffd23a88!important;animation:nrPulse 1.6s ease-in-out infinite;text-shadow:0 1px 0 #fff6c0;border:0!important}
 .newRec:is(#_#_#_,.newRec)::before,.newRec:is(#_#_#_,.newRec)::after{content:"★";font-size:14px;color:#fff;text-shadow:0 0 6px #fff,0 1px 0 #c4600a;position:static;display:inline;background:none;width:auto;height:auto}
 @keyframes nrPulse{50%{transform:scale(1.06);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -3px 0 #c4600a,0 0 0 2.5px #7a3a08,0 0 34px #ffd23acc}}
+/* v151: immune map: lock badge, glossy stars, waves pill, counter */
+#imLvList .imLvW:is(#_#_#_,.imLvW){font:900 11px Rubik,sans-serif;color:#fff;background:none!important;box-shadow:none!important;padding:0!important;gap:6px}
+#imLvList .imStars:is(#_#_#_,.imStars){gap:2px;margin:0}
+#imLvList .imStars i:is(#_#_#_,i){font-size:15px;line-height:1;color:#0a1434;-webkit-text-stroke:1.2px #4a63a8;text-shadow:none}
+#imLvList .imStars i.on:is(#_#_#_,i){color:#ffd23a;-webkit-text-stroke:1.2px #8a4a00;text-shadow:0 0 8px #ffd23a99,0 1px 0 #5a2a00}
+.imWv:is(#_#_#_,.imWv){display:inline-block;padding:4px 9px;border-radius:999px;font:900 11px Rubik,sans-serif;letter-spacing:.02em;color:#5a2a00;white-space:nowrap;background:linear-gradient(180deg,#fff1a8,#ffd23a 55%,#f0a818);box-shadow:0 0 0 1.5px #8a4a00,0 2px 0 #8a4a00,inset 0 1px 0 #fff8}
+.imLock:is(#_#_#_,.imLock){display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a5f94,#1a2550 70%);box-shadow:0 0 0 1.5px #7ab8ff55,0 2px 4px #0008}
+.imLock svg{width:15px;height:15px;fill:none;stroke:#cfe0ff;stroke-width:2.2;stroke-linecap:round}
+.imLock rect{fill:#cfe0ff33}
+.imLvSub b:is(#_#_#_,b){font:900 13px Rubik,sans-serif;color:#ffe27a}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -4358,7 +4368,7 @@ let imLv=0;
 const IMLVC={virus:'#7dff7a',bact:'#b48cff',fungus:'#ffd166',parasite:'#ff9f6b',super:'#ff6b8a'};
 function imOpenMap(){IM=null;imHideHud();lastMode='immune';const sv=imLvSave(),box=$('imLvList');box.innerHTML='';
   IMLV.forEach((c,i)=>{const done=!!sv.done[i],open=imLvOpen(i);const b=document.createElement('button');b.className='imLv'+(done?' done':open?' open':' lock');b.style.setProperty('--lc',IMLVC[c.ic]);
-    const stn=(sv.stars||[])[i]||0,rw=IMUNL[i];b.innerHTML=`<span class="imLvN">${i+1}</span><span class="imLvI"><b>${kTr(c.n,c.en)}</b><small>${kTr(c.d,c.de)}</small>${rw?`<em class="imLvR" style="--rc:${BLD[rw].col}"><svg viewBox="0 0 24 24">${BLD[rw].ic}</svg>${BLD[rw].name}${done?' ✓':''}</em>`:''}</span><span class="imLvW"><span class="imStars">${[0,1,2].map(k=>`<i class="${k<stn?'on':''}">★</i>`).join('')}</span>${open&&!done?c.W+kTr(' волн',' waves'):!open?'🔒':''}</span>`;
+    const stn=(sv.stars||[])[i]||0,rw=IMUNL[i];b.innerHTML=`<span class="imLvN">${i+1}</span><span class="imLvI"><b>${kTr(c.n,c.en)}</b><small>${kTr(c.d,c.de)}</small>${rw?`<em class="imLvR" style="--rc:${BLD[rw].col}"><svg viewBox="0 0 24 24">${BLD[rw].ic}</svg>${BLD[rw].name}${done?' ✓':''}</em>`:''}</span><span class="imLvW"><span class="imStars">${[0,1,2].map(k=>`<i class="${k<stn?'on':''}">★</i>`).join('')}</span>${open&&!done?`<span class="imWv">${c.W} ${kTr('волн','waves')}</span>`:!open?'<span class="imLock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>':''}</span>`;
     b.onclick=()=>{initAudio();if(!open){sfx('hurt');return}sfx('click');imOpenPick(i)};box.appendChild(b)});
   {const s2=imLab();$('imLabBtn').textContent=kTr('Лаборатория','Lab')+' · ★ '+(imStarsTotal(s2)-imStarsSpent(s2))}const n=sv.done.filter(Boolean).length;$('imLvProg').style.width=(n/IMLV.length*100)+'%';$('imLvCount').textContent=n+' / '+IMLV.length;
   showOnly('imMap');setTimeout(()=>{const cur=box.querySelector('.open');if(cur)cur.scrollIntoView({block:'center'})},50)}
