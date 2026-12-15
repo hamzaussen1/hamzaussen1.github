@@ -1800,6 +1800,9 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #dock .diamonds:is(#_#_#_,.diamonds){margin-left:6px}#dock .diamonds:is(#_#_#_,.diamonds) i{border-color:#9ad4ff99}
 #dock .diamonds:is(#_#_#_,.diamonds) i.on{background:#ffd23a;border-color:#ffd23a}
 #howPick:is(#_#_#_,#howPick){display:flex;flex-direction:column;gap:10px}#howPick .pickups div{font:700 12.5px/1.25 Rubik,sans-serif;color:#fff;padding:6px 8px;border-radius:14px;background:#ffffff10;box-shadow:inset 0 0 0 1px #7ab8ff33}
+.newRec:is(#_#_#_,.newRec){align-self:center;position:relative;display:inline-flex;align-items:center;gap:8px;margin:-4px auto -6px;padding:7px 22px;border-radius:999px;background:linear-gradient(#fff6b0,#ffd23a 45%,#f0900a)!important;color:#6a2a00!important;font:900 13px/1 Rubik,sans-serif!important;letter-spacing:.08em!important;box-shadow:inset 0 2px 0 #fffbe0,inset 0 -3px 0 #c4600a,0 0 0 2.5px #7a3a08,0 0 22px #ffd23a88!important;animation:nrPulse 1.6s ease-in-out infinite;text-shadow:0 1px 0 #fff6c0;border:0!important}
+.newRec:is(#_#_#_,.newRec)::before,.newRec:is(#_#_#_,.newRec)::after{content:"★";font-size:14px;color:#fff;text-shadow:0 0 6px #fff,0 1px 0 #c4600a;position:static;display:inline;background:none;width:auto;height:auto}
+@keyframes nrPulse{50%{transform:scale(1.06);box-shadow:inset 0 2px 0 #fffbe0,inset 0 -3px 0 #c4600a,0 0 0 2.5px #7a3a08,0 0 34px #ffd23acc}}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
