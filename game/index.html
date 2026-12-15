@@ -1859,6 +1859,19 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #ktRotate .rotCard b:is(#_#_#_,b){font:900 22px Rubik,sans-serif;color:#5a2a14;text-shadow:0 2px 0 #fff8}
 #ktRotate .rotCard p:is(#_#_#_,p){font:600 14px/1.4 Rubik,sans-serif;color:#7a4a28}
 #ktRotate .rotCard .ktRotBtn:is(#_#_#_,.ktRotBtn){margin-top:6px;padding:13px 34px;font:900 16px Rubik,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#5a2a00!important;background:linear-gradient(180deg,#fff1a8,#ffd23a 50%,#f0a818)!important;box-shadow:inset 0 2px 0 #fffb,inset 0 -4px 0 #c87a10,0 0 0 2.5px #5a2a10,0 5px 0 #3a1a08,0 9px 14px #0006!important}
+/* v155: kitchen pick: selected items read as chosen (cream + gold ring + check), Rubik type */
+#ktPick .kpGrid button:is(#_#_#_,button){position:relative;padding:7px 3px 6px;border-radius:14px;background:linear-gradient(180deg,#7a4a2a,#5a3018 60%,#4a2612);box-shadow:inset 0 2px 0 #ffd8a044,inset 0 -3px 0 #2a1408,0 0 0 2px #2a1408,0 4px 0 #1a0c04;color:#f6e0b8}
+#ktPick .kpGrid button:is(#_#_#_,button) img{filter:drop-shadow(0 2px 0 #0007)}
+#ktPick .kpGrid button:is(#_#_#_,button) b{font:800 10.5px/1.15 Rubik,sans-serif;color:#fff3d6;text-shadow:0 1px 0 #2a1408}
+#ktPick .kpGrid button:is(#_#_#_,button) small{font:900 11px Rubik,sans-serif;color:#ffd23a}
+#ktPick .kpGrid button.on:is(#_#_#_,button){background:radial-gradient(circle at 50% 30%,#fffdf6,#fff1d0 60%,#f0d8a0);box-shadow:0 0 0 3px #ffd23a,0 0 0 5px #8a4a00,0 4px 0 5px #5a2a00,0 0 14px #ffd23a88;color:#3a2418}
+#ktPick .kpGrid button.on:is(#_#_#_,button) b{color:#3a2418!important;text-shadow:none!important}
+#ktPick .kpGrid button.on:is(#_#_#_,button) small{color:#a8501a!important}
+#ktPick .kpGrid button.on::after{content:"✓";position:absolute;top:-6px;right:-6px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;font:900 12px Rubik,sans-serif;color:#fff;background:radial-gradient(circle at 35% 30%,#8af07a,#2aa83a 60%,#14702a);box-shadow:0 0 0 2px #0a3a14,0 2px 0 #0a3a14}
+#ktPick .kpGrid:is(#_#_#_,.kpGrid){padding:8px 6px;gap:10px 7px;grid-template-columns:repeat(auto-fill,minmax(66px,1fr))}
+#ktPick .kpFuse b:is(#_#_#_,b){font:800 12.5px Rubik,sans-serif;color:#ffe27a}
+#ktPick .kpFuse span:is(#_#_#_,span){padding:3px 8px;border-radius:12px;font:900 13px Rubik,sans-serif;color:#ffd23a;background:linear-gradient(180deg,#4a2612,#2a1408);box-shadow:0 0 0 1.5px #ffd8a033,inset 0 1px 0 #ffd8a033}
+#ktPick #kpSub:is(#_#_#_,#kpSub){font:700 13px Rubik,sans-serif}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
