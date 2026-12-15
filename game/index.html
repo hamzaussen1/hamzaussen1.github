@@ -1813,6 +1813,30 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 .imLock svg{width:15px;height:15px;fill:none;stroke:#cfe0ff;stroke-width:2.2;stroke-linecap:round}
 .imLock rect{fill:#cfe0ff33}
 .imLvSub b:is(#_#_#_,b){font:900 13px Rubik,sans-serif;color:#ffe27a}
+/* v152: immune lab + pick sheet in shared blue/gold style */
+#imLabSheet .imLab:is(#_#_#_,.imLab){position:relative;gap:12px;padding:11px 12px;border-radius:16px;color:#fff;background:radial-gradient(ellipse 60% 120% at 0 50%,color-mix(in srgb,var(--lc) 22%,transparent),transparent 70%),linear-gradient(180deg,#23408a,#16295e);box-shadow:0 0 0 1.5px #7ab8ff55,0 3px 0 #0a1434,inset 0 1px 0 #ffffff22}
+#imLabSheet .imLabI:is(#_#_#_,.imLabI){width:46px;height:46px;position:relative;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--lc) 55%,#fff),var(--lc) 45%,color-mix(in srgb,var(--lc) 40%,#000));box-shadow:0 0 0 2.5px #1a0f2acc,0 3px 6px #0008}
+#imLabSheet .imLabI::after{content:"";position:absolute;left:8px;top:5px;width:20px;height:9px;border-radius:50%;background:linear-gradient(#fff9,#fff0)}
+#imLabSheet .imLabI svg{width:24px;height:24px;stroke:#fff;stroke-width:2.3;filter:drop-shadow(0 1.5px 0 #0007)}
+#imLabSheet .imLvI b{font:900 15px Rubik,sans-serif;color:#fff;text-shadow:0 1px 0 #0a1434}
+#imLabSheet .imLvI small{font:600 11.5px/1.3 Rubik,sans-serif;color:#b8cdf5}
+.imLabLv{display:flex;align-items:center;gap:4px;margin-top:4px}
+.imLabLv i{width:18px;height:7px;border-radius:4px;background:#0a1434;box-shadow:inset 0 0 0 1px #4a63a8}
+.imLabLv i.on{background:linear-gradient(180deg,#fff1a8,#ffd23a 55%,#f0a818);box-shadow:0 0 0 1px #8a4a00,0 0 6px #ffd23a88}
+.imLabLv em{margin-left:4px;font:800 10px Rubik,sans-serif;font-style:normal;color:#9ad4ff}
+#imLabSheet .imLabB:is(#_#_#_,.imLabB){min-width:62px;padding:9px 8px;border-radius:999px;font:900 14px Rubik,sans-serif;color:#5a2a00;background:linear-gradient(180deg,#fff1a8,#ffd23a 55%,#f0a818);box-shadow:0 0 0 2px #8a4a00,0 3px 0 #8a4a00,inset 0 1px 0 #fff9}
+#imLabSheet .imLabB:is(#_#_#_,.imLabB):disabled{color:#8aa0cc;background:linear-gradient(180deg,#2a3a6a,#1a2550);box-shadow:0 0 0 2px #0a1434,0 3px 0 #0a1434}
+#imLabSheet .imLvSub b:is(#_#_#_,b),#imLabStars{font:900 13px Rubik,sans-serif;color:#ffe27a}
+#imPick .ipInfo:is(#_#_#_,.ipInfo)>span:not(.ipEn){background:linear-gradient(180deg,#23408a,#16295e);box-shadow:0 0 0 1.5px #7ab8ff55,inset 0 1px 0 #ffffff22;border:0;color:#9ad4ff;font:800 10px Rubik,sans-serif}
+#imPick .ipInfo:is(#_#_#_,.ipInfo)>span:not(.ipEn) b{font:900 22px Rubik,sans-serif;color:#ffe27a;text-shadow:0 2px 0 #0a1434}
+#imPick .ipInfo .ipEn:is(#_#_#_,.ipEn){background:#0a144099;box-shadow:inset 0 0 0 1px #7ab8ff33;border:0}
+#imPick .ipTask:is(#_#_#_,.ipTask){font:800 12.5px Rubik,sans-serif;color:#ffe27a;background:linear-gradient(90deg,#5a3a00cc,#2a1a00aa);box-shadow:inset 0 0 0 1.5px #ffd23a66;border-radius:12px}
+#imPick .ipGrid:is(#_#_#_,.ipGrid)>button,#imPick .ipGrid:is(#_#_#_,.ipGrid)>.ipLock{background:linear-gradient(180deg,#23408a,#16295e);box-shadow:0 0 0 1.5px #7ab8ff44,0 3px 0 #0a1434,inset 0 1px 0 #ffffff22;border:0;color:#fff}
+#imPick .ipGrid:is(#_#_#_,.ipGrid)>button.on{background:radial-gradient(ellipse 80% 100% at 0 0,color-mix(in srgb,var(--ring) 35%,transparent),transparent 70%),linear-gradient(180deg,#2c4ea0,#1a3070);box-shadow:0 0 0 3px #ffd23a,0 0 0 5px #8a4a00,0 0 16px #ffd23a66}
+#imPick .ipGrid:is(#_#_#_,.ipGrid) b{font:900 11.5px Rubik,sans-serif;color:#fff;letter-spacing:-.02em;white-space:nowrap;overflow:visible}
+#imPick .ipGrid:is(#_#_#_,.ipGrid) small{font:600 10.5px/1.3 Rubik,sans-serif;color:#b8cdf5}
+#imPick .ipGrid:is(#_#_#_,.ipGrid) em{font:900 12px Rubik,sans-serif;font-style:normal;color:#ffe27a}
+#imPick .ipGrid:is(#_#_#_,.ipGrid)>.ipLock{opacity:.7;filter:saturate(.5)}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -4832,7 +4856,7 @@ function imStarsSpent(s){let n=0;for(const u of IMLAB)for(let l=0;l<(s.lab[u.id]
 const labLv=k=>{const s=load('echoloop_imlv',{});return (s.lab&&s.lab[k])||0};
 function imOpenLab(){const s=imLab(),free=imStarsTotal(s)-imStarsSpent(s),box=$('imLabList');$('imLabStars').textContent=free;box.innerHTML='';
   for(const u of IMLAB){const l=s.lab[u.id]||0,c=IMLABC[l];const row=document.createElement('div');row.className='imLab';row.style.setProperty('--lc',u.col);
-    row.innerHTML=`<span class="imLabI"><svg viewBox="0 0 24 24">${u.ic}</svg></span><span class="imLvI"><b>${kTr(u.n,u.en)} <span class="diamonds">${[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></b><small>${kTr(u.d,u.de)}</small></span>`;
+    row.innerHTML=`<span class="imLabI"><svg viewBox="0 0 24 24">${u.ic}</svg></span><span class="imLvI"><b>${kTr(u.n,u.en)}</b><small>${kTr(u.d,u.de)}</small><span class="imLabLv">${[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}<em>${kTr('Ур.','Lv')} ${l}/3</em></span></span>`;
     const b=document.createElement('button');b.className='imLabB';b.textContent=l>=3?kTr('МАКС','MAX'):c+' ★';b.disabled=l>=3||free<c;
     b.onclick=()=>{const s2=imLab(),f2=imStarsTotal(s2)-imStarsSpent(s2),ll=s2.lab[u.id]||0;if(ll>=3||f2<IMLABC[ll])return;s2.lab[u.id]=ll+1;save('echoloop_imlv',s2);sfx('level');imOpenLab()};
     row.appendChild(b);box.appendChild(row)}
