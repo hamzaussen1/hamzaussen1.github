@@ -10681,11 +10681,12 @@ function znReeds(g,L,t){const bases=L.land?[[6,H],[L.P.x-6,H]]:[[4,L.P.y+6],[W-4
 function znMedal(g,x,y,r,col,draw,on){g.save();
   g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=6;g.shadowOffsetY=3;let gr=g.createRadialGradient(x-r*.4,y-r*.45,1,x,y,r+4);gr.addColorStop(0,'#7e968e');gr.addColorStop(.55,'#45584f');gr.addColorStop(1,'#1e2b28');g.fillStyle=gr;g.beginPath();g.arc(x,y,r+3.5,0,TAU);g.fill();g.shadowColor='transparent';
   for(let i=0;i<7;i++){const a=crRand(i*3.3+r)*TAU,d=r+1.5;g.fillStyle=i%2?'rgba(255,255,255,.12)':'rgba(0,0,0,.25)';g.beginPath();g.arc(x+Math.cos(a)*d,y+Math.sin(a)*d,.8,0,TAU);g.fill()}
-  g.beginPath();g.arc(x,y,r-.5,0,TAU);gr=g.createRadialGradient(x+r*.25,y+r*.3,1,x,y,r);gr.addColorStop(0,'rgba(22,60,62,.95)');gr.addColorStop(1,'rgba(4,20,22,.98)');g.fillStyle=gr;g.fill();
+  g.beginPath();g.arc(x,y,r-.5,0,TAU);gr=g.createRadialGradient(x-r*.3,y-r*.45,1,x,y+r*.2,r*1.1);gr.addColorStop(0,'#ffffff');gr.addColorStop(.18,col);gr.addColorStop(1,'#0a2a2a');g.globalAlpha=on?1:.5;g.fillStyle=gr;g.fill();g.globalAlpha=1;
+  if(!on){g.fillStyle='rgba(10,24,26,.45)';g.fill()}
   g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=1.5;g.stroke();g.strokeStyle='rgba(200,255,240,.22)';g.lineWidth=1;g.beginPath();g.arc(x,y,r+3,Math.PI*1.05,Math.PI*1.6);g.stroke();
-  if(on){g.globalCompositeOperation='lighter';g.globalAlpha=.35;g.fillStyle=col;g.beginPath();g.arc(x,y,r*.7,0,TAU);g.fill();g.globalCompositeOperation='source-over'}
-  g.fillStyle='#8ccc5a';g.globalAlpha=1;g.beginPath();g.ellipse(x+r*.55,y-r*.85,r*.35,r*.14,.5,0,TAU);g.fill();
-  g.strokeStyle=col;g.globalAlpha=on?.9:.45;g.lineWidth=1;g.beginPath();g.arc(x,y,r-2.5,0,TAU);g.stroke();g.globalAlpha=on?1:.55;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=1.5;draw(g,x,y,r);g.restore()}
+  g.save();g.beginPath();g.arc(x,y,r-1,0,TAU);g.clip();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x,y-r*.55,r*.62,r*.3,0,0,TAU);g.fill();g.restore();
+  g.fillStyle='#8ccc5a';g.beginPath();g.ellipse(x+r*.55,y-r*.85,r*.35,r*.14,.5,0,TAU);g.fill();g.fillStyle='#b4e07a';g.beginPath();g.ellipse(x+r*.5,y-r*.9,r*.18,r*.06,.5,0,TAU);g.fill();
+  g.lineCap='round';g.lineJoin='round';g.globalAlpha=on?1:.6;g.strokeStyle='rgba(0,30,30,.55)';g.fillStyle='rgba(0,30,30,.55)';g.lineWidth=3;g.save();g.translate(0,1.2);draw(g,x,y,r);g.restore();g.strokeStyle='#ffffff';g.fillStyle='#ffffff';g.lineWidth=1.9;draw(g,x,y,r);g.restore()}
 const ZN_ICON={cur:(g,x,y,r)=>{for(let k=-1;k<=1;k++){g.beginPath();for(let j=0;j<=10;j++){const px=x-r*.55+j*r*.11,py=y+k*r*.3+Math.sin(j*1.2)*r*.08;j?g.lineTo(px,py):g.moveTo(px,py)}g.stroke()}},
   shine:(g,x,y,r)=>{const s=r*.55;g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill()},
   shal:(g,x,y,r)=>{g.beginPath();g.ellipse(x,y+r*.1,r*.5,r*.22,0,0,TAU);g.stroke();g.beginPath();g.ellipse(x,y-r*.02,r*.32,r*.13,0,Math.PI,TAU);g.fill();g.beginPath();g.moveTo(x-r*.65,y+r*.42);g.lineTo(x+r*.65,y+r*.42);g.stroke()},
