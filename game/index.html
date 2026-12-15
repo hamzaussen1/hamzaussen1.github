@@ -1904,6 +1904,19 @@ body[data-m=bike] :is(#exitX,#bkPauseB):is(#_#_#_,#exitX,#bkPauseB){background:r
 body[data-m=bike] :is(#exitX,#bkPauseB) svg{fill:#ffe0a0!important;stroke:#ffe0a0!important;filter:drop-shadow(0 1.5px 0 #2a1006)!important}
 body #bkTasks>div span:is(#_#_#_,span){white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;font:700 10px/1.15 Rubik,sans-serif}
 body #bkTasks>div b:is(#_#_#_,b){font:900 10.5px Rubik,sans-serif}
+/* v162: trail run summary: wooden stat plates, coin chips, unlock banner */
+#bkSum .bkStats>div:is(#_#_#_,div){background:linear-gradient(180deg,#7a4a2a,#5a3018 60%,#4a2612)!important;box-shadow:inset 0 2px 0 #ffd8a044,inset 0 -3px 0 #2a1408,0 0 0 2px #2a1408,0 4px 0 #1a0c04!important;border:0!important}
+#bkSum .bkStats>div:is(#_#_#_,div) span,#bkSum .bkStats>div:is(#_#_#_,div) small{color:#f6d8a8!important}
+#bkSum .bkStats>div:is(#_#_#_,div) b{color:#ffe27a!important;text-shadow:0 2px 0 #2a1408!important}
+#bkSum .bkNote:is(#_#_#_,.bkNote){display:flex;flex-direction:column;gap:8px;align-items:stretch;font:700 12.5px Rubik,sans-serif;color:#f6e0b8}
+.bsCoins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bsCoins>span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border-radius:12px;background:linear-gradient(180deg,#fffaf0,#f0dcb0);box-shadow:0 0 0 2px #2a1408,0 3px 0 #2a1408,inset 0 -3px 0 #d8b07a}
+.bsCoins .coin{width:18px;height:18px}
+#bkSum .bsCoins b:is(#_#_#_,b){font:900 17px Rubik,sans-serif;color:#5a2a10!important}
+#bkSum .bsCoins small:is(#_#_#_,small){font:800 9.5px Rubik,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#9a6a3a}
+.bsTot{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}.bsTot b{color:#ffe27a}.bsTot .coin{width:16px;height:16px}
+#bkSum .bkNewLoc:is(#_#_#_,.bkNewLoc){display:block;padding:9px 12px;border-radius:12px;text-align:center;font:900 13px Rubik,sans-serif;color:#1a4a0a!important;background:linear-gradient(180deg,#d8ffb0,#8ae060 60%,#5ab83a);box-shadow:0 0 0 2px #1a4a0a,0 3px 0 #1a4a0a,0 0 14px #9aff7a66;animation:bsPulse 1.6s ease-in-out infinite}@keyframes bsPulse{50%{transform:scale(1.03)}}
+.bsExtra{text-align:center;color:#c8ffb0}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -10029,7 +10042,7 @@ function bkEnd(){const D=BK;D.mode='over';for(const k in D.inp)D.inp[k]=0;const 
   const extra=metaEnd({mode:'bike',dist,flips:D.flips,bestFlip:D.bestFlip,score:D.score,time:D.t});
   $('bkSumT').textContent=nb?L('Новый рекорд!','New record!'):L('Заезд окончен','Run over');
   $('bkSumStats').innerHTML=`<div><span>${L('Проехал','Distance')}</span><b>${dist} ${L('м','m')}</b></div><div><span>${L('Очки','Score')}</span><b>${D.score}</b></div><div><span>${L('Сальто','Flips')}</span><b>${D.flips}</b></div><div><span>${L('Макс. скорость','Top speed')}</span><b>${Math.round(D.maxSpd)} ${L('км/ч','km/h')}</b></div>`;
-  $('bkSumNote').innerHTML=`${L('Монеты','Coins')}: <b>+${D.coins-D.taskCoins}</b> ${L('с трассы','from the trail')} · <b>+${D.taskCoins}</b> ${L('за задания','for tasks')} · <b>+${distC}</b> ${L('за дистанцию','for distance')}<br>${L('Всего','Total')}: <b>${sv.coins}</b> · ${L('рекорд','best')} <b>${sv.best} ${L('м','m')}</b>`+(newL.length?`<br><b class="bkNewLoc">${L('Открыта новая трасса','New trail unlocked')}: ${newL.map(l=>L(...TR_BIOMES[l.b].n)).join(', ')}!</b>`:'')+extra;showOnly('bkSum');sfx(nb?'level':'click');refreshBest()}
+  $('bkSumNote').innerHTML=`<span class="bsCoins"><span><i class="coin"></i><b>+${D.coins-D.taskCoins}</b><small>${L('трасса','trail')}</small></span><span><i class="coin"></i><b>+${D.taskCoins}</b><small>${L('задания','tasks')}</small></span><span><i class="coin"></i><b>+${distC}</b><small>${L('дистанция','distance')}</small></span></span><span class="bsTot">${L('В копилке','Total')} <i class="coin"></i><b>${sv.coins}</b> · ${L('рекорд','best')} <b>${sv.best} ${L('м','m')}</b></span>`+(newL.length?`<b class="bkNewLoc">${L('Открыта новая трасса','New trail unlocked')}: ${newL.map(l=>L(...TR_BIOMES[l.b].n)).join(', ')}!</b>`:'')+(extra?`<span class="bsExtra">${extra.replace(/^\s*·\s*/,'')}</span>`:'');showOnly('bkSum');sfx(nb?'level':'click');refreshBest()}
 /* ---------- garage: bikes, upgrades, paint, rider ---------- */
 let trGView=null;
 const TR_SK=[['spd','Скорость','Speed'],['pow','Разгон','Acceleration'],['grip','Сцепление','Grip'],['susp','Мягкость','Comfort'],['flip','Сальто','Flips'],['land','Прочность','Toughness']];
