@@ -1966,6 +1966,11 @@ body[data-m=cascade] #tip:is(#_#_#_,#tip){--tR:#e8c060;--tA:#7a50d0;--tB:#240e58
 #echoPick .pickCard.endless:is(#_#_#_,.pickCard):active::after{transform:scale(.97)}
 #echoPick .pickCard.endless:is(#_#_#_,.pickCard) .pc{padding-right:16px;padding-bottom:78px}
 html[lang=en] #echoPick .pickCard.endless:is(#_#_#_,.pickCard)::after{content:"▶  PLAY"}
+/* v171 immune locked petri dishes: frosted lid, hue kept */
+body #imLvList .imLv.lock:is(#_#_#_,.imLv) .imLvN{filter:saturate(.6) brightness(.82)!important;color:#e8eeff!important;text-shadow:0 1px 0 #0008,0 0 6px #0009;box-shadow:inset 0 0 0 23px rgba(170,195,240,.16),inset 0 -6px 10px rgba(0,0,0,.35),0 0 0 1.5px rgba(200,225,255,.35),0 0 0 4px rgba(20,30,70,.7),0 3px 6px #0008!important}
+body #imLvList .imLv.lock:is(#_#_#_,.imLv) .imLvN::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(200,225,255,.4) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(circle,transparent 0 23px,#000 23.5px 27px,transparent 27.5px);mask:radial-gradient(circle,transparent 0 23px,#000 23.5px 27px,transparent 27.5px)}
+body #imLvList .imLv.lock:is(#_#_#_,.imLv) .imLvI{opacity:.75}
+body #imLvList .imLv.lock:is(#_#_#_,.imLv) .imLvI b{color:#c8d4f4}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
