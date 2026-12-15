@@ -1932,6 +1932,18 @@ body:is([data-m=diner],[data-m=kitchen],[data-m=bike]) .diamonds:is(#_#_#_,.diam
 /* v165: maxed upgrades read as an earned gold badge, not a dead button */
 :is(.buy,.imLabB).max:is(#_#_#_,button):disabled,:is(.buy,.imLabB).max:is(#_#_#_,button){opacity:1!important;filter:none!important;cursor:default;position:relative;padding-left:24px!important;font:900 12px Rubik,sans-serif!important;letter-spacing:.08em;color:#5a2a00!important;text-shadow:0 1px 0 #fff8!important;background:linear-gradient(180deg,#fff1a8,#ffd23a 50%,#e8a018)!important;box-shadow:inset 0 2px 0 #fffb,inset 0 -3px 0 #b8700a,0 0 0 2px #8a4a00,0 0 12px #ffd23a66!important}
 :is(.buy,.imLabB).max::before{content:"★";position:absolute;left:8px;top:50%;transform:translateY(-52%);font-size:13px;color:#b85a00;text-shadow:0 1px 0 #fff8}
+/* v166 deep yard/market */
+#dock .dockRow:is(#_#_#_,.dockRow):has(>.dkShip){display:grid!important;grid-template-columns:104px 1fr;grid-template-rows:auto auto;gap:8px 12px;align-items:start}
+#dock .dockRow:is(#_#_#_,.dockRow)>.dkShip{width:104px;height:70px;grid-row:1}
+#dock .dockRow:is(#_#_#_,.dockRow):has(>.dkShip)>.buy{grid-column:1/-1;width:100%;min-height:42px;font:900 15px/1 Rubik,sans-serif!important;letter-spacing:.02em}
+#dock .dockRow:is(#_#_#_,.dockRow):has(>.dkShip) .info small{font-size:12.5px;line-height:1.3}
+#dock .dockRow:is(#_#_#_,.dockRow) .dkStat{display:block;margin-top:5px;font:700 11.5px/1.35 Rubik,sans-serif}
+#dock .dockRow.cur:is(#_#_#_,.dockRow){box-shadow:inset 0 0 0 2px #ffd36b,0 0 18px #ffd36b33!important}
+#dock .dkBtns:is(#_#_#_,.dkBtns){flex:none;width:108px;gap:6px}
+#dock .dkBtns:is(#_#_#_,.dkBtns) .buy{width:100%;min-width:0;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:5px;font:900 13.5px/1 Rubik,sans-serif!important}
+#dock .dkBtns:is(#_#_#_,.dkBtns) .buy em{font-style:normal;opacity:.85;font-weight:800;font-size:11.5px}
+#dock .dkBtns:is(#_#_#_,.dkBtns) .buy i{flex:none;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c0,#ffd23a 45%,#c87a08);box-shadow:inset 0 0 0 1.5px #8a4a00}
+#dock .dkBtns:is(#_#_#_,.dkBtns) .buy+.buy{background:linear-gradient(#fff2a0,#ffd23a 45%,#f09a0a)!important;color:#5a2a00!important;box-shadow:inset 0 2px 0 #fffbe0,inset 0 -3px 0 #c4600a,0 0 0 1.5px #7a3a08!important;text-shadow:none!important}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -5332,8 +5344,8 @@ function openDock(){
       row.innerHTML=`<span class="dkPart">${pIco(k)}</span><span class="info"><b>${pName(k)} ×${own(k)}</b><small>${P.p} ${L('кр за штуку','cr each')}</small></span>`;
       const bx=document.createElement('span');bx.className='dkBtns';
       const sell=n=>{const s2=dSave(),h=s2.parts[k]||0;n=Math.min(n,h);if(n<=0)return;s2.parts[k]=h-n;s2.money+=n*P.p;save('echoloop_deep',s2);sfx('coin');openDock()};
-      const b1=document.createElement('button');b1.className='buy dbuy';b1.textContent=`+${P.p}`;b1.onclick=()=>sell(1);
-      const b2=document.createElement('button');b2.className='buy dbuy';b2.textContent=L('Все','All')+' +'+P.p*own(k);b2.onclick=()=>sell(1e9);
+      const b1=document.createElement('button');b1.className='buy dbuy';b1.innerHTML=`<em>×1</em> +${P.p}<i></i>`;b1.onclick=()=>sell(1);
+      const b2=document.createElement('button');b2.className='buy dbuy';b2.innerHTML=`<em>${L('Все','All')}</em> +${P.p*own(k)}<i></i>`;b2.onclick=()=>sell(1e9);
       bx.append(b1,b2);row.appendChild(bx);box.appendChild(row)}}
   const st=dStats(sv.up,sv.sub);$('dockStats').textContent=`${L(subById(sv.sub).n,subById(sv.sub).en)} · ${L('корпус','hull')} ${st.hull} · O₂ ${st.o2} ${L('с','s')} · ${L('свет','light')} ${st.lamp} · ${L('трюм','hold')} ${st.hold}`;
   showOnly('dock');
