@@ -1899,6 +1899,11 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #bkGarage .tbSt u.on:is(#_#_#_,u){background:linear-gradient(180deg,#c8ff9a,#5cd05a 55%,#2a8a2a);box-shadow:inset 0 1px 0 #fff8,0 0 4px #7aff6a88}
 #bkGarage .tbSt em.up{color:#7aff6a;font-style:normal;font-size:10px}#bkGarage .tbSt em.dn{color:#ff7a5a;font-style:normal;font-size:10px}
 :is(#bkGarage,#bkLoc,#bkSum) .strip.quiet:is(#_#_#_,.strip){color:#fff3d6!important;background:linear-gradient(180deg,#a8693a,#7a4220 55%,#5a2c14)!important;box-shadow:inset 0 2px 0 #ffd8a055,inset 0 -4px 0 #3a1a08,0 0 0 2.5px #2a1408,0 5px 0 #2a1408,0 8px 12px #0007!important;text-shadow:0 2px 0 #2a1408!important}
+/* v161: trail HUD: wooden round exit/pause, task notes wrap instead of cutting */
+body[data-m=bike] :is(#exitX,#bkPauseB):is(#_#_#_,#exitX,#bkPauseB){background:radial-gradient(circle at 50% 30%,#8a5230,#4a2412 72%)!important;box-shadow:inset 0 2px 0 #c08a5a,inset 0 -3px 0 #2a1006,0 0 0 2.5px #e8b860,0 0 0 4.5px #3a1a08,0 4px 10px #0008!important}
+body[data-m=bike] :is(#exitX,#bkPauseB) svg{fill:#ffe0a0!important;stroke:#ffe0a0!important;filter:drop-shadow(0 1.5px 0 #2a1006)!important}
+body #bkTasks>div span:is(#_#_#_,span){white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15;font:700 10px/1.15 Rubik,sans-serif}
+body #bkTasks>div b:is(#_#_#_,b){font:900 10.5px Rubik,sans-serif}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
