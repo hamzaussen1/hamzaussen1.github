@@ -1799,6 +1799,7 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #dock .dkPart:is(#_#_#_,.dkPart),#dock .dkShip:is(#_#_#_,.dkShip){background:radial-gradient(circle at 50% 35%,#3a5ac0,#121c5a)!important;box-shadow:inset 0 0 0 1.5px #7ab8ff66,0 2px 0 #0006!important}
 #dock .diamonds:is(#_#_#_,.diamonds){margin-left:6px}#dock .diamonds:is(#_#_#_,.diamonds) i{border-color:#9ad4ff99}
 #dock .diamonds:is(#_#_#_,.diamonds) i.on{background:#ffd23a;border-color:#ffd23a}
+#howPick:is(#_#_#_,#howPick){display:flex;flex-direction:column;gap:10px}#howPick .pickups div{font:700 12.5px/1.25 Rubik,sans-serif;color:#fff;padding:6px 8px;border-radius:14px;background:#ffffff10;box-shadow:inset 0 0 0 1px #7ab8ff33}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -1992,12 +1993,12 @@ body:is([data-m=diner],[data-m=kitchen]) #exitX svg{fill:none!important;stroke:#
     <ul class="legend" id="howList"></ul>
     <div id="howPick"><span class="lbl" data-echo="ЧТО ПОДБИРАТЬ">ЧТО ПОДБИРАТЬ</span>
     <div class="pickups">
-      <div><i class="pk crystal"></i><span>Опыт</span></div></div>
+      <div><i class="pk crystal"></i><span>Опыт</span></div>
       <div><i class="pk fly"></i><span>Притянуть весь опыт</span></div>
       <div><i class="pk dew"></i><span>Лечение</span></div>
       <div><i class="pk chest"></i><span>Редкое улучшение</span></div>
       <div><i class="pk altar"></i><span>Алтарь: стой внутри</span></div>
-    </div>
+    </div></div>
     <button class="strip" data-back>Понятно</button>
   </div>
 </div>
