@@ -1886,6 +1886,7 @@ body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet
 #quests .gdays span:is(#_#_#_,span){display:flex;flex-direction:column;align-items:center;gap:2px}
 #quests .gdays span .gGem,#quests .gdays span .gChk{margin:1px auto}
 #quests .gdays u{text-decoration:none;font:900 11px Rubik,sans-serif}
+.gIn{display:inline-block;vertical-align:-.18em;margin:0 .08em}.gIn .gGem{width:1.15em;height:1em;display:inline-block}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -10965,6 +10966,13 @@ function lobbyHero(t){const c=$('lbHero');if(!c||$('menu').hidden||menuMode!=='e
 $('lbCur').onclick=()=>{initAudio();sfx('click');$('hCur').click()};
 updateHeroUI();setMode(menuMode);openHome();document.documentElement.style.setProperty('--lum',`url(${lumIcon()})`);
 requestAnimationFrame(frame);
+
+/* v157: swap the ◆ glyph for the painted gem in reward texts */
+(function(){const roots=['quests','giftBody','toast','bestLine'];let q=0;
+  function gemify(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())if(n.nodeValue.includes('◆')&&!n.parentNode.closest('svg'))ns.push(n);
+    for(const t of ns){const f=document.createDocumentFragment();t.nodeValue.split('◆').forEach((part,i)=>{if(i){const sp=document.createElement('span');sp.className='gIn';sp.innerHTML=GEMI;f.appendChild(sp)}if(part)f.appendChild(document.createTextNode(part))});t.parentNode.replaceChild(f,t)}}
+  function run(){q=0;for(const id of roots)gemify(document.getElementById(id))}
+  new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(run)}}).observe(document.body,{subtree:true,childList:true,characterData:true});run()})();
 window.__echo={eDev:()=>({HEROES,ET,DRAW,drawHero,PLAYER_PAL,paintPass,enemySprite}),zn:()=>({Z:ZN,znLay,znStonePos,seenTips,znMerge,znBuy,znUpBuy,znUpdate,ZN_UP,znBuyCost,znUpCost}),IMLV,BLD,imOpenMap,enterMode,openGuide,goMode:m=>{setMode(m);showOnly('menu')},get KT(){return KT},ktTick:dt=>ktTick(dt),ktOpenMap,ktOpenLevel,ktTryPlace,ktCfg,ktSave,ktSwat,drawSubX:(...a)=>drawSub(...a),finishRun:w=>finish(w),playStory,storyNext,storyEnd,gainFrag,openLore,get ST(){return ST},get DN(){return DN},dnStart,dnUpdate,dnRender,get BK(){return BK},bkStart,bkUpdate,bkRender:()=>bkRender(),trDev:()=>({TR_SPRW,trWheel,trBikePic,TR_BIKES,trLook,trSave0,trLandAng,TR_RDR,TR_FIG,trRdrImg,trRdrPart}),bkOpenGarage,trSave0,trBoost,crBrew,crPick,crCardDone,crMatch,CR_ING,crDishDraw:(g,id,x,y,s,t)=>crDish(g,id,x,y,s,t,{still:1}),crOpenBook,crOpenBag,crOpenShop,crCloseSheet,crMerge,crSave0,crLayout,CR_DISH,CR_KEYS,CR_D,crDishURL,crIngURL,get music(){return music},get AC(){return AC},sfx,get KT(){return KT},ktGrab,ktStart,ktUpdate,ktPlace,ktRender,KIT,KBUG,metaEnd,openQuests,openSettings,openShop,openGifts,openHome,openModes,renderMetaRecords,fpsWatch,get CB(){return CB},cbStart,cbUpdate,cbHard,cbMove,cbRotate,cbGorStart:()=>cbGorStart(),cbSnakeStart:()=>cbSnakeStart(),get S(){return S},spawnEnemy,get IM(){return IM},get DP(){return DP},dStart,dUpdate,openDock,newGame,update,imStart,spawnPG,imOpenPick,imUpdate,imPlace,BLD,GW,GH,imFinish,dFinish,cbFinish,ktFinish,bkEnd,bkOpenGarage,bkOpenLoc};
 })();
 </script>
