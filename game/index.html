@@ -1769,7 +1769,7 @@ body[data-m=diner] .bItem:is(#_#_#_,.bItem) small{color:#8a4a1a!important}
 body:is([data-m=diner],[data-m=kitchen]) #toast:is(#_#_#_,#toast){background:repeating-linear-gradient(180deg,transparent 0 17px,rgba(120,80,40,.08) 17px 18px),linear-gradient(#fbf0d6,#ecd6a6);box-shadow:inset 0 2px 0 #fffaf0,inset 0 -3px 0 #c8a068,0 0 0 3px #6a3a1e,0 0 0 5.5px #e8c890,0 10px 24px #000a}
 body:is([data-m=diner],[data-m=kitchen]) #toast:is(#_#_#_,#toast) b{color:#8a2a10;-webkit-text-stroke:0;text-shadow:0 1.5px 0 #fff6dc}
 body:is([data-m=diner],[data-m=kitchen]) #toast:is(#_#_#_,#toast) small{color:#5a3a1e}
-body:is([data-m=diner],[data-m=kitchen]) :is(#over,#pause,#exitAsk) .strip.quiet:is(#_#_#_,.strip){background:linear-gradient(#a8693a,#7a4220 55%,#5a2c14)!important;box-shadow:inset 0 3px 0 #d09a62,inset 0 -5px 0 #3a1a08,0 0 0 3px #2a1206,0 5px 12px #0007!important;color:#ffe9c0!important;text-shadow:0 2px 0 #3a1a08!important}
+body:is([data-m=diner],[data-m=kitchen],[data-m=bike]) :is(#over,#pause,#exitAsk) .strip.quiet:is(#_#_#_,.strip){background:linear-gradient(#a8693a,#7a4220 55%,#5a2c14)!important;box-shadow:inset 0 3px 0 #d09a62,inset 0 -5px 0 #3a1a08,0 0 0 3px #2a1206,0 5px 12px #0007!important;color:#ffe9c0!important;text-shadow:0 2px 0 #3a1a08!important}
 #toast:is(#_#_#_,#toast){min-width:min(300px,calc(100vw - 32px))}
 .chapters:is(#_#_#_,.chapters){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .chap:is(#_#_#_,.chap){padding:8px 6px 9px;gap:6px;min-width:0}
@@ -1995,6 +1995,10 @@ body .tlC.lock:is(#_#_#_,.tlC) .tlLock svg{stroke:#ffd23a;width:16px;height:16px
 #buildP .bTask b{display:block;font:800 13px/1.25 Rubik,sans-serif!important;color:#3a2418!important;text-shadow:none!important}
 #buildP .bTask.ok b{color:#3a5a14!important;text-decoration:line-through;text-decoration-color:#4a9a2888}
 #buildP .bTask em{flex:none;font:900 12px/1 Rubik,sans-serif;font-style:normal;padding:4px 8px;border-radius:999px;background:linear-gradient(#fff2a0,#ffd23a 50%,#f09a0a);color:#5a2a00;box-shadow:inset 0 -2px 0 #c4600a,0 0 0 1.2px #7a3a08}
+/* v177 pause empty state */
+#buildP .bEmpty{grid-column:1/-1;margin:0;padding:12px 14px 12px 54px;position:relative;border-radius:14px;font:600 12.5px/1.35 Rubik,sans-serif;color:#d8e4ff;background:#0003;box-shadow:inset 0 0 0 1.5px #ffffff22}
+#buildP .bEmpty b{display:block;font:900 14px/1.3 Rubik,sans-serif;color:#fff}
+#buildP .bEmpty::before{content:"";position:absolute;left:12px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:radial-gradient(circle at 30% 35%,#ff9ac8 0 3px,transparent 3.5px),radial-gradient(circle at 65% 60%,#ffd0e4 0 2.5px,transparent 3px),radial-gradient(circle,#5a1a40 0 60%,#ffb8d888 68%,transparent 74%);box-shadow:0 0 0 1.5px #ffffff44}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -4796,7 +4800,7 @@ $('antiBtn').addEventListener('pointerdown',e=>{e.preventDefault();initAudio();i
 $('imPause').onclick=()=>{initAudio();imPause()};
 function imPause(){if(!IM||IM.mode!=='play')return;IM.mode='pause';IM.painting=false;duck(true);
   const cnt={};for(const b of IM.bld)cnt[b.type]=(cnt[b.type]||0)+1;
-  $('buildP').innerHTML=BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem"><span class="medal" style="--ring:${BLD[k].col}">${bIc(k)}</span><span><b>${BLD[k].name}</b><small>построено: ${cnt[k]}</small></span></div>`).join('')||'<p class="lead">Пока ничего не построено.</p>';
+  $('buildP').innerHTML=BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem"><span class="medal" style="--ring:${BLD[k].col}">${bIc(k)}</span><span><b>${BLD[k].name}</b><small>построено: ${cnt[k]}</small></span></div>`).join('')||`<p class="bEmpty"><b>${kTr('Пока пусто','Nothing yet')}</b>${kTr('Ставь мембраны и клетки-защитники: они появятся здесь.','Place membranes and defender cells: they will show up here.')}</p>`;
   showOnly('pause')}
 function imResume(){if(!IM||IM.mode!=='pause')return;IM.mode='play';duck(false);showOnly(null)}
 function setStatLabels(a){document.querySelectorAll('#over .stats span').forEach((s,i)=>s.textContent=a[i])}
