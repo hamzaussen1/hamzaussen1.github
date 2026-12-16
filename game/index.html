@@ -9084,11 +9084,17 @@ Object.assign(CR_IF,{
   V(g,PB(q=>{q.moveTo(-15,18);q.bezierCurveTo(-18,-8,-12,-36,0,-46);q.bezierCurveTo(12,-36,18,-8,15,18);q.quadraticCurveTo(0,23,-15,18);q.closePath()}),'#f4d4cc',{b:[-18,-46,36,69],gloss:.8,tex:()=>{crTxDots(g,34,'rgba(200,80,90,.45)',1.4,-15,-40,30,56,17);const sg=g.createLinearGradient(-15,0,15,0);sg.addColorStop(0,'rgba(220,120,140,.25)');sg.addColorStop(.5,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(160,80,110,.25)');g.fillStyle=sg;g.fillRect(-18,-46,36,69)}});
   for(const sd of[-1,1]){g.fillStyle='#fff';g.beginPath();g.ellipse(sd*7,8,4.2,4.6,0,0,TAU);g.fill();g.fillStyle='#1a1418';g.beginPath();g.arc(sd*7+.6,8.6,2.6,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(sd*7-.4,7.2,1,0,TAU);g.fill()}}});
 Object.assign(CR_IF,{
- ginger(g){ // knobbly rhizome with ring scars and a fresh cut face
-  const P=PB(q=>{q.moveTo(-40,10);q.bezierCurveTo(-44,-4,-30,-10,-22,-6);q.bezierCurveTo(-24,-24,-6,-30,-2,-16);q.bezierCurveTo(2,-34,20,-30,16,-12);q.bezierCurveTo(30,-18,44,-6,38,8);q.bezierCurveTo(44,20,24,26,10,20);q.bezierCurveTo(0,28,-20,26,-26,20);q.bezierCurveTo(-36,24,-44,18,-40,10);q.closePath()});
-  V(g,P,'#d8a860',{b:[-44,-30,88,58],gloss:.45,tex:()=>{g.strokeStyle='rgba(120,70,20,.45)';g.lineWidth=1;for(const [x,y,r] of[[-30,6,10],[-8,-14,9],[10,-14,8],[28,2,10],[0,10,14]]){for(let k=0;k<2;k++){g.beginPath();g.ellipse(x,y+k*5,r,3,0,Math.PI*.1,Math.PI*.9);g.stroke()}}crTxDots(g,40,'rgba(150,90,30,.35)',.8,-40,-26,80,50,11)}});
-  g.save();g.translate(-39,10);g.rotate(.2);V(g,PE(0,0,5,9),'#f6e090',{b:[-5,-9,10,18],gloss:.8,hl:.2,lw:.8});g.strokeStyle='rgba(200,150,40,.5)';g.lineWidth=.6;g.beginPath();g.ellipse(0,0,3,6,0,0,TAU);g.stroke();g.restore();
-  for(const [x,y] of[[-2,-30],[16,-28]]){g.fillStyle='#e8b8a0';g.beginPath();g.ellipse(x,y,3,2,0,0,TAU);g.fill()}},
+ ginger(g){ // knobbly rhizome: three fingers, ring scars, two fresh cut faces, pink buds
+  g.save();g.scale(1.05,1.18);
+  const P=PB(q=>{q.moveTo(-40,10);q.bezierCurveTo(-44,-4,-32,-12,-22,-6);q.bezierCurveTo(-26,-26,-6,-34,-2,-16);q.bezierCurveTo(2,-36,22,-32,16,-12);q.bezierCurveTo(30,-20,46,-6,38,8);q.bezierCurveTo(44,20,24,26,10,20);q.bezierCurveTo(0,28,-20,26,-26,20);q.bezierCurveTo(-36,24,-44,18,-40,10);q.closePath()});
+  V(g,P,'#cf9548',{b:[-44,-32,88,60],gloss:.5,tex:()=>{
+   g.strokeStyle='rgba(90,45,10,.55)';g.lineWidth=2;g.lineCap='round';for(const [a,b,c,d] of[[-22,-6,-18,6],[-2,-16,0,-2],[16,-12,14,0]]){g.beginPath();g.moveTo(a,b);g.quadraticCurveTo((a+c)/2+3,(b+d)/2,c,d);g.stroke()}
+   g.strokeStyle='rgba(110,60,15,.5)';g.lineWidth=1.1;for(const [x,y,r] of[[-30,6,10],[-10,-16,8],[9,-18,7],[28,2,10],[0,10,14],[-16,14,8]]){for(let k=0;k<2;k++){g.beginPath();g.ellipse(x,y+k*5,r,3,0,Math.PI*.1,Math.PI*.9);g.stroke()}}
+   crTxDots(g,60,'rgba(120,70,20,.4)',.9,-40,-28,80,52,11);
+   g.fillStyle='rgba(255,230,170,.35)';g.beginPath();g.ellipse(-6,2,16,5,-.15,0,TAU);g.fill()}});
+  for(const [x,y,r] of[[-40,10,.25],[38,6,-.35]]){g.save();g.translate(x,y);g.rotate(r);V(g,PE(0,0,6,10),'#f8d860',{b:[-6,-10,12,20],gloss:.9,hl:.25,lw:1});g.strokeStyle='rgba(200,140,20,.55)';g.lineWidth=.7;g.beginPath();g.ellipse(0,0,3.6,6.6,0,0,TAU);g.stroke();g.fillStyle='rgba(220,160,30,.5)';for(let k=0;k<6;k++){g.beginPath();g.arc(Math.cos(k)*2.2,Math.sin(k*1.7)*4,.5,0,TAU);g.fill()}g.restore()}
+  for(const [x,y,a] of[[-4,-33,-.3],[18,-31,.3],[-26,-11,-.6]]){g.save();g.translate(x,y);g.rotate(a);const gr=g.createLinearGradient(0,4,0,-6);gr.addColorStop(0,'#f0a8a0');gr.addColorStop(1,'#b8d870');g.fillStyle=gr;g.beginPath();g.moveTo(-3.2,3);g.quadraticCurveTo(-2.6,-4,0,-7);g.quadraticCurveTo(2.6,-4,3.2,3);g.closePath();g.fill();g.strokeStyle='rgba(120,60,40,.55)';g.lineWidth=.8;g.stroke();g.restore()}
+  g.restore()},
  flour(g){ // paper flour sack, folded top, a scoop of flour spilled with a wheat ear
   const bag=PB(q=>{q.moveTo(-26,40);q.lineTo(-28,-18);q.lineTo(-18,-30);q.lineTo(18,-30);q.lineTo(28,-18);q.lineTo(26,40);q.quadraticCurveTo(0,44,-26,40);q.closePath()});
   V(g,bag,'#efe2c6',{b:[-28,-30,56,72],gloss:.35,tex:()=>{g.strokeStyle='rgba(150,120,80,.25)';g.lineWidth=.8;for(const x of[-14,6,18]){g.beginPath();g.moveTo(x,-28);g.quadraticCurveTo(x+3,6,x-2,40);g.stroke()}
