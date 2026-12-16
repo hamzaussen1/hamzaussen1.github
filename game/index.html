@@ -7738,6 +7738,14 @@ function ktPaintBg(L,P,id){const d=Math.min(2,DPR),c=document.createElement('can
   g.save();rr(g,fx-6,fy-6,fw+12,fh+12,20);g.clip();g.strokeStyle='rgba(40,20,8,.22)';g.lineWidth=1.4;for(let i=0;i<26;i++){const y=fy-6+(fh+12)*i/26+R()*4;g.beginPath();g.moveTo(fx-10,y);for(let x=fx;x<fx+fw+16;x+=40)g.quadraticCurveTo(x+20,y+(R()-.5)*7,x+40,y+(R()-.5)*3);g.stroke()}
   for(let i=0;i<5;i++){const kx=fx+R()*fw,ky=fy+R()*fh;g.strokeStyle='rgba(40,20,8,.3)';g.beginPath();g.ellipse(kx,ky,6+R()*6,3+R()*2,0,0,TAU);g.stroke();g.beginPath();g.ellipse(kx,ky,3,1.5,0,0,TAU);g.stroke()}g.restore();
   g.lineWidth=3;g.strokeStyle='#2a160c';rr(g,fx-6,fy-6,fw+12,fh+12,20);g.stroke();g.lineWidth=2;g.strokeStyle='rgba(255,236,200,.35)';rr(g,fx-3,fy-3,fw+6,fh+6,17);g.stroke();
+  // brass corner brackets with screws on the counter slab
+  for(const [cx2,cy2,sx,sy] of[[fx-6,fy-6,1,1],[fx+fw+6,fy-6,-1,1],[fx-6,fy+fh+6,1,-1],[fx+fw+6,fy+fh+6,-1,-1]]){g.save();g.translate(cx2,cy2);g.scale(sx,sy);
+   g.beginPath();g.moveTo(3,3);g.lineTo(34,3);g.quadraticCurveTo(30,9,16,10);g.quadraticCurveTo(10,12,10,18);g.quadraticCurveTo(9,30,3,34);g.closePath();
+   const bg2=g.createLinearGradient(0,0,30,30);bg2.addColorStop(0,'#fff0b0');bg2.addColorStop(.45,'#d8a040');bg2.addColorStop(1,'#7a4a12');g.fillStyle=bg2;g.fill();g.strokeStyle='#3a2006';g.lineWidth=1.5;g.stroke();
+   g.strokeStyle='rgba(255,250,220,.7)';g.lineWidth=1;g.beginPath();g.moveTo(6,6);g.lineTo(28,6);g.stroke();
+   for(const [px,py] of[[9,9],[24,7],[7,24]]){g.fillStyle='#5a3410';g.beginPath();g.arc(px,py,2.6,0,TAU);g.fill();g.fillStyle='#e8c070';g.beginPath();g.arc(px-.4,py-.4,1.9,0,TAU);g.fill();g.strokeStyle='#5a3410';g.lineWidth=.9;g.beginPath();g.moveTo(px-1.5,py-1.5);g.lineTo(px+1.1,py+1.1);g.stroke()}g.restore()}
+  // brass nameplate in the middle of the bottom edge
+  {const nw=Math.min(90,fw*.18),nx=fx+fw/2-nw/2,ny=fy+fh+1;const ng=g.createLinearGradient(0,ny,0,ny+9);ng.addColorStop(0,'#fff0b0');ng.addColorStop(.5,'#d8a040');ng.addColorStop(1,'#7a4a12');g.fillStyle=ng;rr(g,nx,ny,nw,9,4);g.fill();g.strokeStyle='#3a2006';g.lineWidth=1.2;g.stroke();g.fillStyle='#5a3410';for(const px of[nx+5,nx+nw-5]){g.beginPath();g.arc(px,ny+4.5,1.6,0,TAU);g.fill()}}
   // inset well for the tiles
   g.fillStyle='rgba(0,0,0,.4)';rr(g,L.ox-4,L.oy-4,L.bw+8,L.bh+8,8);g.fill();
   // glazed tiles: per-tile tone shift, glossy top-left sheen, crazing, dark grout
@@ -7747,6 +7755,8 @@ function ktPaintBg(L,P,id){const d=Math.min(2,DPR),c=document.createElement('can
    g.save();g.clip();g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.moveTo(x,y);g.lineTo(x+L.cw*.75,y);g.quadraticCurveTo(x+L.cw*.3,y+L.ch*.18,x,y+L.ch*.6);g.closePath();g.fill();
    g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x,y+L.ch-gp*3.2,L.cw,gp*3.2);g.fillStyle='rgba(0,0,0,.06)';g.fillRect(x+L.cw-gp*3,y,gp*3,L.ch);
    if(R()<.3){g.strokeStyle='rgba(90,60,30,.18)';g.lineWidth=.8;g.beginPath();let px=x+R()*L.cw,py=y+R()*L.ch;g.moveTo(px,py);for(let k=0;k<3;k++){px+=(R()-.5)*L.cw*.4;py+=(R()-.5)*L.ch*.4;g.lineTo(px,py)}g.stroke()}
+   if(id==='board'){g.strokeStyle='rgba(140,90,40,.16)';g.lineWidth=1;for(let k=0;k<5;k++){const yy=y+L.ch*(.15+k*.18)+(R()-.5)*3;g.beginPath();g.moveTo(x,yy);g.bezierCurveTo(x+L.cw*.3,yy+(R()-.5)*5,x+L.cw*.7,yy+(R()-.5)*5,x+L.cw,yy+(R()-.5)*3);g.stroke()}if(R()<.35){g.strokeStyle='rgba(120,80,40,.2)';g.beginPath();g.ellipse(x+L.cw*(.3+R()*.4),y+L.ch*(.3+R()*.4),L.cw*.08,L.ch*.04,0,0,TAU);g.stroke()}}
+   {const n2=R()<.5?2:1;for(let k=0;k<n2;k++){const kx=x+L.cw*(.2+R()*.6),ky=y+L.ch*(.2+R()*.6),ka=(R()-.5)*1.2,kl=L.cw*(.15+R()*.2);g.strokeStyle='rgba(90,55,25,.22)';g.lineWidth=.9;g.beginPath();g.moveTo(kx-Math.cos(ka)*kl,ky-Math.sin(ka)*kl);g.lineTo(kx+Math.cos(ka)*kl,ky+Math.sin(ka)*kl);g.stroke();g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=.6;g.beginPath();g.moveTo(kx-Math.cos(ka)*kl,ky-Math.sin(ka)*kl+1);g.lineTo(kx+Math.cos(ka)*kl,ky+Math.sin(ka)*kl+1);g.stroke()}}
    g.restore();g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1;g.beginPath();g.moveTo(x+gp*2,y+gp+.5);g.lineTo(x+L.cw-gp*2,y+gp+.5);g.stroke()}
   // lane tint so each row still reads
   for(let j=0;j<KC;j++){if(j%2)continue;g.fillStyle='rgba(120,80,40,.05)';g.fillRect(L.ox,L.oy+j*L.ch,L.bw,L.ch)}
