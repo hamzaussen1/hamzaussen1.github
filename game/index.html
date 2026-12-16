@@ -8487,8 +8487,42 @@ function crSteam(g,u,t,n){g.save();g.globalCompositeOperation='lighter';for(let 
 function crDishRaw(g,id,s,t,o){o=o||{};const D=CR_D[id],L=D.look,u=s/100;g.save();g.lineJoin='round';g.lineCap='round';
   if(L.v==='plate'){crPlate(g,u,L.plateC);if(L.fire)crFireAura(g,u,t,L.fire);g.save();g.translate(0,2*u);CR_PI[L.it](g,u,t);g.restore()}
   else if(L.v==='bowl')crBowl(g,u,t,L);else if(L.v==='cup')crDrink(g,u,t,L);else if(L.v==='goblet')crGoblet(g,u,t);else if(L.v==='loaf')crLoaf(g,u,t);else if(L.v==='pie')crPie(g,u,t,L);else if(L.v==='stack')crStack(g,u,t);
-  else if(L.v==='skewer')crSkewer(g,u,t);else if(L.v==='cake')crCake(g,u,t,L);else if(L.v==='pud')crPud(g,u,t);else if(L.v==='ramen')crRamen(g,u,t);else if(L.v==='pan')crPan(g,u,t,L);else if(L.v==='fondue')crFondue(g,u,t,L);else if(L.v==='jar')crJar(g,u,t);else if(L.v==='candy')crCandy(g,u,t);else if(L.v==='sharl')crSharl(g,u,t);else if(L.v==='bakedap')crBakedApple(g,u,t);else if(L.v==='eggs')crEggs(g,u,t);
+  else if(L.v==='skewer')crSkewer(g,u,t);else if(L.v==='cake')crCake(g,u,t,L);else if(L.v==='pud')crPud(g,u,t);else if(L.v==='ramen')crRamen(g,u,t);else if(L.v==='pan')crPan(g,u,t,L);else if(L.v==='fondue')crFondue(g,u,t,L);else if(L.v==='jar')crJar(g,u,t);else if(L.v==='candy')crCandy(g,u,t);else if(L.v==='sharl')crSharl(g,u,t);else if(L.v==='bakedap')crBakedApple(g,u,t);else if(L.v==='eggs')crEggs(g,u,t);else if(L.v==='toastegg')crToastEgg(g,u,t);
   if(L.hot&&!o.still)crSteam(g,u,t,3);g.restore()}
+function crToastEgg(g,u,t){ // two toast slices: one with a sunny fried egg, one with melted cheese and tomato; butter, pepper, parsley
+  crPlate(g,u);g.save();g.translate(0,3*u);g.scale(1.35,1.35);
+  const slice=(x,y,a)=>{g.save();g.translate(x*u,y*u);g.rotate(a);
+   g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(2*u,9*u,18*u,6*u,0,0,TAU);g.fill();
+   // bread shape (squarish with domed top) in perspective
+   const P=()=>{g.beginPath();g.moveTo(-15*u,8*u);g.lineTo(-15*u,-3*u);g.bezierCurveTo(-17*u,-12*u,-6*u,-13*u,0,-10*u);g.bezierCurveTo(6*u,-13*u,17*u,-12*u,15*u,-3*u);g.lineTo(15*u,8*u);g.quadraticCurveTo(0,10*u,-15*u,8*u);g.closePath()};
+   // thickness
+   g.save();g.translate(0,2.6*u);P();g.fillStyle='#8a4a14';g.fill();g.restore();
+   P();g.fillStyle='#b8661e';g.fill();g.strokeStyle=crInk;g.lineWidth=1.2*u;g.stroke(); // crust
+   g.save();g.scale(.84,.82);g.translate(0,.6*u);P();const cg=g.createRadialGradient(-4*u,-4*u,2*u,0,0,17*u);cg.addColorStop(0,'#fff0b8');cg.addColorStop(.6,'#f0bf60');cg.addColorStop(1,'#d08a30');g.fillStyle=cg;g.fill();g.clip();
+   g.fillStyle='rgba(170,100,30,.35)';for(let i=0;i<26;i++){g.beginPath();g.ellipse(((i*13)%28-14)*u,((i*7)%18-10)*u,.9*u,.5*u,0,0,TAU);g.fill()}
+   g.restore();g.restore()};
+  slice(-11,-4,-.18);slice(12,4,.14);
+  // fried egg on left slice
+  g.save();g.translate(-11*u,-5*u);g.rotate(-.18);g.fillStyle='#ffffff';g.strokeStyle='#c8b898';g.lineWidth=.8*u;g.beginPath();
+  for(let i=0;i<=18;i++){const q=i/18*TAU,r=(12+Math.sin(i*1.9)*1.8)*u;g.lineTo(Math.cos(q)*r,Math.sin(q)*r*.7)}g.closePath();g.fill();g.stroke();
+  g.strokeStyle='rgba(200,150,80,.5)';g.lineWidth=1*u;g.beginPath();g.ellipse(0,0,10*u,6.4*u,0,.3,1.6);g.stroke();
+  const yg=g.createRadialGradient(-1.4*u,-1.6*u,.5*u,0,0,5.4*u);yg.addColorStop(0,'#ffe680');yg.addColorStop(.5,'#ffaa10');yg.addColorStop(1,'#d86a00');g.fillStyle=yg;g.strokeStyle='#a04a00';g.lineWidth=.7*u;g.beginPath();g.arc(1*u,-.5*u,5.2*u,0,TAU);g.fill();g.stroke();
+  g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(-.8*u,-2.6*u,1.8*u,.8*u,-.4,0,TAU);g.fill();
+  g.fillStyle='#2a2018';for(let k=0;k<6;k++)g.fillRect(((k*5)%13-6)*u,((k*3)%7-3)*u,.6*u,.6*u);
+  g.restore();
+  // melted cheese + tomato on right slice
+  g.save();g.translate(12*u,3*u);g.rotate(.14);g.fillStyle='#ffd040';g.strokeStyle='#c08a10';g.lineWidth=.8*u;g.beginPath();g.moveTo(-12*u,-7*u);g.lineTo(12*u,-8*u);g.lineTo(12*u,3*u);g.quadraticCurveTo(10*u,8*u,8*u,4*u);g.lineTo(2*u,5*u);g.quadraticCurveTo(0,10*u,-2*u,5*u);g.lineTo(-12*u,4*u);g.closePath();g.fill();g.stroke();
+  g.fillStyle='rgba(255,240,170,.7)';g.fillRect(-10*u,-6*u,14*u,1.4*u);
+  for(const [x,y] of[[-5,-1],[5,-2]]){const tg=g.createRadialGradient(x*u-1*u,y*u-1*u,.5*u,x*u,y*u,6*u);tg.addColorStop(0,'#ff8a70');tg.addColorStop(1,'#c8201a');g.fillStyle=tg;g.strokeStyle='#7a0a08';g.lineWidth=.7*u;g.beginPath();g.ellipse(x*u,y*u,5.6*u,4.2*u,0,0,TAU);g.fill();g.stroke();
+   g.fillStyle='#ffb0a0';g.strokeStyle='rgba(122,10,8,.6)';for(let k=0;k<3;k++){const a=k/3*TAU+.3;g.beginPath();g.ellipse(x*u+Math.cos(a)*2.2*u,y*u+Math.sin(a)*1.6*u,1.4*u,.9*u,a,0,TAU);g.fill();g.stroke();g.fillStyle='#fff0a0';g.beginPath();g.arc(x*u+Math.cos(a)*2.2*u,y*u+Math.sin(a)*1.6*u,.35*u,0,TAU);g.fill();g.fillStyle='#ffb0a0'}}
+  g.restore();
+  // butter curl
+  g.save();g.translate(24*u,-10*u);g.fillStyle='#fff0a0';g.strokeStyle='#b88a10';g.lineWidth=.7*u;g.beginPath();g.moveTo(-5*u,1.5*u);g.bezierCurveTo(-5*u,-4.5*u,5*u,-4.5*u,5*u,1*u);g.bezierCurveTo(3*u,-1.6*u,-2.6*u,-1.6*u,-3.2*u,2*u);g.closePath();g.fill();g.stroke();g.restore();
+  // parsley + pepper
+  for(const [x,y] of[[-4,-14],[18,-2],[-24,4]]){g.fillStyle='#3f9a2a';g.strokeStyle='#1e5a14';g.lineWidth=.5*u;for(let k=0;k<3;k++){const a=k/3*TAU;g.beginPath();g.arc(x*u+Math.cos(a)*1.4*u,y*u+Math.sin(a)*1.2*u,1.4*u,0,TAU);g.fill();g.stroke()}}
+  g.fillStyle='#2a2018';for(let i=0;i<12;i++)g.fillRect(((i*17)%44-22)*u,((i*13)%20-12)*u,.6*u,.6*u);
+g.restore();
+}
 function crEggs(g,u,t){ // boiled eggs: lettuce bed, jammy halves with glossy yolks, a whole peeled egg, a brown egg in shell, green onion, pepper, salt pinch
   crPlate(g,u);g.save();g.translate(0,2*u);g.scale(1.3,1.3);
   // lettuce leaves
@@ -9500,7 +9534,7 @@ const CR_MORE=[
  ['grecha','Гречка с маслом','Buckwheat with butter',0,'buckwheat','butter milk',{v:'bowl',v2:1,liq:'#7a4a22',bowlC:'#f6efe2',band:'#3f7fc0',fn:crGrechaTop,hot:1}],
  ['grechamush','Гречка с грибами','Buckwheat with mushrooms',0,'buckwheat #mush','onion butter',{v:'pan',v2:1,base:'rice',baseC:'#8a5a30',p:{mush:8,onion:4},mound:6,hot:1}],
  ['oatmeal','Овсяная каша','Oatmeal',0,'oats milk','banana berry honey nuts apple',{v:'bowl',v2:1,liq:'#ecd6a4',fn:crOatTop,hot:1}],
- ['toastegg','Тост с яйцом','Egg on toast',0,'bread egg','butter cheese tomato',{v:'plate',v2:1,p:{toast:2,egg:2,tomato:2},spr:['pepperD','parsleyD']}],
+ ['toastegg','Тост с яйцом','Egg on toast',0,'bread egg','butter cheese tomato',{v:'toastegg'}],
  ['sandwich','Бутерброд с сыром','Cheese sandwich',0,'bread cheese','butter tomato cucumber',{v:'plate',v2:1,p:{toast:3,tomato:3},spr:['cheeseD','parsleyD']}],
  ['corncob','Варёная кукуруза','Boiled corn',0,'corn','butter',{v:'plate',v2:1,p:{corn:30},top:['butter'],hot:1}],
  ['lemonade','Лимонад','Lemonade',0,'lemon sugar','mint orange',{v:'cup',liq:'#ffe880',k:'lemon'}],
