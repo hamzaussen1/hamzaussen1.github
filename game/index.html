@@ -2045,6 +2045,9 @@ body #bkTasks>div:is(#_#_#_,div) u{min-width:6px;border-radius:999px;background:
 #over .panel #overTip[hidden]{display:none!important}
 #over .panel .lead.ovFact:is(#_#_#_,.lead){align-self:center;margin:0 auto 2px;padding:5px 14px;border-radius:999px;font:800 13px/1.25 Rubik,sans-serif;text-align:center;color:#fff6dc;background:#00000038;box-shadow:inset 0 0 0 1.5px #ffffff26}
 #over .panel .lead.ovFact~.ovTip~.stats{order:2}#over .panel .lead.ovFact~.ovTip~.shardLine{order:3}
+#buildO .bEmpty{grid-column:1/-1;margin:0;padding:12px 14px 12px 54px;position:relative;border-radius:14px;font:600 12.5px/1.35 Rubik,sans-serif;color:#d8e4ff;background:#0003;box-shadow:inset 0 0 0 1.5px #ffffff22;text-align:left}
+#buildO .bEmpty b{display:block;font:900 14px/1.3 Rubik,sans-serif;color:#fff}
+:is(#buildP,#buildO) .bEmpty.eEmpty::before{content:"";position:absolute;left:12px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 5l6 8-6 14-6-14z' fill='%2388f0ff' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round'/%3E%3Cpath d='M10 13h12M16 5v22' stroke='%23ffffff99' stroke-width='1'/%3E%3C/svg%3E") center/26px no-repeat,radial-gradient(circle,#1a3a7a 0 58%,#88f0ff66 66%,transparent 74%);box-shadow:0 0 0 1.5px #ffffff44,0 0 12px #88f0ff55}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -3138,7 +3141,7 @@ function buildHTML(){const items=[];
   for(const e of EVOS)if(S.evo[e.id])items.push(`<div class="bItem"><span class="medal" style="--ring:#ffd77a"><svg viewBox="0 0 24 24">${ICONS[e.w]}</svg></span><span><b>${e.name}</b><small>комбо</small></span></div>`);
   for(const r of RARE)if(S.rare[r.id])items.push(`<div class="bItem"><span class="medal" style="--ring:#f4c14a"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7L12 17l-6.5 4 2-7L2 9.5 9 9z"/></svg></span><span><b>${r.name}</b><small>редкое</small></span></div>`);
   for(const c of CURSES)if(cu(c.id))items.push(`<div class="bItem"><span class="medal" style="--ring:#ff6b8a"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l14 8M19 8L5 16"/></svg></span><span><b>${c.name} ×${cu(c.id)}</b><small style="color:#ff8fa5">${c.desc}</small></span></div>`);
-  return items.length?items.join(''):'<p class="lead">Пока без улучшений.</p>'}
+  return items.length?items.join(''):`<p class="bEmpty eEmpty"><b>${L('Пока без улучшений','No upgrades yet')}</b>${L('Собирай кристаллы опыта: на каждом уровне выбираешь новое умение.','Collect XP crystals: every level up lets you pick a new skill.')}</p>`}
 function musicVol(d){return(muted||!SET.music)?0:(d?.16:.42)}
 function duck(on){if(music&&AC)music.master.gain.setTargetAtTime(musicVol(on),AC.currentTime,.25)}
 function pauseGame(){if(!S||S.mode!=='play')return;S.mode='pause';duck(true);joy=null;$('buildP').innerHTML=buildHTML();showOnly('pause')}
@@ -3172,7 +3175,7 @@ function finish(win){
   $('newRec').hidden=!(runs>1&&(S.loop>best.loop||S.kills>best.kills||(win&&!best.win)));
   {const hb=best.heroes||{};hb[S.hero]=Math.max(hb[S.hero]||0,S.loop);saveBest({loop:Math.max(best.loop,S.loop),kills:Math.max(best.kills,S.kills),win:best.win||win||S.endless,heroes:hb})}
   setLbl('overEyebrow',win?'ПОБЕДА':'ЗАБЕГ ОКОНЧЕН');
-  $('overTitle').textContent=win?'Ты вырвался из петли':S.endless?`Бесконечность: ${S.loop} петель`:'Петля оборвалась';
+  $('overTitle').textContent=win?'Ты вырвался из петли':S.endless?L(`Бесконечность: ${S.loop} ${S.loop%10===1&&S.loop%100!==11?'петля':S.loop%10>=2&&S.loop%10<=4&&(S.loop%100<12||S.loop%100>14)?'петли':'петель'}`,`Endless: ${S.loop} loop${S.loop===1?'':'s'}`):'Петля оборвалась';
   $('overText').textContent=S.endless&&!win?`Сердце уже разбито. В бесконечной петле тебя одолел: ${S.killer||'лес'}. Проклятий накоплено: ${Object.values(S.curse).reduce((a,b)=>a+b,0)}.`:win?`Сердце леса разбито. Тебе помогли копий: ${S.echoCount}, потеряно: ${S.erased}.`:
     (`Тебя одолел: ${S.killer||'лес'}. `)+(S.loop<3?'Совет: двигайся по кругу. Эхо повторит этот путь и прикроет тебя со всех сторон.':`Ты продержался ${S.loop} петель. Совет: возьми «Лучи-связки», и лучи между тобой и копиями станут стеной.`);
   $('buildO').innerHTML=buildHTML();
