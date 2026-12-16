@@ -8505,6 +8505,29 @@ function crCandy(g,u,t){ // glass dish of glossy caramel squares, two wrapped to
   g.strokeStyle='rgba(255,220,150,.75)';g.lineWidth=1;g.beginPath();g.moveTo(-26,-1);g.bezierCurveTo(-14,-9,-5,8,7,-3);g.stroke();
   g.fillStyle='#d8800e';g.beginPath();g.moveTo(30,0);g.quadraticCurveTo(33,10,31,16);g.arc(31,16,2.4,0,Math.PI);g.quadraticCurveTo(28,8,29,1);g.fill();
   g.restore()}
+function crGrainTop(g,u,t,lr,lry,ly,R){ // three-grain side: wild rice, golden bulgur and pearl barley in wedges, butter curl, dill, peas
+  const U=u*1.6;
+  const sect=(a0,a1,draw)=>{g.save();g.beginPath();g.moveTo(0,ly);g.ellipse(0,ly,lr,lry,0,a0,a1);g.closePath();g.clip();draw();g.restore()};
+  const pts=(n,f)=>{const A=[];for(let i=0;i<n;i++){const a=R()*TAU,r=Math.sqrt(R());A.push([Math.cos(a)*r*lr,ly+Math.sin(a)*r*lry])}A.sort((a,b)=>a[1]-b[1]);for(const p of A)f(p[0],p[1])};
+  // wild rice: long dark grains
+  sect(-Math.PI*.5,Math.PI*.17,()=>{g.fillStyle='#4a2e1c';g.fillRect(-lr,ly-lry,lr*2,lry*2);pts(70,(x,y)=>{g.save();g.translate(x,y);g.rotate(R()*TAU);g.fillStyle=R()<.5?'#2a1a10':'#5a3a22';g.beginPath();g.roundRect(-3*U,-.75*U,6*U,1.5*U,.75*U);g.fill();g.fillStyle='rgba(255,230,200,.45)';g.fillRect(-2.2*U,-.55*U,3.6*U,.4*U);g.restore()})});
+  // golden bulgur: tiny angular bits
+  sect(Math.PI*.17,Math.PI*.83,()=>{g.fillStyle='#d8a850';g.fillRect(-lr,ly-lry,lr*2,lry*2);pts(120,(x,y)=>{g.fillStyle=['#f0c870','#c89038','#ffe0a0'][(R()*3)|0];g.fillRect(x,y,(1.2+R())*U,(1+R()*.6)*U)})});
+  // pearl barley: round glossy pearls with a dark seam
+  sect(Math.PI*.83,Math.PI*1.5,()=>{g.fillStyle='#b8a882';g.fillRect(-lr,ly-lry,lr*2,lry*2);pts(45,(x,y)=>{const gr=g.createRadialGradient(x-.6*U,y-.6*U,.2*U,x,y,2*U);gr.addColorStop(0,'#fffcf0');gr.addColorStop(1,'#c8b890');g.fillStyle=gr;g.beginPath();g.ellipse(x,y,2*U,1.6*U,0,0,TAU);g.fill();g.strokeStyle='#8a7650';g.lineWidth=.45*U;g.stroke();g.strokeStyle='rgba(120,90,50,.6)';g.lineWidth=.35*U;g.beginPath();g.moveTo(x-1*U,y);g.lineTo(x+1*U,y);g.stroke()})});
+  // section dividers glints
+  g.strokeStyle='rgba(255,240,200,.35)';g.lineWidth=.8*U;for(const a of[-Math.PI*.5,Math.PI*.17,Math.PI*.83]){g.beginPath();g.moveTo(0,ly);g.lineTo(Math.cos(a)*lr,ly+Math.sin(a)*lry);g.stroke()}
+  // green peas
+  for(const [x,y] of[[-lr*.35,ly+lry*.2],[lr*.4,ly+lry*.35],[lr*.15,ly-lry*.5],[-lr*.55,ly-lry*.35],[lr*.6,ly-lry*.1]]){const gr=g.createRadialGradient(x-.8*U,y-.8*U,.3*U,x,y,2.8*U);gr.addColorStop(0,'#c8f080');gr.addColorStop(1,'#3a8a22');g.fillStyle=gr;g.beginPath();g.arc(x,y,2.6*U,0,TAU);g.fill();g.strokeStyle='#1e5a14';g.lineWidth=.5*U;g.stroke()}
+  // butter curl in the centre
+  g.save();g.translate(0,ly-1*U);g.fillStyle='rgba(255,200,50,.5)';g.beginPath();g.ellipse(0,3*U,10*U,5*U,0,0,TAU);g.fill();
+  const bg=g.createLinearGradient(0,-6*U,0,5*U);bg.addColorStop(0,'#fff6b8');bg.addColorStop(1,'#f0c030');g.fillStyle=bg;g.strokeStyle='#a87408';g.lineWidth=.8*U;
+  g.beginPath();g.moveTo(-8*U,2*U);g.bezierCurveTo(-8*U,-7*U,8*U,-7*U,8*U,1*U);g.bezierCurveTo(5*U,-3*U,-4*U,-3*U,-5*U,3*U);g.closePath();g.fill();g.stroke();
+  g.strokeStyle='rgba(200,140,20,.6)';for(let i=-2;i<=2;i++){g.beginPath();g.moveTo(i*2.6*U,-4.5*U+Math.abs(i)*.8*U);g.lineTo(i*2*U,-1.8*U);g.stroke()}g.restore();
+  // dill sprig
+  g.save();g.translate(lr*.15,ly+lry*.05);g.rotate(.5);g.strokeStyle='#3d8a24';g.lineWidth=.9*U;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(15*U,0);g.stroke();g.strokeStyle='#6cc044';g.lineWidth=.6*U;
+  for(let i=1;i<7;i++){const px=i*2.2*U;for(const k of[-1,1]){g.beginPath();g.moveTo(px,0);g.lineTo(px+2.3*U,k*2.8*U);g.stroke()}}g.restore();
+}
 function crPestoTop(g,u,t,lr,lry,ly,R){ // rustic herb pesto: chunky green texture, olive-oil pools, pine nuts, basil leaves, parmesan shavings, garlic clove
   const U=u;u*=1.6;
   for(let i=0;i<90;i++){const a=R()*TAU,r=Math.sqrt(R()),x=Math.cos(a)*r*lr*.95,y=ly+Math.sin(a)*r*lry*.92;const c=['#2f7a22','#5aac38','#3d8a2a','#7cc04c','#24601a'][i%5];g.fillStyle=c;g.beginPath();g.ellipse(x,y,(1.4+R()*1.6)*U,(1+R())*U,R()*TAU,0,TAU);g.fill()}
@@ -9377,7 +9400,7 @@ const CR_MORE=[
  ['fruitsalad','Фруктовый салат','Fruit salad',0,'#fruit #fruit','mint honey sourcream',{v:'bowl',v2:1,liq:'#fff4e0',bowlC:'#f4efe6',band:'#e8608a',p:{banana:4,appleW:4,orangeS:2,berry:4,cherry:3},top:[]}],
  ['bakedapple','Печёное яблоко','Baked apple',0,'apple','honey cinnamon sugar nuts',{v:'plate',v2:1,p:{appleW:6,nut:5},drizzle:'#e89a20',spr:['cheeseD']}],
  ['boiledegg','Варёные яйца','Boiled eggs',0,'egg','greenonion dill',{v:'plate',v2:1,p:{egg:4,onion:4},spr:['pepperD']}],
- ['grainside','Гарнир из злаков','Grain side dish',0,'#grain','butter dill',{v:'plate',v2:1,base:'rice',baseC:'#e8d8b0',p:{herb:2},top:['butter'],mound:12,hot:1}],
+ ['grainside','Гарнир из злаков','Grain side dish',0,'#grain','butter dill',{v:'bowl',v2:1,liq:'#c8a868',bowlC:'#c8925a',band:'#6a3a18',fn:crGrainTop,hot:1}],
  ['caramel','Карамель','Caramel',0,'sugar','butter cream honey',{v:'candy'}],
  ['warmmilk','Тёплое молоко с мёдом','Warm milk & honey',0,'milk','honey cinnamon vanilla',{v:'cup',liq:'#fbf4e4',k:'milk'}],
  ['friedpot','Жареная картошка','Fried potatoes',0,'potato butter','onion dill garlic',{v:'pan',v2:1,p:{potato:14,onion:5},spr:['parsleyD'],hot:1}],
