@@ -2017,6 +2017,16 @@ body #bkTasks>div:is(#_#_#_,div) b{grid-column:2;grid-row:2;align-self:center;di
 body #bkTasks>div:is(#_#_#_,div) b::before{content:"";width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c0,#ffd23a 45%,#c87a08);box-shadow:inset 0 0 0 1px #8a4a00}
 body #bkTasks>div:is(#_#_#_,div) i{grid-column:1;grid-row:2;height:6px;margin-top:3px;border-radius:999px;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#7a542844 calc(25% - 1px) 25%),#c8a870!important;box-shadow:inset 0 1px 2px rgba(60,30,0,.5),0 1px 0 #fff8}
 body #bkTasks>div:is(#_#_#_,div) u{min-width:6px;border-radius:999px;background:linear-gradient(180deg,#d8ffa8,#6ac040 50%,#3a8a22)!important;box-shadow:0 0 4px #8ff06088}
+#shardLine:is(#_#_#_,#shardLine){display:flex;flex-wrap:wrap;justify-content:center;gap:6px 7px;margin:2px 0 4px;font:700 12px/1.2 Rubik,sans-serif;color:inherit}
+#shardLine:is(#_#_#_,#shardLine) .sc{display:inline-flex;align-items:center;gap:0;padding:4px 11px 4px 4px;border-radius:999px;background:linear-gradient(#fffaf0,#f0dcb0);color:#5a3a1e;box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 #c8a068,0 0 0 2px #7a4a22,0 3px 0 2px #3a200c66;white-space:nowrap;max-width:100%}
+#shardLine:is(#_#_#_,#shardLine) .sc b{font:900 14px/1 Rubik,sans-serif;margin:0 4px 0 1px;color:#7a3a08;text-shadow:0 1px 0 #fff6dc}
+#shardLine:is(#_#_#_,#shardLine) .sc::before{content:"";flex:none;margin-right:6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff8c0 0 18%,transparent 19%),radial-gradient(circle,#ffd23a 0 46%,#e89a10 47% 56%,#ffd23a 57% 70%,#b86a06 71%);box-shadow:0 0 0 1.5px #7a3a08,0 1.5px 0 1.5px #5a2a0055}
+#shardLine:is(#_#_#_,#shardLine) .sc-q{background:linear-gradient(#f4ecff,#d8c6ff);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 #a88ae0,0 0 0 2px #4a2a8a,0 3px 0 2px #1a0a4066;color:#3a2070}
+#shardLine:is(#_#_#_,#shardLine) .sc-q b{color:#5a1ab0;text-shadow:0 1px 0 #fff}
+#shardLine:is(#_#_#_,#shardLine) .sc-q::before{border-radius:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l3 3 5.5-6.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat,linear-gradient(#9a6aff,#6a2ae0);box-shadow:0 0 0 1.5px #3a1a7a,inset 0 1.5px 0 #c8a8ff}
+#shardLine:is(#_#_#_,#shardLine) .sc-cr::before{border-radius:5px;background:linear-gradient(90deg,transparent 45%,#ffffff70 46% 54%,transparent 55%),linear-gradient(#7ad0ff,#2a7ad0);box-shadow:0 0 0 1.5px #0a3a7a,inset 0 1.5px 0 #c8ecff;width:22px;height:15px}
+#shardLine:is(#_#_#_,#shardLine) .sc-h::before{border-radius:0;clip-path:polygon(50% 0,63% 34%,100% 38%,72% 61%,81% 100%,50% 79%,19% 100%,28% 61%,0 38%,37% 34%);background:linear-gradient(#fff2a0,#ffd23a 50%,#f09a0a);box-shadow:none}
+#shardLine:is(#_#_#_,#shardLine) .sc-h{white-space:normal}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -6652,6 +6662,7 @@ const ACH=[
 ];
 // toast queue
 const toastQ=[];let toastBusy=false;
+(function(){const el=document.getElementById('shardLine');if(!el||!window.MutationObserver)return;const fx=()=>{const parts=el.innerHTML.split(/\s*·\s*(?![^<]*<\/span>)/).map(x=>x.trim()).filter(Boolean);const out=parts.map(x=>{if(/^<span class="sc /.test(x))return x;const t=x.replace(/<[^>]+>/g,'');const k=/задани|quest/i.test(t)?'q':/\sкр$|\scr$/i.test(t)?'cr':/геро|hero/i.test(t)?'h':'c';return `<span class="sc sc-${k}">${x}</span>`}).join('');if(out!==el.innerHTML)el.innerHTML=out};new MutationObserver(fx).observe(el,{childList:true,characterData:true,subtree:true})})();
 function toast(title,sub,ring,ic){toastQ.push({title,sub,ring,ic});if(!toastBusy){toastBusy=true;setTimeout(toastNext,80)}}
 function toastNext(){if(!$('over').hidden||!$('bkSum').hidden||(S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')){toastBusy=true;setTimeout(toastNext,800);return}const t=toastQ.shift();if(!t){toastBusy=false;return}toastBusy=true;const el=$('toast');
   el.innerHTML=`<span class="medal" style="--ring:${t.ring||'#ffd77a'}"><svg viewBox="0 0 24 24">${t.ic||'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><span><b>${t.title}</b><small>${t.sub||''}</small></span>`;
