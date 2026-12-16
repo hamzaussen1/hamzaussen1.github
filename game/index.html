@@ -2073,6 +2073,22 @@ body[data-m=cascade] :is(#over,#pause)>.panel{position:relative;overflow:visible
 body[data-m=cascade] :is(#over,#pause)>.panel::before,body[data-m=cascade] :is(#over,#pause)>.panel::after{content:'';position:absolute;top:-30px;width:56px;height:56px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><g stroke='%231a0c3a' stroke-width='1.4' stroke-linejoin='round'><path d='M14 58 L6 30 L14 18 L22 30 Z' fill='%235aa8ff'/><path d='M14 18 L14 58 L6 30 Z' fill='%23d0e6ff' opacity='.7'/><path d='M40 58 L34 34 L42 24 L50 34 Z' fill='%233ddc97'/><path d='M42 24 L42 58 L34 34 Z' fill='%23c8ffe6' opacity='.6'/><path d='M27 58 L17 20 L28 2 L39 20 Z' fill='%23b07cff'/><path d='M28 2 L28 58 L17 20 Z' fill='%23e6d4ff' opacity='.75'/><path d='M28 2 L39 20 L28 26 Z' fill='%235a2ea8' opacity='.5'/></g><path d='M22 10 l2 -5 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 z' fill='%23fff'/></svg>") center/contain no-repeat;filter:drop-shadow(0 0 8px #b07cffaa) drop-shadow(0 4px 4px #0008);pointer-events:none;z-index:2}
 body[data-m=cascade] :is(#over,#pause)>.panel::before{left:-8px;transform:rotate(-18deg)}
 body[data-m=cascade] :is(#over,#pause)>.panel::after{right:-8px;transform:scaleX(-1) rotate(-18deg)}
+
+/* toast: reward as its own pill, never wrapping under the description */
+#toast:is(#_#_#_,#toast) .tTx{flex:1;min-width:0}
+#toast:is(#_#_#_,#toast) .tRew{flex:none;align-self:center;display:inline-flex;align-items:center;gap:2px;padding:5px 10px 5px 11px;border-radius:999px;font:900 13px/1 Rubik,sans-serif;color:#5a2a00;white-space:nowrap;background:linear-gradient(#fff2a8,#ffc83a 55%,#e89a10);box-shadow:inset 0 1.5px 0 #fff8,inset 0 -2px 0 #b86a00,0 0 0 2px #5a2a00,0 3px 0 #0006}
+#toast.show:is(#_#_#_,#toast) .tRew{animation:tPop .5s .35s cubic-bezier(.2,1.6,.4,1) both}
+#toast:is(#_#_#_,#toast) .tRew .gIn{margin-left:1px}
+/* toast themed like each mode's own windows */
+body[data-m=bike] #toast:is(#_#_#_,#toast){background:radial-gradient(ellipse at 15% 10%,#c8f0801f,transparent 45%),repeating-linear-gradient(90deg,#ffffff07 0 3px,transparent 3px 11px),linear-gradient(180deg,#5a8a32,#3c6220 55%,#26400f);box-shadow:inset 0 2px 0 #b8e07aaa,inset 0 -3px 0 #142608,0 0 0 3px #8a5a2c,0 0 0 5.5px #4a2c12,0 10px 24px #000a}
+body[data-m=bike] #toast:is(#_#_#_,#toast) b{color:#fff6c8;-webkit-text-stroke:0;text-shadow:0 2px 0 #1a3008}
+body[data-m=bike] #toast:is(#_#_#_,#toast) small{color:#e6f4c8}
+body[data-m=cascade] #toast:is(#_#_#_,#toast){background:linear-gradient(150deg,rgba(255,255,255,.1) 0 18%,transparent 18% 40%,rgba(255,255,255,.06) 40% 52%,transparent 52%),linear-gradient(180deg,#5a2ea8,#3a1a80 50%,#200c52);box-shadow:inset 0 0 0 1.5px #fff0a855,inset 0 -3px 0 #14063a,0 0 0 3px #e8b440,0 0 0 5.5px #5a3a08,0 10px 24px #000a}
+body[data-m=cascade] #toast:is(#_#_#_,#toast) b{color:#ffe7a0;-webkit-text-stroke:.6px #2a0a5a;text-shadow:0 2px 0 #2a0a5a}
+body[data-m=cascade] #toast:is(#_#_#_,#toast) small{color:#e4d4ff}
+body[data-m=zen] #toast:is(#_#_#_,#toast){background:radial-gradient(ellipse at 30% 20%,#ffffff18,transparent 50%),linear-gradient(180deg,#4a8a7a,#2e6256 55%,#1a3e36);box-shadow:inset 0 2px 0 #b8f0deaa,inset 0 -3px 0 #0c2420,0 0 0 3px #9ab8a8,0 0 0 5.5px #3e5a4e,0 10px 24px #000a}
+body[data-m=zen] #toast:is(#_#_#_,#toast) b{color:#ffffff;-webkit-text-stroke:0;text-shadow:0 2px 0 #0c2a24,0 0 12px #bfffe866}
+body[data-m=zen] #toast:is(#_#_#_,#toast) small{color:#d4f4ea}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6744,7 +6760,8 @@ const toastQ=[];let toastBusy=false;
 (function(){const el=document.getElementById('shardLine');if(!el||!window.MutationObserver)return;const fx=()=>{const parts=el.innerHTML.split(/\s*·\s*(?![^<]*<\/span>)/).map(x=>x.trim()).filter(Boolean);const out=parts.map(x=>{if(/^<span class="sc /.test(x))return x;const t=x.replace(/<[^>]+>/g,'');const k=/задани|quest/i.test(t)?'q':/\sкр$|\scr$/i.test(t)?'cr':/геро|hero/i.test(t)?'h':'c';return `<span class="sc sc-${k}">${x}</span>`}).join('');if(out!==el.innerHTML)el.innerHTML=out};new MutationObserver(fx).observe(el,{childList:true,characterData:true,subtree:true})})();
 function toast(title,sub,ring,ic){toastQ.push({title,sub,ring,ic});if(!toastBusy){toastBusy=true;setTimeout(toastNext,80)}}
 function toastNext(){if(!$('over').hidden||!$('bkSum').hidden||(S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')){toastBusy=true;setTimeout(toastNext,800);return}const t=toastQ.shift();if(!t){toastBusy=false;return}toastBusy=true;const el=$('toast');
-  el.innerHTML=`<span class="medal" style="--ring:${t.ring||'#ffd77a'}"><svg viewBox="0 0 24 24">${t.ic||'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><span><b>${t.title}</b><small>${t.sub||''}</small></span>`;
+  const rm=/^(.*?)\s*·\s*(\+\d+\s*◆)\s*$/.exec(t.sub||''),sub=rm?rm[1]:(t.sub||'');
+  el.innerHTML=`<span class="medal" style="--ring:${t.ring||'#ffd77a'}"><svg viewBox="0 0 24 24">${t.ic||'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><span class="tTx"><b>${t.title}</b><small>${sub}</small></span>${rm?`<span class="tRew">${rm[2].replace(/\s+/g,'')}</span>`:''}`;
   el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');sfx('level');vibe(30);setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{el.hidden=true;toastNext()},350)},toastQ.length>1?1500:2600)}
 // called by every mode when a game ends; returns extra lines for the results screen
 function metaEnd(r){const m=metaLoad(),lines=[];let coins=0;
