@@ -11602,6 +11602,20 @@ function znRender(){const Z=ZN,sv=Z.sv,t=Z.t,g=cx;g.setTransform(DPR,0,0,DPR,0,0
   for(const f of Z.leaves)znLeaf(g,f,t);
   // ripples
   g.save();for(const r of Z.fx){const k=r.t/r.d,rad=r.r*(.35+k*.75);g.globalAlpha=(1-k)*.7;g.strokeStyle=r.c;g.lineWidth=1.6*(1-k)+.4;g.beginPath();g.ellipse(r.x,r.y,rad,rad*.42,0,0,TAU);g.stroke()}g.restore();
+  // v219 living water: drifting mist, spontaneous drip rings, water striders skating with dimple rings
+  {const dt=clamp(t-(Z._lt||t),0,.1);Z._lt=t;
+   if(!Z.amb2){Z.amb2={rings:[],sk:[],mist:[]};for(let k=0;k<4;k++)Z.amb2.sk.push({x:rnd(0,W),y:rnd(L.wt+30,H*.9),vx:0,vy:0,tm:rnd(0,2),a:rnd(0,TAU)});for(let k=0;k<4;k++)Z.amb2.mist.push({x:rnd(-200,W),y:L.wt+8+k*14+rnd(0,10),w:rnd(160,320),sp:rnd(4,10),a:rnd(.05,.1)})}
+   const A=Z.amb2;
+   g.save();for(const m of A.mist){m.x+=m.sp*dt;if(m.x>W+40)m.x=-m.w-40;const mg=g.createRadialGradient(m.x+m.w/2,m.y,4,m.x+m.w/2,m.y,m.w/2);mg.addColorStop(0,`rgba(190,250,240,${m.a})`);mg.addColorStop(1,'rgba(190,250,240,0)');g.fillStyle=mg;g.beginPath();g.ellipse(m.x+m.w/2,m.y,m.w/2,12,0,0,TAU);g.fill()}g.restore();
+   if(Math.random()<dt*2.4)A.rings.push({x:rnd(10,W-10),y:rnd(L.wt+20,H*.95),t:0,d:rnd(1.6,2.6),r:rnd(10,22)});
+   g.save();g.lineWidth=1;for(let i=A.rings.length-1;i>=0;i--){const r=A.rings[i];r.t+=dt;const k=r.t/r.d;if(k>=1){A.rings.splice(i,1);continue}for(const q of[1,.6]){const rad=r.r*k*q+1;g.globalAlpha=(1-k)*.65*q;g.strokeStyle='#cffff4';g.lineWidth=1.3;g.beginPath();g.ellipse(r.x,r.y,rad,rad*.4,0,0,TAU);g.stroke()}if(k<.15){g.globalAlpha=(1-k/.15)*.8;g.fillStyle='#e8fff8';g.beginPath();g.arc(r.x,r.y-4*(1-k/.15),1.3,0,TAU);g.fill()}}g.restore();
+   for(const b of A.sk){b.tm-=dt;if(b.tm<=0){b.a+=rnd(-1.4,1.4);const sp=rnd(30,60);b.vx=Math.cos(b.a)*sp;b.vy=Math.sin(b.a)*sp*.45;b.tm=rnd(.8,2.2);A.rings.push({x:b.x,y:b.y,t:0,d:1.1,r:16})}
+    b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx*=1-dt*1.6;b.vy*=1-dt*1.6;if(b.x<8||b.x>W-8){b.vx*=-1;b.a=Math.PI-b.a;b.x=clamp(b.x,8,W-8)}if(b.y<L.wt+20||b.y>H-12){b.vy*=-1;b.a=-b.a;b.y=clamp(b.y,L.wt+20,H-12)}
+    const ang=Math.atan2(b.vy,b.vx||.001);g.save();g.translate(b.x,b.y);g.scale(1.8,1.8);
+    // dimples under the six feet
+    g.strokeStyle='rgba(200,255,240,.5)';g.lineWidth=.8;for(const [fx,fy] of[[6,-5],[6,5],[-1,-7],[-1,7],[-8,-5],[-8,5]]){const X=Math.cos(ang)*fx-Math.sin(ang)*fy,Y=(Math.sin(ang)*fx+Math.cos(ang)*fy)*.5;g.beginPath();g.ellipse(X,Y,2.2,.9,0,0,TAU);g.stroke()}
+    g.rotate(ang);g.scale(1,.55);g.strokeStyle='#0a1a14';g.lineWidth=.9;g.beginPath();for(const [fx,fy] of[[6,-5],[6,5],[-1,-7],[-1,7],[-8,-5],[-8,5]]){g.moveTo(fx*.3,0);g.quadraticCurveTo(fx*.6,fy*.4,fx,fy)}g.stroke();
+    g.fillStyle='#14261e';g.beginPath();g.ellipse(0,0,4.2,1.6,0,0,TAU);g.fill();g.fillStyle='rgba(180,255,220,.5)';g.beginPath();g.ellipse(1,-.6,1.6,.5,0,0,TAU);g.fill();g.restore()}}
   g.drawImage(Z.fg,0,0,W,H);
   // drop target highlight
   const D=Z.drag;let tgt=-1;if(D&&D.moved){tgt=znSlotAt(D.x,D.y,.6);if(tgt===D.i)tgt=-1}
