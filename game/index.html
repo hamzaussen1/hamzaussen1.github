@@ -8487,8 +8487,41 @@ function crSteam(g,u,t,n){g.save();g.globalCompositeOperation='lighter';for(let 
 function crDishRaw(g,id,s,t,o){o=o||{};const D=CR_D[id],L=D.look,u=s/100;g.save();g.lineJoin='round';g.lineCap='round';
   if(L.v==='plate'){crPlate(g,u,L.plateC);if(L.fire)crFireAura(g,u,t,L.fire);g.save();g.translate(0,2*u);CR_PI[L.it](g,u,t);g.restore()}
   else if(L.v==='bowl')crBowl(g,u,t,L);else if(L.v==='cup')crDrink(g,u,t,L);else if(L.v==='goblet')crGoblet(g,u,t);else if(L.v==='loaf')crLoaf(g,u,t);else if(L.v==='pie')crPie(g,u,t,L);else if(L.v==='stack')crStack(g,u,t);
-  else if(L.v==='skewer')crSkewer(g,u,t);else if(L.v==='cake')crCake(g,u,t,L);else if(L.v==='pud')crPud(g,u,t);else if(L.v==='ramen')crRamen(g,u,t);else if(L.v==='pan')crPan(g,u,t,L);else if(L.v==='fondue')crFondue(g,u,t,L);else if(L.v==='jar')crJar(g,u,t);else if(L.v==='candy')crCandy(g,u,t);else if(L.v==='sharl')crSharl(g,u,t);
+  else if(L.v==='skewer')crSkewer(g,u,t);else if(L.v==='cake')crCake(g,u,t,L);else if(L.v==='pud')crPud(g,u,t);else if(L.v==='ramen')crRamen(g,u,t);else if(L.v==='pan')crPan(g,u,t,L);else if(L.v==='fondue')crFondue(g,u,t,L);else if(L.v==='jar')crJar(g,u,t);else if(L.v==='candy')crCandy(g,u,t);else if(L.v==='sharl')crSharl(g,u,t);else if(L.v==='bakedap')crBakedApple(g,u,t);
   if(L.hot&&!o.still)crSteam(g,u,t,3);g.restore()}
+function crBakedApple(g,u,t){ // whole baked apple: wrinkled glossy red skin, lid with stem leaning on it, honey-walnut stuffing oozing, caramel pool, cinnamon, walnuts
+  crPlate(g,u);
+  // caramel pool
+  const pg=g.createRadialGradient(-6*u,4*u,2*u,0,6*u,34*u);pg.addColorStop(0,'#f2b040');pg.addColorStop(1,'#a85a10');g.fillStyle=pg;g.beginPath();
+  for(let i=0;i<=24;i++){const a=i/24*TAU,r=(34+Math.sin(i*1.7)*1.2)*u;g.lineTo(Math.cos(a)*r,8*u+Math.sin(a)*r*.33)}g.closePath();g.fill();g.strokeStyle='#6a3008';g.lineWidth=1*u;g.stroke();
+  g.fillStyle='rgba(255,240,180,.6)';g.beginPath();g.ellipse(-14*u,4*u,8*u,1.6*u,-.1,0,TAU);g.fill();
+  // apple body
+  const ax=-4*u,ay=-6*u,R1=22*u;
+  g.save();g.beginPath();g.moveTo(ax-R1,ay);g.bezierCurveTo(ax-R1,ay+R1*1.1,ax-R1*.3,ay+R1*1.05,ax,ay+R1*.92);g.bezierCurveTo(ax+R1*.3,ay+R1*1.05,ax+R1,ay+R1*1.1,ax+R1,ay);g.bezierCurveTo(ax+R1,ay-R1*.55,ax+R1*.35,ay-R1*.7,ax,ay-R1*.45);g.bezierCurveTo(ax-R1*.35,ay-R1*.7,ax-R1,ay-R1*.55,ax-R1,ay);g.closePath();
+  const bg=g.createRadialGradient(ax-R1*.4,ay-R1*.2,R1*.1,ax,ay+R1*.2,R1*1.2);bg.addColorStop(0,'#ff7a5a');bg.addColorStop(.45,'#c8281e');bg.addColorStop(1,'#5a0a0a');g.fillStyle=bg;g.fill();g.strokeStyle=crInk;g.lineWidth=1.4*u;g.stroke();
+  g.clip();
+  // baked wrinkles + split skin
+  g.strokeStyle='rgba(60,0,0,.45)';g.lineWidth=.8*u;for(let i=0;i<6;i++){const x=ax-R1*.7+i*R1*.28;g.beginPath();g.moveTo(x,ay+R1*.1);g.quadraticCurveTo(x+3*u,ay+R1*.45,x-1*u,ay+R1*.85);g.stroke()}
+  g.fillStyle='#f6d890';g.strokeStyle='#8a3a10';g.lineWidth=.7*u;g.beginPath();g.moveTo(ax+R1*.35,ay+R1*.05);g.quadraticCurveTo(ax+R1*.55,ay+R1*.35,ax+R1*.45,ay+R1*.7);g.quadraticCurveTo(ax+R1*.4,ay+R1*.35,ax+R1*.28,ay+R1*.1);g.closePath();g.fill();g.stroke();
+  // yellow blush streaks
+  g.strokeStyle='rgba(255,200,80,.35)';g.lineWidth=1.6*u;for(let i=0;i<4;i++){g.beginPath();g.moveTo(ax-R1*.6+i*5*u,ay-R1*.2);g.lineTo(ax-R1*.5+i*5*u,ay+R1*.5);g.stroke()}
+  g.restore();
+  crSpec(g,ax-R1*.5,ay-R1*.05,3*u,6*u,.75,-.4);
+  // hollow with stuffing
+  g.fillStyle='#5a1a08';g.beginPath();g.ellipse(ax,ay-R1*.42,R1*.52,R1*.17,0,0,TAU);g.fill();
+  for(let i=0;i<7;i++){const x=ax+((i*5)%11-5)*1.4*u,y=ay-R1*.48-(i%3)*1.6*u;g.fillStyle=i%2?'#b8743a':'#d89a58';g.strokeStyle='#5a2a0a';g.lineWidth=.5*u;g.beginPath();for(let k=0;k<7;k++){const a=k/7*TAU,r=(k%2?1.6:2.6)*u;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.8)}g.closePath();g.fill();g.stroke()}
+  // honey ooze down the side
+  g.fillStyle='rgba(240,160,20,.9)';g.beginPath();g.moveTo(ax-R1*.45,ay-R1*.4);g.quadraticCurveTo(ax-R1*.6,ay,ax-R1*.52,ay+R1*.35);g.arc(ax-R1*.52,ay+R1*.35,1.8*u,0,Math.PI);g.quadraticCurveTo(ax-R1*.75,ay,ax-R1*.6,ay-R1*.42);g.fill();
+  g.fillStyle='rgba(255,240,170,.8)';g.beginPath();g.ellipse(ax-R1*.56,ay-R1*.1,.7*u,3*u,0,0,TAU);g.fill();
+  // lid with stem and leaf, leaning on the right
+  g.save();g.translate(ax+R1*1.25,ay+R1*.7);g.rotate(.3);const lg=g.createRadialGradient(-3*u,-3*u,1*u,0,0,10*u);lg.addColorStop(0,'#ff6a4a');lg.addColorStop(1,'#8a1410');g.fillStyle=lg;g.strokeStyle=crInk;g.lineWidth=1.1*u;
+  g.beginPath();g.ellipse(0,0,9*u,4.6*u,0,Math.PI,TAU);g.closePath();g.fill();g.stroke();g.fillStyle='#f6dca0';g.beginPath();g.ellipse(0,0,8*u,1.8*u,0,0,TAU);g.fill();g.stroke();
+  g.strokeStyle='#4a2a10';g.lineWidth=1.6*u;g.lineCap='round';g.beginPath();g.moveTo(0,-4*u);g.quadraticCurveTo(1*u,-8*u,3*u,-10*u);g.stroke();
+  g.fillStyle='#4caf3a';g.strokeStyle='#1e5a14';g.lineWidth=.6*u;g.beginPath();g.moveTo(1*u,-8*u);g.quadraticCurveTo(6*u,-12*u,10*u,-8*u);g.quadraticCurveTo(5*u,-5*u,1*u,-8*u);g.fill();g.stroke();g.restore();
+  // cinnamon sticks + walnuts on the plate
+  g.save();g.translate(-24*u,12*u);g.rotate(.25);for(const dy of[-1.6,1.6]){const cg=g.createLinearGradient(0,dy*u-1.6*u,0,dy*u+1.6*u);cg.addColorStop(0,'#b8703e');cg.addColorStop(1,'#6a3418');g.fillStyle=cg;g.strokeStyle='#3a1a08';g.lineWidth=.6*u;g.beginPath();g.roundRect(-8*u,dy*u-1.6*u,16*u,3.2*u,1.4*u);g.fill();g.stroke()}g.restore();
+  for(const [x,y] of[[18*u,14*u],[24*u,9*u]]){g.fillStyle='#b8783a';g.strokeStyle='#5a3010';g.lineWidth=.6*u;g.beginPath();for(let k=0;k<8;k++){const a=k/8*TAU,r=(k%2?2.6:3.8)*u;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r*.75)}g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(x-2.4*u,y);g.lineTo(x+2.4*u,y);g.stroke()}
+}
 function crSharl(g,u,t){ // apple sharlotka: tall domed sponge with a wedge cut out showing apple chunks, crackly sugar crust, powdered sugar, apple fan, cinnamon stick
   crPlate(g,u);
   const rx=34*u,ry=13*u,top=-12*u,bot=6*u,a0=-.35,a1=.55; // cut wedge between a0..a1 (front-right)
@@ -9429,7 +9462,7 @@ const CR_MORE=[
  ['grilledmeat','Жареное мясо','Grilled meat',0,'#meat','onion garlic bellpep butter',{v:'plate',v2:1,p:{meat:9,onion:5},spr:['pepperD','parsleyD'],drizzle:'#6a2a10',hot:1}],
  ['friedfish','Жареная рыба','Fried fish',0,'#fish','lemon dill butter flour',{v:'plate',v2:1,it:'fish',p:{lemon:2,herb:3},spr:['parsleyD'],hot:1}],
  ['fruitsalad','Фруктовый салат','Fruit salad',0,'#fruit #fruit','mint honey sourcream',{v:'bowl',v2:1,liq:'#fff4e0',bowlC:'#f4efe6',band:'#e8608a',p:{banana:4,appleW:4,orangeS:2,berry:4,cherry:3},top:[]}],
- ['bakedapple','Печёное яблоко','Baked apple',0,'apple','honey cinnamon sugar nuts',{v:'plate',v2:1,p:{appleW:6,nut:5},drizzle:'#e89a20',spr:['cheeseD']}],
+ ['bakedapple','Печёное яблоко','Baked apple',0,'apple','honey cinnamon sugar nuts',{v:'bakedap'}],
  ['boiledegg','Варёные яйца','Boiled eggs',0,'egg','greenonion dill',{v:'plate',v2:1,p:{egg:4,onion:4},spr:['pepperD']}],
  ['grainside','Гарнир из злаков','Grain side dish',0,'#grain','butter dill',{v:'bowl',v2:1,liq:'#c8a868',bowlC:'#c8925a',band:'#6a3a18',fn:crGrainTop,hot:1}],
  ['caramel','Карамель','Caramel',0,'sugar','butter cream honey',{v:'candy'}],
