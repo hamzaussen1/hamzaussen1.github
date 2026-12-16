@@ -8398,8 +8398,17 @@ const CR_TOP2={
 Object.assign(CR_PI,{
  boiledpot(g,u,t){for(const [x,y,r] of[[-14,2,1],[10,-2,1],[0,8,.9],[20,8,.8],[-24,10,.8]]){g.save();g.translate(x*u,y*u);crBall(g,0,0,12*r*u,9*r*u,'#f6dc98',.5);g.fillStyle='rgba(255,240,180,.6)';g.beginPath();g.ellipse(-3*u,-3*u,5*r*u,2.4*r*u,-.3,0,TAU);g.fill();g.restore()}
   g.fillStyle='rgba(255,220,80,.45)';g.beginPath();g.ellipse(0,4*u,26*u,9*u,0,0,TAU);g.fill();for(let i=0;i<14;i++)crTop(g,'herb',((i*13)%44-22)*u,((i*7)%16-6)*u,u*.55,t)},
- mash(g,u,t){g.beginPath();g.moveTo(-30*u,8*u);g.bezierCurveTo(-30*u,-20*u,30*u,-20*u,30*u,8*u);g.quadraticCurveTo(0,14*u,-30*u,8*u);g.closePath();const mg=g.createRadialGradient(-8*u,-8*u,2*u,0,0,34*u);mg.addColorStop(0,'#fffbe8');mg.addColorStop(.6,'#f4e0a8');mg.addColorStop(1,'#c8a860');g.fillStyle=mg;g.fill();g.strokeStyle='rgba(180,150,90,.5)';g.lineWidth=1.2*u;for(let i=0;i<5;i++){g.beginPath();g.arc(0,-2*u,(6+i*4.6)*u,3.5+i*.2,5.6+i*.2);g.stroke()}
-  g.beginPath();g.ellipse(0,-8*u,7*u,3*u,0,0,TAU);g.fillStyle='#ffd040';g.fill();crTop(g,'butter',0,-10*u,u*.9,t);crTop(g,'herb',12*u,-2*u,u*.8,t);crTop(g,'herb',-12*u,0,u*.7,t)},
+ mash(g,u,t){ // fluffy mound with piped swirl ridges, a butter well dripping gold, green onion and pepper
+  const M=PB(q=>{q.moveTo(-34*u,8*u);q.bezierCurveTo(-36*u,-6*u,-22*u,-24*u,-6*u,-26*u);q.bezierCurveTo(4*u,-34*u,14*u,-26*u,12*u,-22*u);q.bezierCurveTo(28*u,-22*u,38*u,-6*u,34*u,8*u);q.quadraticCurveTo(0,16*u,-34*u,8*u);q.closePath()});
+  const mg=g.createRadialGradient(-10*u,-16*u,2*u,0,-4*u,40*u);mg.addColorStop(0,'#fffdf0');mg.addColorStop(.55,'#f6e6b4');mg.addColorStop(1,'#caa45c');g.fillStyle=mg;g.fill(M);g.strokeStyle='rgba(150,110,50,.55)';g.lineWidth=1*u;g.stroke(M);
+  g.save();g.clip(M);g.lineCap='round';for(let i=0;i<6;i++){const r=(8+i*5.2)*u;g.strokeStyle='rgba(160,110,40,.7)';g.lineWidth=2*u;g.beginPath();g.ellipse(0,-6*u+i*2.4*u,r,r*.42,0,3.3,6.1);g.stroke();g.strokeStyle='rgba(255,255,245,.85)';g.lineWidth=1.1*u;g.beginPath();g.ellipse(0,-7.6*u+i*2.4*u,r,r*.42,0,3.5,5.2);g.stroke()}g.restore();
+  g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(-14*u,-12*u,6*u,3*u,-.4,0,TAU);g.fill();
+  g.fillStyle='#e8a010';g.beginPath();g.ellipse(2*u,-18*u,12*u,4.6*u,0,0,TAU);g.fill();
+  g.fillStyle='#f0a818';for(const [x,l] of[[-7,16],[6,11],[12,19]]){g.beginPath();g.moveTo((x-2.4)*u,-16*u);g.quadraticCurveTo((x-2)*u,(-16+l*.6)*u,x*u,(-16+l)*u);g.arc(x*u,(-16+l)*u,2.4*u,0,Math.PI);g.quadraticCurveTo((x+2.4)*u,-16*u,(x+2.4)*u,-16*u);g.fill()}
+  g.save();g.translate(2*u,-24*u);g.rotate(-.15);V(g,PB(q=>{q.roundRect(-9*u,-6*u,18*u,11*u,3*u)}),'#ffe066',{b:[-9*u,-6*u,18*u,11*u],gloss:1.2,lw:.8});g.restore();
+  for(const [x,y] of[[-20,-4],[18,-8],[-8,4],[24,2],[-26,2]]){g.strokeStyle='#2f8a1e';g.lineWidth=2.2*u;g.beginPath();g.ellipse(x*u,y*u,3.6*u,2.3*u,.3,0,TAU);g.stroke();g.fillStyle='#d8f8b0';g.beginPath();g.ellipse(x*u,y*u,1.6*u,.9*u,.3,0,TAU);g.fill()}
+  g.fillStyle='rgba(60,40,30,.6)';for(let i=0;i<14;i++)g.fillRect((-26+crRand(i*5)*52)*u,(-14+crRand(i*11)*20)*u,.9*u,.9*u);
+  crTop(g,'herb',-24*u,-6*u,u*.8,t);crTop(g,'herb',26*u,-4*u,u*.75,t)},
  mac(g,u,t){g.fillStyle='rgba(200,120,10,.3)';g.beginPath();g.ellipse(0,4*u,30*u,11*u,0,0,TAU);g.fill();for(let i=0;i<34;i++){const x=((i*29)%54-27)*u,y=(-12+((i*17)%22))*u-Math.max(0,(14-Math.abs(x/u)))*.4*u;g.save();g.translate(x,y);g.rotate(i*1.7);g.strokeStyle=i%3?'#ffd448':'#f0b020';g.lineWidth=3.4*u;g.beginPath();g.arc(0,0,3.4*u,.3,2.6);g.stroke();g.strokeStyle='rgba(255,255,220,.7)';g.lineWidth=1*u;g.beginPath();g.arc(0,0,4.6*u,.6,1.8);g.stroke();g.restore()}
   g.fillStyle='rgba(255,180,40,.35)';for(let i=0;i<8;i++){g.beginPath();g.ellipse(((i*11)%40-20)*u,(-8+(i*5)%12)*u,5*u,2*u,0,0,TAU);g.fill()}crTop(g,'herb',6*u,-14*u,u*.7,t)},
  rata(g,u,t){const cols=['#e8301a','#4a1a5a','#f0c030','#3a8a30'];g.fillStyle='#b8301a';g.beginPath();g.ellipse(0,4*u,32*u,11*u,0,0,TAU);g.fill();
@@ -8589,7 +8598,7 @@ function crPlate2(g,u,t,L,R){const pan=L.v==='pan',rx=48*u,k=.55,ry=rx*k,cy=4*u,
 {const _raw=crDishRaw;crDishRaw=function(g,id,s,t,o){const D=CR_D[id],L=D.look;if((L.v==='bowl'||L.v==='plate'||L.v==='pan')&&L.v2){const u=s/100,R=crRng(crSeed(id));L._sid=Math.abs(crSeed(id));g.save();g.lineJoin='round';g.lineCap='round';if(L.v==='bowl')crBowl2(g,u,t,L,R);else crPlate2(g,u,t,L,R);if(L.hot&&!(o&&o.still))crSteam(g,u,t,3);g.restore();return}return _raw(g,id,s,t,o)}}
 // new looks for every pot dish
 Object.assign(CR_D.boiledpot.look,{v2:1,it:null,p:{potato:9,herb:5},spr:['parsleyD'],top:['butter'],mound:8});
-Object.assign(CR_D.mash.look,{v2:1,it:null,base:'mash',mound:14,top:['butter','herb'],spr:['pepperD']});
+
 Object.assign(CR_D.omelet.look,{v2:1,p:{tomato:3,herb:3},spr:['parsleyD']});
 Object.assign(CR_D.eggs.look,{v2:1,it:null,p:{egg:3,bacon:3,onion:5},spr:['pepperD'],pz:1.35});
 Object.assign(CR_D.tomeggs.look,{v2:1,it:null,p:{egg:3,tomato:5,onion:5},spr:['pepperD'],pz:1.3});
