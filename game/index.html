@@ -9190,6 +9190,9 @@ function crPureeTop(g,u,t,lr,lry,ly,R){ // fruit puree: glossy peach-mango puree
 let crBuf=null,crBuf2=null;
 // draws a dish; gold = golden version, sil = dark silhouette
 // draws a dish as an illustration: ink outline, warm light, sparkles. gold = golden version, sil = dark silhouette
+// gold gradient map (dark -> bronze, mid -> gold, light -> cream) via an SVG filter; falls back to tinting where url() filters are unsupported
+let crGoldS=-1;function crGoldOK(){if(crGoldS>=0)return crGoldS;crGoldS=0;try{if(!document.getElementById('crGoldF')){const d=document.createElement('div');d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';d.innerHTML='<svg width="0" height="0"><filter id="crGoldF" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".2 .48 .76 .93 1 1"/><feFuncG type="table" tableValues=".08 .2 .42 .63 .82 .95"/><feFuncB type="table" tableValues=".02 .03 .05 .1 .3 .68"/></feComponentTransfer></filter></svg>';document.body.appendChild(d)}
+  const c=document.createElement('canvas');c.width=c.height=2;const x=c.getContext('2d',{willReadFrequently:true});x.filter='url(#crGoldF)';x.fillStyle='#0000ff';x.fillRect(0,0,2,2);const p=x.getImageData(0,0,1,1).data;crGoldS=(p[0]>p[2]&&p[0]>20)?1:0}catch(e){crGoldS=0}return crGoldS}
 function crDish(g,id,x,y,s,t,o){o=o||{};const L=CR_D[id].look;
   const sc=Math.max(1,(g.getTransform?Math.hypot(g.getTransform().a,g.getTransform().b):1)),N=Math.ceil(s*1.8*sc);if(!crBuf){crBuf=document.createElement('canvas');crBuf2=document.createElement('canvas')}
   if(crBuf.width<N){crBuf.width=crBuf.height=crBuf2.width=crBuf2.height=N}
@@ -9197,7 +9200,7 @@ function crDish(g,id,x,y,s,t,o){o=o||{};const L=CR_D[id].look;
   const copy=()=>{b2.setTransform(1,0,0,1,0,0);b2.globalCompositeOperation='source-over';b2.clearRect(0,0,N,N);b2.drawImage(crBuf,0,0)};
   if(o.sil){b.globalCompositeOperation='source-in';b.fillStyle=o.silC||'#0a1c1e';b.fillRect(0,0,N,N)}
   else{copy();
-   if(o.gold){b.globalCompositeOperation='copy';b.filter='grayscale(1) contrast(1.6) brightness(1.18)';b.drawImage(crBuf2,0,0);b.filter='none';b.globalCompositeOperation='multiply';b.fillStyle='#ffbf2a';b.fillRect(0,0,N,N);b.globalCompositeOperation='color';b.fillStyle='rgba(200,120,10,.75)';b.fillRect(0,0,N,N);b.globalCompositeOperation='overlay';b.fillStyle='rgba(255,225,120,.28)';b.fillRect(0,0,N,N);b.globalCompositeOperation='destination-in';b.drawImage(crBuf2,0,0)}
+   if(o.gold){b.globalCompositeOperation='copy';if(crGoldOK()){b.filter='contrast(1.2) url(#crGoldF)';b.drawImage(crBuf2,0,0);b.filter='none'}else{b.filter='grayscale(1) contrast(1.6) brightness(1.18)';b.drawImage(crBuf2,0,0);b.filter='none';b.globalCompositeOperation='multiply';b.fillStyle='#ffbf2a';b.fillRect(0,0,N,N);b.globalCompositeOperation='color';b.fillStyle='rgba(200,120,10,.75)';b.fillRect(0,0,N,N)}b.globalCompositeOperation='overlay';b.fillStyle='rgba(255,225,120,.28)';b.fillRect(0,0,N,N);b.globalCompositeOperation='destination-in';b.drawImage(crBuf2,0,0)}
    // warm key light from the top-left and a cool shade at the bottom-right, like painted food art
    b.globalCompositeOperation='source-atop';const wg=b.createLinearGradient(N*.15,N*.1,N*.85,N*.9);wg.addColorStop(0,'rgba(255,226,170,.22)');wg.addColorStop(.5,'rgba(255,200,140,0)');wg.addColorStop(1,'rgba(70,30,60,.22)');b.fillStyle=wg;b.fillRect(0,0,N,N);
    if(o.gold){const sh=((t||0)*.6)%1.6-.3;const lg=b.createLinearGradient(N*sh,0,N*(sh+.25),N);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,220,.5)');lg.addColorStop(1,'rgba(255,255,255,0)');b.fillStyle=lg;b.fillRect(0,0,N,N)}
