@@ -8396,8 +8396,40 @@ const CR_TOP2={
  chickC(g,u){crBall(g,0,0,6*u,4.4*u,'#f4dcc0',.4);g.strokeStyle='rgba(180,130,90,.5)';g.lineWidth=.7*u;g.beginPath();g.moveTo(-4*u,-1*u);g.lineTo(4*u,1*u);g.stroke()}};
 {const _ct=crTop;crTop=function(g,tp,x,y,u,t){if(CR_TOP2[tp]){g.save();g.translate(x,y);CR_TOP2[tp](g,u,t);g.restore()}else _ct(g,tp,x,y,u,t)}}
 Object.assign(CR_PI,{
- boiledpot(g,u,t){for(const [x,y,r] of[[-14,2,1],[10,-2,1],[0,8,.9],[20,8,.8],[-24,10,.8]]){g.save();g.translate(x*u,y*u);crBall(g,0,0,12*r*u,9*r*u,'#f6dc98',.5);g.fillStyle='rgba(255,240,180,.6)';g.beginPath();g.ellipse(-3*u,-3*u,5*r*u,2.4*r*u,-.3,0,TAU);g.fill();g.restore()}
-  g.fillStyle='rgba(255,220,80,.45)';g.beginPath();g.ellipse(0,4*u,26*u,9*u,0,0,TAU);g.fill();for(let i=0;i<14;i++)crTop(g,'herb',((i*13)%44-22)*u,((i*7)%16-6)*u,u*.55,t)},
+ boiledpot(g,u,t){ // whole boiled new potatoes: split skins, melting butter, dill sprigs, garlic slivers
+  u*=1.3;
+  g.fillStyle='rgba(120,80,20,.18)';g.beginPath();g.ellipse(0,9*u,30*u,8*u,0,0,TAU);g.fill();
+  const P=[[-15,3,1,-.25],[11,-3,1.05,.2],[-2,-7,.82,0],[1,9,.95,.1],[21,8,.8,-.3],[-25,10,.78,.35]];
+  P.sort((a,b)=>a[1]-b[1]);
+  for(const [x,y,r,a] of P){g.save();g.translate(x*u,y*u);g.rotate(a);const rx=11.5*r*u,ry=8.6*r*u;
+   crBall(g,0,0,rx,ry,'#dcaa62',.5); // thin golden-brown skin
+   g.fillStyle='#fbeab0';g.beginPath();g.ellipse(-rx*.08,-ry*.12,rx*.8,ry*.66,0,0,TAU);g.fill(); // peeled/split flesh
+   const fg=g.createRadialGradient(-rx*.3,-ry*.4,1,0,0,rx*.8);fg.addColorStop(0,'#fffbe0');fg.addColorStop(1,'rgba(240,205,120,.0)');g.fillStyle=fg;g.fill();
+   g.strokeStyle='#8a5320';g.lineWidth=.9*u;g.beginPath(); // torn skin edge
+   for(let i=0;i<=14;i++){const q=i/14*TAU,k=i%2?.92:1.04;const px=-rx*.08+Math.cos(q)*rx*.74*k,py=-ry*.12+Math.sin(q)*ry*.6*k;i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();
+   g.fillStyle='rgba(150,95,40,.55)';for(let i=0;i<4;i++){g.beginPath();g.arc((i*7%9-4)*r*u+rx*.55*(i%2?1:-1)*.9,(i*5%7-2)*r*u*.6+ry*.62,.75*u,0,TAU);g.fill()} // eyes on skin
+   g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.3*u;g.beginPath();g.ellipse(-rx*.3,-ry*.38,rx*.28,ry*.14,-.3,Math.PI*1.05,Math.PI*1.7);g.stroke();
+   g.restore()}
+  // melting butter pats with glossy runs
+  for(const [x,y,s] of[[11,-9,1],[-14,-3,.85]]){g.save();g.translate(x*u,y*u);g.rotate(.25);
+   g.fillStyle='rgba(255,200,40,.55)';g.beginPath();g.ellipse(0,3*u,9*s*u,4.5*s*u,0,0,TAU);g.fill();
+   g.fillStyle='#ffe27a';g.strokeStyle='#b77d10';g.lineWidth=.8*u;g.beginPath();g.roundRect(-5*s*u,-3.6*s*u,10*s*u,6.4*s*u,2*u);g.fill();g.stroke();
+   g.fillStyle='#fff6c8';g.fillRect(-4*s*u,-3*s*u,6*s*u,1.4*s*u);
+   g.fillStyle='rgba(255,210,60,.8)';g.beginPath();g.moveTo(4*s*u,2*u);g.quadraticCurveTo(7*s*u,6*u,5*s*u,9*u);g.arc(5*s*u,9*u,1.4*u,0,Math.PI);g.quadraticCurveTo(3*s*u,6*u,2*s*u,2.5*u);g.fill();
+   g.restore()}
+  // butter-oil pool glint between potatoes
+  g.fillStyle='rgba(255,215,70,.38)';for(const [x,y,w] of[[-6,12,6],[14,13,5],[-22,5,4]]){g.beginPath();g.ellipse(x*u,y*u,w*u,1.8*u,0,0,TAU);g.fill()}
+  // garlic slivers
+  for(const [x,y,a] of[[4,3,.6],[-8,9,-.4],[18,1,1.2]]){g.save();g.translate(x*u,y*u);g.rotate(a);g.fillStyle='#fff8e6';g.strokeStyle='#c9b48a';g.lineWidth=.5*u;g.beginPath();g.ellipse(0,0,2.6*u,1.4*u,0,0,TAU);g.fill();g.stroke();g.restore()}
+  // feathery dill sprigs
+  const dill=(x,y,a,L)=>{g.save();g.translate(x*u,y*u);g.rotate(a);g.strokeStyle='#3d8a24';g.lineWidth=.8*u;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(L*u,0);g.stroke();
+   g.strokeStyle='#5fb337';g.lineWidth=.55*u;for(let i=1;i<6;i++){const px=i*L/6*u;for(const sgn of[-1,1]){g.beginPath();g.moveTo(px,0);g.lineTo(px+2.2*u,sgn*2.8*u);g.moveTo(px+1*u,sgn*1.2*u);g.lineTo(px+2.8*u,sgn*1.2*u);g.stroke()}}g.restore()};
+  dill(-20,-6,-.5,11);dill(2,-1,.3,10);dill(14,4,-2.4,9);dill(-8,14,2.9,8);dill(24,2,-1.6,7);
+  for(let i=0;i<10;i++){g.fillStyle=i%2?'#4a9a2c':'#6cc044';g.fillRect(((i*17)%50-25)*u,((i*11)%22-9)*u,1.3*u,1.3*u)}
+  // coarse salt and pepper
+  g.fillStyle='#fff';for(let i=0;i<8;i++)g.fillRect(((i*23)%40-20)*u,((i*13)%18-10)*u,1*u,1*u);
+  g.fillStyle='#3a2a1c';for(let i=0;i<9;i++){g.beginPath();g.arc(((i*19)%46-23)*u,((i*29)%20-9)*u,.55*u,0,TAU);g.fill()}
+ },
  mash(g,u,t){ // fluffy mound with piped swirl ridges, a butter well dripping gold, green onion and pepper
   const M=PB(q=>{q.moveTo(-34*u,8*u);q.bezierCurveTo(-36*u,-6*u,-22*u,-24*u,-6*u,-26*u);q.bezierCurveTo(4*u,-34*u,14*u,-26*u,12*u,-22*u);q.bezierCurveTo(28*u,-22*u,38*u,-6*u,34*u,8*u);q.quadraticCurveTo(0,16*u,-34*u,8*u);q.closePath()});
   const mg=g.createRadialGradient(-10*u,-16*u,2*u,0,-4*u,40*u);mg.addColorStop(0,'#fffdf0');mg.addColorStop(.55,'#f6e6b4');mg.addColorStop(1,'#caa45c');g.fillStyle=mg;g.fill(M);g.strokeStyle='rgba(150,110,50,.55)';g.lineWidth=1*u;g.stroke(M);
@@ -8597,7 +8629,7 @@ function crPlate2(g,u,t,L,R){const pan=L.v==='pan',rx=48*u,k=.55,ry=rx*k,cy=4*u,
   if(L.drizzle){g.strokeStyle=L.drizzle;g.lineWidth=1.8*u;g.lineCap='round';for(let i=0;i<4;i++){g.beginPath();for(let x=-fx*.8;x<=fx*.8;x+=4*u)g.lineTo(x,cy-mound*.6+(i-1.5)*6*u+Math.sin(x/u*.25+i)*4*u);g.stroke()}g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=.6*u;g.stroke()}}
 {const _raw=crDishRaw;crDishRaw=function(g,id,s,t,o){const D=CR_D[id],L=D.look;if((L.v==='bowl'||L.v==='plate'||L.v==='pan')&&L.v2){const u=s/100,R=crRng(crSeed(id));L._sid=Math.abs(crSeed(id));g.save();g.lineJoin='round';g.lineCap='round';if(L.v==='bowl')crBowl2(g,u,t,L,R);else crPlate2(g,u,t,L,R);if(L.hot&&!(o&&o.still))crSteam(g,u,t,3);g.restore();return}return _raw(g,id,s,t,o)}}
 // new looks for every pot dish
-Object.assign(CR_D.boiledpot.look,{v2:1,it:null,p:{potato:9,herb:5},spr:['parsleyD'],top:['butter'],mound:8});
+
 
 Object.assign(CR_D.omelet.look,{v2:1,p:{tomato:3,herb:3},spr:['parsleyD']});
 Object.assign(CR_D.eggs.look,{v2:1,it:null,p:{egg:3,bacon:3,onion:5},spr:['pepperD'],pz:1.35});
