@@ -8735,7 +8735,7 @@ function crBakedApple(g,u,t){ // whole baked apple: wrinkled glossy red skin, li
   g.fillStyle='rgba(240,160,20,.9)';g.beginPath();g.moveTo(ax-R1*.45,ay-R1*.4);g.quadraticCurveTo(ax-R1*.6,ay,ax-R1*.52,ay+R1*.35);g.arc(ax-R1*.52,ay+R1*.35,1.8*u,0,Math.PI);g.quadraticCurveTo(ax-R1*.75,ay,ax-R1*.6,ay-R1*.42);g.fill();
   g.fillStyle='rgba(255,240,170,.8)';g.beginPath();g.ellipse(ax-R1*.56,ay-R1*.1,.7*u,3*u,0,0,TAU);g.fill();
   // lid with stem and leaf, leaning on the right
-  g.save();g.translate(ax+R1*1.25,ay+R1*.7);g.rotate(.3);const lg=g.createRadialGradient(-3*u,-3*u,1*u,0,0,10*u);lg.addColorStop(0,'#ff6a4a');lg.addColorStop(1,'#8a1410');g.fillStyle=lg;g.strokeStyle=crInk;g.lineWidth=1.1*u;
+  g.save();g.translate(ax+R1*1.1,ay+R1*.62);g.rotate(.3);g.scale(1.7,1.7);const lg=g.createRadialGradient(-3*u,-3*u,1*u,0,0,10*u);lg.addColorStop(0,'#ff6a4a');lg.addColorStop(1,'#8a1410');g.fillStyle=lg;g.strokeStyle=crInk;g.lineWidth=1.1*u;
   g.beginPath();g.ellipse(0,0,9*u,4.6*u,0,Math.PI,TAU);g.closePath();g.fill();g.stroke();g.fillStyle='#f6dca0';g.beginPath();g.ellipse(0,0,8*u,1.8*u,0,0,TAU);g.fill();g.stroke();
   g.strokeStyle='#4a2a10';g.lineWidth=1.6*u;g.lineCap='round';g.beginPath();g.moveTo(0,-4*u);g.quadraticCurveTo(1*u,-8*u,3*u,-10*u);g.stroke();
   g.fillStyle='#4caf3a';g.strokeStyle='#1e5a14';g.lineWidth=.6*u;g.beginPath();g.moveTo(1*u,-8*u);g.quadraticCurveTo(6*u,-12*u,10*u,-8*u);g.quadraticCurveTo(5*u,-5*u,1*u,-8*u);g.fill();g.stroke();g.restore();
@@ -9038,7 +9038,7 @@ function crDish(g,id,x,y,s,t,o){o=o||{};const L=CR_D[id].look;
   const copy=()=>{b2.setTransform(1,0,0,1,0,0);b2.globalCompositeOperation='source-over';b2.clearRect(0,0,N,N);b2.drawImage(crBuf,0,0)};
   if(o.sil){b.globalCompositeOperation='source-in';b.fillStyle=o.silC||'#0a1c1e';b.fillRect(0,0,N,N)}
   else{copy();
-   if(o.gold){b.globalCompositeOperation='color';b.fillStyle='#e8a818';b.fillRect(0,0,N,N);b.globalCompositeOperation='overlay';b.fillStyle='rgba(255,200,60,.35)';b.fillRect(0,0,N,N);b.globalCompositeOperation='destination-in';b.drawImage(crBuf2,0,0)}
+   if(o.gold){b.globalCompositeOperation='copy';b.filter='grayscale(1) contrast(1.6) brightness(1.18)';b.drawImage(crBuf2,0,0);b.filter='none';b.globalCompositeOperation='multiply';b.fillStyle='#ffbf2a';b.fillRect(0,0,N,N);b.globalCompositeOperation='color';b.fillStyle='rgba(200,120,10,.75)';b.fillRect(0,0,N,N);b.globalCompositeOperation='overlay';b.fillStyle='rgba(255,225,120,.28)';b.fillRect(0,0,N,N);b.globalCompositeOperation='destination-in';b.drawImage(crBuf2,0,0)}
    // warm key light from the top-left and a cool shade at the bottom-right, like painted food art
    b.globalCompositeOperation='source-atop';const wg=b.createLinearGradient(N*.15,N*.1,N*.85,N*.9);wg.addColorStop(0,'rgba(255,226,170,.22)');wg.addColorStop(.5,'rgba(255,200,140,0)');wg.addColorStop(1,'rgba(70,30,60,.22)');b.fillStyle=wg;b.fillRect(0,0,N,N);
    if(o.gold){const sh=((t||0)*.6)%1.6-.3;const lg=b.createLinearGradient(N*sh,0,N*(sh+.25),N);lg.addColorStop(0,'rgba(255,255,255,0)');lg.addColorStop(.5,'rgba(255,255,220,.5)');lg.addColorStop(1,'rgba(255,255,255,0)');b.fillStyle=lg;b.fillRect(0,0,N,N)}
