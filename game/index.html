@@ -6524,7 +6524,7 @@ function cbCrystal(g,x,y,sz,G,R,li){// a cluster of hexagonal prisms with a glow
   // rubble at the base
   for(let i=0;i<4;i++){g.fillStyle=li?'#140c34':'#2a1e62';g.beginPath();g.ellipse(x+(R()-.5)*sz*1.6,y+2,sz*(.25+R()*.3),sz*.16,0,0,TAU);g.fill()}}
 let cbBoardC=null;
-function cbPaintBoard(L){const pad=18,w=L.bw+pad*2,h=L.bh+pad*2,c=document.createElement('canvas'),d=Math.min(2,DPR);c.width=Math.ceil(w*d);c.height=Math.ceil(h*d);const g=c.getContext('2d');g.scale(d,d);const R=cbRng(7),cs=L.cs;
+function cbPaintBoard(L){const pad=22,w=L.bw+pad*2,h=L.bh+pad*2,c=document.createElement('canvas'),d=Math.min(2,DPR);c.width=Math.ceil(w*d);c.height=Math.ceil(h*d);const g=c.getContext('2d');g.scale(d,d);const R=cbRng(7),cs=L.cs;
   // carved stone frame
   g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=16;g.shadowOffsetY=6;rr(g,2,2,w-4,h-4,20);let sg=g.createLinearGradient(0,0,w,h);sg.addColorStop(0,'#7a6cb0');sg.addColorStop(.5,'#4d4088');sg.addColorStop(1,'#2c2258');g.fillStyle=sg;g.fill();g.shadowColor='transparent';
   g.save();rr(g,2,2,w-4,h-4,20);g.clip();for(let i=0;i<260;i++){g.fillStyle=R()<.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.16)';g.beginPath();g.ellipse(R()*w,R()*h,1+R()*5,1+R()*2.5,R()*3,0,TAU);g.fill()}
@@ -6544,8 +6544,23 @@ function cbPaintBoard(L){const pad=18,w=L.bw+pad*2,h=L.bh+pad*2,c=document.creat
   g.restore();
   for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const X=pad+x*cs,Y=pad+y*cs,q=cs*.08;rr(g,X+q,Y+q,cs-q*2,cs-q*2,cs*.18);g.fillStyle='rgba(6,2,20,.45)';g.fill();g.strokeStyle='rgba(160,140,255,.1)';g.lineWidth=1;g.stroke();g.fillStyle='rgba(255,255,255,.035)';g.fillRect(X+q*2,Y+cs-q*2.6,cs-q*4,1.2)}
   const ig=g.createLinearGradient(0,pad,0,pad+cs*1.4);ig.addColorStop(0,'rgba(0,0,0,.5)');ig.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=ig;g.fillRect(pad-2,pad-2,L.bw+4,cs*1.4);
-  // corner jewels
-  [[pad-5,pad-5],[pad+L.bw+5,pad-5],[pad-5,pad+L.bh+5],[pad+L.bw+5,pad+L.bh+5]].forEach(([x,y],i)=>{const G=GEMS[[0,4,3,1][i]];g.fillStyle='#160c3a';g.beginPath();g.arc(x,y,9,0,TAU);g.fill();const jg=g.createRadialGradient(x-2,y-2,1,x,y,7);jg.addColorStop(0,G.l);jg.addColorStop(.5,G.c);jg.addColorStop(1,G.d);g.fillStyle=jg;g.beginPath();g.arc(x,y,6.5,0,TAU);g.fill();g.strokeStyle='#e8b440';g.lineWidth=2;g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x-2,y-2.5,1.6,0,TAU);g.fill()});
+  // engraved outer gold band with a filigree of dots and notches
+  {let og=g.createLinearGradient(0,0,0,h);og.addColorStop(0,'#fff0a8');og.addColorStop(.5,'#d8a030');og.addColorStop(1,'#8a5a12');g.lineWidth=2;g.strokeStyle='#4a2c08';rr(g,8,8,w-16,h-16,14);g.stroke();g.lineWidth=1.2;g.strokeStyle=og;g.stroke();
+   const per=(x0,y0,x1,y1,n)=>{for(let k=1;k<n;k++){const q=k/n,x=x0+(x1-x0)*q,y=y0+(y1-y0)*q;g.fillStyle=k%2?'#ffe08a':'#6a4a12';g.beginPath();if(k%2){g.arc(x,y,1.5,0,TAU)}else{g.moveTo(x-2.4,y);g.lineTo(x,y-2.4);g.lineTo(x+2.4,y);g.lineTo(x,y+2.4);g.closePath()}g.fill()}};
+   const m=(pad-5+8)/2+1;per(m+10,m,w-m-10,m,Math.round((w-2*m)/14));per(m+10,h-m,w-m-10,h-m,Math.round((w-2*m)/14));per(m,m+10,m,h-m-10,Math.round((h-2*m)/14));per(w-m,m+10,w-m,h-m-10,Math.round((h-2*m)/14))}
+  // inner gold lip highlight
+  g.lineWidth=1;g.strokeStyle='rgba(255,250,210,.7)';rr(g,pad-6.5,pad-6.5,L.bw+13,L.bh+13,11);g.stroke();
+  // mid-side medallions with gems
+  const med=(x,y,gi,rot)=>{const G=GEMS[gi];g.save();g.translate(x,y);g.rotate(rot);g.fillStyle='#3a2208';g.beginPath();g.moveTo(0,-11);g.lineTo(8,0);g.lineTo(0,11);g.lineTo(-8,0);g.closePath();g.fill();const mg=g.createLinearGradient(-8,-11,8,11);mg.addColorStop(0,'#fff0a8');mg.addColorStop(.5,'#e8b440');mg.addColorStop(1,'#8a5a12');g.fillStyle=mg;g.beginPath();g.moveTo(0,-9.5);g.lineTo(6.6,0);g.lineTo(0,9.5);g.lineTo(-6.6,0);g.closePath();g.fill();
+   const jg=g.createRadialGradient(-1.2,-1.5,.5,0,0,4.6);jg.addColorStop(0,G.l);jg.addColorStop(.55,G.c);jg.addColorStop(1,G.d);g.fillStyle=jg;g.beginPath();g.moveTo(0,-5);g.lineTo(3.6,0);g.lineTo(0,5);g.lineTo(-3.6,0);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(-1,-1.8,1,0,TAU);g.fill();g.restore()};
+  med(w/2,pad-5,2,Math.PI/2);med(w/2,pad+L.bh+5,2,Math.PI/2);med(pad-5,h/2,4,0);med(pad+L.bw+5,h/2,4,0);
+  // corner crystal clusters growing out of the stone
+  const xtal=(x,y,a,len,wd,G)=>{g.save();g.translate(x,y);g.rotate(a);const cg=g.createLinearGradient(0,-wd,0,wd);cg.addColorStop(0,G.l);cg.addColorStop(.45,G.c);cg.addColorStop(1,G.d);g.fillStyle=cg;g.strokeStyle='#1a0c3a';g.lineWidth=1;g.beginPath();g.moveTo(0,-wd);g.lineTo(len*.75,-wd);g.lineTo(len,0);g.lineTo(len*.75,wd);g.lineTo(0,wd);g.closePath();g.fill();g.stroke();
+   g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.moveTo(0,-wd);g.lineTo(len*.75,-wd);g.lineTo(len,0);g.lineTo(len*.7,-wd*.2);g.lineTo(0,-wd*.2);g.closePath();g.fill();g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=.7;g.beginPath();g.moveTo(2,-wd*.6);g.lineTo(len*.7,-wd*.6);g.stroke();g.restore()};
+  [[pad-5,pad-5,-3*Math.PI/4],[pad+L.bw+5,pad-5,-Math.PI/4],[pad-5,pad+L.bh+5,3*Math.PI/4],[pad+L.bw+5,pad+L.bh+5,Math.PI/4]].forEach(([x,y,a],i)=>{const G=GEMS[[0,4,3,1][i]],G2=GEMS[[1,3,0,4][i]];
+   g.save();g.globalCompositeOperation='lighter';const hg=g.createRadialGradient(x,y,1,x,y,20);hg.addColorStop(0,crRGBA(G.c,.45));hg.addColorStop(1,crRGBA(G.c,0));g.fillStyle=hg;g.beginPath();g.arc(x,y,20,0,TAU);g.fill();g.restore();
+   xtal(x,y,a-.6,11,2.8,G2);xtal(x,y,a+.6,11,2.8,G2);xtal(x,y,a,15,3.8,G);
+   g.fillStyle='#160c3a';g.beginPath();g.arc(x,y,8,0,TAU);g.fill();const jg=g.createRadialGradient(x-2,y-2,1,x,y,6);jg.addColorStop(0,G.l);jg.addColorStop(.5,G.c);jg.addColorStop(1,G.d);g.fillStyle=jg;g.beginPath();g.arc(x,y,5.6,0,TAU);g.fill();g.strokeStyle='#e8b440';g.lineWidth=2;g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x-1.8,y-2.2,1.4,0,TAU);g.fill()});
   return {c,pad,key:[L.ox,L.oy,L.bw,L.bh,cs,DPR].join()}}
 function cbPanel(x,y,w,h,on){cx.save();cx.shadowColor='rgba(0,0,0,.45)';cx.shadowBlur=10;cx.shadowOffsetY=3;cx.beginPath();cx.roundRect(x-6,y-6,w+12,h+12,12);const pg=cx.createLinearGradient(0,y-6,0,y+h+6);pg.addColorStop(0,'#3a2c7a');pg.addColorStop(1,'#1a1040');cx.fillStyle=pg;cx.fill();cx.shadowColor='transparent';
   cx.lineWidth=2.5;const tg=cx.createLinearGradient(0,y-6,0,y+h+6);tg.addColorStop(0,on?'#fff0a8':'#a898d8');tg.addColorStop(1,on?'#a8741a':'#4a3c88');cx.strokeStyle=tg;cx.stroke();cx.beginPath();cx.roundRect(x-2,y-2,w+4,h+4,8);cx.fillStyle='rgba(8,4,24,.55)';cx.fill();
