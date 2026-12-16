@@ -8505,6 +8505,31 @@ function crCandy(g,u,t){ // glass dish of glossy caramel squares, two wrapped to
   g.strokeStyle='rgba(255,220,150,.75)';g.lineWidth=1;g.beginPath();g.moveTo(-26,-1);g.bezierCurveTo(-14,-9,-5,8,7,-3);g.stroke();
   g.fillStyle='#d8800e';g.beginPath();g.moveTo(30,0);g.quadraticCurveTo(33,10,31,16);g.arc(31,16,2.4,0,Math.PI);g.quadraticCurveTo(28,8,29,1);g.fill();
   g.restore()}
+function crGrechaTop(g,u,t,lr,lry,ly,R){ // fluffy buckwheat: hundreds of faceted kernels heaped into a dome, melting butter cube, golden pool, dill
+  const U=u;
+  // dome shading
+  const dg=g.createRadialGradient(-lr*.2,ly-lry*.5,2*U,0,ly,lr);dg.addColorStop(0,'#b07a44');dg.addColorStop(.6,'#8a5a2e');dg.addColorStop(1,'#5a3618');g.fillStyle=dg;g.fillRect(-lr,ly-lry,lr*2,lry*2);
+  // kernels back-to-front
+  const K=[];for(let i=0;i<120;i++){const a=R()*TAU,r=Math.sqrt(R()),x=Math.cos(a)*r*lr*.98,y=ly+Math.sin(a)*r*lry*.95;K.push([x,y,r])}K.sort((a,b)=>a[1]-b[1]);
+  for(const [x,y,r] of K){g.save();g.translate(x,y-(1-r*r)*3*U);g.rotate(R()*TAU);const sz=(2.5+R()*.7)*U,lit=1.15-r*.45;
+   g.fillStyle=`rgb(${150*lit+40|0},${95*lit+25|0},${50*lit+12|0})`;g.beginPath();g.moveTo(0,-sz*1.1);g.lineTo(sz,sz*.6);g.lineTo(-sz,sz*.6);g.closePath();g.fill();
+   g.strokeStyle='rgba(50,25,8,.55)';g.lineWidth=.5*U;g.stroke();g.strokeStyle='rgba(255,225,180,.7)';g.beginPath();g.moveTo(0,-sz*.9);g.lineTo(-sz*.55,sz*.35);g.stroke();g.restore()}
+  // butter pool + cube
+  g.fillStyle='rgba(255,205,60,.55)';g.beginPath();g.ellipse(lr*.05,ly-lry*.1,lr*.32,lry*.24,0,0,TAU);g.fill();
+  g.fillStyle='rgba(255,235,140,.5)';g.beginPath();g.ellipse(lr*.0,ly-lry*.16,lr*.18,lry*.12,0,0,TAU);g.fill();
+  g.save();g.translate(lr*.05,ly-lry*.25);g.rotate(.2);const s=10*U;
+  g.fillStyle='#e8b830';g.beginPath();g.moveTo(-s,0);g.lineTo(0,s*.45);g.lineTo(0,s*1.05);g.lineTo(-s,s*.6);g.closePath();g.fill(); // left face
+  g.fillStyle='#d49c18';g.beginPath();g.moveTo(s,0);g.lineTo(0,s*.45);g.lineTo(0,s*1.05);g.lineTo(s,s*.6);g.closePath();g.fill(); // right face
+  g.fillStyle='#fff0a0';g.beginPath();g.moveTo(-s,0);g.lineTo(0,-s*.45);g.lineTo(s,0);g.lineTo(0,s*.45);g.closePath();g.fill(); // top
+  g.strokeStyle='#8a5a08';g.lineWidth=.7*U;g.beginPath();g.moveTo(-s,0);g.lineTo(0,-s*.45);g.lineTo(s,0);g.lineTo(s,s*.6);g.lineTo(0,s*1.05);g.lineTo(-s,s*.6);g.closePath();g.moveTo(-s,0);g.lineTo(0,s*.45);g.lineTo(s,0);g.moveTo(0,s*.45);g.lineTo(0,s*1.05);g.stroke();
+  g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(-s*.3,-s*.05,s*.28,s*.1,-.4,0,TAU);g.fill();
+  g.fillStyle='#f6c830';g.beginPath();g.moveTo(s*.6,s*.5);g.quadraticCurveTo(s*.9,s*1.1,s*.7,s*1.5);g.arc(s*.7,s*1.5,1.2*U,0,Math.PI);g.quadraticCurveTo(s*.45,s,s*.35,s*.7);g.fill();
+  g.restore();
+  // dill flecks + sprig
+  for(let i=0;i<16;i++){g.fillStyle=i%2?'#4fa82e':'#7ccc4c';const a=R()*TAU,r=Math.sqrt(R())*lr*.8;g.fillRect(Math.cos(a)*r,ly+Math.sin(a)*r*lry/lr,1.3*U,1.3*U)}
+  g.save();g.translate(-lr*.55,ly+lry*.15);g.rotate(-.5);g.strokeStyle='#3d8a24';g.lineWidth=.9*U;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.lineTo(16*U,0);g.stroke();g.strokeStyle='#62b83a';g.lineWidth=.6*U;
+  for(let i=1;i<7;i++){const px=i*2.3*U;for(const k of[-1,1]){g.beginPath();g.moveTo(px,0);g.lineTo(px+2.4*U,k*3*U);g.stroke()}}g.restore();
+}
 function crCreamTop(g,u,t,lr,lry,ly,R){ // velvety cream sauce: ripple rings, glossy swirl, wooden spoon, cheese shreds, garlic, dill, pepper
   const U=u;u*=1.7;
   // concentric velvet ripples
@@ -9340,7 +9365,7 @@ const CR_MORE=[
  ['caramel','Карамель','Caramel',0,'sugar','butter cream honey',{v:'candy'}],
  ['warmmilk','Тёплое молоко с мёдом','Warm milk & honey',0,'milk','honey cinnamon vanilla',{v:'cup',liq:'#fbf4e4',k:'milk'}],
  ['friedpot','Жареная картошка','Fried potatoes',0,'potato butter','onion dill garlic',{v:'pan',v2:1,p:{potato:14,onion:5},spr:['parsleyD'],hot:1}],
- ['grecha','Гречка с маслом','Buckwheat with butter',0,'buckwheat','butter milk',{v:'plate',v2:1,base:'rice',baseC:'#8a5a30',top:['butter'],mound:12,hot:1}],
+ ['grecha','Гречка с маслом','Buckwheat with butter',0,'buckwheat','butter milk',{v:'bowl',v2:1,liq:'#7a4a22',bowlC:'#f6efe2',band:'#3f7fc0',fn:crGrechaTop,hot:1}],
  ['grechamush','Гречка с грибами','Buckwheat with mushrooms',0,'buckwheat #mush','onion butter',{v:'pan',v2:1,base:'rice',baseC:'#8a5a30',p:{mush:8,onion:4},mound:6,hot:1}],
  ['oatmeal','Овсяная каша','Oatmeal',0,'oats milk','banana berry honey nuts apple',{v:'bowl',v2:1,liq:'#ecd6a4',fn:crOatTop,hot:1}],
  ['toastegg','Тост с яйцом','Egg on toast',0,'bread egg','butter cheese tomato',{v:'plate',v2:1,p:{toast:2,egg:2,tomato:2},spr:['pepperD','parsleyD']}],
