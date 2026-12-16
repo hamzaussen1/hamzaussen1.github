@@ -2075,7 +2075,7 @@ body[data-m=cascade] :is(#over,#pause)>.panel::before{left:-8px;transform:rotate
 body[data-m=cascade] :is(#over,#pause)>.panel::after{right:-8px;transform:scaleX(-1) rotate(-18deg)}
 
 /* toast: reward as its own pill, never wrapping under the description */
-#toast:is(#_#_#_,#toast) .tTx{flex:1;min-width:0}
+#toast:is(#_#_#_,#toast) .tTx{flex:1;min-width:0}#toast:is(#_#_#_,#toast) .tTx b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#toast:is(#_#_#_,#toast):has(.tRew){min-width:min(300px,calc(100vw - 32px))}
 #toast:is(#_#_#_,#toast) .tRew{flex:none;align-self:center;display:inline-flex;align-items:center;gap:2px;padding:5px 10px 5px 11px;border-radius:999px;font:900 13px/1 Rubik,sans-serif;color:#5a2a00;white-space:nowrap;background:linear-gradient(#fff2a8,#ffc83a 55%,#e89a10);box-shadow:inset 0 1.5px 0 #fff8,inset 0 -2px 0 #b86a00,0 0 0 2px #5a2a00,0 3px 0 #0006}
 #toast.show:is(#_#_#_,#toast) .tRew{animation:tPop .5s .35s cubic-bezier(.2,1.6,.4,1) both}
 #toast:is(#_#_#_,#toast) .tRew .gIn{margin-left:1px}
