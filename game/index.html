@@ -8505,6 +8505,22 @@ function crCandy(g,u,t){ // glass dish of glossy caramel squares, two wrapped to
   g.strokeStyle='rgba(255,220,150,.75)';g.lineWidth=1;g.beginPath();g.moveTo(-26,-1);g.bezierCurveTo(-14,-9,-5,8,7,-3);g.stroke();
   g.fillStyle='#d8800e';g.beginPath();g.moveTo(30,0);g.quadraticCurveTo(33,10,31,16);g.arc(31,16,2.4,0,Math.PI);g.quadraticCurveTo(28,8,29,1);g.fill();
   g.restore()}
+function crPestoTop(g,u,t,lr,lry,ly,R){ // rustic herb pesto: chunky green texture, olive-oil pools, pine nuts, basil leaves, parmesan shavings, garlic clove
+  const U=u;u*=1.6;
+  for(let i=0;i<90;i++){const a=R()*TAU,r=Math.sqrt(R()),x=Math.cos(a)*r*lr*.95,y=ly+Math.sin(a)*r*lry*.92;const c=['#2f7a22','#5aac38','#3d8a2a','#7cc04c','#24601a'][i%5];g.fillStyle=c;g.beginPath();g.ellipse(x,y,(1.4+R()*1.6)*U,(1+R())*U,R()*TAU,0,TAU);g.fill()}
+  // olive oil pools with glints
+  for(const [x,y,w] of[[-lr*.4,ly+lry*.3,.22],[lr*.35,ly+lry*.4,.16],[lr*.15,ly-lry*.45,.14]]){g.fillStyle='rgba(220,200,40,.55)';g.beginPath();g.ellipse(x,y,lr*w,lry*w*.7,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,220,.8)';g.beginPath();g.ellipse(x-lr*w*.3,y-lry*w*.2,lr*w*.3,lry*w*.12,-.2,0,TAU);g.fill()}
+  // basil leaves
+  const leaf=(x,y,a,L)=>{g.save();g.translate(x,y);g.rotate(a);const lg=g.createLinearGradient(0,-L*.4*u,0,L*.4*u);lg.addColorStop(0,'#a8f070');lg.addColorStop(1,'#3e9a28');g.fillStyle=lg;g.strokeStyle='#123a10';g.lineWidth=.9*U;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(L*.3*u,-L*.45*u,L*.8*u,-L*.35*u,L*u,0);g.bezierCurveTo(L*.8*u,L*.35*u,L*.3*u,L*.45*u,0,0);g.fill();g.stroke();
+   g.strokeStyle='rgba(220,255,200,.7)';g.lineWidth=.45*U;g.beginPath();g.moveTo(.5*u,0);g.lineTo(L*.9*u,0);for(let k=1;k<4;k++){g.moveTo(k*L*.22*u,0);g.lineTo(k*L*.22*u+L*.12*u,-L*.18*u);g.moveTo(k*L*.22*u,0);g.lineTo(k*L*.22*u+L*.12*u,L*.18*u)}g.stroke();g.restore()};
+  leaf(-lr*.1,ly-lry*.15,-.9,12);leaf(-lr*.1,ly-lry*.15,-2.3,11);leaf(-lr*.1,ly-lry*.15,.3,9);
+  // pine nuts
+  for(const [x,y,a] of[[lr*.3,ly-lry*.05,.4],[lr*.42,ly+lry*.12,1.2],[lr*.22,ly+lry*.2,-.3],[-lr*.5,ly-lry*.25,.9],[-lr*.35,ly+lry*.55,0],[lr*.05,ly+lry*.55,1.6]]){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#f6e2a8';g.strokeStyle='#b8904a';g.lineWidth=.5*U;g.beginPath();g.ellipse(0,0,2.4*u,1.3*u,0,0,TAU);g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(-.6*u,-.4*u,1*u,.35*u,0,0,TAU);g.fill();g.restore()}
+  // parmesan shavings
+  for(const [x,y,a] of[[lr*.5,ly-lry*.35,.3],[-lr*.6,ly+lry*.1,-.5],[lr*.1,ly+lry*.25,.9]]){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#fff4c4';g.strokeStyle='#c8aa58';g.lineWidth=.5*U;g.beginPath();g.moveTo(-3.6*u,-1*u);g.lineTo(3*u,-1.6*u);g.lineTo(3.6*u,1*u);g.lineTo(-3*u,1.4*u);g.closePath();g.fill();g.stroke();g.restore()}
+  // garlic clove
+  g.save();g.translate(lr*.55,ly+lry*.05);g.rotate(-.4);g.fillStyle='#fffaf0';g.strokeStyle='#bba070';g.lineWidth=.6*U;g.beginPath();g.moveTo(-3.6*u,1.4*u);g.quadraticCurveTo(-2*u,-3.4*u,3.6*u,-1*u);g.quadraticCurveTo(1*u,2.4*u,-3.6*u,1.4*u);g.fill();g.stroke();g.strokeStyle='rgba(200,160,200,.6)';g.beginPath();g.moveTo(-2*u,.4*u);g.quadraticCurveTo(0,-1.6*u,2.4*u,-.8*u);g.stroke();g.restore();
+}
 function crGrechaTop(g,u,t,lr,lry,ly,R){ // fluffy buckwheat: hundreds of faceted kernels heaped into a dome, melting butter cube, golden pool, dill
   const U=u;
   // dome shading
@@ -9376,7 +9392,7 @@ const CR_MORE=[
  ['sausmash','Сосиски с пюре','Sausages & mash',0,'sausage potato','butter milk',{v:'plate',v2:1,base:'mash',p:{sausage:4},mound:10,spr:['parsleyD'],hot:1}],
  ['syrniki','Сырники','Syrniki',0,'tvorog egg flour','sugar sourcream berry strawberry',{v:'plate',v2:1,p:{syrnik:5,berry:4},top:['cream'],spr:['cheeseD']}],
  ['juice','Апельсиновый сок','Orange juice',0,'orange','mint sugar',{v:'cup',liq:'#ff9a1a',k:'juice'}],
- ['greensauce','Зелёный соус','Green herb sauce',0,'#green','garlic nuts cheese butter',{v:'plate',v2:1,base:'sauce',baseC:'#4a9a3a',p:{herb:6,nut:3},spr:['parsleyD'],mound:2}],
+ ['greensauce','Зелёный соус','Green herb sauce',0,'#green','garlic nuts cheese butter',{v:'bowl',v2:1,liq:'#4f9a32',bowlC:'#d9b48a',band:'#7a4a22',fn:crPestoTop}],
  ['creamsauce','Сливочный соус','Creamy sauce',0,'#dairy','garlic dill cheese',{v:'bowl',v2:1,liq:'#f1d9a2',fn:crCreamTop}],
  ['sweetdessert','Сладкий десерт','Sweet treat',0,'#sweet','cream berry nuts',{v:'plate',v2:1,base:'sauce',baseC:'#e8a050',p:{nut:4,berry:4,cherry:2},top:['cream']}],
  ['spiceteа','Пряный чай','Spiced tea',0,'#spice','honey lemon mint',{v:'cup',liq:'#c8701a',k:'tea'}],
