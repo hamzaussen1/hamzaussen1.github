@@ -9983,9 +9983,9 @@ const TR_BIOMES=[
 const TR_BIOME_LEN=1200*TR_PX;
 const TR_LOCS=[
  {id:'meadow',tr:{sw:.22,swf:.006},b:0,need:0,wt:{},amb:'butter',props:['fence','hay','bush','fence','hay','bush'],tags:[['лёгкая','easy'],['трамплины','kickers']],d:['Мягкие холмы и трамплины. Отсюда все начинают','Gentle hills and kickers. Everyone starts here']},
- {id:'forest',tr:{per:12,wf:.13,wa:1.5,sw:.16,swf:.009,bump:.05,bh:3},b:1,need:400,wt:{log:2.2,mud:1.6,rocks:1.2,gap:.6,drop:.7},amb:'rays',props:['fern','shroom','stump','fern','shroom'],tags:[['брёвна','logs'],['грязь','mud']],d:['Густой ельник: брёвна поперёк тропы, корни и лужи','Thick pines: logs across the trail, roots and puddles']},
- {id:'canyon',tr:{per:10,sl:.26,sv:.8,ease:.35,mn:-.1,mx:.8,flat:.5,wa:.15},b:2,need:900,wt:{drop:2,gap:1.5,rocks:1.8,mud:0,log:.3,bridge:1.4,steep:1.3},amb:'dust',props:['cactus','boulder','cactus','tumble','boulder'],tags:[['обрывы','drops'],['камни','rocks']],d:['Красные скалы, обрывы и мосты над рекой','Red cliffs, drops and bridges over the river']},
- {id:'autumn',tr:{sw:.42,swf:.0075,wa:.3,sv:.3},b:3,need:1500,wt:{roller:2,mud:1.8,log:1.4},amb:'leaves',props:['pumpkin','leaves','stump','pumpkin','leaves'],tags:[['волны','rollers'],['лужи','puddles']],d:['Золотая роща: волны-роллеры и листопад','Golden grove: rollers and falling leaves']},
+ {id:'forest',tr:{per:12,wf:.13,wa:1.5,sw:.16,swf:.009,bump:.05,bh:3},b:1,need:400,wt:{log:2,mud:1.4,rocks:1,gap:.5,drop:.6,roots:2.4,dip:1.1,kicker:.5,jump:.6},amb:'rays',props:['fern','shroom','stump','fern','shroom'],tags:[['брёвна','logs'],['грязь','mud']],d:['Густой ельник: брёвна поперёк тропы, корни и лужи','Thick pines: logs across the trail, roots and puddles']},
+ {id:'canyon',tr:{per:10,sl:.26,sv:.8,ease:.35,mn:-.1,mx:.8,flat:.5,wa:.15},b:2,need:900,wt:{drop:1.4,gap:1.4,rocks:1.4,mud:0,log:.2,bridge:1.3,steep:1,steps:2.4,table:1.2,kicker:1,roller:.4},amb:'dust',props:['cactus','boulder','cactus','tumble','boulder'],tags:[['обрывы','drops'],['камни','rocks']],d:['Красные скалы, обрывы и мосты над рекой','Red cliffs, drops and bridges over the river']},
+ {id:'autumn',tr:{sw:.42,swf:.0075,wa:.3,sv:.3},b:3,need:1500,wt:{roller:1.5,mud:1.2,log:1.1,dip:2.2,table:1.8,kicker:1.4,rocks:.5},amb:'leaves',props:['pumpkin','leaves','stump','pumpkin','leaves'],tags:[['волны','rollers'],['лужи','puddles']],d:['Золотая роща: волны-роллеры и листопад','Golden grove: rollers and falling leaves']},
  {id:'snow',tr:{per:34,sl:.26,sv:.5,mx:.62,ease:.03,sw:.18,swf:.004,wa:.25},b:4,need:2200,wt:{roller:1.6,steep:1.6,jump:1.4,mud:.8,log:.4},amb:'snow',props:['snowman','gate','gate','pinelet','gate'],tags:[['крутые спуски','steep runs'],['снегопад','snowfall']],d:['Горнолыжный склон: крутые спуски и слалом-флаги','Ski slope: steep runs and slalom gates']},
  {id:'sunset',tr:{sw:.46,swf:.0048,sl:.1,sv:.35,wa:.4},b:5,need:3000,wt:{jump:2,gap:1.8,drop:1.3,mud:.4},amb:'motes',props:['lantern','flags','bush','flags'],tags:[['большие прыжки','big air'],['ущелья','gaps']],d:['Гребень на закате: самые длинные прыжки','Ridge at sunset: the longest jumps']},
  {id:'night',tr:{sw:.32,swf:.011,wf:.08,wa:.9},b:6,need:4000,wt:{log:1.5,rocks:1.3,bridge:1.4},amb:'flies',props:['glow','lantern','stump','glow','fern'],tags:[['ночь','night'],['фара','headlight']],d:['Ночной лес: светлячки, светящиеся грибы и фара на руле','Night forest: fireflies, glowing mushrooms and a headlight']},
@@ -10057,7 +10057,7 @@ function trGen(T,upTo){const R=()=>trRand(T.seed+T.h.length*.731+T.feat*3.17);
     // per-world character: long swells, small bumps (roots, lava crust) on top of the drifting slope
     push(T.y+(T.slope+(P.sw?Math.cos(x*P.swf+T.seed)*P.sw:0))*TR_DX+Math.sin(x*(P.wf||.045))*(P.wa!=null?P.wa:.6)+(P.bump&&R()<P.bump?-(1+R()*P.bh):0),0);
     if(R()<.02)T.rocks.push({x,s:.5+R()*.8,k:Math.floor(R()*3)});continue}
-   T.feat++;const r=R(),wt=T.wt||{},bw={gap:.16+dif*.08,jump:.16,drop:.11,rocks:.1,log:.09,bridge:.09,mud:.08,roller:.1,steep:.1};let tot=0;for(const k in bw){bw[k]*=wt[k]===undefined?1:wt[k];tot+=bw[k]}let acc=0,f='steep';for(const k in bw){acc+=bw[k]/tot;if(r<acc){f=k;break}}const x0=T.h.length*TR_DX;
+   T.feat++;const r=R(),wt=T.wt||{},bw={gap:.16+dif*.08,jump:.16,drop:.11,rocks:.1,log:.09,bridge:.09,mud:.08,roller:.1,steep:.1};let tot=0;for(const k of ['dip','table','steps','roots','kicker'])if(wt[k])bw[k]=.1;for(const k in bw){bw[k]*=wt[k]===undefined?1:wt[k];tot+=bw[k]}let acc=0,f='steep';for(const k in bw){acc+=bw[k]/tot;if(r<acc){f=k;break}}const x0=T.h.length*TR_DX;
    if(f==='jump'||f==='gap'){for(let i=0;i<16;i++)push(T.y+TR_DX*.22,0);const hh=38+R()*30+dif*16,len=Math.max(80+R()*40,hh*2.3),n=Math.round(len/TR_DX),y0=T.y;for(let i=1;i<=n;i++){const t2=i/n;push(y0-hh*t2*t2,0)}const lx=T.h.length*TR_DX,ly=T.y;
     if(f==='gap'){T.signs.push({x:lx-len-150,k:'gap'});const gw=48+R()*(36+dif*80),gn=Math.round(gw/TR_DX);T.rav.push({x0:lx,x1:lx+gn*TR_DX,y:ly});for(let i=0;i<gn;i++){T.h.push(NaN);T.s.push(0)}const land=ly+34+R()*24;T.y=land;for(let i=0;i<22;i++)push(land+i*TR_DX*.5*(1-i/30),0);coinsArc(lx,ly-20,gw+80,70,7)}
     else{const top=Math.round((50+R()*90)/TR_DX);for(let i=0;i<top;i++)push(ly,0);const dn=Math.round((140+R()*60)/TR_DX);for(let i=1;i<=dn;i++)push(ly+(hh+24)*Math.sin(i/dn*Math.PI/2),0);coinsArc(lx,ly-24,top*TR_DX+80,64,6)}}
@@ -10067,7 +10067,21 @@ function trGen(T,upTo){const R=()=>trRand(T.seed+T.h.length*.731+T.feat*3.17);
    else if(f==='bridge'){const n=Math.round((150+R()*120)/TR_DX),y0=T.y;T.bridges.push({x0,x1:x0+n*TR_DX,y:y0});T.rav.push({x0:x0+16,x1:x0+n*TR_DX-16,y:y0,deep:1});for(let i=0;i<n;i++)push(y0+i*.4,2);coinsRow(x0+30,5)}
    else if(f==='mud'){const n=Math.round((110+R()*100)/TR_DX),y0=T.y;for(let i=0;i<n;i++)push(y0+i*TR_DX*.04+Math.sin(i*.9)*.8,3)}
    else if(f==='roller'){const n=Math.round((200+R()*160)/TR_DX),y0=T.y,amp=Math.min(10+R()*12,(200+R()*160)*.045);for(let i=0;i<n;i++)push(y0+i*TR_DX*.12-(1-Math.cos(i/n*Math.PI*4))*amp,0);coinsRow(x0+40,5)}
-   else{const n=Math.round((140+R()*100)/TR_DX);for(let i=0;i<n;i++)push(T.y+TR_DX*(.38+.12*Math.sin(i*.2)),0)}
+   else if(f==='dip'){// bowl / pump pit: smooth U down and back up, coins along the bottom
+     const len=200+R()*120,dep=Math.min(28+R()*34+dif*14,len*.2),n=Math.round(len/TR_DX),y0=T.y;for(let i=1;i<=n;i++){const t2=i/n;push(y0+i*TR_DX*.05+dep*(1-Math.cos(t2*Math.PI*2))*.5,0)}coinsRow(x0+len*.3,3)}
+    else if(f==='table'){// tabletop: ramp up, long flat deck, ramp down — jump it or roll it
+     for(let i=0;i<8;i++)push(T.y,0);const hh=26+R()*22+dif*10,up=Math.round(Math.max(70,hh*2.1)/TR_DX),y0=T.y;for(let i=1;i<=up;i++){const t2=i/up;push(y0-hh*(t2*t2*(3-2*t2)),0)}
+     const top=Math.round((90+R()*110)/TR_DX),ty=T.y;for(let i=0;i<top;i++)push(ty+Math.sin(i*.7)*.4,0);const dn=Math.round(Math.max(130+R()*50,(hh+10)*2.4)/TR_DX);for(let i=1;i<=dn;i++){const t2=i/dn;push(ty+(hh+10)*(t2*t2*(3-2*t2)),0)}
+     coinsArc(x0+up*TR_DX,ty-26,top*TR_DX+60,46,6)}
+    else if(f==='steps'){// rock staircase: flat ledges with short drops, then run-out
+     T.signs.push({x:x0-20,k:'drop'});const k=3+Math.floor(R()*2);for(let j=0;j<k;j++){const w=Math.round((56+R()*40)/TR_DX);for(let i=0;i<w;i++)push(T.y+TR_DX*.03,1);const dh=10+R()*10+dif*6,y1=T.y;for(let q=1;q<=4;q++)push(y1+dh*(1-Math.cos(q/4*Math.PI))*.5,1)}
+     for(let i=0;i<14;i++)push(T.y+TR_DX*.3,0);coinsRow(x0+30,4)}
+    else if(f==='roots'){// root garden: irregular little ridges across the trail
+     const n=Math.round((150+R()*120)/TR_DX),y0=T.y;let ph=0;for(let i=0;i<n;i++){ph+=.55+R()*.5;const b=Math.max(0,Math.sin(ph))**3*(2.4+R()*2.2+dif*1.5);push(y0+i*TR_DX*.1-b,0)}coinsRow(x0+20,4)}
+    else if(f==='kicker'){// short steep lip that pops the bike into the air, landing back on the slope below
+     for(let i=0;i<10;i++)push(T.y+TR_DX*.12,0);const hh=16+R()*12,n=Math.round(Math.max(34,hh*1.5)/TR_DX),y0=T.y;for(let i=1;i<=n;i++){const t2=i/n;push(y0-hh*t2*t2,0)}const ly=T.y;
+     coinsArc(T.h.length*TR_DX,ly-16,120,40,4);const dn=Math.round(150/TR_DX);for(let i=1;i<=dn;i++)push(ly+(hh+18)*Math.min(1,i/dn*1.6)+(i>dn*.6?(i-dn*.6)*TR_DX*.2:0),0)}
+    else{const n=Math.round((140+R()*100)/TR_DX);for(let i=0;i<n;i++)push(T.y+TR_DX*(.38+.12*Math.sin(i*.2)),0)}
    T.nextFeat=T.h.length*TR_DX+320+R()*380-dif*140}
   for(const c of T.coins)if(isNaN(c.y)){const gy=trH(T,c.x);if(!isNaN(gy))c.y=gy-36}}
 function trGround(T,x,y,r){let best=null;const hx=trH(T,x),under=!isNaN(hx)&&y>hx;// inside the ground = below the surface at this x (not the side of an infinite line through a cliff face)
