@@ -2027,6 +2027,21 @@ body #bkTasks>div:is(#_#_#_,div) u{min-width:6px;border-radius:999px;background:
 #shardLine:is(#_#_#_,#shardLine) .sc-cr::before{border-radius:5px;background:linear-gradient(90deg,transparent 45%,#ffffff70 46% 54%,transparent 55%),linear-gradient(#7ad0ff,#2a7ad0);box-shadow:0 0 0 1.5px #0a3a7a,inset 0 1.5px 0 #c8ecff;width:22px;height:15px}
 #shardLine:is(#_#_#_,#shardLine) .sc-h::before{border-radius:0;clip-path:polygon(50% 0,63% 34%,100% 38%,72% 61%,81% 100%,50% 79%,19% 100%,28% 61%,0 38%,37% 34%);background:linear-gradient(#fff2a0,#ffd23a 50%,#f09a0a);box-shadow:none}
 #shardLine:is(#_#_#_,#shardLine) .sc-h{white-space:normal}
+#over .bItem.bStar:is(#_#_#_,.bStar){grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:0;padding:6px 10px 6px 6px;border-radius:14px;background:linear-gradient(#fffaf0,#f0dcb0);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 #c8a068,0 0 0 2px #7a4a22,0 3px 0 1px #3a200c55}
+#over .bItem.bStar:is(#_#_#_,.bStar) .medal{width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffffff22,transparent 60%),#cbb48a!important;box-shadow:inset 0 2px 3px #0003,0 0 0 2px #8a6a40;display:grid;place-items:center}
+#over .bItem.bStar:is(#_#_#_,.bStar) .medal svg{width:22px;height:22px}
+#over .bItem.bStar:is(#_#_#_,.bStar) .medal svg path{fill:#a89060!important;stroke:#7a6040;stroke-width:1.4}
+#over .bItem.bStar.ok:is(#_#_#_,.bStar) .medal{background:radial-gradient(circle at 38% 30%,#fff6c0,#ffd23a 55%,#e08a08)!important;box-shadow:inset 0 -2px 0 #b86a06,0 0 0 2px #7a3a08,0 0 12px #ffd23a88}
+#over .bItem.bStar.ok:is(#_#_#_,.bStar) .medal svg path{fill:#fff8d0!important;stroke:#a85a06}
+#over .bItem.bStar:is(#_#_#_,.bStar)>span:last-child{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#over .bItem.bStar:is(#_#_#_,.bStar) b{font:900 13px/1.2 Rubik,sans-serif!important;color:#4a2a10;word-break:normal;overflow-wrap:normal;hyphens:none}
+#over .bItem.bStar:is(#_#_#_,.bStar) small{flex:none;margin:0;padding:3px 9px;border-radius:999px;font:900 9.5px/1.2 Rubik,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7a6040;background:#e2cc9e;box-shadow:inset 0 1px 2px #0002}
+#over .bItem.bStar.ok:is(#_#_#_,.bStar) small{color:#fff;background:linear-gradient(#6ad06a,#2a9a3a);box-shadow:inset 0 1px 0 #b8ffb8,0 0 0 1.5px #1a5a20}
+#over .bItem.bStar.bNew:is(#_#_#_,.bStar){background:linear-gradient(#e6fff0,#b8ecc8);box-shadow:inset 0 1.5px 0 #fff,inset 0 -2px 0 #6ac08a,0 0 0 2px #1a6a3a,0 3px 0 1px #0a3a1a55}
+#over .bItem.bStar.bNew:is(#_#_#_,.bStar) .medal{background:radial-gradient(circle at 38% 30%,#fff,var(--ring) 70%)!important;box-shadow:0 0 0 2px #1a6a3a,0 0 10px #6aff9a88}
+#over .bItem.bStar.bNew:is(#_#_#_,.bStar) .medal svg{width:24px;height:24px}
+#over .bItem.bStar.bNew:is(#_#_#_,.bStar) b{color:#0a4a22}
+#over .bItem.bStar.bNew:is(#_#_#_,.bStar) small{color:#fff;background:linear-gradient(#ffb03a,#e06a0a);box-shadow:inset 0 1px 0 #ffe0a0,0 0 0 1.5px #7a3a08}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -4839,7 +4854,7 @@ function imFinish(win){
   setLbl('overEyebrow',win?'ПОБЕДА':'ЯДРО ПАЛО');
   const C=M.cfg;M.lastWin=win;const st3=[!!win,!!win&&M.coreHp>=M.coreMax*.7,!!win&&imChOk(M,IMCH[imLv])],nst=st3.filter(Boolean).length;let newCell=null;
   {const sv=imLab();if(win){if(!sv.done[imLv]&&IMUNL[imLv])newCell=IMUNL[imLv];sv.done[imLv]=1}const old=sv.stars[imLv]||0;sv.stars[imLv]=Math.max(old,nst);M.newStars=Math.max(0,nst-old);save('echoloop_imlv',sv)}
-  const starsHtml=[[kTr('Победа','Victory'),st3[0]],[kTr('Ядро цело на 70%','Core above 70%'),st3[1]],[imChText(IMCH[imLv]),st3[2]]].map(([t,ok])=>`<div class="bItem"><span class="medal" style="--ring:${ok?'#ffd36b':'#3a5a4a'}"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" style="fill:${ok?'#ffd36b':'none'}"/></svg></span><span><b style="font-size:12px">${t}</b><small>${ok?kTr('звезда получена','star earned'):kTr('не выполнено','not done')}</small></span></div>`).join('')+(newCell?`<div class="bItem"><span class="medal" style="--ring:${BLD[newCell].col}"><svg viewBox="0 0 24 24">${BLD[newCell].ic}</svg></span><span><b>${BLD[newCell].name}</b><small>${kTr('новая клетка открыта','new cell unlocked')}</small></span></div>`:'');if(win&&imLv<IMLV.length-1)$('againBtn').textContent=kTr('Дальше','Next');
+  const starsHtml=[[kTr('Победа','Victory'),st3[0]],[kTr('Ядро цело на 70%','Core above 70%'),st3[1]],[imChText(IMCH[imLv]),st3[2]]].map(([t,ok])=>`<div class="bItem bStar${ok?' ok':''}"><span class="medal" style="--ring:${ok?'#ffd36b':'#3a5a4a'}"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" style="fill:${ok?'#ffd36b':'none'}"/></svg></span><span><b style="font-size:12px">${t}</b><small>${ok?kTr('звезда получена','star earned'):kTr('не выполнено','not done')}</small></span></div>`).join('')+(newCell?`<div class="bItem bStar bNew"><span class="medal" style="--ring:${BLD[newCell].col}"><svg viewBox="0 0 24 24">${BLD[newCell].ic}</svg></span><span><b>${BLD[newCell].name}</b><small>${kTr('новая клетка открыта','new cell unlocked')}</small></span></div>`:'');if(win&&imLv<IMLV.length-1)$('againBtn').textContent=kTr('Дальше','Next');
   $('overTitle').textContent=win?kTr(C.n,C.en)+kTr(' побеждена',' beaten'):kTr('Оборона прорвана','The defense broke');
   $('overText').textContent=win?kTr(C.f,C.fe)+(imLv<IMLV.length-1?kTr(' Следующая: ',' Next: ')+kTr(IMLV[imLv+1].n,IMLV[imLv+1].en)+'.':''):`Отбито волн: ${reached}. Совет: обнеси ядро кольцом мембран, оставь один проход и поставь у него B-клетки и замедлители.`;
   setStatLabels(['Волн отбито','Уничтожено','Построено','Время']);
