@@ -2042,6 +2042,9 @@ body #bkTasks>div:is(#_#_#_,div) u{min-width:6px;border-radius:999px;background:
 #over .bItem.bStar.bNew:is(#_#_#_,.bStar) .medal svg{width:24px;height:24px}
 #over .bItem.bStar.bNew:is(#_#_#_,.bStar) b{color:#0a4a22}
 #over .bItem.bStar.bNew:is(#_#_#_,.bStar) small{color:#fff;background:linear-gradient(#ffb03a,#e06a0a);box-shadow:inset 0 1px 0 #ffe0a0,0 0 0 1.5px #7a3a08}
+#over .panel #overTip[hidden]{display:none!important}
+#over .panel .lead.ovFact:is(#_#_#_,.lead){align-self:center;margin:0 auto 2px;padding:5px 14px;border-radius:999px;font:800 13px/1.25 Rubik,sans-serif;text-align:center;color:#fff6dc;background:#00000038;box-shadow:inset 0 0 0 1.5px #ffffff26}
+#over .panel .lead.ovFact~.ovTip~.stats{order:2}#over .panel .lead.ovFact~.ovTip~.shardLine{order:3}
 #exitX:is(#_#_#_,#exitX){z-index:9;background:radial-gradient(circle at 50% 28%,#5ab4ff,#1a5ad8 72%)!important;box-shadow:inset 0 -3px 0 #0a2a80,inset 0 2px 0 #a8dcff,0 0 0 2.5px #0a1e5acc,0 4px 10px #0007!important}
 #exitX:is(#_#_#_,#exitX) svg{filter:drop-shadow(0 1.5px 0 #0a2a80)!important}
 #exitX:is(#_#_#_,#exitX) svg{width:19px!important;height:19px!important;stroke-width:2.6!important;stroke-linejoin:round}
@@ -2773,7 +2776,7 @@ function newGame(){
   banner('ПЕТЛЯ 1');
   tip('move',isTouch?'Веди пальцем по экрану, чтобы бегать. Стрельба автоматическая.':'WASD или стрелки: бег. Стрельба автоматическая.');
 }
-function showOnly(id){if(id==='pause'){const m=menuMode,t=({echo:L('ТВОЯ СБОРКА','YOUR BUILD'),immune:L('ТВОЯ ОБОРОНА','YOUR DEFENSE'),deep:L('ЭТО ПОГРУЖЕНИЕ','THIS DIVE'),cascade:L('ЭТА ПАРТИЯ','THIS GAME'),kitchen:L('ЭТА СМЕНА','THIS SHIFT'),diner:L('ТВОЯ КУХНЯ','YOUR KITCHEN'),bike:L('ЭТОТ ЗАЕЗД','THIS RIDE'),zen:L('ТВОЙ РУЧЕЙ','YOUR STREAM')})[m]||L('ТВОЯ СБОРКА','YOUR BUILD'),e=$('pauseLbl');if(e){e.textContent=t;e.dataset.echo=t}}if(id==='over'){const t=$('overText');t.classList.toggle('ovTip',/^(Совет|Tip):/.test(t.textContent.trim()))}for(const o of ['home','modes','menu','levelup','pause','over','how','rec','victory','tree','dock','settings','quests','crBook','crShop','crBag','bkSum','bkGarage','bkLoc','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick','shop','gifts'])$(o).hidden=(o!==id);}
+function showOnly(id){if(id==='pause'){const m=menuMode,t=({echo:L('ТВОЯ СБОРКА','YOUR BUILD'),immune:L('ТВОЯ ОБОРОНА','YOUR DEFENSE'),deep:L('ЭТО ПОГРУЖЕНИЕ','THIS DIVE'),cascade:L('ЭТА ПАРТИЯ','THIS GAME'),kitchen:L('ЭТА СМЕНА','THIS SHIFT'),diner:L('ТВОЯ КУХНЯ','YOUR KITCHEN'),bike:L('ЭТОТ ЗАЕЗД','THIS RIDE'),zen:L('ТВОЙ РУЧЕЙ','YOUR STREAM')})[m]||L('ТВОЯ СБОРКА','YOUR BUILD'),e=$('pauseLbl');if(e){e.textContent=t;e.dataset.echo=t}}if(id==='over'){const t=$('overText');let tp=$('overTip');if(!tp){tp=document.createElement('p');tp.id='overTip';tp.className='lead ovTip';t.after(tp)}const raw=t.textContent.trim(),mm=raw.match(/^(.*?[.!?])\s+((Совет|Tip):[\s\S]*)$/);if(mm){t.textContent=mm[1];t.classList.remove('ovTip');tp.textContent=mm[2];tp.hidden=false}else{tp.hidden=true;tp.textContent='';t.classList.toggle('ovTip',/^(Совет|Tip):/.test(raw))}t.classList.toggle('ovFact',!!mm)}for(const o of ['home','modes','menu','levelup','pause','over','how','rec','victory','tree','dock','settings','quests','crBook','crShop','crBag','bkSum','bkGarage','bkLoc','lore','echoPick','ktMap','ktPick','imMap','imLabSheet','imPick','shop','gifts'])$(o).hidden=(o!==id);}
 
 /* ---------- tips for new players ---------- */
 let tipTimer=0;
