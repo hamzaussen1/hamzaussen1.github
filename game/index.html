@@ -2378,6 +2378,9 @@ body[data-m=diner]:is(#_#_#_,body) :is(#over,#pause)>.panel .stats>div b{color:#
 body[data-m=echo]:is(#_#_#_,body) #tip:is(#_#_#_,#tip){--tR:#7fffe0;--tA:#1a7a70;--tB:#062524;background:radial-gradient(circle at 92% 50%,transparent 0 16px,#7fffe022 17px 18px,transparent 19px),linear-gradient(#0e4a48f0,#062524f0)!important;border:0!important;color:#d8fff4!important;box-shadow:inset 0 0 0 1.5px #7fffe0aa,inset 0 0 0 5px #0b3e3c,inset 0 0 0 6px #7fffe033,0 0 18px #3affd033,0 6px 14px #0009!important;text-shadow:0 1px 0 #02110f}
 body[data-m=echo]:is(#_#_#_,body) :is(#pauseBtn,#exitX):is(#_#_#_,button){background:radial-gradient(circle at 50% 30%,#1a7a70,#0b3e3c 60%,#062524)!important;box-shadow:inset 0 0 0 1.5px #7fffe0,inset 0 0 0 4px #0b3e3c,inset 0 0 0 5px #7fffe044,0 0 0 2.5px #5a3a1c,0 0 0 4px #2a1a0a,0 0 14px #3affd055,0 3px 0 #0008!important;border:0!important}
 body[data-m=echo]:is(#_#_#_,body) :is(#pauseBtn,#exitX):is(#_#_#_,button) svg{fill:#c8fff0!important;stroke:#c8fff0!important;filter:drop-shadow(0 0 4px #3affd0)!important}
+
+/* Cascade in-run: amethyst pause/exit buttons with gold rim */
+body[data-m=cascade]:is(#_#_#_,body) :is(#cbPause,#exitX):is(#_#_#_,button){background:linear-gradient(135deg,#ffffff30 0 30%,transparent 30%),radial-gradient(circle at 50% 30%,#a86aff,#6a2ad8 60%,#3a0e8a)!important;box-shadow:inset 0 0 0 1.5px #f0dcff,inset 0 -3px 0 #2a0a6a,0 0 0 2.5px #e8b440,0 0 0 4px #4a2e08,0 0 14px #a06aff66,0 3px 0 #0008!important;border:0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6959,7 +6962,15 @@ function cbPaintBoard(L){const pad=22,w=L.bw+pad*2,h=L.bh+pad*2,c=document.creat
     const cg=g.createLinearGradient(0,-wd,0,wd);cg.addColorStop(0,`rgba(${hue},.20)`);cg.addColorStop(.5,`rgba(${hue},.09)`);cg.addColorStop(1,`rgba(${hue},.03)`);g.fillStyle=cg;g.beginPath();g.moveTo(0,-wd);g.lineTo(len*.82,-wd*.7);g.lineTo(len,0);g.lineTo(len*.82,wd*.7);g.lineTo(0,wd);g.closePath();g.fill();
     g.strokeStyle=`rgba(${hue},.22)`;g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(len,0);g.stroke();g.restore()}}
   g.restore();
-  for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const X=pad+x*cs,Y=pad+y*cs,q=cs*.08;rr(g,X+q,Y+q,cs-q*2,cs-q*2,cs*.18);g.fillStyle='rgba(6,2,20,.45)';g.fill();g.strokeStyle='rgba(160,140,255,.1)';g.lineWidth=1;g.stroke();g.fillStyle='rgba(255,255,255,.035)';g.fillRect(X+q*2,Y+cs-q*2.6,cs-q*4,1.2)}
+  for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const X=pad+x*cs,Y=pad+y*cs,q=cs*.07,ix=X+q,iy=Y+q,iw=cs-q*2,r=cs*.2,cxm=X+cs/2,cym=Y+cs/2;
+    // carved socket: dark recess with an inner bevel (shadow top-left, lit rim bottom-right)
+    const sg2=g.createLinearGradient(ix,iy,ix+iw,iy+iw);sg2.addColorStop(0,'rgba(4,1,16,.72)');sg2.addColorStop(.55,'rgba(14,8,40,.55)');sg2.addColorStop(1,'rgba(40,26,96,.5)');rr(g,ix,iy,iw,iw,r);g.fillStyle=sg2;g.fill();
+    g.save();rr(g,ix,iy,iw,iw,r);g.clip();g.lineWidth=cs*.09;g.strokeStyle='rgba(0,0,0,.45)';g.beginPath();g.moveTo(ix+iw*.1,iy+iw+2);g.lineTo(ix-2,iy-2);g.lineTo(ix+iw+2,iy+iw*.1);g.stroke();g.restore();
+    g.lineWidth=1.2;const rg2=g.createLinearGradient(ix,iy,ix+iw,iy+iw);rg2.addColorStop(0,'rgba(120,100,220,.08)');rg2.addColorStop(1,'rgba(200,180,255,.32)');g.strokeStyle=rg2;rr(g,ix,iy,iw,iw,r);g.stroke();
+    // faint four-point facet star etched in the back of the socket
+    const st=cs*.16,ph=((x*3+y*5)%7)/7;g.globalAlpha=.08+ph*.07;g.fillStyle='#d8c8ff';g.beginPath();g.moveTo(cxm,cym-st);g.lineTo(cxm+st*.22,cym);g.lineTo(cxm,cym+st);g.lineTo(cxm-st*.22,cym);g.closePath();g.fill();g.beginPath();g.moveTo(cxm-st*.7,cym);g.lineTo(cxm,cym+st*.16);g.lineTo(cxm+st*.7,cym);g.lineTo(cxm,cym-st*.16);g.closePath();g.fill();g.globalAlpha=1;
+    // tiny gold rivet where four sockets meet
+    if(x>0&&y>0){g.fillStyle='rgba(232,180,64,.35)';g.beginPath();g.arc(X,Y,cs*.035,0,TAU);g.fill()}}
   const ig=g.createLinearGradient(0,pad,0,pad+cs*1.4);ig.addColorStop(0,'rgba(0,0,0,.5)');ig.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=ig;g.fillRect(pad-2,pad-2,L.bw+4,cs*1.4);
   // engraved outer gold band with a filigree of dots and notches
   {let og=g.createLinearGradient(0,0,0,h);og.addColorStop(0,'#fff0a8');og.addColorStop(.5,'#d8a030');og.addColorStop(1,'#8a5a12');g.lineWidth=2;g.strokeStyle='#4a2c08';rr(g,8,8,w-16,h-16,14);g.stroke();g.lineWidth=1.2;g.strokeStyle=og;g.stroke();
