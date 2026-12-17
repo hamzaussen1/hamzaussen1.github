@@ -2099,16 +2099,16 @@ body[data-m=zen] #toast:is(#_#_#_,#toast) small{color:#d4f4ea}
 @keyframes ktBan{0%{opacity:0;transform:translateX(-50%) scale(.3) rotate(-6deg)}14%{opacity:1;transform:translateX(-50%) scale(1.12) rotate(2deg)}24%{transform:translateX(-50%) scale(1) rotate(0)}80%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) scale(.9) translateY(-10px)}}
 
 /* Immune disease list: hospital medical chart */
-#imMap:is(#_#_#_,#imMap){background:radial-gradient(ellipse at 50% 15%,#3a0e18f0,#12040af8 75%)}
-#imMap:is(#_#_#_,#imMap) .panel{background:
+#imMap:is(#_#_#_,#imMap),#imLabSheet:is(#_#_#_,#imLabSheet){background:radial-gradient(ellipse at 50% 15%,#3a0e18f0,#12040af8 75%)}
+#imMap:is(#_#_#_,#imMap) .panel,#imLabSheet:is(#_#_#_,#imLabSheet) .panel{background:
  linear-gradient(90deg,transparent 0 22px,#e8607a55 22px 23.5px,transparent 23.5px),
  repeating-linear-gradient(0deg,#7aa6c81f 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,#7aa6c81f 0 1px,transparent 1px 16px),
  radial-gradient(ellipse at 50% 0,#fffdf6,#f3ead6 70%,#e6d6b6)!important;
  border:none!important;border-radius:18px!important;box-shadow:0 0 0 3px #7a1a2a,0 0 0 6px #f0e2c4,0 0 0 8px #4a0c16,0 18px 40px #000a!important;color:#2a1a1a}
-#imMap:is(#_#_#_,#imMap) .lbl{background:linear-gradient(#e8485e,#b8203a)!important;color:#fff!important;box-shadow:0 0 0 2px #5a0a18,0 3px 0 #5a0a18!important;text-shadow:0 1px 0 #6a0a1a!important}
-#imMap:is(#_#_#_,#imMap) h2{color:#7a1424!important;-webkit-text-fill-color:#7a1424!important;background:none!important;filter:none!important;text-shadow:0 2px 0 #e8d4b0!important;-webkit-text-stroke:0!important;font-family:Rubik,sans-serif!important;font-weight:900!important;letter-spacing:.5px;position:relative}
-#imMap:is(#_#_#_,#imMap) h2::after{content:"";display:inline-block;width:22px;height:22px;margin-left:10px;vertical-align:-2px;background:linear-gradient(#e83a4e,#e83a4e) center/100% 34% no-repeat,linear-gradient(#e83a4e,#e83a4e) center/34% 100% no-repeat;filter:drop-shadow(0 2px 0 #7a1424)}
-#imMap:is(#_#_#_,#imMap) .imLvSub{color:#5a3a32!important}
+#imMap:is(#_#_#_,#imMap) .lbl,#imLabSheet:is(#_#_#_,#imLabSheet) .lbl{background:linear-gradient(#e8485e,#b8203a)!important;color:#fff!important;box-shadow:0 0 0 2px #5a0a18,0 3px 0 #5a0a18!important;text-shadow:0 1px 0 #6a0a1a!important}
+#imMap:is(#_#_#_,#imMap) h2,#imLabSheet:is(#_#_#_,#imLabSheet) h2{color:#7a1424!important;-webkit-text-fill-color:#7a1424!important;background:none!important;filter:none!important;text-shadow:0 2px 0 #e8d4b0!important;-webkit-text-stroke:0!important;font-family:Rubik,sans-serif!important;font-weight:900!important;letter-spacing:.5px;position:relative}
+#imMap:is(#_#_#_,#imMap) h2::after,#imLabSheet:is(#_#_#_,#imLabSheet) h2::after{content:"";display:inline-block;width:22px;height:22px;margin-left:10px;vertical-align:-2px;background:linear-gradient(#e83a4e,#e83a4e) center/100% 34% no-repeat,linear-gradient(#e83a4e,#e83a4e) center/34% 100% no-repeat;filter:drop-shadow(0 2px 0 #7a1424)}
+#imMap:is(#_#_#_,#imMap) .imLvSub,#imLabSheet:is(#_#_#_,#imLabSheet) .imLvSub{color:#5a3a32!important}
 #imMap:is(#_#_#_,#imMap) .imLvTube{background:linear-gradient(#f4ecdc,#e2d2b0)!important;box-shadow:inset 0 0 0 1.5px #a07a5a,inset 0 2px 4px #0003!important}
 #imMap:is(#_#_#_,#imMap) .imLvTube::after{background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1.5px),#a07a5a55 calc(100%/15 - 1.5px) calc(100%/15)),linear-gradient(#fff8,transparent 50%)!important}
 #imMap:is(#_#_#_,#imMap) .imLvTube i{background:linear-gradient(#ff8a9a,#e8304a 55%,#a8142a)!important}
@@ -2132,7 +2132,21 @@ body[data-m=zen] #toast:is(#_#_#_,#toast) small{color:#d4f4ea}
 #imMap:is(#_#_#_,#imMap) #imLvList .imLv.lock .imLvI{opacity:.85}
 #imMap:is(#_#_#_,#imMap) #imLvList .imLv.lock::after{content:"СКРЫТО";position:absolute;left:6px;top:50%;transform:translateY(-50%) rotate(-14deg);padding:1px 4px;background:#f6eedccc;border:2px solid #b8203a99;border-radius:5px;color:#b8203a99;font:900 11px/1.2 Rubik,sans-serif;letter-spacing:1.5px;pointer-events:none}
 #imMap:is(#_#_#_,#imMap) .imLvList{max-height:52vh!important}
-#imMap:is(#_#_#_,#imMap) [data-back]{background:linear-gradient(#5a6472,#3a414c)!important;box-shadow:inset 0 2px 0 #fff4,0 0 0 2px #1a1e24,0 4px 0 #1a1e24!important;color:#fff!important}
+#imMap:is(#_#_#_,#imMap) [data-back],#imLabSheet:is(#_#_#_,#imLabSheet) [data-back]{background:linear-gradient(#5a6472,#3a414c)!important;box-shadow:inset 0 2px 0 #fff4,0 0 0 2px #1a1e24,0 4px 0 #1a1e24!important;color:#fff!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) #imLabBack{background:linear-gradient(#5a6472,#3a414c)!important;box-shadow:inset 0 2px 0 #fff4,0 0 0 2px #1a1e24,0 4px 0 #1a1e24!important;color:#fff!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLvList{max-height:56vh!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLab:is(#_#_#_,.imLab){color:#2a1a1a;background:
+  linear-gradient(90deg,var(--lc) 0 7px,transparent 7px),
+  repeating-linear-gradient(180deg,transparent 0 17px,#9ab8d433 17px 18px),
+  linear-gradient(180deg,#fffef8,#f6eedc)!important;box-shadow:0 0 0 1.5px #b89a72,0 3px 0 #a0805a,0 5px 8px #5a3a2233!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLabI:is(#_#_#_,.imLabI){box-shadow:0 0 0 2px #fff,0 0 0 3.5px #8a96a8,0 3px 5px #0004!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLvI b{color:#3a1a1a!important;text-shadow:none!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLvI small{color:#6a5a50!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLvSub b:is(#_#_#_,b),#imLabSheet:is(#_#_#_,#imLabSheet) #imLabStars{color:#b8203a!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLabB:is(#_#_#_,.imLabB):disabled{color:#9a8a76;background:linear-gradient(180deg,#efe6d4,#ddd0b6)!important;box-shadow:0 0 0 2px #b89a72,0 3px 0 #a0805a!important}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLabLv i{background:#e6dac2;box-shadow:inset 0 0 0 1px #a88a66}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLabLv i.on{background:linear-gradient(180deg,#ff8a9a,#e8304a 55%,#a8142a);box-shadow:0 0 0 1px #6a0a1a}
+#imLabSheet:is(#_#_#_,#imLabSheet) .imLabLv em{color:#7a5a48}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
