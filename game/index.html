@@ -5055,9 +5055,15 @@ let FATSPR=null;function fatSpr(){if(FATSPR)return FATSPR;const S=96,c=document.
   return FATSPR=c}
 function drawFat(g,group){
   g.lineCap='round';const t=performance.now()/1000;
-  for(let i=0;i<group.length-1;i++){const [ax,ay]=cellC(...group[i]),[bx,by]=cellC(...group[i+1]),nx=-(by-ay),ny=bx-ax,nl=Math.hypot(nx,ny)||1;
-   for(let k=-1;k<=1;k++){const o=k*3.2,w=Math.sin(t*1.5+i+k)*1.5;g.strokeStyle=k?'rgba(220,120,160,.55)':'rgba(250,170,200,.7)';g.lineWidth=k?2:3;g.beginPath();g.moveTo(ax+nx/nl*o,ay+ny/nl*o);g.quadraticCurveTo((ax+bx)/2+nx/nl*(o+w*2),(ay+by)/2+ny/nl*(o+w*2),bx+nx/nl*o,by+ny/nl*o);g.stroke()}}
-  const fs=fatSpr();for(const [c,r] of group){const [x,y]=cellC(c,r),br=1+Math.sin(t*1.1+c*1.7+r)*.025;g.drawImage(fs,x-17*br,y-17*br,34*br,34*br)}
+  // shared connective-tissue pad so a group reads as one lobule of fat
+  const P=group.map(q=>cellC(...q)),pad=(rad,lw,col)=>{g.fillStyle=col;g.strokeStyle=col;g.lineWidth=lw;for(const [x,y] of P){g.beginPath();g.arc(x,y,rad,0,TAU);g.fill()}for(let i=0;i<P.length-1;i++){g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[i+1]);g.stroke()}};
+  pad(25,44,'rgba(70,10,35,.35)');pad(23,38,'#b0587c');pad(20.5,32,'#d47f9f');
+  g.save();g.beginPath();for(const [x,y] of P){g.moveTo(x+23,y);g.arc(x,y,23,0,TAU)}for(let i=0;i<P.length-1;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],nx=-(by-ay),ny=bx-ax,nl=Math.hypot(nx,ny)||1;g.moveTo(ax+nx/nl*19,ay+ny/nl*19);g.lineTo(bx+nx/nl*19,by+ny/nl*19);g.lineTo(bx-nx/nl*19,by-ny/nl*19);g.lineTo(ax-nx/nl*19,ay-ny/nl*19);g.closePath()}g.clip();
+   g.strokeStyle='rgba(255,215,230,.35)';g.lineWidth=1;for(let k=0;k<P.length*4;k++){const [x,y]=P[k%P.length],a=k*2.4+P.length;g.beginPath();g.moveTo(x+Math.cos(a)*26,y+Math.sin(a)*26);g.quadraticCurveTo(x+Math.cos(a+1)*8,y+Math.sin(a+1)*8,x+Math.cos(a+2.4)*26,y+Math.sin(a+2.4)*26);g.stroke()}
+   g.strokeStyle='rgba(150,20,40,.7)';g.lineWidth=1.6;for(let i=0;i<P.length;i++){const [x,y]=P[i],a=i*1.9+.6,w=Math.sin(t*2+i)*.8;g.beginPath();g.moveTo(x+Math.cos(a)*24,y+Math.sin(a)*24);g.bezierCurveTo(x+Math.cos(a+.6)*19+w,y+Math.sin(a+.6)*19,x+Math.cos(a+1.1)*21,y+Math.sin(a+1.1)*21+w,x+Math.cos(a+1.6)*25,y+Math.sin(a+1.6)*25);g.stroke()}
+   g.fillStyle='rgba(255,240,245,.22)';for(const [x,y] of P){g.beginPath();g.ellipse(x-7,y-12,13,6,-.4,0,TAU);g.fill()}
+  g.restore();
+  const fs=fatSpr();for(const [c,r] of group){const [x,y]=cellC(c,r),br=1+Math.sin(t*1.1+c*1.7+r)*.025;g.drawImage(fs,x-19*br,y-19*br,38*br,38*br)}
 }
 function hexPath(g,x,y,r){g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
 
