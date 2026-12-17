@@ -4703,6 +4703,19 @@ function drawFloor(vw,vh,time){
   cx.strokeStyle=crShade(B.tuft,-.25);cx.lineWidth=2.4;cx.beginPath();for(const t of tufts){if(!vis(t.x,t.y,10))continue;cx.moveTo(t.x-t.s*.5,t.y+1);cx.lineTo(t.x-t.s*.7+t.r*4,t.y-t.s+1);cx.moveTo(t.x,t.y+1);cx.lineTo(t.x+t.r*3,t.y-t.s*1.2+1);cx.moveTo(t.x+t.s*.5,t.y+1);cx.lineTo(t.x+t.s*.7+t.r*4,t.y-t.s+1)}cx.stroke();cx.strokeStyle=B.tuft;cx.lineWidth=1.4;cx.beginPath();
   for(const t of tufts){if(!vis(t.x,t.y,10))continue;cx.moveTo(t.x-t.s*.5,t.y);cx.lineTo(t.x-t.s*.7+t.r*4,t.y-t.s);cx.moveTo(t.x,t.y);cx.lineTo(t.x+t.r*3,t.y-t.s*1.2);cx.moveTo(t.x+t.s*.5,t.y);cx.lineTo(t.x+t.s*.7+t.r*4,t.y-t.s)}
   cx.stroke();
+  if(B===BIOMES[0]){// forest: faint teal rune circles etched in the moss, ferns and mossy stones
+   const hs=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
+   patches.forEach((q,qi)=>{if(!vis(q.x,q.y,q.rx+40))return;const h1=hs(qi,1),h2=hs(qi,2),h3=hs(qi,3);
+    if(h1<.38){const rx=q.x+(h2-.5)*q.rx,ry=q.y+(h3-.5)*q.ry,R=44+h2*30,pulse=.5+.5*Math.sin(time*.9+qi);cx.save();cx.translate(rx,ry);cx.scale(1,.62);cx.rotate(time*.05*(qi%2?1:-1));
+     cx.strokeStyle=`rgba(127,255,224,${.3+.16*pulse})`;cx.lineWidth=1.4;cx.beginPath();cx.arc(0,0,R,0,TAU);cx.stroke();cx.beginPath();cx.arc(0,0,R*.72,0,TAU);cx.stroke();
+     cx.lineWidth=1.1;for(let k=0;k<12;k++){const a=k/12*TAU;cx.beginPath();cx.moveTo(Math.cos(a)*R*.74,Math.sin(a)*R*.74);cx.lineTo(Math.cos(a)*R*(k%3?.86:.98),Math.sin(a)*R*(k%3?.86:.98));cx.stroke()}
+     cx.beginPath();for(let k=0;k<3;k++){const a=k/3*TAU-Math.PI/2;cx.lineTo(Math.cos(a)*R*.5,Math.sin(a)*R*.5)}cx.closePath();cx.stroke();
+     cx.fillStyle=`rgba(160,255,232,${.25+.3*pulse})`;for(let k=0;k<3;k++){const a=k/3*TAU-Math.PI/2;cx.beginPath();cx.arc(Math.cos(a)*R*.5,Math.sin(a)*R*.5,1.8,0,TAU);cx.fill()}
+     const g=cx.createRadialGradient(0,0,0,0,0,R*.4);g.addColorStop(0,`rgba(90,255,210,${.1*pulse})`);g.addColorStop(1,'rgba(90,255,210,0)');cx.fillStyle=g;cx.beginPath();cx.arc(0,0,R*.4,0,TAU);cx.fill();cx.restore()}
+    if(h2<.55){const fx=q.x-q.rx*.6+h3*q.rx*.4,fy=q.y+q.ry*.5,sw=Math.sin(time*1.1+qi)*.06;cx.save();cx.translate(fx,fy);cx.scale(1.7,1.7);
+     for(let f=0;f<5;f++){const ang=-Math.PI/2+(f-2)*.42+sw,L=13+((qi+f)%3)*4;cx.save();cx.rotate(ang+Math.PI/2);cx.strokeStyle='#2a6a3e';cx.lineWidth=1.1;cx.beginPath();cx.moveTo(0,0);cx.quadraticCurveTo(2,-L*.5,0,-L);cx.stroke();cx.fillStyle=f%2?'#3f8a4e':'#4e9c58';for(let k=1;k<6;k++){const y=-L*k/6.2,w=(1-k/7)*4.5;cx.beginPath();cx.ellipse(-w*.6,y,w*.7,1.3,-.5,0,TAU);cx.ellipse(w*.6,y,w*.7,1.3,.5,0,TAU);cx.fill()}cx.restore()}cx.restore()}
+    if(h3<.45){const sx=q.x+q.rx*.55,sy=q.y-q.ry*.2,sr=12+h1*9;cx.fillStyle='rgba(0,0,0,.25)';cx.beginPath();cx.ellipse(sx+2,sy+sr*.45,sr*1.05,sr*.4,0,0,TAU);cx.fill();const sg=cx.createRadialGradient(sx-sr*.35,sy-sr*.4,1,sx,sy,sr);sg.addColorStop(0,'#a8b4a8');sg.addColorStop(.7,'#6a786e');sg.addColorStop(1,'#4a564e');cx.fillStyle=sg;cx.beginPath();cx.ellipse(sx,sy,sr,sr*.72,0,0,TAU);cx.fill();cx.fillStyle='#5aa04a';cx.beginPath();cx.ellipse(sx-sr*.15,sy-sr*.42,sr*.7,sr*.28,-.2,0,TAU);cx.fill();cx.fillStyle='rgba(180,240,140,.5)';for(let k=0;k<4;k++){cx.beginPath();cx.arc(sx-sr*.5+k*sr*.3,sy-sr*.5,1,0,TAU);cx.fill()}}
+   })}
   if(B===BIOMES[1]){// swamp ponds: muddy rim, dark water with sky reflection, lily pads, reeds
    for(const q of patches){if(!vis(q.x,q.y,q.rx))continue;const px=q.x+q.rx*.3,rx=q.rx*.48,ry=q.ry*.42;cx.save();cx.translate(px,q.y);cx.rotate(q.r);
     cx.fillStyle='rgba(70,60,30,.55)';cx.beginPath();cx.ellipse(1,2,rx+4,ry+3.5,0,0,TAU);cx.fill();
