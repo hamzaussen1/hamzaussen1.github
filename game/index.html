@@ -12144,7 +12144,13 @@ function znHud(g,Z,L,t){const sv=Z.sv,H2=[];Z.hits=H2;const FT='Commissioner,san
    g.save();rr(g,P.x,P.y,P.w,P.h,18);g.clip();
    for(let i=0;i<90;i++){const rx=P.x+crRand(i*3.1)*P.w,ry=P.y+crRand(i*7.7+2)*P.h,rs=.6+crRand(i*1.9)*1.8;g.fillStyle=i%3?'rgba(255,255,255,.05)':'rgba(0,0,0,.16)';g.beginPath();g.arc(rx,ry,rs,0,TAU);g.fill()}
    g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=1;for(let i=0;i<4;i++){const x0=P.x+P.w*(.15+i*.23);g.beginPath();g.moveTo(x0,P.y+P.h);g.lineTo(x0+8,P.y+P.h-20);g.lineTo(x0+2,P.y+P.h-34);g.stroke()}
-   const rg=g.createRadialGradient(P.x+P.w*.3,P.y,10,P.x+P.w*.3,P.y,P.w*.7);rg.addColorStop(0,'rgba(190,255,235,.10)');rg.addColorStop(1,'rgba(190,255,235,0)');g.fillStyle=rg;g.fillRect(P.x,P.y,P.w,P.h);g.restore();
+   const rg=g.createRadialGradient(P.x+P.w*.3,P.y,10,P.x+P.w*.3,P.y,P.w*.7);rg.addColorStop(0,'rgba(190,255,235,.10)');rg.addColorStop(1,'rgba(190,255,235,0)');g.fillStyle=rg;g.fillRect(P.x,P.y,P.w,P.h);
+   // wet slate: diagonal sheen streaks, beaded droplets and drips running down from the moss lip
+   g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const sx0=P.x+P.w*(.12+i*.34),sh=g.createLinearGradient(sx0,P.y,sx0+60,P.y+P.h);sh.addColorStop(0,'rgba(200,255,240,0)');sh.addColorStop(.5,'rgba(200,255,240,.045)');sh.addColorStop(1,'rgba(200,255,240,0)');g.fillStyle=sh;g.beginPath();g.moveTo(sx0,P.y);g.lineTo(sx0+26,P.y);g.lineTo(sx0+86,P.y+P.h);g.lineTo(sx0+60,P.y+P.h);g.fill()}g.globalCompositeOperation='source-over';
+   for(let i=0;i<7;i++){const dx=P.x+16+crRand(i*6.1+3)*(P.w-32),len=10+crRand(i*2.7)*26,dw=1.6+crRand(i*8.3)*1.2,dy=(t*(6+i)%(len+30))-10;const dg=g.createLinearGradient(0,P.y,0,P.y+len);dg.addColorStop(0,'rgba(180,240,225,.22)');dg.addColorStop(1,'rgba(180,240,225,0)');g.fillStyle=dg;rr(g,dx-dw/2,P.y+2,dw,len,dw/2);g.fill();
+    if(dy>0&&dy<len+20){const yy=P.y+4+dy;g.fillStyle='rgba(210,255,245,.55)';g.beginPath();g.ellipse(dx,yy,dw*.9,dw*1.3,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(dx-dw*.3,yy-dw*.4,dw*.35,0,TAU);g.fill()}}
+   for(let i=0;i<16;i++){const bx2=P.x+14+crRand(i*4.9+11)*(P.w-28),by2=P.y+20+crRand(i*3.7+5)*(P.h-30),br=.9+crRand(i*1.3)*1.6;g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.arc(bx2+.6,by2+.8,br,0,TAU);g.fill();g.fillStyle='rgba(190,245,230,.22)';g.beginPath();g.arc(bx2,by2,br,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(bx2-br*.35,by2-br*.35,br*.35,0,TAU);g.fill()}
+   g.restore();
    // moss along the top lip
    for(let i=0;i<26;i++){const mx=P.x+10+crRand(i*5.3+1)*(P.w-20),mw=6+crRand(i*2.2)*16,mh=3+crRand(i*4.4)*5;const mg=g.createLinearGradient(0,P.y-mh,0,P.y+mh);mg.addColorStop(0,'#9ad86a');mg.addColorStop(1,'#3a7a3a');g.fillStyle=mg;g.beginPath();g.ellipse(mx,P.y+1,mw,mh,0,0,TAU);g.fill()}
    for(let i=0;i<40;i++){const mx=P.x+12+crRand(i*9.1)*(P.w-24);g.fillStyle='rgba(210,255,170,.7)';g.beginPath();g.arc(mx,P.y-1+crRand(i*3.3)*4,1,0,TAU);g.fill()}
