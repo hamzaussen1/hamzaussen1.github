@@ -12022,7 +12022,7 @@ function znStoneFx(g,l,x,y,R,t,seed){const ex=ZN_ST[l-1][4],asp=ex.asp||.82;
     g.globalAlpha=.35+.2*Math.sin(t*2);g.drawImage(glow('rgba(255,255,230,1)'),x-R*.5,y-R*.4,R,R);g.restore()}
   // a glint now and then
   const gp=(t*.35+seed*.137)%1;if(l>=3&&gp<.08){const k=Math.sin(gp/.08*Math.PI),gx=x-R*.35,gy=y-R*.45*asp;g.save();g.globalCompositeOperation='lighter';g.strokeStyle=`rgba(255,255,255,${k})`;g.lineWidth=1.2;const s=R*.35*k;g.beginPath();g.moveTo(gx-s,gy);g.lineTo(gx+s,gy);g.moveTo(gx,gy-s);g.lineTo(gx,gy+s);g.stroke();g.restore()}}
-function znDrawStone(g,l,x,y,R,t,seed,sc){sc=sc||1;const r=R*sc;
+let znSil=null;function znDrawStone(g,l,x,y,R,t,seed,sc){sc=sc||1;const r=R*sc;
   if(l>=6){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.18+.06*Math.sin(t*1.5+seed)+(l-6)*.03;const c=ZN_ST[l-1][3][1];g.drawImage(glow(znRGBA(c)),x-r*1.7,y-r*1.5,r*3.4,r*3);g.restore()}
   const sp=znSpr(l,R),S=sp.width/DPR*sc;g.drawImage(sp,x-S/2,y-S/2,S,S);znStoneFx(g,l,x,y,r,t,seed)}
 const znRGBAc={};function znRGBA(h){if(znRGBAc[h])return znRGBAc[h];const n=parseInt(h.slice(1),16);return znRGBAc[h]=`rgba(${n>>16},${n>>8&255},${n&255},1)`}
@@ -12361,7 +12361,13 @@ function znHud(g,Z,L,t){const sv=Z.sv,H2=[];Z.hits=H2;const FT='Commissioner,san
   // collection of found stones
   const cy2=P.y+P.h-pad-ch/2,cr=Math.min(ch*.38,(P.w-pad*2)/ZN_MAX/2-1.5),step=(P.w-pad*2)/ZN_MAX;g.strokeStyle='rgba(143,245,227,.15)';g.beginPath();g.moveTo(P.x+pad,cy2-ch/2-4);g.lineTo(P.x+P.w-pad,cy2-ch/2-4);g.stroke();
   for(let k=0;k<ZN_MAX;k++){const x=P.x+pad+step*(k+.5),got=k<sv.f;g.save();{const hg=g.createLinearGradient(0,cy2-cr,0,cy2+cr);hg.addColorStop(0,'rgba(0,0,0,.85)');hg.addColorStop(.6,'rgba(6,22,24,.9)');hg.addColorStop(1,'rgba(40,64,60,.9)');g.beginPath();g.arc(x,cy2,cr,0,TAU);g.fillStyle=hg;g.fill();g.strokeStyle='rgba(200,255,240,.14)';g.lineWidth=1;g.beginPath();g.arc(x,cy2,cr+.8,Math.PI*.15,Math.PI*.85);g.stroke();g.strokeStyle='rgba(0,0,0,.6)';g.beginPath();g.arc(x,cy2,cr+.8,Math.PI*1.1,Math.PI*1.9);g.stroke();if(got){g.strokeStyle=k===sv.f-1?'#ffd27a':'rgba(143,245,227,.5)';g.lineWidth=1.2;g.beginPath();g.arc(x,cy2,cr-1,0,TAU);g.stroke()}}
-    if(got)znDrawStone(g,k+1,x,cy2,cr*.66,t,k,1);else (znText(g,'?',x,cy2+1.5,`800 ${Math.max(8,cr*.9)}px ${FT}`,'rgba(0,0,0,.6)','center'),znText(g,'?',x,cy2+.5,`800 ${Math.max(8,cr*.9)}px ${FT}`,'rgba(170,220,210,.32)','center'));g.restore();
+    {const hz=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};for(let q=0;q<9;q++){const an=q/9*TAU+hz(k,q)*.3,pr=cr*(.09+hz(q,k)*.05),px=x+Math.cos(an)*(cr+pr*.2),py=cy2+Math.sin(an)*(cr+pr*.2);const pg2=g.createLinearGradient(px,py-pr,px,py+pr);pg2.addColorStop(0,got?'#a8b8b0':'#6a7a74');pg2.addColorStop(1,got?'#3a4a44':'#26322e');g.fillStyle=pg2;g.beginPath();g.ellipse(px,py,pr*1.15,pr*.9,an,0,TAU);g.fill()}
+     if(hz(k,5)<.6){g.fillStyle='#4f9a4a';g.beginPath();g.ellipse(x-cr*.6,cy2+cr*.8,cr*.24,cr*.1,-.3,0,TAU);g.fill();g.fillStyle='#7cc860';g.beginPath();g.arc(x-cr*.55,cy2+cr*.8,cr*.1,0,TAU);g.fill()}}
+    if(got)znDrawStone(g,k+1,x,cy2,cr*.66,t,k,1);else{const C=znSil||(znSil={});let c=C[k];if(!c){c=document.createElement('canvas');c.width=c.height=64;const cg=c.getContext('2d');znDrawStone(cg,k+1,32,32,20,0,k,1);cg.globalCompositeOperation='source-in';cg.fillStyle='#2e6a62';cg.fillRect(0,0,64,64);C[k]=c}
+     const sc=cr*.66/20;g.globalAlpha=.6;g.drawImage(c,x-32*sc,cy2-32*sc,64*sc,64*sc);g.globalAlpha=.25;g.globalCompositeOperation='multiply';g.drawImage(c,x-32*sc,cy2-32*sc-.6,64*sc,64*sc);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+     const sh=.5+.5*Math.sin(t*1.6+k*.9);g.strokeStyle=`rgba(143,245,227,${.08+sh*.1})`;g.lineWidth=.8;g.setLineDash([2,2.5]);g.beginPath();g.arc(x,cy2,cr*.82,0,TAU);g.stroke();g.setLineDash([]);
+     znText(g,'?',x,cy2+.5,`900 ${Math.max(7,cr*.55)}px ${FT}`,'rgba(143,245,227,.45)','center')}
+    g.restore();
     H2.push({x:x-step/2,y:cy2-ch/2,w:step,h:ch,f:()=>znToast(got?ZL(...ZN_ST[k].slice(0,2))+' · '+znFmt(znInc(k+1)*znMul(Z))+ZL('/с','/s'):ZL('Ещё не найден','Not found yet'))})}
   // toast
   if(Z.toast){const tt=Z.toast;g.save();g.globalAlpha=Math.min(1,tt.life*3);g.font=`700 12px ${FT}`;const w=g.measureText(tt.t).width+28,x=(L.land?L.B.x+L.B.w/2:W/2)-w/2,y0=62;g.fillStyle='rgba(3,20,24,.9)';rr(g,x,y0,w,28,14);g.fill();g.strokeStyle='rgba(255,210,122,.6)';g.stroke();znText(g,tt.t,x+w/2,y0+14,`700 12px ${FT}`,'#ffd27a','center');g.restore()}}
