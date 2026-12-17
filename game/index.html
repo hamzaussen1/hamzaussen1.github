@@ -2162,6 +2162,29 @@ body[data-m=zen] #toast:is(#_#_#_,#toast) small{color:#d4f4ea}
 #imMap:is(#_#_#_,#imMap) #imLvList .imLock:is(#_#_#_,.imLock){background:radial-gradient(circle at 38% 30%,#fff6e0,#e8d4ac 60%,#c8a878)!important;box-shadow:0 0 0 1.5px #8a6a48,0 2px 0 #8a6a48,inset 0 1px 0 #fff!important}
 #imMap:is(#_#_#_,#imMap) #imLvList .imLock:is(#_#_#_,.imLock) svg{stroke:#7a1424!important;fill:none!important}
 #imMap:is(#_#_#_,#imMap) #imLvList .imLock:is(#_#_#_,.imLock) svg rect{fill:#e8304a33!important}
+
+/* Immune pause/over: medical chart */
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause){background:radial-gradient(ellipse at 50% 15%,#3a0e18e0,#12040af0 75%)!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel{background:
+ linear-gradient(90deg,transparent 0 22px,#e8607a55 22px 23.5px,transparent 23.5px),
+ repeating-linear-gradient(0deg,#7aa6c81f 0 1px,transparent 1px 16px),repeating-linear-gradient(90deg,#7aa6c81f 0 1px,transparent 1px 16px),
+ radial-gradient(ellipse at 50% 0,#fffdf6,#f3ead6 70%,#e6d6b6)!important;border:none!important;border-radius:18px!important;
+ box-shadow:0 0 0 3px #7a1a2a,0 0 0 6px #f0e2c4,0 0 0 8px #4a0c16,0 18px 40px #000a!important;color:#3a2a24!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel>.lbl:first-child,body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel #overEyebrow{background:linear-gradient(#e8485e,#b8203a)!important;color:#fff!important;box-shadow:0 0 0 2px #5a0a18,0 3px 0 #5a0a18!important;text-shadow:0 1px 0 #6a0a1a!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel h2{color:#7a1424!important;-webkit-text-fill-color:#7a1424!important;background:none!important;-webkit-text-stroke:0!important;text-shadow:0 2px 0 #e8d4b0!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel :is(p,.lead,#overText){color:#5a3a32!important;text-shadow:none!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .lbl:not(:first-child){color:#b8203a!important;text-shadow:none!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel :is(.stats>div,.setRow){background:linear-gradient(180deg,#fffef8,#f2e8d2)!important;box-shadow:0 0 0 1.5px #b89a72,0 3px 0 #a0805a!important;border-radius:12px!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .stats>div *{text-shadow:none!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .stats>div :is(small,span,i,em,label){color:#8a6a58!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .stats>div b{color:#b8203a!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .build{background:none!important;box-shadow:none!important;border-color:transparent!important;color:#3a2a24!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel :is(.bEmpty,.build>div:not(.bItem)){background:linear-gradient(180deg,#fffef8,#f2e8d2)!important;box-shadow:0 0 0 1.5px #b89a72,0 3px 0 #a0805a!important;border:0!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel #overText{background-color:transparent}
+body[data-m=immune]:is(#_#_#_,body) #over>.panel :is(.lead.ovTip,.lead.ovFact){background:repeating-linear-gradient(135deg,#ffe8a8 0 8px,#ffdc8a 8px 16px)!important;box-shadow:inset 0 0 0 1.5px #c89a3a,0 2px 0 #a8803a!important;color:#5a2a10!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .build *{color:#5a3a32!important;text-shadow:none!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .build b{color:#3a1a1a!important}
+body[data-m=immune]:is(#_#_#_,body) :is(#over,#pause)>.panel .strip.quiet{background:linear-gradient(#5a6472,#3a414c)!important;box-shadow:inset 0 2px 0 #fff4,0 0 0 2px #1a1e24,0 4px 0 #1a1e24!important;color:#fff!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
