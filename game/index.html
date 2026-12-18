@@ -1844,7 +1844,7 @@ body:is([data-m=diner],[data-m=kitchen],[data-m=bike]) :is(#over,#pause,#exitAsk
 #ktMap .kmCard small:is(#_#_#_,small){font:700 12px Rubik,sans-serif;color:#8a4a1a!important}
 #ktMap .kmBugs:is(#_#_#_,.kmBugs){position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;min-width:46px;max-width:80px;min-height:46px;padding:6px;gap:3px;border-radius:12px;background:radial-gradient(circle at 40% 30%,#7a4a2a,#3a1c0c 80%);box-shadow:0 0 0 2px #2a1408,inset 0 2px 0 #ffd8a033,inset 0 -3px 4px #0006}
 #ktMap .kmBugs img{width:40px;height:40px;margin:-3px;filter:drop-shadow(0 2px 0 #0008)}
-#ktMap .kmBugs::after{content:"ВРАГИ";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:1px 6px;border-radius:6px;font:900 8px Rubik,sans-serif;letter-spacing:.08em;color:#fff3d6;background:#c83a1a;box-shadow:0 0 0 1.5px #2a1408}
+#ktMap .kmBugs::after{content:attr(data-l);white-space:nowrap;position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:1px 6px;border-radius:6px;font:900 8px Rubik,sans-serif;letter-spacing:.08em;color:#fff3d6;background:#c83a1a;box-shadow:0 0 0 1.5px #2a1408}
 #ktMap .kmRew:is(#_#_#_,.kmRew){font:800 12px Rubik,sans-serif;color:#a8501a}
 #ktMap .kmTube:is(#_#_#_,.kmTube){height:12px;border-radius:7px;background:linear-gradient(180deg,#1a0c04,#3a1c0c);box-shadow:inset 0 2px 3px #000c,0 1px 0 #ffdca033,0 0 0 1.5px #2a1408}
 #ktMap .kmTube i{min-width:8px;border-radius:7px;background:linear-gradient(180deg,#fff1a8,#ffd23a 50%,#e89a18);box-shadow:inset 0 1px 0 #fffa,0 0 8px #ffd23a88}
@@ -2481,6 +2481,14 @@ body[data-m=immune]:is(#_#_#_,body) #tip:is(#_#_#_,#tip)::after,body[data-m=bike
 
 /* kitchen: sugar currency as a real isometric sugar cube */
 #ktHud .ktSugar:is(#_#_#_,.ktSugar) .cube{width:26px;height:26px;margin:-4px 0 -4px -4px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 L35 11 L35 28 L20 36 L5 28 L5 11 Z' fill='%235a3e28'/%3E%3Cpath d='M20 6.5 L32.6 12.3 L20 18.2 L7.4 12.3 Z' fill='%23ffffff'/%3E%3Cpath d='M7.4 12.3 L20 18.2 L20 33.3 L7.4 26.9 Z' fill='%23e2eaf2'/%3E%3Cpath d='M20 18.2 L32.6 12.3 L32.6 26.9 L20 33.3 Z' fill='%23b8c8d8'/%3E%3Cg fill='%239aaabc' opacity='.8'%3E%3Ccircle cx='11' cy='19' r='.9'/%3E%3Ccircle cx='15' cy='24' r='.8'/%3E%3Ccircle cx='12' cy='27' r='.7'/%3E%3Ccircle cx='17' cy='21' r='.6'/%3E%3C/g%3E%3Cg fill='%237e90a4' opacity='.8'%3E%3Ccircle cx='24' cy='22' r='.9'/%3E%3Ccircle cx='28' cy='19' r='.8'/%3E%3Ccircle cx='26' cy='27' r='.7'/%3E%3Ccircle cx='30' cy='24' r='.6'/%3E%3C/g%3E%3Cg fill='%23d6e0ea'%3E%3Ccircle cx='16' cy='11' r='.8'/%3E%3Ccircle cx='22' cy='13' r='.7'/%3E%3Ccircle cx='19' cy='9.5' r='.6'/%3E%3Ccircle cx='25' cy='11.5' r='.6'/%3E%3C/g%3E%3Cpath d='M20 6.5 L32.6 12.3 L20 18.2 L7.4 12.3 Z M20 18.2 L20 33.3' fill='none' stroke='%235a3e28' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M10 12.4 L20 7.8' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' opacity='.9'/%3E%3Cpath d='M33 4 L34 7 L37 8 L34 9 L33 12 L32 9 L29 8 L32 7 Z' fill='%23fff8d0' stroke='%23c8a040' stroke-width='.6'/%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 2px 1px rgba(58,36,24,.35))}
+
+/* kitchen HUD: sugar pill brass rim instead of red bar, card saucers with contrast */
+body .ktSugar:is(#_#_#_,.ktSugar)::after{display:none}
+#ktHud .ktSugar:is(#_#_#_,.ktSugar){box-shadow:inset 0 0 0 2px #3a2418,inset 0 -4px 0 2px rgba(120,150,170,.35),0 0 0 2px #e8b84a,0 0 0 3.5px #3a2418,0 4px 0 1.5px #2a180e,0 7px 12px rgba(0,0,0,.35)}
+#ktHud .ktSugar:is(#_#_#_,.ktSugar)::before{content:"";position:absolute;left:50%;top:-3.5px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff2c0,#c8902c 60%,#7a5014);box-shadow:0 0 0 1.2px #3a2418}
+body .ktCard:is(#_#_#_,.ktCard){background:radial-gradient(ellipse 44% 34% at 50% 38%,#f6e8cc 0 30%,#ecd6ae 48%,#d4b07c 60%,#a87a46 64%,#fff2d6 67%,#e8cfa0 71%,#5a361a 74%,rgba(58,36,24,.5) 77%,transparent 80%),repeating-linear-gradient(93deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.07) 2px 6px,transparent 6px 11px),linear-gradient(180deg,#9a6a3c,#7a4e28 60%,#5a361a)}
+body .ktCard:is(#_#_#_,.ktCard):not(.locked):not(.poor) img{filter:saturate(1.35) contrast(1.12) drop-shadow(0 1.5px 0 rgba(58,36,24,.55)) drop-shadow(0 0 .6px #3a2418)}
+body .ktCard:is(#_#_#_,.ktCard).poor img{filter:saturate(.6) contrast(.95);opacity:.7}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -7862,7 +7870,7 @@ function kmInfo(g){const box=$('kmInfo');if(g===null){box.innerHTML=`<p>${kTr('�
   for(const n of $('kmNodes').children)n.classList.toggle('cur',n.getAttribute('aria-label').endsWith((cfg.loc+1)+'-'+(cfg.n+1)));
   const title=cfg.type==='mini'?kTr(MININ[cfg.mini][0],MININ[cfg.mini][1]):cfg.type==='boss'?kTr('Босс: ','Boss: ')+kTr(KBUG[cfg.boss].n,KBUG[cfg.boss].en):kTr('Уровень ','Level ')+(cfg.loc+1)+'-'+(cfg.n+1);
   const sub=cfg.type==='mini'?kTr(MININ[cfg.mini][2],MININ[cfg.mini][3]):kTr('Волн: ','Waves: ')+cfg.waves+(cfg.type==='boss'?kTr(', в последней выйдет босс.',', the boss comes in the last one.'):'.');
-  box.innerHTML=`<div class="kmCard"><div class="kmBugs">${(cfg.boss?[cfg.boss]:bugs).map(k=>`<img src="${kBugIcon(k)}" alt="" title="${kTr(KBUG[k].n,KBUG[k].en)}">`).join('')}</div><div><b>${title}</b><small>${sub}</small>${rew?`<span class="kmRew"><img src="${ktIconURL(rew)}" alt="">${kTr('Награда: ','Reward: ')}${kName(rew)}${sv.done[g]?' ✓':''}</span>`:''}</div></div><button class="strip" id="kmPlay">${sv.done[g]?kTr('Сыграть снова','Play again'):kTr('Играть','Play')}</button>`;
+  box.innerHTML=`<div class="kmCard"><div class="kmBugs" data-l="${kTr('ВРАГИ','ENEMIES')}">${(cfg.boss?[cfg.boss]:bugs).map(k=>`<img src="${kBugIcon(k)}" alt="" title="${kTr(KBUG[k].n,KBUG[k].en)}">`).join('')}</div><div><b>${title}</b><small>${sub}</small>${rew?`<span class="kmRew"><img src="${ktIconURL(rew)}" alt="">${kTr('Награда: ','Reward: ')}${kName(rew)}${sv.done[g]?' ✓':''}</span>`:''}</div></div><button class="strip" id="kmPlay">${sv.done[g]?kTr('Сыграть снова','Play again'):kTr('Играть','Play')}</button>`;
   $('kmPlay').onclick=()=>{initAudio();duck(false);ktOpenLevel(g)}}
 function ktOpenLevel(g){const cfg=ktCfg(g),unl=ktUnlocked();if(cfg.type==='mini'){ktStart(g);return}
   const base=KBASE.filter(k=>unl.has(k));if(base.length<=8){const sv=ktSave();sv.sel=base;save('echoloop_kitchen',sv);ktStart(g);return}kpRender(g)}
@@ -8351,7 +8359,11 @@ const KBART={
     g.fillStyle='#d8c8a8';g.beginPath();g.arc(0,14*u,7*u,0,TAU);g.fill();g.stroke();kBugEyes(g,u,15*u,2.8,dead,4,dead?undefined:'#2a1a10');if(!dead){g.fillStyle='#fff';g.beginPath();g.arc(-4.6*u,14*u,1*u,0,TAU);g.arc(3.4*u,14*u,1*u,0,TAU);g.fill()}}
 };
 const kBugIc={};
-function kBugIcon(k){if(kBugIc[k])return kBugIc[k];const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');const B=KBUG[k];drawKBug(g,{type:k,hp:1,max:1,ph:.6,seed:1,born:-9,eat:0,slow:0,burn:0,flash:0,sh:B.shield||0,shMax:B.shield||0},48,50,B.boss?36:B.fly?58:66,0);return kBugIc[k]=c.toDataURL()}
+function kBugIcon(k){if(kBugIc[k])return kBugIc[k];const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');const B=KBUG[k];drawKBug(g,{type:k,hp:1,max:1,ph:.6,seed:1,born:-9,eat:0,slow:0,burn:0,flash:0,sh:B.shield||0,shMax:B.shield||0},48,50,B.boss?36:B.fly?58:66,0);
+  /* crop to the bug's real bounds so small bugs (ants) fill the tile */
+  try{const d=g.getImageData(0,0,96,96).data;let x0=96,y0=96,x1=-1,y1=-1;for(let y=0;y<96;y++)for(let x=0;x<96;x++)if(d[(y*96+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+    if(x1>x0&&y1>y0){const w=x1-x0+1,h=y1-y0+1,m=Math.max(w,h),pad=Math.round(m*.08),S=m+pad*2;if(S<88){const o=document.createElement('canvas');o.width=o.height=96;const og=o.getContext('2d');og.imageSmoothingQuality='high';const sc=96/S;og.drawImage(c,x0,y0,w,h,(96-w*sc)/2,(96-h*sc)/2,w*sc,h*sc);return kBugIc[k]=o.toDataURL()}}}catch(e){}
+  return kBugIc[k]=c.toDataURL()}
 // ---- location palettes for the board
 const KPAL={
   board:{bg:['#3a2620','#1f1411'],frame:['#8a5432','#6a3c22'],tile:[['#e8cfa4','#d9bb8a'],['#d6b88a','#c6a474']],line:'rgba(140,100,60,.28)',crack:'#120a07'},
