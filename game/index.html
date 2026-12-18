@@ -2489,6 +2489,18 @@ body .ktSugar:is(#_#_#_,.ktSugar)::after{display:none}
 body .ktCard:is(#_#_#_,.ktCard){background:radial-gradient(ellipse 44% 34% at 50% 38%,#f6e8cc 0 30%,#ecd6ae 48%,#d4b07c 60%,#a87a46 64%,#fff2d6 67%,#e8cfa0 71%,#5a361a 74%,rgba(58,36,24,.5) 77%,transparent 80%),repeating-linear-gradient(93deg,rgba(255,255,255,.04) 0 2px,rgba(0,0,0,.07) 2px 6px,transparent 6px 11px),linear-gradient(180deg,#9a6a3c,#7a4e28 60%,#5a361a)}
 body .ktCard:is(#_#_#_,.ktCard):not(.locked):not(.poor) img{filter:saturate(1.35) contrast(1.12) drop-shadow(0 1.5px 0 rgba(58,36,24,.55)) drop-shadow(0 0 .6px #3a2418)}
 body .ktCard:is(#_#_#_,.ktCard).poor img{filter:saturate(.6) contrast(.95);opacity:.7}
+
+/* immune: empty vitamin slot as a blister pocket (foil ring, glass dome, dashed pill) */
+#vitBar:is(#_#_#_,#vitBar,#vitBar) span.vSlot{background:
+ radial-gradient(ellipse 34% 20% at 38% 26%,#ffffffb0,#ffffff00 70%),
+ radial-gradient(ellipse 18% 9% at 64% 76%,#ffd6e866,#ffd6e800 70%),
+ radial-gradient(circle at 50% 46%,#5a2a44 0,#3a1630 34%,#1e0a18 52%,transparent 53%),
+ radial-gradient(circle at 50% 50%,transparent 0 53%,#2a0c18 53.5% 55%,#f6f9fc 56%,#b4bece 59%,#6e7a8e 61.5%,transparent 62%),
+ repeating-conic-gradient(from 0deg,#e6ecf4 0 7deg,#c4ccd8 7deg 14deg),
+ conic-gradient(from 20deg,#e8eef6,#9aa6b8,#f4f8fc,#8a96a8,#dfe6f0,#a8b2c2,#e8eef6);
+ background-blend-mode:normal,normal,normal,normal,soft-light,normal}
+#vitBar:is(#_#_#_,#vitBar,#vitBar) span.vSlot::before{width:24px;height:10px;border-radius:6px;transform:rotate(-35deg);background:linear-gradient(90deg,#ff8ab03a 0 50%,#ffe6f022 50%);border:1.5px dashed #ffc4dacc;box-shadow:0 0 8px #ff8ab055;animation:vPill 2.6s ease-in-out infinite}
+@keyframes vPill{50%{border-color:#fff0f6;box-shadow:0 0 12px #ff8ab0aa}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
