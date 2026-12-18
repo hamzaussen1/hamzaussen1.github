@@ -4713,7 +4713,16 @@ function drawFloor(vw,vh,time){
   const vis=(x,y,m)=>Math.abs(x-cam.x)<vw+m&&Math.abs(y-cam.y)<vh+m;
   const B=biome();cx.fillStyle=echoGround(B);cx.beginPath();cx.arc(0,0,ARENA+60,0,TAU);cx.fill();
   {const ph=crShade(B.patch,.18),pd=crShade(B.patch,-.25);for(const q of patches){if(!vis(q.x,q.y,q.rx))continue;// moss mounds with a lit top and a shaded rim
-    cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);const blob=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}cx.fill()};cx.globalAlpha=.32;cx.fillStyle=pd;blob(2,5,1.02);cx.globalAlpha=.6;cx.fillStyle=B.patch;blob(0,0,1);cx.globalAlpha=.3;cx.fillStyle=ph;blob(-q.rx*.12,-q.ry*.14,.7);cx.globalAlpha=.18;cx.fillStyle='#fff';blob(-q.rx*.22,-q.ry*.26,.32);cx.restore()}cx.globalAlpha=1}
+    cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);const blob=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}cx.fill()};const path=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}};const M=Math.max(q.rx,q.ry);
+    // soft contact shadow (gradient, no hard edge)
+    {const sg=cx.createRadialGradient(3,6,M*.35,3,6,M*1.1);sg.addColorStop(0,crRGBA(pd,.34));sg.addColorStop(1,crRGBA(pd,0));cx.fillStyle=sg;path(3,6,1.12);cx.fill()}
+    // moss body: lit crown fading into a shaded rim
+    {const bg=cx.createRadialGradient(-q.rx*.25,-q.ry*.3,M*.05,0,0,M*1.02);bg.addColorStop(0,crRGBA(ph,.62));bg.addColorStop(.5,crRGBA(B.patch,.58));bg.addColorStop(1,crRGBA(pd,.5));cx.fillStyle=bg;path(0,0,1);cx.fill()}
+    // moss texture: tiny clumps lit on top, plus fine dark specks
+    if(!q.dots){q.dots=[];const n=Math.round(q.rx*q.ry/170);for(let i=0;i<n;i++){const a=Math.random()*TAU,d=Math.sqrt(Math.random())*.9;q.dots.push([Math.cos(a)*q.rx*d,Math.sin(a)*q.ry*d,1.2+Math.random()*2.4,Math.random()])}}
+    for(const [dx,dy,dr,dv] of q.dots){cx.fillStyle=crRGBA(pd,.28);cx.beginPath();cx.arc(dx+.6,dy+1,dr,0,TAU);cx.fill();cx.fillStyle=crRGBA(dv<.5?ph:crShade(ph,.15),.42+(dy<0?.15:0));cx.beginPath();cx.arc(dx,dy,dr*.8,0,TAU);cx.fill();if(dv>.8){cx.fillStyle=crRGBA(crShade(ph,.45),.5);cx.beginPath();cx.arc(dx-dr*.25,dy-dr*.3,dr*.3,0,TAU);cx.fill()}}
+    // rim light on the top edge, dark lip at the bottom
+    {const lg=cx.createLinearGradient(0,-q.ry,0,q.ry);lg.addColorStop(0,crRGBA(crShade(ph,.35),.32));lg.addColorStop(.45,crRGBA(ph,0));lg.addColorStop(.6,crRGBA(pd,0));lg.addColorStop(1,crRGBA(pd,.22));cx.lineWidth=1.3;cx.strokeStyle=lg;path(0,0,.99);cx.stroke()}cx.restore()}cx.globalAlpha=1}
   {const lit=B===BIOMES[0]||B===BIOMES[1];// sun dapples and moss
    for(const m of moss){if(!vis(m.x,m.y,m.s))continue;cx.globalAlpha=lit?.07:.05;cx.fillStyle=m.c;cx.beginPath();cx.ellipse(m.x,m.y,m.s,m.s*.62,0,0,TAU);cx.fill()}cx.globalAlpha=1;
    for(const l of leaves){if(!vis(l.x,l.y,8))continue;cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.fillStyle=B===BIOMES[2]?'rgba(150,140,210,.55)':l.k?'rgba(214,170,74,.55)':'rgba(176,104,60,.5)';cx.beginPath();cx.ellipse(0,0,l.s,l.s*.45,0,0,TAU);cx.fill();cx.strokeStyle='rgba(60,40,20,.35)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-l.s,0);cx.lineTo(l.s,0);cx.stroke();cx.restore()}}
