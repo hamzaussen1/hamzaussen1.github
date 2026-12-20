@@ -2629,6 +2629,10 @@ body #hud.low #hpLine i{animation:hpLow .8s ease-in-out infinite}
 #dock .dkChip b small{font-size:10px;margin-left:1px;opacity:.75}
 #dock .dkChip.hull{--k:#ffd36b}#dock .dkChip.o2{--k:#6fffe0}#dock .dkChip.lamp{--k:#fff2a8}#dock .dkChip.hold{--k:#ffb38a}
 @media (max-width:370px){#dock .dkChip{padding:4px}#dock .dkChip svg{width:19px;height:19px;padding:2px}#dock .dkChip b{font-size:13px}}
+
+/* Deep dock: locked build button reads as an empty tool slot */
+#dock:is(#_#_#_,#dock)>.panel .dockRow .buy.dbuy:disabled:not(.max){position:relative;display:flex;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 5px,transparent 5px 10px),linear-gradient(180deg,#061722,#0b2434 60%,#0e2c3e)!important;color:#c9b48a!important;text-shadow:0 1px 0 #000!important;box-shadow:inset 0 3px 6px #000c,inset 0 -1px 0 #ffffff10,0 0 0 2px #0a1a24,0 0 0 3.5px #8a6a3a,0 2px 0 3.5px #01101c!important;outline:1.5px dashed #c9934a77;outline-offset:-6px;opacity:1!important;filter:none!important;cursor:not-allowed}
+#dock:is(#_#_#_,#dock)>.panel .dockRow .buy.dbuy:disabled:not(.max)::before{content:"";flex:none;width:15px;height:15px;background:#c9934a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 3.5a5 5 0 0 0-4.9 6.3L3.8 15.6a2.1 2.1 0 0 0 3 3l5.8-5.8a5 5 0 0 0 6.3-4.9l-3 3-2.8-.8-.8-2.8z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 3.5a5 5 0 0 0-4.9 6.3L3.8 15.6a2.1 2.1 0 0 0 3 3l5.8-5.8a5 5 0 0 0 6.3-4.9l-3 3-2.8-.8-.8-2.8z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.85}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
