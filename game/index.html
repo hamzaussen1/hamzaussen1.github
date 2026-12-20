@@ -12470,7 +12470,7 @@ function znHud(g,Z,L,t){const sv=Z.sv,H2=[];Z.hits=H2;const FT='Commissioner,san
    g.strokeStyle='rgba(0,0,0,.45)';g.lineWidth=2;rr(g,P.x+6,P.y+7,P.w-12,P.h-13,13);g.stroke();g.strokeStyle='rgba(200,255,240,.14)';g.lineWidth=1;rr(g,P.x+7,P.y+8.5,P.w-14,P.h-15,12);g.stroke();
    g.strokeStyle='rgba(10,20,18,.9)';g.lineWidth=1.5;rr(g,P.x,P.y,P.w,P.h,18);g.stroke()}
   g.strokeStyle='rgba(143,245,227,.16)';g.beginPath();g.arc(P.x+P.w,P.y,46,Math.PI*.5,Math.PI);g.stroke();g.beginPath();g.arc(P.x+P.w,P.y,30,Math.PI*.5,Math.PI);g.stroke();g.restore();
-  const pad=12,ch=Math.min(44,P.h*.14),bh=Math.min(74,P.h*.23),rowsH=P.h-bh-ch-pad*2-10,rh=rowsH/ZN_UP.length;
+  const pad=12,ch=Math.min(44,P.h*.14),bh=Math.min(74,P.h*.23),rowsH=P.h-bh-ch-pad*2-10-12,rh=rowsH/ZN_UP.length;
   // buy: a medallion with the next pebble, ring = time until the stream brings one
   const cost=znBuyCost(sv),can=sv.d>=cost&&znEmpty(Z).length>0,bx=P.x+pad,by=P.y+pad,mr=bh*.4,mcx=bx+mr+4,mcy=by+bh/2;
   g.save();{const bw=P.w-pad*2;znSlab(g,bx-2,by-2,bw+4,bh+4,bh/2+2,0);g.save();rr(g,bx+3,by+3,bw-6,bh-6,bh/2-3);g.clip();const wg=g.createLinearGradient(0,by,0,by+bh);wg.addColorStop(0,can?'#0e4a4a':'#0a2a2e');wg.addColorStop(1,can?'#1a6a62':'#12383a');g.fillStyle=wg;g.fillRect(bx,by,bw,bh);
