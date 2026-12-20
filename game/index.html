@@ -2504,6 +2504,18 @@ body .ktCard:is(#_#_#_,.ktCard).poor img{filter:saturate(.6) contrast(.95);opaci
 
 /* deep: keep the over/pause title clear of the porthole in the corner */
 body[data-m=deep]:is(#_#_#_,body) :is(#over,#pause)>.panel h2{padding-inline:62px;text-wrap:balance;line-height:1.08}
+
+/* v300 Deep dock: rows get inner padding so buttons/medals sit inside the brass frame; enabled buttons become brass-ringed sea-glass valves */
+#dock:is(#_#_#_,#dock)>.panel .dockRow{padding:9px 10px 9px 8px!important;gap:8px!important}
+#dock:is(#_#_#_,#dock)>.panel .dockRow>.buy{min-width:0!important;padding:10px 9px!important;letter-spacing:0!important;flex:none}
+#dock:is(#_#_#_,#dock)>.panel .dockRow:has(>.dkShip){padding:10px!important}
+#dock:is(#_#_#_,#dock)>.panel .dockRow .buy:not(:disabled):not(.max){position:relative;background:radial-gradient(ellipse at 50% -20%,#ffffffaa 0 22%,#ffffff22 48%,transparent 60%),radial-gradient(circle at 12% 50%,#c8fff6 0 1px,transparent 2px),radial-gradient(circle at 88% 50%,#c8fff6 0 1px,transparent 2px),linear-gradient(#7ff8e4,#2cc4ae 46%,#0f8a8a 54%,#0a6470)!important;color:#022a2e!important;text-shadow:0 1px 0 #c8fff2!important;box-shadow:inset 0 1.5px 0 #e8fffa,inset 0 -3px 0 #075460,0 0 0 2px #f0c878,0 0 0 3.5px #5a3a10,0 3px 0 3.5px #01101c,0 0 14px 3px #4af0d855!important;border:0!important}
+#dock:is(#_#_#_,#dock)>.panel .dockRow .buy:not(:disabled):not(.max):active{transform:translateY(2px);box-shadow:inset 0 1.5px 0 #e8fffa,inset 0 -1px 0 #075460,0 0 0 2px #f0c878,0 0 0 3.5px #5a3a10,0 1px 0 3.5px #01101c!important}
+#dock:is(#_#_#_,#dock)>.panel .dkBtns .buy+.buy:not(:disabled){background:radial-gradient(ellipse at 50% -20%,#ffffffaa 0 22%,#ffffff22 48%,transparent 60%),linear-gradient(#fff2a0,#ffd23a 45%,#e8920a 55%,#b86408)!important;color:#4a2200!important;text-shadow:0 1px 0 #fff4c8!important;box-shadow:inset 0 1.5px 0 #fffbe0,inset 0 -3px 0 #8a4806,0 0 0 2px #f0c878,0 0 0 3.5px #5a3a10,0 3px 0 3.5px #01101c,0 0 12px 2px #ffd23a44!important}
+#dock:is(#_#_#_,#dock)>.panel .dkBtns{gap:9px!important;padding:3px 3px 3px 0}
+#dock:is(#_#_#_,#dock)>.panel .dockRow .buy:disabled:not(.max){color:#b4c6d4!important;box-shadow:inset 0 1.5px 0 #8aa4b866,inset 0 -2px 0 #142230,0 0 0 2px #6a7a88,0 0 0 3.5px #1a2634,0 3px 0 3.5px #01101c!important}
+#dock:is(#_#_#_,#dock)>.panel .dockRow:has(>.dkShip)>.buy{margin-top:2px}
+@media (max-width:379px){#dock:is(#_#_#_,#dock)>.panel .dkReq{gap:3px!important}#dock:is(#_#_#_,#dock)>.panel .dkReq>span{padding:2px 5px 2px 2px!important;gap:1px!important;font-size:10.5px!important}#dock:is(#_#_#_,#dock)>.panel .dkReq img{width:15px!important;height:15px!important}#dock:is(#_#_#_,#dock)>.panel .dockRow>.buy{padding:9px 7px!important;font-size:13px!important}#dock:is(#_#_#_,#dock)>.panel .dockRow .diamonds i{width:8px!important}#dock:is(#_#_#_,#dock)>.panel .dockRow>.medal{width:40px!important;height:40px!important;flex:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
