@@ -2569,6 +2569,24 @@ box-shadow:inset 0 0 0 1px #000a,0 0 0 2.5px #d8a850,0 0 0 3.5px #6a4010,inset 0
 #buildP .bTask.ok:is(#_#_#_,.bTask) .bChk::after{display:none}
 #buildP .bTask:is(#_#_#_,.bTask) em{background:linear-gradient(#fff0b8,#f0c050 45%,#c88a20)!important;color:#4a2400!important;border-radius:6px!important;box-shadow:inset 0 1px 0 #fff8,inset 0 -2px 0 #9a5e10,0 0 0 1.2px #5a3008,0 2px 0 #0004!important;position:relative;padding:4px 8px 4px 12px!important}
 #buildP .bTask:is(#_#_#_,.bTask) em::before{content:"";position:absolute;left:4px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#5a3008;box-shadow:inset 0 1px 0 #0008,0 1px 0 #fff6}
+
+/* Deep: instrument tubes for O2 and hull */
+body #dpHud .dpBar .tube{height:13px;border-radius:7px;overflow:hidden;background:linear-gradient(180deg,#02090c,#0a1d22 55%,#04100f);box-shadow:inset 0 2px 3px #000,inset 0 -1px 0 #ffffff14,0 0 0 1.5px #3a2208,0 0 0 2.5px #d9a55a,0 1px 0 3px #1a0e02}
+body #dpHud .dpBar .tube i{inset:2px auto 2px 2px;border-radius:5px;transition:width .2s ease-out,filter .3s}
+body #dpHud .dpBar .tube::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:7px;background:linear-gradient(180deg,rgba(255,255,255,.42) 0 2px,rgba(255,255,255,.12) 3px,transparent 45%,rgba(0,0,0,.25) 100%)}
+body #dpHud .dpBar .tube::after{content:"";position:absolute;inset:0 0 0 0;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,236,200,.55) calc(10% - 1px) 10%) 0 0/100% 3px no-repeat,repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(255,236,200,.4) calc(10% - 1px) 10%) 0 100%/100% 3px no-repeat,linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,236,200,.5) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)) 0 0/100% 5px no-repeat}
+body #dpHud .o2 .tube i{background:radial-gradient(circle at 30% 50%,rgba(220,255,250,.85) 0 1.2px,transparent 1.8px) 0 0/11px 9px,radial-gradient(circle at 70% 30%,rgba(220,255,250,.6) 0 .9px,transparent 1.4px) 5px 3px/13px 9px,linear-gradient(180deg,#9ffff0 0,#3ed6c0 35%,#1a8a86 75%,#0e5a5e);box-shadow:inset -3px 0 0 #e6fffb,inset -5px 0 4px #9ffff0aa,0 0 8px #6fffe066;animation:dpBub 2.4s linear infinite}
+@keyframes dpBub{to{background-position:22px 0,-21px 3px,0 0}}
+body #dpHud .hull .tube i{background:radial-gradient(circle,#fff2c8 0 .9px,#5a3208 1.2px,transparent 1.7px) 3px 50%/14px 7px repeat-x,linear-gradient(90deg,transparent 0 13px,rgba(60,30,4,.55) 13px 14px) 0 0/14px 100%,linear-gradient(180deg,#fff0b8 0,#f0c25a 30%,#c08428 70%,#7a4a12);box-shadow:inset -2px 0 0 #fff3d0,0 0 7px #ffc85a55}
+body #dpHud[data-hp="mid"] .hull .tube i{background:radial-gradient(circle,#ffe0b8 0 .9px,#5a2008 1.2px,transparent 1.7px) 3px 50%/14px 7px repeat-x,linear-gradient(90deg,transparent 0 13px,rgba(70,20,4,.55) 13px 14px) 0 0/14px 100%,linear-gradient(180deg,#ffd8a0 0,#ff9a3a 30%,#d4621a 70%,#7a300a);box-shadow:inset -2px 0 0 #ffe6c8,0 0 7px #ff8a3a66}
+body #dpHud[data-hp="low"] .hull .tube i{background:radial-gradient(circle,#ffd0c0 0 .9px,#4a0806 1.2px,transparent 1.7px) 3px 50%/14px 7px repeat-x,linear-gradient(90deg,transparent 0 13px,rgba(60,4,4,.6) 13px 14px) 0 0/14px 100%,linear-gradient(180deg,#ffb0a0 0,#ff4a3a 30%,#c01a1a 70%,#5a0606);box-shadow:inset -2px 0 0 #ffd6cc,0 0 9px #ff3a3a88;animation:dpHullLow .7s ease-in-out infinite}
+@keyframes dpHullLow{50%{filter:brightness(1.35)}}
+body #dpHud[data-hp="low"] .hull .tube{animation:o2blink .7s infinite}
+body #dpHud .dpBar span{display:inline-flex;align-items:center;gap:4px;letter-spacing:.06em}
+body #dpHud .dpBar span::before{content:"";width:12px;height:12px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+body #dpHud .o2 span{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='4' cy='7.5' r='3' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Ccircle cx='8.8' cy='3.4' r='2' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Ccircle cx='9.6' cy='9' r='1.1'/%3E%3C/svg%3E");color:#8ff5e4}
+body #dpHud .hull span{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .8 10.6 2.6V6c0 2.6-2 4.4-4.6 5.2C3.4 10.4 1.4 8.6 1.4 6V2.6Z' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Ccircle cx='4.2' cy='4.6' r='.9'/%3E%3Ccircle cx='7.8' cy='4.6' r='.9'/%3E%3Ccircle cx='6' cy='7.6' r='.9'/%3E%3C/svg%3E")}
+body #dpHud[data-hp="low"] .hull span,body #dpHud[data-hp="low"] .hull em{color:#ff8a7a}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6858,7 +6876,7 @@ function dHud(){const D=DP,s=D.sub;const set=(id,t)=>{if(hudCache[id]!==t){hudCa
   const dm=depthM(s.y);set('dpDepth',String(dm));set('dpZone',dm<=0?L('На поверхности','At the surface'):dm<40?L('Мелководье','Shallows'):D.zone.name);{const zi=String(ZONES.indexOf(D.zone));if(hudCache.zi!==zi){hudCache.zi=zi;$('dpHud').dataset.z=zi}}set('dpCargo',String(D.cargo));set('dpHold',L('трюм ','hold ')+D.lootN+'/'+D.st.hold);
   set('dpO2n',`${Math.ceil(s.o2)} с`);set('dpHulln',`${Math.ceil(s.hull)}`);
   const w=(id,f)=>{const v=Math.round(clamp(f,0,1)*1000);if(hudCache[id]!==v){hudCache[id]=v;$(id).style.width=(v/10)+'%'}};
-  w('dpO2',s.o2/D.st.o2);w('dpHull',s.hull/D.st.hull);
+  w('dpO2',s.o2/D.st.o2);w('dpHull',s.hull/D.st.hull);{const hf=s.hull/D.st.hull,hp=hf>.6?'ok':hf>.3?'mid':'low';if(hudCache.hp!==hp){hudCache.hp=hp;$('dpHud').dataset.hp=hp}}
   const needle=clamp(dm/1000,0,1)*270-135;if(hudCache.ndl!==Math.round(needle)){hudCache.ndl=Math.round(needle);$('dpNeedle').setAttribute('transform',`rotate(${needle.toFixed(0)} 30 30)`)}
   for(const [id,v,mx] of [['dpSonar',D.sonarCd,D.st.sonarCd],['dpClaw',s.clawCd,.5]]){const cd=Math.round(360*(1-clamp(v/mx,0,1)));if(hudCache[id]!==cd){hudCache[id]=cd;const b=$(id);b.style.setProperty('--cd',cd+'deg');b.classList.toggle('cool',cd<360)}}
   $('dpHud').classList.toggle('lowo2',s.o2<D.st.o2*.25);
