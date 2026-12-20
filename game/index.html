@@ -2587,6 +2587,18 @@ body #dpHud .dpBar span::before{content:"";width:12px;height:12px;flex:none;back
 body #dpHud .o2 span{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='4' cy='7.5' r='3' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3Ccircle cx='8.8' cy='3.4' r='2' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3Ccircle cx='9.6' cy='9' r='1.1'/%3E%3C/svg%3E");color:#8ff5e4}
 body #dpHud .hull span{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 .8 10.6 2.6V6c0 2.6-2 4.4-4.6 5.2C3.4 10.4 1.4 8.6 1.4 6V2.6Z' fill='none' stroke='%23000' stroke-width='1.3'/%3E%3Ccircle cx='4.2' cy='4.6' r='.9'/%3E%3Ccircle cx='7.8' cy='4.6' r='.9'/%3E%3Ccircle cx='6' cy='7.6' r='.9'/%3E%3C/svg%3E")}
 body #dpHud[data-hp="low"] .hull span,body #dpHud[data-hp="low"] .hull em{color:#ff8a7a}
+
+/* Echo: rune-track XP bar and HP bar with damage trail */
+body #xpWrap .xpbar{height:16px;border-radius:9px;border:2px solid #3a2716;background:linear-gradient(180deg,#0c1a18,#132622 55%,#0a1412);box-shadow:inset 0 2px 4px rgba(0,0,0,.75),inset 0 -1px 0 rgba(143,245,227,.08),0 0 0 1.5px #1d130a,0 3px 0 #1a1008}
+body #xpWrap .xpbar::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 20% 50%,transparent 0 3.2px,rgba(143,245,227,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 40% 50%,transparent 0 3.2px,rgba(143,245,227,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 60% 50%,transparent 0 3.2px,rgba(143,245,227,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 80% 50%,transparent 0 3.2px,rgba(143,245,227,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 10% 50%,rgba(143,245,227,.5) 0 1.3px,transparent 1.8px),radial-gradient(circle at 30% 50%,rgba(143,245,227,.5) 0 1.3px,transparent 1.8px),radial-gradient(circle at 50% 50%,rgba(143,245,227,.5) 0 1.3px,transparent 1.8px),radial-gradient(circle at 70% 50%,rgba(143,245,227,.5) 0 1.3px,transparent 1.8px),radial-gradient(circle at 90% 50%,rgba(143,245,227,.5) 0 1.3px,transparent 1.8px),linear-gradient(180deg,transparent calc(50% - .5px),rgba(143,245,227,.28) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+body #xpWrap .xpbar i{z-index:1;inset:1px auto 1px 1px;border-radius:7px;background:linear-gradient(100deg,transparent 0 40%,rgba(255,255,255,.55) 48%,transparent 56%) 0 0/60px 100% repeat-x,radial-gradient(circle,rgba(230,255,250,.95) 0 .8px,transparent 1.4px) 0 0/9px 7px,linear-gradient(180deg,#e6fff8 0%,#8ff5e3 28%,#2fb8a6 68%,#126a60);box-shadow:inset -3px 0 0 #f2fffc,inset -6px 0 5px rgba(200,255,245,.6),inset 0 2px 0 rgba(255,255,255,.45),0 0 10px rgba(143,245,227,.75);animation:xpFlow 2.2s linear infinite}
+@keyframes xpFlow{to{background-position:60px 0,-18px 0,0 0}}
+body #xpWrap .xpbar::after{z-index:2;background:radial-gradient(circle at 20% 50%,transparent 0 3.2px,rgba(10,40,36,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 40% 50%,transparent 0 3.2px,rgba(10,40,36,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 60% 50%,transparent 0 3.2px,rgba(10,40,36,.55) 3.4px 4.4px,transparent 4.8px),radial-gradient(circle at 80% 50%,transparent 0 3.2px,rgba(10,40,36,.55) 3.4px 4.4px,transparent 4.8px),linear-gradient(180deg,rgba(255,255,255,.16) 0 30%,transparent 30%)}
+body #hud #hpLine::before{display:block;content:"";position:absolute;inset:0 auto 0 0;top:0;transform:none;border:0;height:auto;width:var(--w,100%);background:linear-gradient(180deg,#fff0d0,#ffc58a);opacity:.85;border-radius:6px;transition:width .55s cubic-bezier(.5,0,.5,1) .25s}
+body #hud #hpLine i{z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.4) 0 2px,transparent 2px 45%,rgba(0,0,0,.18) 100%),linear-gradient(180deg,#ffb38a 0%,#ff6b5a 40%,#d63a30 75%,#a8261f);box-shadow:inset -2px 0 0 #ffe0d0,0 0 6px rgba(255,107,90,.5)}
+body #hud #hpLine::after{display:block;content:"";position:absolute;inset:0;top:0;left:0;right:0;width:auto;height:auto;transform:none;border:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),rgba(40,10,6,.45) calc(10% - 1px) 10%)}
+body #hud.low #hpLine i{animation:hpLow .8s ease-in-out infinite}
+@keyframes hpLow{50%{filter:brightness(1.4) saturate(1.2)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -4304,7 +4316,7 @@ refreshBest();
 
 /* ---------- HUD ---------- */
 let hudCache={};
-function setW(id,f){const v=Math.round(clamp(f,0,1)*1000);if(hudCache[id]!==v){hudCache[id]=v;$(id).firstElementChild.style.width=(v/10)+'%'}}
+function setW(id,f){const v=Math.round(clamp(f,0,1)*1000);if(hudCache[id]!==v){hudCache[id]=v;$(id).firstElementChild.style.width=(v/10)+'%';$(id).style.setProperty('--w',(v/10)+'%')}}
 function setT(id,t){if(hudCache[id]!==t){hudCache[id]=t;$(id).textContent=t}}
 function buildDots(){if(!S)return;const box=$('echoDots');box.innerHTML='';for(let i=0;i<S.st.echoCap;i++){const s=document.createElement('span');if(i<S.echoes.length)s.className='on';box.appendChild(s)}hudCache.dots=S.st.echoCap+':'+S.echoes.length}
 function hud(){
