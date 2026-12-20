@@ -2539,6 +2539,14 @@ body #imMap:is(#_#_#_,#imMap) .imLvSyr>.imLvTube.imLvTube i{min-width:0!importan
 body #crBrew:disabled:is(#_#_#_,#crBrew)::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M12 2.5c1.2 3.6 5.8 6.6 5.8 12.2a5.8 5.8 0 0 1-11.6 0c0-2.9 1.4-4.7 2.6-6.2.3 1.8 1.2 2.8 2.2 3.2-.6-3.6.2-6.6 1-9.2z' fill='none' stroke='%23d8b07a' stroke-opacity='.55' stroke-width='1.6' stroke-linejoin='round' stroke-dasharray='2.2 1.8'/%3E%3Cpath d='M5 24.5h14' stroke='%23d8b07a' stroke-opacity='.5' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='19.5' r='1.9' fill='%23ff8a3a' fill-opacity='.85'/%3E%3Ccircle cx='12' cy='19.5' r='3.6' fill='%23ff8a3a' fill-opacity='.18'/%3E%3C/svg%3E") center/contain no-repeat!important;width:18px!important;height:22px!important;margin-top:-11px!important;border-radius:0!important;filter:none!important;opacity:1!important;animation:crEmber 2.4s ease-in-out infinite!important}
 @keyframes crEmber{50%{filter:drop-shadow(0 0 3px #ff8a3a88)}}
 #crOdds:is(#_#_#_,#crOdds){font:800 10px/1.2 Commissioner,sans-serif!important;letter-spacing:.06em!important;color:#e8c896!important;text-shadow:0 1px 0 #2a1406!important;opacity:.85}
+
+#ktMap .kmNode:is(#_#_#_,.kmNode)>.kmGift{position:absolute;right:-9px;bottom:-7px;width:36px;height:36px;border-radius:50%;z-index:2;display:grid;place-items:center;overflow:hidden;
+background:radial-gradient(circle at 50% 50%,transparent 58%,rgba(160,100,40,.25) 60%,transparent 63%),radial-gradient(circle at 38% 28%,#fffef8 0,#fbefd2 40%,#ecd29c 78%,#c99a58 100%);
+box-shadow:0 0 0 1.5px #5a2e12,0 0 0 3.5px #e8b860,0 0 0 4.5px #6a3a14,0 3px 0 4.5px #241006,0 5px 8px 4px #0007}
+#ktMap .kmNode:is(#_#_#_,.kmNode)>.kmGift>img{position:static;width:34px;height:34px;padding:0;margin:0;background:none;box-shadow:none;border-radius:0;object-fit:contain;transform:scale(1.32) translateY(-1px);filter:drop-shadow(0 1.5px 0 #6a3a1477) saturate(1.25) contrast(1.08)}
+#ktMap .kmNode:is(#_#_#_,.kmNode)>.kmGift::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(150deg,rgba(255,255,255,.55) 0 18%,transparent 34%);pointer-events:none}
+#ktMap .kmNode.done:is(#_#_#_,.kmNode)>.kmGift{box-shadow:0 0 0 1.5px #5a2e12,0 0 0 3.5px #ffd36b,0 0 0 4.5px #6a3a14,0 3px 0 4.5px #241006,0 0 12px 5px #ffd36b66}
+body #ktMap:is(#_#_#_,#ktMap) #kmNum{font:800 11px/1 Commissioner,sans-serif!important;letter-spacing:.22em!important;color:#f6d79a!important;text-shadow:0 1px 0 #2a1408}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -7926,7 +7934,7 @@ function kmRender(){const sv=ktSave(),Lc=LOCS[kmLoc],box=$('kmNodes');$('kmName'
   const order=[0,1,2,3,7,6,5,4,8,9,10,11];box.innerHTML='';
   for(const n of order){const g=kmLoc*12+n,done=!!sv.done[g],open=kmOpen(g),cfg=ktCfg(g);const b=document.createElement('button');b.className='kmNode'+(done?' done':open?' open':' lock')+(cfg.type!=='norm'?' '+cfg.type:'');
     const rew=g%2===1?KUNL[(g-1)/2]:null;
-    b.innerHTML=`<i class="ring"></i><b>${cfg.type==='boss'?'<svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 3 7 7 0 3-2 4-2 6H7c0-2-2-3-2-6 0-4 3-7 7-7z"/><circle cx="9.5" cy="10" r="1.6"/><circle cx="14.5" cy="10" r="1.6"/><path d="M9 19h6"/></svg>':cfg.type==='mini'?'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>':(n+1)}</b>${rew?`<img src="${ktIconURL(rew)}" alt="">`:''}${done?'<em>✓</em>':''}`;
+    b.innerHTML=`<i class="ring"></i><b>${cfg.type==='boss'?'<svg viewBox="0 0 24 24"><path d="M12 3c4 0 7 3 7 7 0 3-2 4-2 6H7c0-2-2-3-2-6 0-4 3-7 7-7z"/><circle cx="9.5" cy="10" r="1.6"/><circle cx="14.5" cy="10" r="1.6"/><path d="M9 19h6"/></svg>':cfg.type==='mini'?'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>':(n+1)}</b>${rew?`<span class="kmGift"><img src="${ktIconURL(rew)}" alt=""></span>`:''}${done?'<em>✓</em>':''}`;
     b.setAttribute('aria-label',kTr('Уровень ','Level ')+(kmLoc+1)+'-'+(n+1));
     b.onclick=()=>{initAudio();if(!open){sfx('hurt');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}sfx('click');kmInfo(g)};
     box.appendChild(b)}
