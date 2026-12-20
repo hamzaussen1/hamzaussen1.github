@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;500;700&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Rubik:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;500;700&family=Commissioner:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Neucha&family=Rubik:wght@600;700;800;900&display=swap">
 <style>
 /* Layout: "Лес Петли" — forest scene on canvas, UI made only of circles and 1px lines; desktop = lore | dial | arc, phone = stacked; chapters strip at the bottom. Single committed night look. */
 :root{
@@ -2610,6 +2610,12 @@ body #hud.low #hpLine i{animation:hpLow .8s ease-in-out infinite}
 #ktMap .kmTube::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.12) 0 35%,transparent 35%)}
 #ktMap .kmCup{position:absolute;z-index:4;right:-28px;top:50%;width:28px;height:28px;transform:translateY(-50%);padding:4px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 40% 35%,#6a4020,#2e160a);box-shadow:0 0 0 2px #5a3418,0 0 0 3.5px #1a0c04,0 2px 4px #000a;fill:#8a6a48;stroke:#8a6a48;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 #ktMap .kmTube.full .kmCup{fill:#8a4a0a;stroke:#6a3406;background:radial-gradient(circle at 40% 35%,#ffe8a0,#c8781a);filter:drop-shadow(0 0 6px #ffd23a)}
+
+/* Immune map: notebook back button in handwriting with a pencil arrow */
+#imMap:is(#_#_#_,#imMap)>.panel .strip.quiet::before,#imMap:is(#_#_#_,#imMap)>.panel .strip.quiet::after{display:block!important}
+#imMap:is(#_#_#_,#imMap)>.panel .strip.quiet::before{border:0!important;outline:0!important;border-radius:0!important;inset:auto!important;left:50%!important;top:-8px!important;width:58px!important;height:16px!important;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%),linear-gradient(90deg,#ffc8d2e0,#ffaebde0)!important;box-shadow:0 1px 2px #0002!important;opacity:1!important}
+#imMap:is(#_#_#_,#imMap)>.panel .strip.quiet{font-size:23px!important;font-weight:400!important;letter-spacing:.04em!important;color:#24346a!important;padding-left:46px!important}
+#imMap:is(#_#_#_,#imMap)>.panel .strip.quiet::after{content:"";position:absolute;left:44px;top:50%;width:30px;height:20px;transform:translateY(-50%) rotate(-4deg);background:#c8344a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M27 10.5C20 9.6 13 10.4 5 10M10.5 3.5 4 10.2l7 6.6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M27 10.5C20 9.6 13 10.4 5 10M10.5 3.5 4 10.2l7 6.6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
