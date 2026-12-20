@@ -2616,6 +2616,19 @@ body #hud.low #hpLine i{animation:hpLow .8s ease-in-out infinite}
 #imMap:is(#_#_#_,#imMap)>.panel .strip.quiet::before{border:0!important;outline:0!important;border-radius:0!important;inset:auto!important;left:50%!important;top:-8px!important;width:58px!important;height:16px!important;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 40%),linear-gradient(90deg,#ffc8d2e0,#ffaebde0)!important;box-shadow:0 1px 2px #0002!important;opacity:1!important}
 #imMap:is(#_#_#_,#imMap)>.panel .strip.quiet{font-size:23px!important;font-weight:400!important;letter-spacing:.04em!important;color:#24346a!important;padding-left:46px!important}
 #imMap:is(#_#_#_,#imMap)>.panel .strip.quiet::after{content:"";position:absolute;left:44px;top:50%;width:30px;height:20px;transform:translateY(-50%) rotate(-4deg);background:#c8344a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M27 10.5C20 9.6 13 10.4 5 10M10.5 3.5 4 10.2l7 6.6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'%3E%3Cpath d='M27 10.5C20 9.6 13 10.4 5 10M10.5 3.5 4 10.2l7 6.6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Deep dock: boat spec gauges */
+#dock .dockStats:is(#_#_#_,.dockStats){display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font:700 12px/1.2 Rubik,sans-serif!important}
+#dock .dkPlate{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:3px 12px 3px 8px;border-radius:6px;background:linear-gradient(180deg,#ffe6a8,#e0a84a 55%,#a8701e);color:#3a2004;font:800 12px/1.2 Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 0 #fff3cc88;box-shadow:inset 0 1px 0 #fff8,0 0 0 1.5px #5a3608,0 2px 0 #3a2004}
+#dock .dkPlate::before{content:"";width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#8a5a18);box-shadow:0 0 0 1px #5a3608}
+#dock .dkChip{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:5px;row-gap:3px;align-items:center;min-width:0;padding:5px 6px 6px 6px;border-radius:9px;background:linear-gradient(180deg,#0a2a3c,#061a26);box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 4px #0006,0 0 0 1.5px #c9934a,0 2px 0 #1a0e02}
+#dock .dkChip svg{grid-row:2;grid-column:1;width:22px;height:22px;padding:3px;border-radius:50%;box-sizing:border-box;background:radial-gradient(circle at 40% 35%,#1e5a6a,#082430);box-shadow:0 0 0 1.2px #c9934a;fill:none;stroke:var(--k);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dock .dkChip svg .f{fill:var(--k);stroke:none}
+#dock .dkChip i{grid-row:1;grid-column:1/-1;font:700 9px/1 Rubik,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#8fb8c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dock .dkChip b{grid-row:2;grid-column:2;font:800 15px/1.05 "JetBrains Mono",ui-monospace,monospace;color:var(--k);text-shadow:0 0 8px color-mix(in srgb,var(--k) 45%,transparent);white-space:nowrap}
+#dock .dkChip b small{font-size:10px;margin-left:1px;opacity:.75}
+#dock .dkChip.hull{--k:#ffd36b}#dock .dkChip.o2{--k:#6fffe0}#dock .dkChip.lamp{--k:#fff2a8}#dock .dkChip.hold{--k:#ffb38a}
+@media (max-width:370px){#dock .dkChip{padding:4px}#dock .dkChip svg{width:19px;height:19px;padding:2px}#dock .dkChip b{font-size:13px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6146,7 +6159,9 @@ function openDock(){
       const b1=document.createElement('button');b1.className='buy dbuy';b1.innerHTML=`<em>×1</em> +${P.p}<i></i>`;b1.onclick=()=>sell(1);
       const b2=document.createElement('button');b2.className='buy dbuy';b2.innerHTML=`<em>${L('Все','All')}</em> +${P.p*own(k)}<i></i>`;b2.onclick=()=>sell(1e9);
       bx.append(b1,b2);row.appendChild(bx);box.appendChild(row)}}
-  const st=dStats(sv.up,sv.sub);$('dockStats').textContent=`${L(subById(sv.sub).n,subById(sv.sub).en)} · ${L('корпус','hull')} ${st.hull} · O₂ ${st.o2} ${L('с','s')} · ${L('свет','light')} ${st.lamp} · ${L('трюм','hold')} ${st.hold}`;
+  const st=dStats(sv.up,sv.sub);{const ic={hull:'<path d="M12 2.5 19.5 5.5V11c0 4.6-3.2 7.8-7.5 9.5C7.7 18.8 4.5 15.6 4.5 11V5.5Z"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="12" cy="13.5" r="1.2" class="f"/>',o2:'<circle cx="9" cy="14" r="5"/><circle cx="16.5" cy="7" r="3"/><circle cx="17.5" cy="15.5" r="1.6" class="f"/>',lamp:'<path d="M5 8.5h6l4-3.5v14l-4-3.5H5z"/><path d="M18 8.5l3-1.5M18.5 12h3M18 15.5l3 1.5"/>',hold:'<path d="M3.5 8 12 4l8.5 4v8.5L12 20.5 3.5 16.5z"/><path d="M3.5 8 12 12l8.5-4M12 12v8.5"/>'};
+  const chip=(k,lb,v,u)=>`<span class="dkChip ${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg><i>${lb}</i><b>${v}${u?`<small>${u}</small>`:''}</b></span>`;
+  $('dockStats').innerHTML=`<span class="dkPlate">${L(subById(sv.sub).n,subById(sv.sub).en)}</span>`+chip('hull',L('корпус','hull'),st.hull)+chip('o2','O₂',st.o2,L('с','s'))+chip('lamp',L('свет','light'),st.lamp)+chip('hold',L('трюм','hold'),st.hold)}
   showOnly('dock');
 }
 function dStats(up,kind){const g=k=>up[k]||0,b=subById(kind).b;return{hull:b.hull+30*g('hull'),o2:b.o2+15*g('o2'),lamp:b.lamp+25*g('lamp'),speed:b.speed*(1+.12*g('engine')),sonarCd:+Math.max(4,b.sonarCd-1.6*g('sonar')).toFixed(1),sonarR:b.sonarR+30*g('sonar'),magnet:30,claw:b.claw+g('claw'),reach:38+5*g('claw'),grab:b.grab+9*g('claw'),hold:b.hold+3*g('hold')}}
