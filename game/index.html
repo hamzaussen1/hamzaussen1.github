@@ -2525,6 +2525,15 @@ body .tlC.lock:is(#_#_#_,.tlC) .tlNeed{display:flex;align-items:center;gap:8px;m
 .tlNeed i::after{content:"";position:absolute;right:-2px;top:-8px;width:0;height:20px;border-left:2px solid #3a1c08}
 .tlNeed i::before{content:"";position:absolute;right:-12px;top:-8px;width:10px;height:7px;background:repeating-conic-gradient(#fff 0 25%,#2a1608 0 50%) 0 0/5px 3.5px;box-shadow:0 0 0 1px #2a1608}
 .tlNeed b{flex:none;font:900 11px/1 Rubik,sans-serif;color:#5a3a20;letter-spacing:.01em;margin-left:12px}
+
+/* v304 Immune: disease progress drawn as a syringe (plunger, graduated glass barrel, hub + needle) */
+#imMap .imLvSyr{position:relative;margin:10px 40px 16px 34px}
+#imMap .imLvSyr::before{content:"";position:absolute;left:-32px;top:50%;width:24px;height:22px;margin-top:-11px;background:linear-gradient(90deg,#6a7884,#b8c4ce 40%,#5a6874) 0 0/5px 100% no-repeat,linear-gradient(#f4f8fa,#c0ccd6 55%,#8a98a4) 5px 50%/100% 7px no-repeat;filter:drop-shadow(0 1px 0 #5a4a3a66)}
+#imMap .imLvSyr::after{content:"";position:absolute;right:-36px;top:50%;width:36px;height:12px;margin-top:-6px;background:radial-gradient(circle at 100% 50%,#e8304a 0 2.2px,transparent 2.8px) 100% 50%/6px 6px no-repeat,linear-gradient(#e4eaee,#8a96a2) 9px 50%/24px 2.2px no-repeat,linear-gradient(90deg,#c8d2da,#f4f8fa 40%,#8a98a4) 0 50%/10px 12px no-repeat;clip-path:polygon(0 0,10px 0,10px 40%,100% 40%,100% 60%,10px 60%,10px 100%,0 100%);filter:drop-shadow(0 1px 0 #5a4a3a66)}
+body #imMap:is(#_#_#_,#imMap) .imLvSyr>.imLvTube.imLvTube{height:18px!important;margin:0!important;border-radius:4px!important;overflow:visible!important;background:linear-gradient(#ffffffd0,#eef5f8 45%,#d6e2e8)!important;box-shadow:inset 0 0 0 1.5px #8a7a6a,inset 0 -3px 4px #9ab0bc55,0 1px 0 #fff8!important}
+body #imMap:is(#_#_#_,#imMap) .imLvSyr>.imLvTube.imLvTube::before{content:""!important;position:absolute!important;left:-8px!important;top:-8px!important;bottom:-8px!important;width:6px!important;border-radius:3px!important;background:linear-gradient(90deg,#8a98a4,#e8eef2 45%,#7a8894)!important;box-shadow:0 0 0 1px #5a6874,0 1px 0 #5a4a3a55!important}
+body #imMap:is(#_#_#_,#imMap) .imLvSyr>.imLvTube.imLvTube::after{content:""!important;position:absolute!important;inset:1.5px 2px 1.5px 2px!important;border-radius:3px!important;z-index:3!important;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/15 - 1.2px),#6a5a4aaa calc(100%/15 - 1.2px) calc(100%/15)) 0 0/100% 45% no-repeat,repeating-linear-gradient(90deg,transparent 0 calc(100%/3 - 1.5px),#6a5a4acc calc(100%/3 - 1.5px) calc(100%/3)) 0 0/100% 75% no-repeat,linear-gradient(#ffffffaa,transparent 35%) 0 0/100% 100% no-repeat!important}
+body #imMap:is(#_#_#_,#imMap) .imLvSyr>.imLvTube.imLvTube i{min-width:0!important;height:auto!important;position:absolute!important;left:1.5px;top:1.5px;bottom:1.5px;max-width:calc(100% - 3px);border-radius:2px!important;background:radial-gradient(circle at 30% 55%,#fff7 0 1.2px,transparent 1.8px) 0 0/14px 15px,radial-gradient(circle at 75% 30%,#fff5 0 .9px,transparent 1.4px) 0 0/11px 15px,linear-gradient(#ff9aa8,#e8304a 50%,#a8142a)!important;box-shadow:inset -3px 0 0 #3a2a2a,inset 0 -2px 0 #7a0e1e!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -2745,7 +2754,7 @@ body .tlC.lock:is(#_#_#_,.tlC) .tlNeed{display:flex;align-items:center;gap:8px;m
     <span class="lbl" data-echo="ИММУНИТЕТ · БОЛЕЗНИ">ИММУНИТЕТ · БОЛЕЗНИ</span>
     <h2>Болезни</h2>
     <p class="imLvSub">От простуды до пандемии. Каждая следующая болезнь сложнее. <b id="imLvCount">0 / 15</b></p>
-    <div class="imLvTube"><i id="imLvProg"></i></div>
+    <div class="imLvSyr"><div class="imLvTube"><i id="imLvProg"></i></div></div>
     <button class="strip" id="imLabBtn">Лаборатория</button>
     <div class="imLvList" id="imLvList"></div>
     <button class="strip quiet" data-back>В меню</button>
