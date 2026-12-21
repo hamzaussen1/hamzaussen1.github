@@ -2880,6 +2880,26 @@ body:is(#_#_#_,body) #levelup #luActions .strip{flex:1;min-height:50px;padding:8
 body:is(#_#_#_,body) #levelup #luActions .strip:disabled{opacity:.45;filter:saturate(.3)}
 .luBi{width:16px;height:16px;flex:none}.luRw{display:inline-flex;align-items:center;gap:3px;margin-left:2px;padding:3px 7px;border-radius:999px;background:#03201e;box-shadow:inset 0 0 0 1px #7fffe055;font:900 12px Rubik,sans-serif;font-style:normal;color:#e8fff8}.luRw svg{width:14px;height:13px}
 @media (max-width:350px){body:is(#_#_#_,body) #levelup .opt{padding:8px 10px 8px 8px;gap:10px}body:is(#_#_#_,body) #levelup .opt .medal{width:42px;height:42px}body:is(#_#_#_,body) #levelup .opt .ds{font-size:11.5px}body:is(#_#_#_,body) #levelup #luActions .strip{font-size:12px!important}}
+
+/* v330 echo upgrades sheet: gems, rune medals, progress */
+.trTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 6px}
+body:is(#_#_#_,body) #tree>.panel .trTop .shardBal{margin:0!important;display:flex;align-items:center;gap:6px;font:700 13px Rubik,sans-serif;color:#9fd8cc}
+#tree .shardBal .gGem{width:22px;height:19px}
+.trProg{flex:1;min-width:120px;display:flex;flex-direction:column;gap:4px}.trProg small{font:700 11px Rubik,sans-serif;color:#9fd8cc!important}.trProg small b{color:#e8fff8!important}
+.trProg i{display:block;height:7px;border-radius:999px;background:#03201e;box-shadow:inset 0 0 0 1px #7fffe044;overflow:hidden}.trProg em{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1fb8a8,#8ff5e3);box-shadow:0 0 8px #3affd0}
+body[data-m=echo]:is(#_#_#_,body) #tree>.panel .perk{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ring) 45%,transparent),inset 4px 0 0 var(--ring),0 3px 0 #01110f!important;background:radial-gradient(circle at 34px 50%,color-mix(in srgb,var(--ring) 18%,transparent),transparent 46px),linear-gradient(100deg,#0e4a48,#072a28 60%,#062220)!important;padding:10px 10px 10px 10px!important}
+body[data-m=echo]:is(#_#_#_,body) #tree>.panel .perk.pMax{box-shadow:inset 0 0 0 1.5px #ffd77a99,inset 4px 0 0 #ffd77a,0 3px 0 #01110f,0 0 14px #ffd77a33!important}
+body:is(#_#_#_,body) #tree .perk .medal{width:46px!important;height:46px!important;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ring) 30%,#0b3e3c),#03201e 72%)!important;box-shadow:0 0 0 1.5px var(--ring),0 0 0 5px #062220,0 0 0 6px color-mix(in srgb,var(--ring) 45%,transparent),0 0 14px -2px var(--ring)!important;border:0!important}
+body:is(#_#_#_,body) #tree .perk .medal::before,body:is(#_#_#_,body) #tree .perk .medal::after{display:none!important}
+body:is(#_#_#_,body) #tree .perk .medal svg{width:22px!important;height:22px!important;stroke:var(--ring)!important;fill:none!important;stroke-width:1.9;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ring) 70%,transparent))}
+body:is(#_#_#_,body) #tree .perk .diamonds i{width:8px!important;height:8px!important;border-radius:1px!important;transform:rotate(45deg);background:transparent!important;box-shadow:none!important;border:1px solid #7fffe055!important}
+body:is(#_#_#_,body) #tree .perk .diamonds i.on{background:var(--ring)!important;border-color:var(--ring)!important;box-shadow:0 0 6px var(--ring)!important}
+body:is(#_#_#_,body) #tree .perk .diamonds i.next{border-color:#ffe9a0!important;background:#ffe9a033!important}
+body:is(#_#_#_,body) #tree .perk .trBuy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:74px;min-height:46px;padding:6px 10px!important;border-radius:16px!important;font:900 16px/1 Rubik,sans-serif!important;flex-direction:row;flex-wrap:wrap;column-gap:4px;row-gap:2px}
+body:is(#_#_#_,body) #tree .perk .trBuy .gGem{width:18px;height:16px}body:is(#_#_#_,body) #tree .perk .trBuy svg{width:16px;height:16px;flex:none}
+body:is(#_#_#_,body) #tree .perk .trBuy small{flex-basis:100%;text-align:center;font:700 9.5px Rubik,sans-serif!important;color:#7fb8ac!important}
+body:is(#_#_#_,body) #tree .perk .trBuy.max{background:linear-gradient(#fff2b0,#ffc93a)!important;color:#4a2a00!important;box-shadow:inset 0 -3px 0 #c4880a,0 0 0 1.5px #02110f,0 0 10px #ffd86a66!important;font-size:12px!important;letter-spacing:.06em}
+body[data-m=echo]:is(#_#_#_,body) #tree>.panel .perk .trBuy.poor:disabled{color:#bfe8e0!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -3182,11 +3202,11 @@ body:is(#_#_#_,body) #levelup #luActions .strip:disabled{opacity:.45;filter:satu
 
 <div class="overlay sheet" id="tree" hidden>
   <div class="panel">
-    <span class="lbl" data-echo="МОНЕТЫ">МОНЕТЫ</span>
+    <span class="lbl" id="treeEb" data-echo="НАВСЕГДА">НАВСЕГДА</span>
     <h2>Прокачка</h2>
     <div class="rule"></div>
-    <p class="lead">За каждый забег ты получаешь монеты. Здесь их можно потратить на улучшения, которые действуют во всех следующих забегах.</p>
-    <div class="shardBal">◆ <b id="shardBal">0</b> монет</div>
+    <p class="lead" id="treeLead">За каждый забег ты получаешь монеты. Здесь их можно потратить на улучшения, которые действуют во всех следующих забегах.</p>
+    <div class="trTop"><div class="shardBal" id="trBal">◆ <b id="shardBal">0</b> монет</div><div class="trProg" id="trProg"></div></div>
     <div class="perks" id="perks"></div>
     <button class="strip" data-back>Назад</button>
   </div>
@@ -4076,10 +4096,16 @@ function updateHeroUI(){const h=HEROES[heroIdx],un=heroUnlocked(h);$('heroName')
   const pb=$('playBtn');pb.disabled=!un;pb.textContent=un?'Играть':`Закрыто · петля ${h.unlock}`;}
 function shiftHero(d){heroIdx=(heroIdx+d+HEROES.length)%HEROES.length;save('echoloop_hero',heroIdx);updateHeroUI();sfx('tick')}
 $('heroPrev').onclick=()=>{initAudio();shiftHero(-1)};$('heroNext').onclick=()=>{initAudio();shiftHero(1)};
-function openTree(){const k=load('echoloop_perks',{}),bal=load('echoloop_shards',0);$('shardBal').textContent=bal;const box=$('perks');box.innerHTML='';
-  for(const pk of PERKS){const l=k[pk.id]||0,cost=PERK_COST[l];const row=document.createElement('div');row.className='perk';
-    row.innerHTML=`<span class="medal" style="--ring:${pk.ring}"><svg viewBox="0 0 24 24">${pk.ic}</svg></span><span class="info"><b>${pk.name} <span class="diamonds">${[0,1,2].map(i=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></b><small>${pk.desc}</small></span>`;
-    const b=document.createElement('button');b.className='buy'+(l>=3?' max':'');b.textContent=l>=3?'МАКС':`◆ ${cost}`;b.disabled=l<3&&bal<cost;
+const PERK_EN={vit:['Vitality','+15 health per rank'],pow:['Power','+8% damage per rank'],swift:['Lightness','+5% speed per rank'],luck:['Luck','+1 reroll per rank'],mem:['Memory','Echoes hit 8% harder per rank'],mag:['Pull','+15% pickup radius per rank']};
+function openTree(){const k=load('echoloop_perks',{}),bal=load('echoloop_shards',0);const box=$('perks');box.innerHTML='';
+  try{setLbl('treeEb',L('НАВСЕГДА','PERMANENT'))}catch(e){}
+  $('treeLead').textContent=L('Алмазы дают забеги, задания и подарки. Улучшения отсюда действуют во всех следующих забегах.','Gems come from runs, quests and gifts. Upgrades bought here work in every future run.');
+  $('trBal').innerHTML=`${GEMI}<b id="shardBal">${bal.toLocaleString('ru-RU')}</b>${L('алмазов','gems')}`;
+  {const got=PERKS.reduce((a,pk)=>a+Math.min(3,k[pk.id]||0),0),all=PERKS.length*3;$('trProg').innerHTML=`<small>${L('Улучшено','Upgraded')} <b>${got}/${all}</b></small><i><em style="width:${got/all*100}%"></em></i>`}
+  for(const pk of PERKS){const l=k[pk.id]||0,cost=PERK_COST[l];const row=document.createElement('div');row.className='perk'+(l>=3?' pMax':'');row.style.setProperty('--ring',pk.ring);
+    const nm=SET.lang==='en'&&PERK_EN[pk.id]?PERK_EN[pk.id]:[pk.name,pk.desc];
+    row.innerHTML=`<span class="medal" style="--ring:${pk.ring}"><svg viewBox="0 0 24 24">${pk.ic}</svg></span><span class="info"><b>${nm[0]} <span class="diamonds">${[0,1,2].map(i=>`<i class="${i<l?'on':i===l?'next':''}"></i>`).join('')}</span></b><small>${nm[1]}</small></span>`;
+    const b=document.createElement('button');const poor=l<3&&bal<cost;b.className='buy trBuy'+(l>=3?' max':'')+(poor?' poor':'');b.innerHTML=l>=3?`<svg viewBox="0 0 24 24"><path d="M3 18h18M5 18l1.5-9 4 4L12 5l1.5 8 4-4L19 18" fill="#ffd86a" stroke="#4a2a00" stroke-width="1.8" stroke-linejoin="round"/></svg>${L('МАКС','MAX')}`:`${poor?'<svg viewBox="0 0 20 22"><rect x="3" y="9" width="14" height="11" rx="3" fill="#bfe8e0" stroke="#062524" stroke-width="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="#bfe8e0" stroke-width="2.4"/></svg>':GEMI}${cost}${poor?`<small>${L('ещё','need')} ${cost-bal}</small>`:''}`;b.disabled=poor;
     b.onclick=()=>{const kk=load('echoloop_perks',{}),bb=load('echoloop_shards',0),ll=kk[pk.id]||0;if(ll>=3||bb<PERK_COST[ll])return;kk[pk.id]=ll+1;save('echoloop_perks',kk);save('echoloop_shards',bb-PERK_COST[ll]);sfx('level');openTree();refreshBest()};
     row.appendChild(b);box.appendChild(row)}
   showOnly('tree')}
