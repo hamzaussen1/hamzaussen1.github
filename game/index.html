@@ -3200,6 +3200,31 @@ body.dnOn.dnCook #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 11
 #dpHud:is(#_#_#_,#dpHud) .dpRead:not(.r){width:128px}
 #dpHud:is(#_#_#_,#dpHud){column-gap:6px}
 }
+
+/* Pause, short landscape (e.g. 640x360): the stacked panel was taller than the screen (Deep: 423px), so Settings / Menu were cut off.
+   Two columns like the results window: stats + tasks on the left (scroll inside), the buttons stacked on the right. */
+@media (orientation:landscape) and (max-height:620px){
+#pause:is(#_#_#_,#pause) > .panel{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(190px,34%,280px);grid-template-rows:auto auto auto minmax(0,1fr);column-gap:16px;row-gap:6px;align-items:start;max-height:calc(100dvh - 28px);box-sizing:border-box}
+#pause:is(#_#_#_,#pause) > .panel > .lbl:first-child{grid-column:1/-1;grid-row:1;justify-self:center}
+#pause:is(#_#_#_,#pause) > .panel > h2{grid-column:1/-1;grid-row:2;margin-bottom:0}
+#pause:is(#_#_#_,#pause) > .panel > #pauseLbl{grid-column:1;grid-row:3;margin:0}
+#pause:is(#_#_#_,#pause) > .panel > #buildP{grid-column:1;grid-row:4;max-height:calc(100dvh - 150px);overflow:auto;margin:0}
+#pause:is(#_#_#_,#pause) > .panel > :is(#resumeBtn,#saveQuitBtn,.btnrow){grid-column:2;grid-row:3/5;align-self:start;margin-inline:0;margin-bottom:0;width:100%}
+#pause:is(#_#_#_,#pause) > .panel > #resumeBtn{margin-top:14px!important}
+#pause:is(#_#_#_,#pause) > .panel > .btnrow:is(#_#_,.btnrow){margin-top:74px!important}
+#pause:is(#_#_#_,#pause) > .panel > #saveQuitBtn:not([hidden]) ~ .btnrow:is(#_#_,.btnrow){margin-top:134px!important}
+#pause:is(#_#_#_,#pause) > .panel > #saveQuitBtn{margin-top:74px!important}
+#pause:is(#_#_#_,#pause) > .panel > .btnrow{display:flex;flex-direction:column;gap:8px;margin-top:74px!important}
+#pause:is(#_#_#_,#pause) > .panel > #saveQuitBtn:not([hidden]) ~ .btnrow{margin-top:134px!important}
+#pause:is(#_#_#_,#pause) > .panel > .btnrow > *{width:100%;flex:none}
+}
+
+/* Kitchen pause in the two-column landscape layout: 4 stat tiles in one row became 60px slivers with letters stacked; 2 x 2 instead */
+@media (orientation:landscape) and (max-height:620px){body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Trail pause: the run stats (distance, coins) were white-on-sky with the labels invisible; parchment tiles like the results window */
+body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem{background:repeating-linear-gradient(90deg,transparent 0 30px,#00000010 30px 31px),linear-gradient(#f8ecc8,#e4cc94)!important;box-shadow:inset 0 0 0 2px #7a4a1c,inset 0 2px 0 #fff8,0 3px 0 #0006!important;border:0!important}
+body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem b{color:#3a2410!important;text-shadow:none!important}
+body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem small{color:#8a5a24!important;text-shadow:none!important;opacity:1!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
