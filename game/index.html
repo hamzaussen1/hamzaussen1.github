@@ -2777,6 +2777,26 @@ body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
 #rec:is(#_#_#_,#rec)>.panel .achRw{text-decoration:none;margin-top:auto;padding:2px 7px;border-radius:999px;font:800 10px/1.3 Rubik,system-ui,sans-serif;color:#5a3000;background:linear-gradient(#ffe7a0,#f0b030);box-shadow:0 0 0 1px #7a4a08}
 #rec:is(#_#_#_,#rec)>.panel .achRw.lk{color:#9aa6d8;background:#0e1640;box-shadow:inset 0 0 0 1px #3a4680}
 #rec:is(#_#_#_,#rec)>.panel .achRw{display:inline-flex;align-items:center;gap:2px}#rec:is(#_#_#_,#rec)>.panel .achRw .gGem{width:12px;height:auto}#rec:is(#_#_#_,#rec)>.panel .ach.lk .achRw .gGem{filter:saturate(.3) brightness(.8)}
+
+/* Records: heroes & per-mode records become icon rows with value chips and progress rails */
+#rec:is(#_#_#_,#rec)>.panel .heroRec{gap:8px}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:8px 10px 8px 8px;border:0;border-radius:14px;font-size:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--qb) 60%,#1c2a6e),#1c2a6e 70%);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--qa) 35%,transparent),0 2px 0 #0006}
+#rec:is(#_#_#_,#rec)>.panel .hrIc{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:radial-gradient(circle at 32% 24%,#ffffff55 0 2px,transparent 8px),radial-gradient(circle at 50% 38%,var(--qa),var(--qb) 90%);box-shadow:inset 0 0 0 2px #ffffff44,inset 0 -4px 0 #0003,0 2px 0 #0007}
+#rec:is(#_#_#_,#rec)>.panel .hrIc>svg{width:28px;height:28px;filter:drop-shadow(0 1.5px 0 #0006)}
+#rec:is(#_#_#_,#rec)>.panel .hrIc>svg.hrLn{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#fff}
+#rec:is(#_#_#_,#rec)>.panel .hrTx{min-width:0;display:grid;gap:3px}
+#rec:is(#_#_#_,#rec)>.panel .hrTx b{font:800 14px/1.15 Rubik,system-ui,sans-serif;color:#fff}
+#rec:is(#_#_#_,#rec)>.panel .hrTx small{font-size:11px;color:color-mix(in srgb,var(--qa) 55%,#c8d4ff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rec:is(#_#_#_,#rec)>.panel .hrBar{display:block;height:6px;border-radius:999px;background:#0a1440;box-shadow:inset 0 1px 2px #000a;overflow:hidden;margin-top:2px}
+#rec:is(#_#_#_,#rec)>.panel .hrBar>i{display:block;height:100%;min-width:6px;border-radius:999px;background:linear-gradient(#ffffff66,transparent 60%),var(--qa)}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrVal{font:800 12.5px/1 Rubik,system-ui,sans-serif;font-style:normal;white-space:nowrap;padding:6px 9px;border-radius:999px;color:#9aa6d8;background:#0e1640;box-shadow:inset 0 0 0 1px #3a4680}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.on .hrVal{color:#5a3000;background:linear-gradient(#ffe7a0,#f0b030);box-shadow:0 0 0 1px #7a4a08,inset 0 1px 0 #fff8;font-family:'JetBrains Mono',monospace}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.lk{background:linear-gradient(#202a5e,#161d48);box-shadow:0 0 0 1.5px #7ab8ff22}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.lk .hrIc{background:radial-gradient(circle at 50% 30%,#2a356e,#0c1236 80%);box-shadow:inset 0 2px 4px #000a,0 0 0 2px #3a4680}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.lk .hrIc svg{stroke:#9aa6d8}#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.lk b{color:#9aa6d8}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.lk .hrVal{display:flex;align-items:center;gap:4px}
+#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow.lk .hrVal::before{content:"";width:10px;height:11px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa6d8' stroke-width='3' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 018 0v3'/%3E%3C/svg%3E")}
+@media (max-width:360px){#rec:is(#_#_#_,#rec)>.panel .heroRec .hrRow{grid-template-columns:36px 1fr auto;gap:8px}#rec:is(#_#_#_,#rec)>.panel .hrIc{width:36px;height:36px;border-radius:10px}#rec:is(#_#_#_,#rec)>.panel .hrIc>svg{width:24px;height:24px}#rec:is(#_#_#_,#rec)>.panel .heroRec .hrVal{font-size:11.5px;padding:5px 7px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -3915,6 +3935,19 @@ function finish(win){
   $('shardLine').innerHTML+=metaEnd({mode:'echo',loop:S.loop,kills:S.kills,win:!!win,time:S.time});
   showOnly('over');refreshBest();
 }
+const HR_IC={owl:'<path d="M6 4l3 3.5h6L18 4v10a6 6 0 01-12 0z"/><circle cx="9.5" cy="11.5" r="2.2"/><circle cx="14.5" cy="11.5" r="2.2"/><path d="M12 13.6l-1.1 1.6h2.2z" fill="currentColor"/><path d="M9.3 17.6l1.2.8 1.5-.8 1.5.8 1.2-.8" opacity=".7"/>',deer:'<path d="M8 3v3l-3-1M8 6l2 3M16 3v3l3-1M16 6l-2 3"/><path d="M9 9h6l1 4-2 7h-4l-2-7z"/><circle cx="10.6" cy="13" r=".8" fill="currentColor"/><circle cx="13.4" cy="13" r=".8" fill="currentColor"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/>'};
+function heroRecHTML(b){const row=o=>`<div class="hrRow${o.lk?' lk':''}${o.v?' on':''}" style="--qa:${o.cc[0]};--qb:${o.cc[1]}"><span class="hrIc">${o.ic}</span><span class="hrTx"><b>${o.n}</b><small>${o.sub}</small>${o.pc!=null?`<i class="hrBar"><i style="width:${Math.max(0,Math.min(100,o.pc))}%"></i></i>`:''}</span><em class="hrVal">${o.val}</em></div>`;
+  const NP=L('ещё не играл','not played yet'),ln=svg=>`<svg class="hrLn" viewBox="0 0 24 24">${svg}</svg>`,mc=m=>MODE_CC[m],out=[];
+  for(const h of HEROES){const un=h.unlock===0||b.loop>=h.unlock,v=(b.heroes||{})[h.id],c=`hsl(${h.hue} 70% 62%)`,c2=`hsl(${h.hue} 55% 18%)`;
+    out.push(row({cc:un?[c,c2]:['#7a86b8','#161d48'],lk:!un,v:un&&v,ic:!un?ln(HR_IC.lock):h.id==='spirit'?MODE_IC.echo:ln(HR_IC[h.id]||HR_IC.owl),n:un?h.name:'???',sub:L('Эхо','Echo')+(un?' · '+(h.title||''):''),val:!un?L(`петля ${h.unlock}`,`loop ${h.unlock}`):v?L(`петля ${v}`,`loop ${v}`):NP,pc:un&&v?v/15*100:null}))}
+  const ib=load('echoloop_imbest',{wave:0,win:false});out.push(row({cc:mc('immune'),ic:MODE_IC.immune,v:ib.wave,n:L(...MODE_N.immune),sub:ib.win?L('пройдено','cleared'):L('лучшая волна','best wave'),val:ib.wave?L(`волна ${ib.wave}`,`wave ${ib.wave}`):NP}));
+  const ds=load('echoloop_deep',{money:0,best:0});out.push(row({cc:mc('deep'),ic:MODE_IC.deep,v:ds.best,n:L(...MODE_N.deep),sub:L('рекорд глубины','depth record'),val:ds.best?`${ds.best} ${L('м','m')}`:L('ещё не нырял','no dives yet'),pc:ds.best?Math.min(100,ds.best/800*100):null}));
+  const cs=load('echoloop_cascade',{best:0});out.push(row({cc:mc('cascade'),ic:MODE_IC.cascade,v:cs.best,n:L(...MODE_N.cascade),sub:L('рекорд очков','best score'),val:cs.best?String(cs.best):NP}));
+  const kb=load('echoloop_kitchen',{}),kd=(kb.done||[]).filter(Boolean).length;out.push(row({cc:mc('kitchen'),ic:MODE_IC.kitchen,v:kd,n:L(...MODE_N.kitchen),sub:L('пройдено уровней','levels cleared'),val:kd?`${kd} / 72`:NP,pc:kd?kd/72*100:null}));
+  const b2=load('echoloop_trail',null),br=b2&&b2.runs;out.push(row({cc:mc('bike'),ic:MODE_IC.bike,v:br,n:L(...MODE_N.bike),sub:br?`${b2.bestScore} ${L('очков','pts')}`:L('рекорд заезда','best ride'),val:br?`${b2.best} ${L('м','m')}`:NP}));
+  const c2=load('echoloop_cauldron',null),cr=c2?Object.keys(c2.book).length:0;out.push(row({cc:mc('diner'),ic:MODE_IC.diner,v:cr,n:L(...MODE_N.diner),sub:L('книга рецептов','recipe book'),val:cr?`${cr} / 120`:NP,pc:cr?cr/120*100:null}));
+  const z=load('echoloop_zen',null),zf=z&&z.f||0;out.push(row({cc:mc('zen'),ic:MODE_IC.zen,v:zf,n:L(...MODE_N.zen),sub:L('лучший камень','best stone'),val:zf?`${zf} / ${ZN_MAX}`:NP,pc:zf?zf/ZN_MAX*100:null}));
+  return out.join('')}
 function refreshBest(){
   const b=loadBest()||{loop:0,kills:0,win:false};
   const sh=load('echoloop_shards',0);$('bestLine').innerHTML=(b.loop?`Рекорд: петля <b>${b.loop}</b>${b.win?' · <b>пройдено</b>':''}`:'Первый забег. Удачи в лесу.')+(sh?` · ◆ <b>${sh}</b>`:'');
@@ -3926,7 +3959,7 @@ function refreshBest(){
   {const zs=load('echoloop_zen',null);if(menuMode==='zen'){const L=(a,b)=>{try{return SET.lang==='en'?b:a}catch(e){return a}};const f=zs&&zs.f||0,d=Math.floor(zs&&zs.d||0),fm=d>=1e9?(d/1e9).toFixed(1)+'B':d>=1e6?(d/1e6).toFixed(1)+'M':d>=1e4?Math.round(d/1e3)+'K':String(d);$('bestLine').innerHTML=(f>1?L('Лучший камень: уровень ','Best stone: level ')+`<b>${f}</b> / 12 · `+L('росинок ','dew ')+`<b>${fm}</b>`+(zs.st?L(' · даров ручья ',' · stream gifts ')+`<b>${zs.st}</b>`:''):L('Ручей ждёт первых камешков.','The stream is waiting for its first pebbles.'))+(sh?` · ◆ <b>${sh}</b>`:'');}}
   {const cs=load('echoloop_cascade',{best:0});if(menuMode==='cascade')$('bestLine').innerHTML=(cs.best?`Рекорд: <b>${cs.best}</b> очков`:'Первый каскад. Собирай одинаковые цвета.')+(sh?` · ◆ <b>${sh}</b>`:'');}
   $('resLoop').textContent=b.loop;$('resKills').textContent=b.kills;
-  try{$('heroRec').innerHTML=HEROES.map(h=>{const un=h.unlock===0||b.loop>=h.unlock,v=(b.heroes||{})[h.id];return `<div><b>${un?h.name:'???'}</b><span>${un?(v?`петля ${v}`:'ещё не играл'):`откроется на петле ${h.unlock}`}</span></div>`}).join('')+(()=>{const ib=load('echoloop_imbest',{wave:0,win:false});return `<div><b>Иммунитет</b><span>${ib.wave?`волна ${ib.wave}${ib.win?' · пройдено':''}`:'ещё не играл'}</span></div>`})()+(()=>{const ds=load('echoloop_deep',{money:0,best:0});return `<div><b>Глубина</b><span>${ds.best?`${ds.best} м`:'ещё не нырял'}</span></div>`})()+(()=>{const cs=load('echoloop_cascade',{best:0});return `<div><b>Каскад</b><span>${cs.best?`${cs.best} очков`:'ещё не играл'}</span></div>`})()+(()=>{const kb=load('echoloop_kitchen',{});const kd=(kb.done||[]).filter(Boolean).length;return `<div><b>Кухня</b><span>${kd?`уровней ${kd} из 72`:'ещё не играл'}</span></div>`})()+(()=>{const b2=load('echoloop_trail',null);return `<div><b>Тропа</b><span>${b2&&b2.runs?`рекорд ${b2.best} м · ${b2.bestScore} очков`:'ещё не играл'}</span></div>`})()+(()=>{const c2=load('echoloop_cauldron',null);return `<div><b>Котёл</b><span>${c2?`рецептов ${Object.keys(c2.book).length} из 120`:'ещё не играл'}</span></div>`})()+(()=>{const z=load('echoloop_zen',null);return `<div><b>Ручей</b><span>${z&&z.f?`лучший камень ${z.f} из ${ZN_MAX}`:'ещё не играл'}</span></div>`})()}catch(e){}
+  try{$('heroRec').innerHTML=heroRecHTML(b)}catch(e){}
   for(const [a,z,id] of [[1,5,'ch1'],[6,10,'ch2'],[11,15,'ch3']]){const el=$(id),open=a===1||b.loop>=a,done=b.win||b.loop>z;el.classList.toggle('open',open);
     el.querySelector('svg').style.visibility=open?'hidden':'visible';
     el.querySelector('small').textContent=!open?'Не открыта':done?'Пройдена':`Петли ${a}–${z}`}
