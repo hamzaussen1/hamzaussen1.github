@@ -3073,7 +3073,23 @@ body[data-m=echo] #banner.show{padding-block:12px;background:radial-gradient(ell
 #dock:is(#_#_#_,#dock) #diveBtn{box-shadow:0 0 0 2px #2a1408,0 4px 0 #6a3a08!important;filter:drop-shadow(0 -4px 8px #04101cc0)!important}
 #crBook:is(#_#_#_,#crBook) #crBookTop>*{padding-block:8px!important}
 #crBook:is(#_#_#_,#crBook) #crBookInfo{margin:2px 0!important;padding:0!important}
+#dock:is(#_#_#_,#dock) .dockTop>div{flex-direction:row!important;text-align:left!important}
+#dock:is(#_#_#_,#dock) .dockTop>div>span{width:auto!important;margin:0!important;text-align:left!important;white-space:nowrap}
+#dock:is(#_#_#_,#dock) .dockTop>div>b{text-align:right!important;width:auto!important}
+#crBook:is(#_#_#_,#crBook) .crProg{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;column-gap:14px;padding:7px 14px 8px!important}
+#crBook:is(#_#_#_,#crBook) .crProg>div:first-child b{font-size:18px}
+#crBook:is(#_#_#_,#crBook) .crProg>p{grid-row:1;grid-column:3;margin:0!important;text-align:right;font-size:10.5px}
+#crBook:is(#_#_#_,#crBook) .crProg .bar{grid-column:1/-1;margin:6px 0 5px!important}
+#crBook:is(#_#_#_,#crBook) .crProg .crSteps{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0!important}
+#crBook:is(#_#_#_,#crBook) .crProg .crSteps span{flex:none}
+#crBook:is(#_#_#_,#crBook) .crGrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important}
+#crBook:is(#_#_#_,#crBook) .crCell b{font-size:10px}
+#crBook:is(#_#_#_,#crBook) #crBookGrid>.crSec:first-child{margin-top:0!important}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crHint{margin:0!important}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo{padding-block:6px!important}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo img{width:64px!important;height:64px!important}
 }
+#crBook:is(#_#_#_,#crBook) .crInfo.unk img{opacity:.55;filter:sepia(1) brightness(.5)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -10949,7 +10965,7 @@ function crOpenBook(){const sv=DN.sv,d=crDisc(sv),N=CR_DISH.length;const steps=[
   let h='';for(let t2=4;t2>=0;t2--){const R=CR_R[t2],list=CR_DISH.filter(x=>x[3]===t2);const got=list.filter(x=>sv.book[x[0]]).length;h+=`<div class="crSec" style="--rc:${R.c}"><span>${L(...R.n)}</span><small>${got}/${list.length}</small></div><div class="crGrid">`+list.map(x=>{const e=sv.book[x[0]];return `<button class="crCell${e?'':' unk'}${crBookSel===x[0]?' sel':''}" data-id="${x[0]}" style="--rc:${R.c}"><img alt="" src="${crDishURL(x[0],e&&e.g,!e)}">${e?`<b>${L(x[1],x[2])}</b>${e.g?'<i class="gold">★</i>':''}<em style="color:${CR_RKC[crRank({id:x[0],st:e.best})]}">${crRank({id:x[0],st:e.best})}</em>`:'<b>???</b>'}</button>`}).join('')+'</div>'}
   $('crBookGrid').innerHTML=h;$('crBookGrid').querySelectorAll('.crCell').forEach(b=>b.onclick=()=>{crBookSel=b.dataset.id;sfx('tick');crBookInfo();$('crBookGrid').querySelectorAll('.crCell').forEach(c=>c.classList.toggle('sel',c===b))});crBookInfo();crSheet('crBook')}
 function crBookInfo(){const box=$('crBookInfo'),id=crBookSel;if(!id){box.innerHTML=`<p class="crHint">${L('Нажми на блюдо, чтобы увидеть рекорд.','Tap a dish to see its record.')}</p>`;return}const d=CR_D[id],e=DN.sv.book[id],R=CR_R[d.r];
-  if(!e){const nm=x=>x[0]==='#'?L(...CR_GRP[x.slice(1)]):L(CR_ING[x][0],CR_ING[x][1]);box.innerHTML=`<div class="crInfo" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,0,1)}"><div><b>???</b><small style="color:${R.c}">${L(...R.n)}</small><p>${L('Подсказка: ','Hint: ')}<b>${nm(d.need[0])}</b>${d.need.length>1?L(' и ещё ',' and ')+(d.need.length-1)+L(' продукта',' more'):''}.</p></div></div>`;return}
+  if(!e){const nm=x=>x[0]==='#'?L(...CR_GRP[x.slice(1)]):L(CR_ING[x][0],CR_ING[x][1]);box.innerHTML=`<div class="crInfo unk" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,0,1)}"><div><b>???</b><small style="color:${R.c}">${L(...R.n)}</small><p>${L('Подсказка: ','Hint: ')}<b>${nm(d.need[0])}</b>${d.need.length>1?L(' и ещё ',' and ')+(d.need.length-1)+L(' продукта',' more'):''}.</p></div></div>`;return}
   box.innerHTML=`<div class="crInfo" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,e.g,0)}"><div><b>${L(...d.n)}${e.g?' <i class="gold">★</i>':''}</b><small style="color:${R.c}">${L(...R.n)} · ${L('сварено','cooked')} ${e.n}×</small>${e.best.map((v,i)=>`<div class="crSt crSm" style="--sc:${CR_STN[i][4]}"><div><div class="nm">${L(CR_STN[i][0],CR_STN[i][1])}</div><div class="bar"><i style="width:${v}%"></i></div></div><b>${v}</b></div>`).join('')}</div></div>`}
 function crOpenBag(){const sv=DN.sv,box=$('crBagList');const merges=crMerges();
   let h=merges.map(id=>`<button class="crMerge" data-m="${id}"><img alt="" src="${crDishURL(id,1,0)}"><span><b>${L('Объединить 3 × ','Merge 3 × ')}${L(...CR_D[id].n)}</b><small>${L('→ Золотое блюдо: статы +10, цена ×3','→ Golden dish: stats +10, price ×3')}</small></span></button>`).join('');
