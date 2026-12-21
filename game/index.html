@@ -2936,7 +2936,9 @@ body[data-m=echo]:is(#_#_#_,body) #tree>.panel .perk .trBuy.poor:disabled{color:
 #dock:is(#_#_#_,#dock) #diveBtn::before{content:'';display:block!important;transform:none!important;border:0!important;box-shadow:none!important;background-color:transparent!important;border-radius:0!important;opacity:1!important;position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -118px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a2a00' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v14M6 11l6 6 6-6'/%3E%3Cpath d='M4 21c2.5-1.6 5.5-1.6 8 0s5.5 1.6 8 0'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
 
 /* v335 long sheets: the Back button is pinned to the bottom of the screen (quests, records and any sheet taller than the phone) */
-.overlay.sheet>.panel>button.strip[data-back]:last-child{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;filter:drop-shadow(0 -10px 12px #050a20e6) drop-shadow(0 -2px 3px #050a20)}
+.overlay.sheet:not(#dock)>.panel>button.strip:last-child{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;filter:drop-shadow(0 -10px 12px #050a20e6) drop-shadow(0 -2px 3px #050a20)}
+
+.overlay.sheet:is(.crSheet,.imMapSheet,.ktMapSheet)>.panel>button.strip:last-child{filter:drop-shadow(0 -8px 10px #5a361a40) drop-shadow(0 -1px 2px #3a20104d)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
