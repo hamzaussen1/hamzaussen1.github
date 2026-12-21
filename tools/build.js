@@ -32,7 +32,13 @@ function minify(html) {
   return parts.map((p, i) => i % 2 ? p : p.replace(/>\s+</g, '><').replace(/\s{2,}/g, ' ')).join('');
 }
 
-const body = minify(src);
+// built-in fonts: game/fonts/*.woff2 become data: addresses, so the page needs no internet for its look
+function inlineFonts(html) {
+  return html.replace(/url\(fonts\/([\w.-]+\.woff2)\)/g, (m, f) =>
+    'url(data:font/woff2;base64,' + fs.readFileSync(path.join(root, 'game', 'fonts', f)).toString('base64') + ')');
+}
+
+const body = minify(inlineFonts(src));
 const page = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Карманные миры</title></head><body>${body}</body></html>`;
 
 // dist/ is published as a claude.ai artifact, which wraps the page in its own document: keep it a fragment there
