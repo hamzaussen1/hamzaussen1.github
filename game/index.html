@@ -3037,6 +3037,9 @@ body[data-m=echo] #banner.show{padding-block:12px;background:radial-gradient(ell
 #story:is(#_#_#_,#story) #storySkip{display:inline-flex;align-items:center;gap:7px;padding:8px 14px 8px 12px;border-radius:999px;background:linear-gradient(180deg,#0e3436e8,#04161ae8);color:#e9fbf8;font:700 12px/1 Commissioner,sans-serif;letter-spacing:.03em;box-shadow:inset 0 0 0 1px #8ff5e366,0 0 0 3px #04121acc,0 0 0 4px #8ff5e322,0 4px 12px #0008}
 #story:is(#_#_#_,#story) #storySkip::before{content:"";width:13px;height:13px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cg fill=%27none%27 stroke=%27%238ff5e3%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M3 4l4 4-4 4M8 4l4 4-4 4%27/%3E%3Cpath d=%27M14 4v8%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 #story:is(#_#_#_,#story) #storySkip:active{transform:scale(.96)}
+
+/* Trail garage landscape: fit preview to screen height so Go and Back never overlap */
+@media (orientation:landscape) and (max-height:900px) and (min-width:700px){#bkGarage:is(#_#_#_,#bkGarage) #tgPrev{height:clamp(84px,calc(100dvh - 252px),170px)}#bkGarage:is(#_#_#_,#bkGarage) #bkGBack{position:static}#bkGarage:is(#_#_#_,#bkGarage) #bkGList{max-height:calc(100dvh - 110px)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
