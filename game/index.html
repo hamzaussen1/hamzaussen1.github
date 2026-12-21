@@ -2818,6 +2818,30 @@ body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
 .sNeed{display:flex;align-items:center;gap:3px;font:700 10px Rubik,sans-serif;color:#b8b0e8}.sNeed .gGem{width:11px;height:10px}
 .gClaim,.gSoon{white-space:nowrap}.gClaim .gGem,.gSoon .gGem{display:inline-block!important;width:15px;height:13px;vertical-align:-2px;margin-left:2px}
 @media (max-width:360px){.sLook canvas{width:46%}.sLookTx span{font-size:11px}}
+
+/* v328 echo victory: shattered forest heart */
+:is(#_#_#_,body) #victory{background:radial-gradient(ellipse at 50% 30%,#0e4a48c0,#02110ff0 75%)!important}
+:is(#_#_#_,body) #victory>.panel{background:radial-gradient(circle at 50% -8%,transparent 0 58px,#7fffe0aa 59px 60px,transparent 61px 76px,#7fffe055 77px 78px,transparent 79px),radial-gradient(circle at 92% 104%,transparent 0 70px,#7fffe077 71px 72px,transparent 73px 92px,#7fffe044 93px 94px,transparent 95px),radial-gradient(circle at 8% 96%,transparent 0 40px,#7fffe066 41px 42px,transparent 43px),radial-gradient(circle at 16% 22%,#c8fff0aa 0 1.5px,transparent 2.5px),radial-gradient(circle at 84% 30%,#c8fff088 0 1.2px,transparent 2px),radial-gradient(ellipse at 50% 0,#14625c,#0b3e3c 45%,#062524)!important;border:0!important;border-radius:22px!important;box-shadow:inset 0 0 0 1.5px #7fffe099,inset 0 0 0 6px #0b3e3c,inset 0 0 0 7px #7fffe033,inset 0 -30px 40px #01110f66,0 0 0 1px #02110f,0 0 30px #3affd055,0 20px 50px #000c!important;gap:10px!important;max-width:400px}
+:is(#_#_#_,body) #victory>.panel>.lbl:first-child{background:linear-gradient(#fff2b0,#ffc93a)!important;color:#4a2a00!important;box-shadow:0 0 0 1.5px #02110f,0 0 0 3px #ffe9a0aa,0 0 16px #ffd86a88!important;letter-spacing:3px}
+:is(#_#_#_,body) #victory>.panel h2{color:#e8fff8!important;-webkit-text-fill-color:#e8fff8!important;-webkit-text-stroke:0!important;background:none!important;text-shadow:0 0 14px #3affd0aa,0 2px 0 #02110f!important;font-weight:800!important;margin:-6px 0 0!important}
+:is(#_#_#_,body) #victory>.panel .lead{color:#bfe8e0!important;text-align:center;font-size:13px!important;line-height:1.4!important;margin:0!important}
+.vicArt{display:block;width:100%;max-width:300px;height:auto;margin:-6px auto -4px;overflow:visible}
+.vicArt .vcRing{transform-origin:110px 78px;animation:vcSpin 24s linear infinite}.vicArt .vcRing2{transform-origin:110px 78px;animation:vcSpin 36s linear infinite reverse}
+.vicArt .vcHL{transform-origin:100px 90px;animation:vcL 3.6s ease-in-out infinite}.vicArt .vcHR{transform-origin:120px 90px;animation:vcR 3.6s ease-in-out infinite}
+.vicArt .vcGlow{transform-origin:110px 80px;animation:vcPulse 1.8s ease-in-out infinite}.vicArt .vcCrack{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px #3affd0);animation:vcFl 1.8s ease-in-out infinite}
+.vicArt .vcShards path{transform-box:fill-box;transform-origin:center;animation:vcSh 3.6s ease-in-out infinite}.vicArt .vcShards .s2,.vicArt .vcShards .s5{animation-delay:-1.2s}.vicArt .vcShards .s3,.vicArt .vcShards .s7{animation-delay:-2.4s}
+.vicArt .vcSp path{transform-box:fill-box;transform-origin:center;animation:vcTw 2.4s ease-in-out infinite}.vicArt .vcSp path:nth-child(2){animation-delay:-.8s}.vicArt .vcSp path:nth-child(3){animation-delay:-1.6s}
+@keyframes vcSpin{to{transform:rotate(360deg)}}@keyframes vcL{0%,100%{transform:translate(-5px,2px) rotate(-7deg)}50%{transform:translate(-8px,3px) rotate(-10deg)}}@keyframes vcR{0%,100%{transform:translate(5px,2px) rotate(7deg)}50%{transform:translate(8px,3px) rotate(10deg)}}
+@keyframes vcPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.15);opacity:1}}@keyframes vcFl{0%,100%{opacity:.8}50%{opacity:1}}@keyframes vcSh{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(0,-5px) rotate(25deg)}}@keyframes vcTw{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1.2);opacity:1}}
+@media (prefers-reduced-motion:reduce){.vicArt *{animation:none!important}}
+.vicStats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.vicStats>div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 7px;border-radius:14px;background:radial-gradient(circle at 50% 0,#14625c,#072a28 70%);box-shadow:inset 0 0 0 1px #7fffe066,0 2px 0 #01110f}
+.vicStats svg{width:18px;height:18px;color:#7fffe0;filter:drop-shadow(0 0 4px #3affd088)}.vicStats b{font:900 18px/1.1 Rubik,sans-serif;color:#e8fff8!important;text-shadow:0 0 10px #3affd099}.vicStats small{font:700 10px Rubik,sans-serif;color:#7fd8c8!important;text-transform:lowercase}
+:is(#_#_#_,body) #victory .strip.vicEnd{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left;padding:8px 18px!important}
+.vicInf{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#fff8d0,#ffc93a 60%,#d0880a);box-shadow:inset 0 -3px 0 #a0600a,0 0 0 2px #7a3a08;font:900 26px/1 Rubik,sans-serif;color:#5a2a00!important}
+.vicEnd>span{display:flex;flex-direction:column;gap:1px}.vicEnd em{font-style:normal}.vicEnd small{font:700 10.5px/1.2 Rubik,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#7a3a08!important;text-shadow:none!important}
+:is(#_#_#_,body) #victory .strip.quiet{background:linear-gradient(#0e4a48,#083634)!important;color:#c8fff0!important;text-shadow:0 0 6px #3affd088!important;box-shadow:inset 0 0 0 1.5px #7fffe0aa,inset 0 1px 0 #ffffff22,0 3px 0 #01110f,0 0 14px #3affd033!important}
+@media (max-width:340px){.vicStats b{font-size:15px}.vicStats small{font-size:9px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -3272,12 +3296,23 @@ body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
 </div>
 
 <div class="overlay" id="victory" hidden>
-  <div class="panel">
+  <div class="panel vicP">
     <span class="lbl" data-echo="ПОБЕДА">ПОБЕДА</span>
+    <svg class="vicArt" viewBox="0 0 220 150" aria-hidden="true"><defs><radialGradient id="vcG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#bfffee"/><stop offset=".6" stop-color="#3affd0" stop-opacity=".45"/><stop offset="1" stop-color="#3affd0" stop-opacity="0"/></radialGradient><linearGradient id="vcL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9affe6"/><stop offset=".5" stop-color="#1fb8a8"/><stop offset="1" stop-color="#0a5a56"/></linearGradient><linearGradient id="vcR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7af0d8"/><stop offset=".55" stop-color="#139a8e"/><stop offset="1" stop-color="#063e3c"/></linearGradient></defs>
+<g class="vcRays" stroke="#7fffe0" stroke-width=".8" opacity=".35"><path d="M110 78L110 4M110 78L166 22M110 78L206 60M110 78L196 118M110 78L54 22M110 78L14 60M110 78L24 118M110 78L148 146M110 78L72 146"/></g>
+<g class="vcRing" fill="none" stroke="#7fffe0"><circle cx="110" cy="78" r="66" stroke-width="1" opacity=".55" stroke-dasharray="2 5"/><circle cx="110" cy="78" r="54" stroke-width=".8" opacity=".7"/><circle cx="110" cy="78" r="54" stroke-width="3" opacity=".9" stroke-dasharray="14 326" stroke-linecap="round"/></g>
+<g class="vcRing2" fill="none" stroke="#ffe9a0" stroke-width=".9" opacity=".7"><circle cx="110" cy="78" r="44" stroke-dasharray="1 7"/></g>
+<g fill="none" stroke="#7fffe0" stroke-width="1.2" opacity=".55" stroke-linecap="round"><path d="M30 120c8-16 22-22 34-20-6 12-20 20-34 20zM30 120l30-18"/><path d="M190 120c-8-16-22-22-34-20 6 12 20 20 34 20zM190 120l-30-18"/><path d="M46 36c4-9 12-12 19-10-3 7-11 11-19 10z"/><path d="M174 36c-4-9-12-12-19-10 3 7 11 11 19 10z"/></g>
+<circle cx="110" cy="80" r="40" fill="url(#vcG)" class="vcGlow"/>
+<g class="vcHL" stroke="#02110f" stroke-width="2" stroke-linejoin="round"><path d="M110 118C68 94 70 56 92 54c10-1 18 8 18 12l-5 10 7 10-6 12 4 10z" fill="url(#vcL)"/><path d="M110 66l-5 10 7 10-6 12 4 10M92 54l4 24-14 14M96 78l14 40M78 78l18 0" fill="none" stroke="#c8fff0" stroke-width=".9" opacity=".7"/><path d="M84 60c-6 3-9 10-8 18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>
+<g class="vcHR" stroke="#02110f" stroke-width="2" stroke-linejoin="round"><path d="M110 66c0-4 8-13 18-12 22 2 24 40-18 64l4-10-6-10 6-12-7-10z" fill="url(#vcR)"/><path d="M128 54l-6 24 14 14M122 78l-8 30M142 78l-20 0" fill="none" stroke="#c8fff0" stroke-width=".9" opacity=".55"/></g>
+<path class="vcCrack" d="M110 64l-4 12 7 10-6 12 4 10 -1 10" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+<g class="vcShards" fill="#9affe6" stroke="#02110f" stroke-width="1" stroke-linejoin="round"><path class="s1" d="M80 36l7 3-5 6z"/><path class="s2" d="M140 32l8 1-3 8z"/><path class="s3" d="M66 96l6-4 2 7z" fill="#1fb8a8"/><path class="s4" d="M154 100l7 2-5 5z" fill="#1fb8a8"/><path class="s5" d="M104 24l5-4 3 6z" fill="#ffe9a0"/><path class="s6" d="M58 64l-6-2 2 7z"/><path class="s7" d="M164 66l6-3 0 7z" fill="#ffe9a0"/></g>
+<g fill="#ffe9a0" class="vcSp"><path d="M40 70l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M182 44l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/><path d="M150 134l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/></g></svg>
     <h2>Сердце леса разбито</h2>
-    <div class="rule"></div>
-    <p class="lead">Победа уже записана. Ты можешь выйти из леса или остаться в бесконечной петле: враги будут всё сильнее, каждые 5 петель добавляется проклятие, а рекорд петли считается дальше.</p>
-    <button class="strip" id="endlessBtn">Остаться в петле</button>
+    <div class="vicStats" id="vicStats"></div>
+    <p class="lead" id="vicLead">Победа уже записана.</p>
+    <button class="strip vicEnd" id="endlessBtn"><b class="vicInf">∞</b><span><em id="vicEndT">Остаться в петле</em><small id="vicEndS">Враги всё сильнее, каждые 5 петель проклятие</small></span></button>
     <button class="strip quiet" id="exitWinBtn">Выйти и завершить</button>
   </div>
 </div>
@@ -3988,6 +4023,10 @@ function refreshBest(){
 function showVictory(){
   S.mode='victory';joy=null;hideHud();
   const best=loadBest()||{loop:0,kills:0,win:false};{const hb=best.heroes||{};hb[S.hero]=Math.max(hb[S.hero]||0,S.loop);saveBest({loop:Math.max(best.loop,S.loop),kills:Math.max(best.kills,S.kills),win:true,heroes:hb})}
+  {const st=[[S.loop,L('петель','loops'),'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],[S.kills,L('врагов','foes'),'<path d="M5 19L17 7M14 5l5 5M7 13l4 4M4 20l3-1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],[S.level,L('уровень','level'),'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],[fmtTime(S.time),L('время','time'),'<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M10 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>']];
+   $('vicStats').innerHTML=st.map(([v,n,ic])=>`<div><svg viewBox="0 0 24 24">${ic}</svg><b>${v}</b><small>${n}</small></div>`).join('');
+   $('vicLead').textContent=L('Победа уже записана. Выйди из леса или останься в бесконечной петле: рекорд петли считается дальше.','The win is saved. Leave the forest or stay in the endless loop: your loop record keeps counting.');
+   $('vicEndT').textContent=L('Остаться в петле','Stay in the loop');$('vicEndS').textContent=L('Враги всё сильнее, каждые 5 петель проклятие','Foes grow stronger, a curse every 5 loops')}
   showOnly('victory');sfx('level');
 }
 $('endlessBtn').onclick=()=>{if(!S)return;S.endless=true;S.mode='play';showOnly(null);$('hud').hidden=false;$('xpWrap').hidden=false;$('dashBtn').hidden=!isTouch;
