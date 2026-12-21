@@ -2842,6 +2842,44 @@ body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
 .vicEnd>span{display:flex;flex-direction:column;gap:1px}.vicEnd em{font-style:normal}.vicEnd small{font:700 10.5px/1.2 Rubik,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#7a3a08!important;text-shadow:none!important}
 :is(#_#_#_,body) #victory .strip.quiet{background:linear-gradient(#0e4a48,#083634)!important;color:#c8fff0!important;text-shadow:0 0 6px #3affd088!important;box-shadow:inset 0 0 0 1.5px #7fffe0aa,inset 0 1px 0 #ffffff22,0 3px 0 #01110f,0 0 14px #3affd033!important}
 @media (max-width:340px){.vicStats b{font-size:15px}.vicStats small{font-size:9px}}
+
+/* v329 echo level-up: rune cards in the teal forest */
+body:is(#_#_#_,body) #levelup{background:radial-gradient(ellipse at 50% 30%,#0e4a48b0,#02110fee 75%)!important}
+body:is(#_#_#_,body) #levelup>.panel{background:radial-gradient(circle at 50% -8%,transparent 0 58px,#7fffe0aa 59px 60px,transparent 61px 76px,#7fffe055 77px 78px,transparent 79px),radial-gradient(circle at 96% 100%,transparent 0 60px,#7fffe055 61px 62px,transparent 63px),radial-gradient(circle at 14% 18%,#c8fff0aa 0 1.5px,transparent 2.5px),radial-gradient(circle at 86% 26%,#c8fff088 0 1.2px,transparent 2px),radial-gradient(ellipse at 50% 0,#14625c,#0b3e3c 45%,#062524)!important;border:0!important;border-radius:22px!important;box-shadow:inset 0 0 0 1.5px #7fffe099,inset 0 0 0 6px #0b3e3c,inset 0 0 0 7px #7fffe033,0 0 0 1px #02110f,0 0 26px #3affd044,0 20px 50px #000c!important;gap:10px!important;max-width:420px}
+body:is(#_#_#_,body) #levelup>.panel>.lbl:first-child{background:linear-gradient(#0b3e3c,#062524)!important;color:#a8ffe8!important;box-shadow:0 0 0 1.5px #7fffe0aa,0 0 12px #3affd055!important;text-shadow:0 0 8px #3affd0aa!important;letter-spacing:2px}
+body:is(#_#_#_,body) #levelup>.panel h2{color:#e8fff8!important;-webkit-text-fill-color:#e8fff8!important;-webkit-text-stroke:0!important;background:none!important;text-shadow:0 0 14px #3affd0aa,0 2px 0 #02110f!important;font-weight:800!important;font-size:clamp(22px,6.4vw,28px)!important}
+body:is(#_#_#_,body) #levelup .branch{gap:9px;padding:0}
+body:is(#_#_#_,body) #levelup .branch::before{display:none}
+body:is(#_#_#_,body) #levelup .opt{gap:12px;align-items:center;padding:10px 12px 10px 10px;border-radius:18px;outline:none;overflow:hidden;
+ background:radial-gradient(circle at 34px 50%,color-mix(in srgb,var(--ring) 22%,transparent),transparent 46px),linear-gradient(100deg,#0e4a48,#072a28 60%,#062220);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ring) 55%,transparent),inset 4px 0 0 var(--ring),0 3px 0 #01110f,0 6px 12px #0006;transition:transform .12s,box-shadow .15s}
+body:is(#_#_#_,body) #levelup .opt::after{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ring) 22%,transparent);box-shadow:0 0 0 10px transparent,0 0 0 11px color-mix(in srgb,var(--ring) 12%,transparent);pointer-events:none}
+body:is(#_#_#_,body) #levelup .opt:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1.5px var(--ring),inset 4px 0 0 var(--ring),0 3px 0 #01110f,0 0 18px color-mix(in srgb,var(--ring) 45%,transparent)}
+body:is(#_#_#_,body) #levelup .opt:active{transform:scale(.97)}
+body:is(#_#_#_,body) #levelup .opt .medal{width:50px;height:50px;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--ring) 30%,#0b3e3c),#03201e 72%)!important;box-shadow:0 0 0 1.5px var(--ring),0 0 0 5px #062220,0 0 0 6px color-mix(in srgb,var(--ring) 45%,transparent),0 0 16px -2px var(--ring)!important;border:0!important}
+body:is(#_#_#_,body) #levelup .opt .medal::before,body:is(#_#_#_,body) #levelup .opt .medal::after{display:none!important}
+body:is(#_#_#_,body) #levelup .opt .medal svg{width:25px;height:25px;stroke:var(--ring)!important;fill:none!important;stroke-width:1.8;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ring) 70%,transparent))}
+body:is(#_#_#_,body) #levelup .opt .txt{gap:3px;padding:0;border:0}
+body:is(#_#_#_,body) #levelup .opt .kind{align-self:flex-start;padding:2px 8px;border-radius:999px;font:800 9.5px/1.3 Rubik,sans-serif;letter-spacing:.1em;color:var(--ring);background:color-mix(in srgb,var(--ring) 14%,#03201e);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ring) 40%,transparent)}
+body:is(#_#_#_,body) #levelup .opt .nm{font:800 16px/1.15 Rubik,sans-serif;letter-spacing:0;color:#e8fff8;text-shadow:0 0 10px #3affd055;gap:8px}
+body:is(#_#_#_,body) #levelup .opt .ds{font:500 12.5px/1.35 Rubik,sans-serif;color:#bfe8e0}
+body:is(#_#_#_,body) #levelup .opt .diamonds{gap:3px;padding:3px 5px;border-radius:999px;background:#03201e;box-shadow:inset 0 0 0 1px #7fffe033}
+body:is(#_#_#_,body) #levelup .opt .diamonds i{width:7px;height:7px;border-radius:1px;transform:rotate(45deg);border:1px solid #7fffe055;background:transparent;box-shadow:none}
+body:is(#_#_#_,body) #levelup .opt .diamonds i.on{background:var(--ring);border-color:var(--ring);box-shadow:0 0 5px var(--ring)}
+body:is(#_#_#_,body) #levelup .opt .diamonds i.next{border-color:#ffe9a0;background:#ffe9a044;box-shadow:0 0 7px #ffd77a;animation:pip 1s ease-in-out infinite}
+body:is(#_#_#_,body) #levelup .opt .maxTag{border-radius:6px;font:900 9px Rubik,sans-serif;letter-spacing:.1em;background:linear-gradient(#fff2b0,#ffc93a);color:#4a2a00;box-shadow:0 0 8px #ffd86a88}
+body:is(#_#_#_,body) #levelup .opt .evoHint{margin-top:3px;padding:4px 8px 4px 22px;border-radius:9px;font:600 11px/1.3 Rubik,sans-serif;color:#ffe9a0;background:radial-gradient(circle at 11px 50%,transparent 0 3px,#ffd77a 3.5px 4.5px,transparent 5px),#ffd77a14;box-shadow:inset 0 0 0 1px #ffd77a44}
+body:is(#_#_#_,body) #levelup .opt.evo{background:radial-gradient(circle at 34px 50%,#ffd77a33,transparent 46px),linear-gradient(100deg,#3a3a1a,#1c2a14 55%,#0a201a);box-shadow:inset 0 0 0 1.5px #ffd77a,inset 4px 0 0 #ffd77a,0 3px 0 #01110f,0 0 18px #ffd77a44}
+body:is(#_#_#_,body) #levelup .opt.evo .nm{color:#ffe9a0;text-shadow:0 0 10px #ffd77a77}
+body:is(#_#_#_,body) #levelup.gold>.panel{box-shadow:inset 0 0 0 1.5px #ffd77acc,inset 0 0 0 6px #0b3e3c,inset 0 0 0 7px #ffd77a55,0 0 0 1px #02110f,0 0 30px #ffd77a55,0 20px 50px #000c!important}
+body:is(#_#_#_,body) #levelup.gold>.panel>.lbl:first-child{background:linear-gradient(#fff2b0,#ffc93a)!important;color:#4a2a00!important;text-shadow:none!important;box-shadow:0 0 0 1.5px #02110f,0 0 0 3px #ffe9a0aa,0 0 16px #ffd86a88!important}
+body:is(#_#_#_,body) #levelup.gold .opt{--ring:#ffd77a!important;background:radial-gradient(circle at 34px 50%,#ffd77a2a,transparent 46px),linear-gradient(100deg,#20402a,#0a2a22 60%,#062220)}
+body:is(#_#_#_,body) #levelup #luActions{display:flex;gap:8px;margin-top:2px}
+body:is(#_#_#_,body) #levelup #luActions[hidden]{display:none!important}
+body:is(#_#_#_,body) #levelup #luActions .strip{flex:1;min-height:50px;padding:8px 10px!important;display:flex;align-items:center;justify-content:center;gap:6px;font:900 13px/1 Rubik,sans-serif!important;letter-spacing:.03em!important;background:linear-gradient(#0e4a48,#083634)!important;color:#c8fff0!important;text-shadow:0 0 6px #3affd088!important;box-shadow:inset 0 0 0 1.5px #7fffe0aa,inset 0 1px 0 #ffffff22,0 3px 0 #01110f,0 0 14px #3affd033!important}
+body:is(#_#_#_,body) #levelup #luActions .strip:disabled{opacity:.45;filter:saturate(.3)}
+.luBi{width:16px;height:16px;flex:none}.luRw{display:inline-flex;align-items:center;gap:3px;margin-left:2px;padding:3px 7px;border-radius:999px;background:#03201e;box-shadow:inset 0 0 0 1px #7fffe055;font:900 12px Rubik,sans-serif;font-style:normal;color:#e8fff8}.luRw svg{width:14px;height:13px}
+@media (max-width:350px){body:is(#_#_#_,body) #levelup .opt{padding:8px 10px 8px 8px;gap:10px}body:is(#_#_#_,body) #levelup .opt .medal{width:42px;height:42px}body:is(#_#_#_,body) #levelup .opt .ds{font-size:11.5px}body:is(#_#_#_,body) #levelup #luActions .strip{font-size:12px!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -3930,8 +3968,8 @@ function openLevelUp(){
       <span class="txt"><span class="kind">${kn} · ${l?`ур. ${l} → ${l+1}`:'новое'}</span><span class="nm">${u.name}<span class="diamonds">${Array.from({length:u.max},(_,k)=>`<i class="${k<l?'on':k===l?'next':''}"></i>`).join('')}</span>${last?'<span class="maxTag">МАКС</span>':''}</span><span class="ds">${u.d(l)}</span>${hint?`<span class="evoHint">${hint}</span>`:''}</span>`;
     b.addEventListener('click',()=>{if(S.mode!=='levelup')return;if((S.up[u.id]||0)>=u.max)return;S.up[u.id]=l+1;u.a();S.pending--;afterPick()});
     box.appendChild(b)});
-  $('skipBtn').textContent=S.p.hp>=S.p.maxHp?'Пропустить · +3 ◆':'Пропустить · +20 ♥';
-  const rb=$('rerollBtn');rb.textContent=`Перебросить · ${S.rerolls}`;rb.disabled=S.rerolls<=0;
+  $('skipBtn').innerHTML=`<svg class="luBi" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${L('Пропустить','Skip')}<em class="luRw">${S.p.hp>=S.p.maxHp?'+3 '+GEMI:'+20 <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z" fill="#ff5a7a" stroke="#5a0614" stroke-width="1.6"/></svg>'}</em>`;
+  const rb=$('rerollBtn');rb.innerHTML=`<svg class="luBi" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>${L('Перебросить','Reroll')}<em class="luRw">${S.rerolls}</em>`;rb.disabled=S.rerolls<=0;
   showOnly('levelup');
   setTimeout(()=>{const f=$('card0');if(f&&matchMedia('(pointer:fine)').matches)f.focus()},50);
 }
