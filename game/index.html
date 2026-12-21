@@ -3100,6 +3100,18 @@ body[data-m=echo] #banner.show{padding-block:12px;background:radial-gradient(ell
 #crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo img{width:64px!important;height:64px!important}
 }
 #crBook:is(#_#_#_,#crBook) .crInfo.unk img{opacity:.55;filter:sepia(1) brightness(.5)}
+
+/* Diner, landscape phones: the counter is two columns (filters + ingredients | cauldron slots + Brew), so the cauldron scene above it gets room */
+@media (orientation:landscape) and (max-height:620px){
+#dnPanel:is(#_#_#_,#dnPanel){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:14px;row-gap:6px;padding-top:12px;align-items:end}
+#dnPanel:is(#_#_#_,#dnPanel) .crTop{grid-column:2;grid-row:1/3;flex-direction:column;margin:0;gap:6px;align-self:center}
+#dnPanel:is(#_#_#_,#dnPanel) #crSlots{flex:none;display:grid;grid-template-columns:repeat(3,36px);gap:6px;justify-content:center}
+#dnPanel:is(#_#_#_,#dnPanel) #crSlots button{width:36px;max-width:36px}
+#dnPanel:is(#_#_#_,#dnPanel) #crBrew{height:38px;min-width:128px}
+#dnPanel:is(#_#_#_,#dnPanel) #crFilt{grid-column:1;grid-row:1;margin:0}
+#dnPanel:is(#_#_#_,#dnPanel) #crTray{grid-column:1;grid-row:2}
+#crSide:is(#_#_#_,#crSide){flex-direction:row;gap:2px;top:calc(max(6px,env(safe-area-inset-top)) + 52px)}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -10816,7 +10828,7 @@ function crBg(L,lv){const key=W+'x'+H+'x'+DPR+'x'+lv;if(crBgC&&crBgK===key)retur
   g.globalCompositeOperation='lighter';const wl=g.createRadialGradient(L.cx,L.floorY-cs*.3,cs*.2,L.cx,L.floorY-cs*.3,Math.max(W,H)*.7);wl.addColorStop(0,'rgba(255,130,50,.22)');wl.addColorStop(1,'rgba(255,130,50,0)');g.fillStyle=wl;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
   const vg=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.35,W/2,H*.45,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H);
   return c}
-function crLayout(){const top=64,bot=H-Math.min(250,H*.37);const cs=clamp(Math.min(W*.36,(bot-top)*.44),86,240);const floorY=bot-cs*.08;const cx0=W*.47;
+function crLayout(){const pn=$('dnPanel'),ph=pn&&!pn.hidden?pn.offsetHeight:0;const top=64,bot=Math.min(H-Math.min(250,H*.37),ph?H-ph-28:H);const cs=clamp(Math.min(W*.36,(bot-top)*.44),86,240);const floorY=bot-cs*.08;const cx0=W*.47;
   const winW=Math.min(W*.3,cs*1.1);return{cs,top,bot,floorY,cx:cx0,rimY:floorY-cs*.86,wallB:floorY-cs*.32,chefX:Math.max(cs*.42,cx0-cs*1.02),chefS:cs*1.22,px:Math.min(W-cs*.36,cx0+cs*1.04),py:floorY-cs*.5,
    winX:Math.max(10,W*.06),winY:top+8,winW,winH:winW*1.35,shX:W*.66,shY:top+cs*.32,shGap:cs*.42}}
 
