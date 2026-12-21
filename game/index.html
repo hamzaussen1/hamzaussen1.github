@@ -7438,7 +7438,8 @@ function cbStart(){
   showOnly(null);$('cbHud').hidden=false;$('cbCtl').hidden=false;banner('КАСКАД');sfx('level');
   cbTip('cb_start',isTouch?'Веди пальцем влево и вправо, тап поворачивает, свайп вниз бросает. Собирай ряды и группы из 4 одинаковых кристаллов.':'← → двигать, ↑ повернуть, ↓ ускорить, пробел бросить, C запас. Собирай ряды и группы из 4 одинаковых кристаллов.');
 }
-function cbTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.remove('im','dp');el.classList.add('cb');el.style.visibility='visible';tipTimer=6.5}
+function cbTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.remove('im','dp');el.classList.add('cb');el.style.visibility='visible';cbTipPlace(el);tipTimer=6.5}
+function cbTipPlace(el){el.style.top='';el.style.bottom='';if(innerHeight<=innerWidth)return;const c=$('cbCtl');if(!c||c.hidden||!c.offsetHeight)return;const r=c.getBoundingClientRect();if(r.top<innerHeight*.5)return;el.style.top='auto';el.style.bottom=Math.round(innerHeight-r.top+10)+'px'}
 function cbHideHud(){$('cbHud').hidden=true;$('cbCtl').hidden=true;$('tip').hidden=true;$('tip').classList.remove('cb');tipTimer=0}
 function cbLevelUp(){const nl=1+Math.floor(CB.pieces/35);if(nl>CB.level){CB.level=nl;banner(`УРОВЕНЬ ${nl}`);sfx('level');if(nl===4)cbTip('cb_stone','С 4-го уровня снизу поднимаются каменные ряды. Камни разбиваются рядом с расколотой группой, в полном ряду или от бомбы.');if(nl===5)cbTip('cb_color','Уровень 5: появился пятый цвет кристаллов. Группы собирать сложнее.')}}
 function cbRise(){const g=CB.grid;if(g[0].some(c=>c)){cbFinish();return false}g.shift();const gap=Math.floor(Math.random()*CBW),row=Array(CBW).fill(null).map((_,x)=>x===gap?null:{c:-2,f:0});g.push(row);CB.shake=5;sfx('hit');vibe(25);return true}
