@@ -10837,7 +10837,7 @@ cv.addEventListener('pointerdown',e=>{const D=DN;if(!D||D.mode!=='play')return;i
 cv.addEventListener('pointermove',e=>{const D=DN;if(!D||D.ph!=='cook'||!D.stirOn||D.mode!=='play')return;const [wx,wy]=crWorld(e);crStirAt(wx,wy,0)});
 for(const ev of['pointerup','pointercancel'])cv.addEventListener(ev,()=>{if(DN){DN.stirOn=0;DN.stirA=undefined}});
 $('crWood').onclick=()=>{initAudio();crWood()};
-$('crBrew').onclick=()=>{initAudio();crBrew()};
+$('crBrew').onclick=()=>{initAudio();crBrew()};$('dnPause').onclick=()=>{initAudio();dnPause()};
 $('crEat').onclick=()=>{initAudio();crCardDone('eat')};$('crSell').onclick=()=>{initAudio();crCardDone('sell')};$('crKeep').onclick=()=>{initAudio();crCardDone('keep')};
 $('crBookB').onclick=()=>{initAudio();crOpenBook()};$('crBagB').onclick=()=>{initAudio();crOpenBag()};$('crShopB').onclick=()=>{initAudio();crOpenShop()};
 document.querySelectorAll('[data-crclose]').forEach(b=>b.onclick=()=>{initAudio();sfx('click');crCloseSheet()});
