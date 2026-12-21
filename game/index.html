@@ -2900,6 +2900,16 @@ body:is(#_#_#_,body) #tree .perk .trBuy .gGem{width:18px;height:16px}body:is(#_#
 body:is(#_#_#_,body) #tree .perk .trBuy small{flex-basis:100%;text-align:center;font:700 9.5px Rubik,sans-serif!important;color:#7fb8ac!important}
 body:is(#_#_#_,body) #tree .perk .trBuy.max{background:linear-gradient(#fff2b0,#ffc93a)!important;color:#4a2a00!important;box-shadow:inset 0 -3px 0 #c4880a,0 0 0 1.5px #02110f,0 0 10px #ffd86a66!important;font-size:12px!important;letter-spacing:.06em}
 body[data-m=echo]:is(#_#_#_,body) #tree>.panel .perk .trBuy.poor:disabled{color:#bfe8e0!important}
+
+/* v331 modes sheet: title no longer runs into the gem counter, NEW badge clear of the arrow */
+#modes .mdTop #mdCur{margin-left:8px;flex:none}
+#modes .mdTtl .mdSpark{display:none}
+#modes .mdTtl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 2px 6px}
+#modeGrid .modeCard em{left:8px;right:auto}
+@media (max-width:420px){#modes #mdCur .hPlus{display:none}#modes #mdCur{padding-right:12px}}
+@media (max-width:380px){#modeGrid .modeCard em{font-size:10px;padding:3px 8px}}
+@media (max-width:350px){#modes #mdCur{display:none}#modes .mdTtl b{font-size:24px}#modeGrid .modeCard .mcTx b{font-size:14px!important;letter-spacing:-.2px}}
+@media (max-width:370px){#modeGrid .modeCard .mcBar{grid-template-columns:1fr}#modeGrid .modeCard .mcIc{position:absolute;left:7px;top:-34px;width:30px;height:30px;z-index:2}#modeGrid .modeCard .mcTx{grid-column:1}#modeGrid .modeCard .mcTx b{grid-column:1/-1;padding-right:0}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
