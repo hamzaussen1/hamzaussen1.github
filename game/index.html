@@ -2706,6 +2706,20 @@ body[data-m=zen]:is(#_#_#_,body) :is(#over,#pause)>.panel .strip.quiet:active{tr
 #dock:is(#_#_#_,#dock)>.panel .dockBox.log p::before{content:"";position:absolute;right:14px;top:-7px;width:34px;height:13px;background:#9ee8ff88;transform:rotate(4deg);box-shadow:0 1px 0 #0003}
 #dock:is(#_#_#_,#dock)>.panel .dockBox.log p.dlNone{color:#6a4a2a!important}
 @media (max-width:340px){#dock:is(#_#_#_,#dock) .dlPips{gap:3px}#dock:is(#_#_#_,#dock) .dlPips i{width:6px;height:11px}}
+
+/* Deep: surface button joins the brass instrument set (dark glass capsule + riveted valve disc with rising bubbles) */
+body:is(#_#_#_,body) #dpSurface{height:58px;max-width:calc(100vw - 122px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));text-align:left;padding:0 16px 0 64px!important;border-radius:32px!important;border:4px solid #b07a30!important;display:flex;align-items:center;
+ font:800 12.5px/1.15 Rubik,system-ui,sans-serif!important;letter-spacing:.07em;text-transform:uppercase;color:#d8fff4!important;text-shadow:0 1px 0 #000,0 0 8px #6fffe055;
+ background:radial-gradient(ellipse 46% 30% at 40% 22%,rgba(255,255,255,.28),transparent 70%),repeating-linear-gradient(90deg,transparent 0 7px,#ffffff08 7px 8px),linear-gradient(#22767a,#0d3a40 58%,#061a1e)!important;
+ box-shadow:inset 0 0 0 2px #6a4210,inset 0 -6px 10px #0006,0 4px 0 #2a1806,0 8px 16px #000a!important;overflow:visible}
+body:is(#_#_#_,body) #dpSurface::before{left:-4px;top:-4px;width:58px;height:58px;margin:0;border-radius:50%;box-sizing:border-box;border:4px solid #b07a30;
+ background:radial-gradient(circle at 50% 4px ,#ffe2a8 0 1.6px,#6a4210 2.2px,transparent 2.8px),radial-gradient(circle at 50% calc(100% - 4px) ,#ffe2a8 0 1.6px,#6a4210 2.2px,transparent 2.8px),radial-gradient(circle at 4px 50% ,#ffe2a8 0 1.6px,#6a4210 2.2px,transparent 2.8px),radial-gradient(circle at calc(100% - 4px) 50% ,#ffe2a8 0 1.6px,#6a4210 2.2px,transparent 2.8px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8fff8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V6M6 11.5L12 5.5l6 6'/%3E%3Cpath d='M7 21h10' stroke-width='2' opacity='.55'/%3E%3C/svg%3E") no-repeat center/26px,radial-gradient(ellipse 34% 22% at 36% 30%,rgba(255,255,255,.5),transparent 70%),radial-gradient(circle,#3aa89a,#126058 50%,#06241f 78%);
+ box-shadow:inset 0 0 0 1.5px #6a4210,0 0 12px #6fffe044;filter:drop-shadow(0 0 4px #6fffe066)}
+body:is(#_#_#_,body) #dpSurface::after{content:"";position:absolute;left:10px;top:4px;width:38px;height:34px;pointer-events:none;
+ background:radial-gradient(circle at 20% 80%,transparent 2px,#c8fff4cc 2.4px 3.2px,transparent 3.6px),radial-gradient(circle at 78% 60%,transparent 1.4px,#c8fff4bb 1.8px 2.5px,transparent 2.9px),radial-gradient(circle at 60% 95%,#c8fff4aa 0 1.4px,transparent 1.9px);animation:dpSurfB 2.4s ease-in infinite}
+@keyframes dpSurfB{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+body:is(#_#_#_,body) #dpSurface:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #6a4210,inset 0 -6px 10px #0006,0 2px 0 #2a1806,0 4px 8px #000a!important}
+body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
