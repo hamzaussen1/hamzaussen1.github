@@ -3168,6 +3168,12 @@ body.dnOn.dnCook #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 11
 #imHud:is(#_#_#_,#imHud) #imPause{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:max(12px,env(safe-area-inset-right,0px))}
 #imHud:is(#_#_#_,#imHud) .imWaveBtn{position:absolute;right:calc(max(12px,env(safe-area-inset-right,0px)) + 54px);top:calc(env(safe-area-inset-top,0px) + 8px);width:clamp(160px,calc((100vw - 57.2vh)/2 - 80px),280px);padding:9px 16px;font-size:11.5px;line-height:1.25;white-space:normal;text-wrap:balance}
 }
+
+/* Immune wave button, portrait: always one line so the HUD height (and the board under it) never jumps */
+@media (orientation:portrait){#imHud:is(#_#_#_,#imHud) .imWaveBtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0;font-size:clamp(10.5px,3.1vw,12px);padding-inline:14px}}
+
+/* Immune stats on narrow portrait phones: give the empty 52px reserved right of pause back to the stats, so labels and values are not cut */
+@media (orientation:portrait) and (max-width:400px){body.inGame #imHud:is(#_#_#_,#imHud){padding-right:max(10px,env(safe-area-inset-right,0px))!important}#imHud:is(#_#_#_,#imHud) .imTop{width:100%}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6568,9 +6574,11 @@ function drawImMenu(t){
   for(let i=0;i<3;i++){const a=-t*.3+i/3*TAU+1,d=R*1.9;{const sp=cellSpr(['bcell','macro','neut'][i]),z=R*.6;if(sp)cx.drawImage(sp,cxx+Math.cos(a)*d-z/2,cyy+Math.sin(a)*d*.6-z/2,z,z);else glassBall(cx,cxx+Math.cos(a)*d,cyy+Math.sin(a)*d*.6,R*.16,'120,230,180')}}
 }
 
+// portrait: keep the board below the stats + wave bar (on short phones they covered its top 3 rows); landscape keeps the HUD in the side margins
+let imHudTopC=null;function imHudTop(){if(W>H)return 0;const key=W+'x'+H,now=performance.now(),c=imHudTopC&&imHudTopC.key===key?imHudTopC:null;if(c&&now-c.at<1000)return c.v;const r=$('imWaveBtn').getBoundingClientRect();if(!r.height)return c?c.v:0;imHudTopC={key,at:now,v:Math.max(c?c.v:0,Math.ceil(r.bottom)+4)};return imHudTopC.v}
 function imRender(){
   const M=IM;cx.setTransform(DPR,0,0,DPR,0,0);
-  const k=Math.min(W/IMW,H/IMH),ox=(W-IMW*k)/2,oy=(H-IMH*k)/2;M.k=k;M.ox=ox;M.oy=oy;
+  const top=imHudTop(),k=Math.min(W/IMW,(H-top-4)/IMH),ox=(W-IMW*k)/2,oy=Math.min(Math.max((H-IMH*k)/2,top),H-4-IMH*k);M.k=k;M.ox=ox;M.oy=oy;
   imTissue(cx,W,H,M.time);
   const sh=shakeOn?M.shake:0;cx.save();cx.translate(ox+(sh?rnd(-sh,sh):0),oy+(sh?rnd(-sh,sh):0));cx.scale(k,k);
   imCells(cx,M.time);imCapillaries(cx,M.time);
