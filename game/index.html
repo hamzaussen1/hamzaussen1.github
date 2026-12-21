@@ -3132,6 +3132,10 @@ body.dnOn.dnCook #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 11
 #victory:is(#_#_#_,#victory)>.panel>.lead{font-size:12.5px;line-height:1.35;text-align:left}
 #victory:is(#_#_#_,#victory) .strip{min-height:0!important;padding-block:9px!important}
 }
+
+/* Mode menu: the art tag wraps to a second line instead of being cut with "…"; slightly smaller on short landscape screens */
+.lbTag:is(#_#_#_,.lbTag){white-space:normal;text-overflow:clip;border-radius:14px;text-wrap:balance;text-align:center}
+@media (orientation:landscape) and (max-height:620px){#menu:is(#_#_#_,#menu) .lbTag{font-size:11px;letter-spacing:.02em}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
