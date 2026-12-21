@@ -2750,6 +2750,33 @@ body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
 #quests:is(#_#_#_,#quests) .qMode{overflow:visible;text-overflow:clip}
 @media (max-width:360px){#quests:is(#_#_#_,#quests) .quest.qz{grid-template-columns:42px 1fr auto;gap:8px;padding:9px 8px!important}#quests:is(#_#_#_,#quests) .qTile{width:42px;height:42px;border-radius:12px}#quests:is(#_#_#_,#quests) .qTile>svg{width:28px;height:28px}#quests:is(#_#_#_,#quests) .qTile>svg.qLine{width:23px;height:23px}#quests:is(#_#_#_,#quests) .qStat{width:19px;height:19px;right:-5px;bottom:-5px}#quests:is(#_#_#_,#quests) .qStat svg{width:12px;height:12px}#quests:is(#_#_#_,#quests) .qRew{min-width:38px;padding:5px 4px 4px;font-size:12px}#quests:is(#_#_#_,#quests) .qRew .gGem{width:17px}#quests:is(#_#_#_,#quests) .qMid b{font-size:13.5px}#quests:is(#_#_#_,#quests) .qMode{font-size:9.5px;padding:3px 5px}}
 #quests:is(#_#_#_,#quests) .quest.qz .wkClaim{line-height:1.15;padding:7px 12px!important}#quests:is(#_#_#_,#quests) .quest.qz .wkClaim .gGem{width:14px;height:auto;vertical-align:-2px;margin-left:2px}
+
+/* Records: achievement wall — own icon silhouettes with lock badge, coloured medals + ribbon + date when earned, summary trophy bar */
+#rec:is(#_#_#_,#rec)>.panel .achGrid{gap:9px}
+#rec:is(#_#_#_,#rec)>.panel .achSum{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(#3a2a8a,#22186a);box-shadow:inset 0 0 0 1.5px #ffd77a66,0 3px 8px #0006}
+#rec:is(#_#_#_,#rec)>.panel .achCup{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff6c0,#f0b030 55%,#9a5a08);box-shadow:inset 0 -3px 0 #7a4a0866,0 0 0 2px #5a3000,0 3px 0 #0007}
+#rec:is(#_#_#_,#rec)>.panel .achCup svg{width:28px;height:28px;fill:none;stroke:#5a3000;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rec:is(#_#_#_,#rec)>.panel .achSumT{flex:1;min-width:0;display:grid;gap:4px}
+#rec:is(#_#_#_,#rec)>.panel .achSumT b{font:900 20px/1 Rubik,system-ui,sans-serif;color:#ffe27a;text-shadow:0 2px 0 #0008}
+#rec:is(#_#_#_,#rec)>.panel .achSumT small{font-size:11.5px;color:#c8d4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rec:is(#_#_#_,#rec)>.panel .achBar{display:block;height:9px;border-radius:999px;background:#0a1440;box-shadow:inset 0 1px 2px #000a,inset 0 0 0 1px #ffffff22;overflow:hidden}
+#rec:is(#_#_#_,#rec)>.panel .achBar>i{display:block;height:100%;min-width:9px;border-radius:999px;background:repeating-linear-gradient(-45deg,#ffffff33 0 5px,transparent 5px 10px),linear-gradient(#ffffff66,transparent 55%),linear-gradient(90deg,#ffe28a,#f0b030)}
+#rec:is(#_#_#_,#rec)>.panel .ach{position:relative;filter:none!important;padding:10px 5px 8px!important;gap:4px}
+#rec:is(#_#_#_,#rec)>.panel .ach .achMd{position:relative;width:46px!important;height:46px!important;border-radius:50%;display:grid;place-items:center}
+#rec:is(#_#_#_,#rec)>.panel .ach .achMd>svg{width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rec:is(#_#_#_,#rec)>.panel .ach.lk{background:linear-gradient(#202a5e,#161d48)!important;box-shadow:0 0 0 1.5px #7ab8ff22,0 2px 0 #0006!important}
+#rec:is(#_#_#_,#rec)>.panel .ach.lk .achMd{background:radial-gradient(circle at 50% 30%,#2a356e,#0c1236 80%)!important;box-shadow:inset 0 2px 4px #000a,0 0 0 2px #3a4680!important}
+#rec:is(#_#_#_,#rec)>.panel .ach.lk .achMd>svg{stroke:#7a88c0!important;opacity:.55}
+#rec:is(#_#_#_,#rec)>.panel .ach.lk b{color:#b8c4f0}#rec:is(#_#_#_,#rec)>.panel .ach.lk small{color:#7f8cc0!important}
+#rec:is(#_#_#_,#rec)>.panel .achLock{position:absolute;right:-5px;bottom:-4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#c8d0f0,#7a86b8);box-shadow:0 0 0 2px #161d48,0 2px 0 #0007}
+#rec:is(#_#_#_,#rec)>.panel .achLock svg{width:12px;height:12px;fill:none;stroke:#161d48;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#rec:is(#_#_#_,#rec)>.panel .ach.on{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--ring) 30%,transparent),transparent 65%),linear-gradient(#2e44a8,#1e2c78)!important;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ring) 70%,#ffd77a),0 0 12px color-mix(in srgb,var(--ring) 30%,transparent),0 3px 8px #0006!important}
+#rec:is(#_#_#_,#rec)>.panel .ach.on .achMd{background:radial-gradient(circle at 35% 25%,#ffffff88 0 2px,transparent 8px),radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ring) 85%,#fff),color-mix(in srgb,var(--ring) 55%,#0a1640) 90%)!important;box-shadow:0 0 0 2.5px #ffd77a,0 0 0 4.5px #6a4210,0 0 14px color-mix(in srgb,var(--ring) 60%,transparent)!important}
+#rec:is(#_#_#_,#rec)>.panel .ach.on .achMd>svg{stroke:#fff!important;filter:drop-shadow(0 1.5px 0 #0007)}
+#rec:is(#_#_#_,#rec)>.panel .ach.on b{color:#ffe9a8;margin-top:4px}
+#rec:is(#_#_#_,#rec)>.panel .achRw{text-decoration:none;margin-top:auto;padding:2px 7px;border-radius:999px;font:800 10px/1.3 Rubik,system-ui,sans-serif;color:#5a3000;background:linear-gradient(#ffe7a0,#f0b030);box-shadow:0 0 0 1px #7a4a08}
+#rec:is(#_#_#_,#rec)>.panel .achRw.lk{color:#9aa6d8;background:#0e1640;box-shadow:inset 0 0 0 1px #3a4680}
+#rec:is(#_#_#_,#rec)>.panel .achRw{display:inline-flex;align-items:center;gap:2px}#rec:is(#_#_#_,#rec)>.panel .achRw .gGem{width:12px;height:auto}#rec:is(#_#_#_,#rec)>.panel .ach.lk .achRw .gGem{filter:saturate(.3) brightness(.8)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -7660,7 +7687,9 @@ function openQuests(){const m=metaLoad(),D=dailyGet(m);save('echoloop_meta',m);
   $('giftBtn').onclick=claimGift;showOnly('quests')}
 function renderMetaRecords(){const m=metaLoad(),g=m.games,tot=Object.values(g).reduce((a,b)=>a+b,0),got=ACH.filter(a=>m.ach[a.id]).length;
   $('metaStats').innerHTML=`<div><span>${L('Партий сыграно','Games played')}</span><b>${tot}</b></div><div><span>${L('Время в игре','Time played')}</span><b>${Math.floor(m.time/3600)}${L('ч','h')} ${Math.floor(m.time%3600/60)}${L('м','m')}</b></div><div><span>${L('Заданий дня','Daily sets')}</span><b>${m.dailyDone}</b></div><div><span>${L('Достижения','Achievements')}</span><b>${got}/${ACH.length}</b></div>`;
-  $('achGrid').innerHTML=ACH.map(a=>{const on=!!m.ach[a.id];return `<div class="ach${on?' on':''}" title="${L(...a.d)}"><span class="medal" style="--ring:${on?a.ring:'#3a5a5a'}"><svg viewBox="0 0 24 24">${on?a.ic:'<rect x="7" y="11" width="10" height="8" rx="1"/><path d="M9 11V8a3 3 0 016 0v3"/>'}</svg></span><b>${L(...a.n)}</b><small>${L(...a.d)}</small></div>`}).join('')}
+  const dt=t=>{if(typeof t!=='number'||t<1e9)return '';const d=new Date(t);return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')};
+  const lst=ACH.filter(a=>m.ach[a.id]).sort((a,b)=>(m.ach[b.id]||0)-(m.ach[a.id]||0))[0];
+  $('achGrid').innerHTML=`<div class="achSum"><span class="achCup"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0z"/><path d="M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v3M8.5 20h7M10 17h4v3h-4z"/></svg></span><span class="achSumT"><b>${got} / ${ACH.length}</b><small>${lst?L('Последнее: ','Latest: ')+L(...lst.n):L('Пока ни одного — всё впереди','None yet — it all lies ahead')}</small><i class="achBar"><i style="width:${got/ACH.length*100}%"></i></i></span></div>`+ACH.map(a=>{const on=!!m.ach[a.id];return `<div class="ach${on?' on got':' lk'}" title="${L(...a.d)}" style="--ring:${a.ring}"><span class="achMd"><svg viewBox="0 0 24 24">${a.ic}</svg>${on?'':'<em class="achLock"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M8.5 11V8a3.5 3.5 0 017 0v3"/></svg></em>'}</span><b>${L(...a.n)}</b><small>${L(...a.d)}</small>${on?`<u class="achRw">+${a.r}${GEMI}${dt(m.ach[a.id])?' · '+dt(m.ach[a.id]):''}</u>`:`<u class="achRw lk">+${a.r}${GEMI}</u>`}</div>`}).join('')}
 /* ---------- META 2: shop, gifts, weekly quests ---------- */
 const SHOP=[
   {id:'h_crown',cat:'hat',p:300,n:['Корона','Crown']},{id:'h_wiz',cat:'hat',p:250,n:['Колпак волшебника','Wizard hat']},{id:'h_top',cat:'hat',p:220,n:['Цилиндр','Top hat']},
