@@ -3040,6 +3040,25 @@ body[data-m=echo] #banner.show{padding-block:12px;background:radial-gradient(ell
 
 /* Trail garage landscape: fit preview to screen height so Go and Back never overlap */
 @media (orientation:landscape) and (max-height:900px) and (min-width:700px){#bkGarage:is(#_#_#_,#bkGarage) #tgPrev{height:clamp(84px,calc(100dvh - 252px),170px)}#bkGarage:is(#_#_#_,#bkGarage) #bkGBack{position:static}#bkGarage:is(#_#_#_,#bkGarage) #bkGList{max-height:calc(100dvh - 110px)}}
+
+/* Landscape phones: Echo game pick side by side, Settings in two columns */
+@media (orientation:landscape) and (max-height:620px){
+#echoPick:is(#_#_#_,#echoPick)>.panel{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:8px;align-items:stretch;max-width:min(940px,96vw)}
+#echoPick:is(#_#_#_,#echoPick)>.panel>:not(.pickCard){grid-column:1/-1}
+#echoPick:is(#_#_#_,#echoPick)>.panel>.lbl{justify-self:center}
+#echoPick:is(#_#_#_,#echoPick)>.panel h2{font-size:24px;line-height:1.1;margin:0}#echoPick:is(#_#_#_,#echoPick)>.panel{padding-top:22px;padding-bottom:12px}#echoPick:is(#_#_#_,#echoPick) .pickCard .pc{padding-top:8px}
+#echoPick:is(#_#_#_,#echoPick)>.panel .rule{margin:0}
+#echoPick:is(#_#_#_,#echoPick) .pickCard{margin:0;display:flex;flex-direction:column}
+#echoPick:is(#_#_#_,#echoPick) .pickCard img{aspect-ratio:auto;height:clamp(56px,calc(100dvh - 330px),150px);min-height:0;max-height:none}
+#echoPick:is(#_#_#_,#echoPick) .pickCard .pc small{font-size:12px;line-height:1.35}
+#echoPick:is(#_#_#_,#echoPick) .pickCard .pcAct{margin-top:auto}
+#echoPick:is(#_#_#_,#echoPick)>.panel>[data-back]{position:static;padding-block:10px!important}
+#settings:is(#_#_#_,#settings) .setList{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+#settings:is(#_#_#_,#settings) .setList .setRow{margin:0}
+#settings:is(#_#_#_,#settings)>.panel h2{font-size:26px;margin:0}
+#settings:is(#_#_#_,#settings)>.panel{max-width:min(860px,96vw);row-gap:8px}
+#settings:is(#_#_#_,#settings) #setDone{padding-block:10px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
