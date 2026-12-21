@@ -3121,6 +3121,17 @@ body.dnOn #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 60px)!imp
 body.dnOn #tip:is(#_#_#_,#tip)::before{left:7px;width:34px;height:34px;margin-top:-17px;background-size:32px,auto}
 body.dnOn.dnCook #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 116px)!important;left:auto!important;right:max(10px,env(safe-area-inset-right))!important}
 }
+
+/* Echo victory on short landscape screens: emblem on the left, title, stats and both buttons on the right, nothing scrolls */
+@media (orientation:landscape) and (max-height:620px){
+#victory:is(#_#_#_,#victory)>.panel{display:grid!important;grid-template-columns:minmax(170px,36%) minmax(0,1fr);column-gap:18px;row-gap:7px;align-items:center;align-content:center;width:min(760px,calc(100vw - 32px))!important;max-width:none!important;padding:16px 18px 14px!important}
+#victory:is(#_#_#_,#victory)>.panel>*{grid-column:2;margin-block:0!important}
+#victory:is(#_#_#_,#victory)>.panel>.lbl:first-child{grid-column:1/-1;grid-row:1;justify-self:center;margin-top:-30px!important}
+#victory:is(#_#_#_,#victory)>.panel>.vicArt{grid-column:1;grid-row:2/span 5;align-self:center;max-width:270px;width:100%}
+#victory:is(#_#_#_,#victory)>.panel>h2{font-size:clamp(22px,3.4vw,30px)!important;text-align:left}
+#victory:is(#_#_#_,#victory)>.panel>.lead{font-size:12.5px;line-height:1.35;text-align:left}
+#victory:is(#_#_#_,#victory) .strip{min-height:0!important;padding-block:9px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
