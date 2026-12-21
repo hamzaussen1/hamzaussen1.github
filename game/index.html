@@ -2633,6 +2633,14 @@ body #hud.low #hpLine i{animation:hpLow .8s ease-in-out infinite}
 /* Deep dock: locked build button reads as an empty tool slot */
 #dock:is(#_#_#_,#dock)>.panel .dockRow .buy.dbuy:disabled:not(.max){position:relative;display:flex;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0 5px,transparent 5px 10px),linear-gradient(180deg,#061722,#0b2434 60%,#0e2c3e)!important;color:#c9b48a!important;text-shadow:0 1px 0 #000!important;box-shadow:inset 0 3px 6px #000c,inset 0 -1px 0 #ffffff10,0 0 0 2px #0a1a24,0 0 0 3.5px #8a6a3a,0 2px 0 3.5px #01101c!important;outline:1.5px dashed #c9934a77;outline-offset:-6px;opacity:1!important;filter:none!important;cursor:not-allowed}
 #dock:is(#_#_#_,#dock)>.panel .dockRow .buy.dbuy:disabled:not(.max)::before{content:"";flex:none;width:15px;height:15px;background:#c9934a;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 3.5a5 5 0 0 0-4.9 6.3L3.8 15.6a2.1 2.1 0 0 0 3 3l5.8-5.8a5 5 0 0 0 6.3-4.9l-3 3-2.8-.8-.8-2.8z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.5 3.5a5 5 0 0 0-4.9 6.3L3.8 15.6a2.1 2.1 0 0 0 3 3l5.8-5.8a5 5 0 0 0 6.3-4.9l-3 3-2.8-.8-.8-2.8z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.85}
+
+/* Deep shipyard: per-boat spec chips */
+#dock .dkSpecs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+#dock .dkSpecs .dkChip{padding:4px 5px 5px}
+#dock .dkSpecs .dkChip svg{width:19px;height:19px;padding:2px}
+#dock .dkSpecs .dkChip b{font-size:13.5px}
+#dock .dkSpecs .dkChip i{font-size:8.5px}
+#dock .dkChip.speed{--k:#a8f08a}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6130,6 +6138,8 @@ function wallR(y){const s=DP.seed;let r=330+70*Math.sin(y*.0035+s*4)+36*Math.sin
 const depthM=y=>Math.max(0,Math.round(y/10));
 const zoneAt=dm=>{let z=ZONES[0];for(const q of ZONES)if(dm>=q.d)z=q;return z};
 
+const DK_IC={hull:'<path d="M12 2.5 19.5 5.5V11c0 4.6-3.2 7.8-7.5 9.5C7.7 18.8 4.5 15.6 4.5 11V5.5Z"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="12" cy="13.5" r="1.2" class="f"/>',o2:'<circle cx="9" cy="14" r="5"/><circle cx="16.5" cy="7" r="3"/><circle cx="17.5" cy="15.5" r="1.6" class="f"/>',lamp:'<path d="M5 8.5h6l4-3.5v14l-4-3.5H5z"/><path d="M18 8.5l3-1.5M18.5 12h3M18 15.5l3 1.5"/>',hold:'<path d="M3.5 8 12 4l8.5 4v8.5L12 20.5 3.5 16.5z"/><path d="M3.5 8 12 12l8.5-4M12 12v8.5"/>',speed:'<path d="M4 15a8 8 0 0 1 16 0"/><path d="M12 15l4.5-5"/><circle cx="12" cy="15" r="1.6" class="f"/>'};
+const dkChip=(k,lb,v,u)=>`<span class="dkChip ${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${DK_IC[k]}</svg><i>${lb}</i><b>${v}${u?`<small>${u}</small>`:''}</b></span>`;
 function openDock(){
   DP=null;S=null;IM=null;lastMode='deep';hideHud();if(typeof imHideHud==='function')imHideHud();dHideHud();
   const sv=dSave();save('echoloop_deep',sv);$('dockMoney').textContent=sv.money;$('dockBest').textContent=sv.best;
@@ -6151,7 +6161,7 @@ function openDock(){
   if(dockTab==='yard')for(const m of SUBS){const has=sv.subs.includes(m.id),cur=sv.sub===m.id,need=m.need||{};const row=document.createElement('div');row.className='perk dockRow'+(cur?' cur':'');
     const c2=document.createElement('canvas');c2.className='dkShip';c2.width=192;c2.height=128;row.appendChild(c2);
     const inf=document.createElement('span');inf.className='info';const B=m.b;
-    inf.innerHTML=`<b>${L(m.n,m.en)}</b><small>${L(m.d,m.de)}</small><span class="dkStat" style="color:#ffd36b">${L(m.how,m.howe)}</span><span class="dkStat">${L('корпус','hull')} ${B.hull} · O₂ ${B.o2} · ${L('скорость','speed')} ${Math.round(B.speed*100)}% · ${L('трюм','hold')} ${B.hold}</span>${has?'':reqHtml(need,m.price)}`;row.appendChild(inf);
+    inf.innerHTML=`<b>${L(m.n,m.en)}</b><small>${L(m.d,m.de)}</small><span class="dkStat" style="color:#ffd36b">${L(m.how,m.howe)}</span><span class="dkSpecs">${dkChip('hull',L('корпус','hull'),B.hull)}${dkChip('o2','O₂',B.o2,L('с','s'))}${dkChip('speed',L('скорость','speed'),Math.round(B.speed*100),'%')}${dkChip('hold',L('трюм','hold'),B.hold)}</span>${has?'':reqHtml(need,m.price)}`;row.appendChild(inf);
     const b=document.createElement('button');b.className='buy dbuy'+(cur?' max':has?' ok':'');b.textContent=cur?L('НА БОРТУ','ABOARD'):has?L('Выбрать','Select'):L('Купить','Buy');b.disabled=cur||(!has&&!canPay(need,m.price));
     b.onclick=()=>{const s2=dSave();if(!s2.subs.includes(m.id)){if(s2.money<m.price||Object.keys(need).some(k=>(s2.parts[k]||0)<need[k]))return;pay(s2,need,m.price);s2.subs.push(m.id);sfx('boom');banner(L(m.n,m.en).toUpperCase())}else sfx('click');s2.sub=m.id;save('echoloop_deep',s2);openDock()};
     row.appendChild(b);box.appendChild(row);subPreview(c2,m.id)}
@@ -6163,8 +6173,7 @@ function openDock(){
       const b1=document.createElement('button');b1.className='buy dbuy';b1.innerHTML=`<em>×1</em> +${P.p}<i></i>`;b1.onclick=()=>sell(1);
       const b2=document.createElement('button');b2.className='buy dbuy';b2.innerHTML=`<em>${L('Все','All')}</em> +${P.p*own(k)}<i></i>`;b2.onclick=()=>sell(1e9);
       bx.append(b1,b2);row.appendChild(bx);box.appendChild(row)}}
-  const st=dStats(sv.up,sv.sub);{const ic={hull:'<path d="M12 2.5 19.5 5.5V11c0 4.6-3.2 7.8-7.5 9.5C7.7 18.8 4.5 15.6 4.5 11V5.5Z"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="12" cy="13.5" r="1.2" class="f"/>',o2:'<circle cx="9" cy="14" r="5"/><circle cx="16.5" cy="7" r="3"/><circle cx="17.5" cy="15.5" r="1.6" class="f"/>',lamp:'<path d="M5 8.5h6l4-3.5v14l-4-3.5H5z"/><path d="M18 8.5l3-1.5M18.5 12h3M18 15.5l3 1.5"/>',hold:'<path d="M3.5 8 12 4l8.5 4v8.5L12 20.5 3.5 16.5z"/><path d="M3.5 8 12 12l8.5-4M12 12v8.5"/>'};
-  const chip=(k,lb,v,u)=>`<span class="dkChip ${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg><i>${lb}</i><b>${v}${u?`<small>${u}</small>`:''}</b></span>`;
+  const st=dStats(sv.up,sv.sub);{const chip=dkChip;
   $('dockStats').innerHTML=`<span class="dkPlate">${L(subById(sv.sub).n,subById(sv.sub).en)}</span>`+chip('hull',L('корпус','hull'),st.hull)+chip('o2','O₂',st.o2,L('с','s'))+chip('lamp',L('свет','light'),st.lamp)+chip('hold',L('трюм','hold'),st.hold)}
   showOnly('dock');
 }
