@@ -2720,6 +2720,36 @@ body:is(#_#_#_,body) #dpSurface::after{content:"";position:absolute;left:10px;to
 @keyframes dpSurfB{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
 body:is(#_#_#_,body) #dpSurface:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #6a4210,inset 0 -6px 10px #0006,0 2px 0 #2a1806,0 4px 8px #000a!important}
 body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
+
+/* Quests: mode-coloured icon tiles with status badge, chunky striped progress bars, gem reward chips */
+#quests:is(#_#_#_,#quests) .quest.qz{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:11px;padding:10px 10px 10px 10px!important;overflow:visible}
+#quests:is(#_#_#_,#quests) .qTile{position:relative;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:radial-gradient(circle at 32% 24%,#ffffff66 0 2.5px,transparent 9px),radial-gradient(circle at 50% 38%,var(--qa),var(--qb) 88%);box-shadow:inset 0 0 0 2px #ffffff55,inset 0 -5px 0 #0003,0 3px 0 #0007}
+#quests:is(#_#_#_,#quests) .qTile>svg{width:34px;height:34px;filter:drop-shadow(0 2px 0 #0006)}
+#quests:is(#_#_#_,#quests) .qTile>svg.qLine{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;color:#fff}
+#quests:is(#_#_#_,#quests) .qStat{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#e8f0ff,#9ab0e8);box-shadow:0 0 0 2px #1c2a6e,0 2px 0 #0007}
+#quests:is(#_#_#_,#quests) .qStat svg{width:14px;height:14px;fill:none;stroke:#1c2a6e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#quests:is(#_#_#_,#quests) .quest.wk .qStat{background:linear-gradient(#f2e6ff,#b890ff)}
+#quests:is(#_#_#_,#quests) .quest.done .qStat,#quests:is(#_#_#_,#quests) .quest.ready .qStat{background:linear-gradient(#fff4b0,#f0b030)}
+#quests:is(#_#_#_,#quests) .quest.done .qStat svg,#quests:is(#_#_#_,#quests) .quest.ready .qStat svg{stroke:#5a3000}
+#quests:is(#_#_#_,#quests) .qMid{min-width:0;display:grid;gap:5px}
+#quests:is(#_#_#_,#quests) .qMid b{font-size:14.5px;line-height:1.2}
+#quests:is(#_#_#_,#quests) .qMeta{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#quests:is(#_#_#_,#quests) .qMode{font:800 10.5px/1 Rubik,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;color:var(--qa);background:color-mix(in srgb,var(--qb) 70%,#000);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--qa) 45%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#quests:is(#_#_#_,#quests) .qNum{font:800 12px/1 'JetBrains Mono',monospace;color:#dfe8ff;white-space:nowrap}
+#quests:is(#_#_#_,#quests) .quest.done .qNum{color:#ffd77a}
+#quests:is(#_#_#_,#quests) .quest .qbar{height:10px!important;margin:0!important;border-radius:999px;background:#0a1440!important;box-shadow:inset 0 1px 2px #000a,inset 0 0 0 1px #ffffff22!important}
+#quests:is(#_#_#_,#quests) .quest .qbar>i{min-width:10px;height:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,#ffffff26 0 5px,transparent 5px 10px),linear-gradient(#ffffff55,transparent 55%),linear-gradient(90deg,color-mix(in srgb,var(--qa) 70%,#fff),var(--qa))!important;box-shadow:0 0 6px color-mix(in srgb,var(--qa) 60%,transparent)}
+#quests:is(#_#_#_,#quests) .quest .qbar>i[style^="width:0%"]{min-width:0;box-shadow:none}
+#quests:is(#_#_#_,#quests) .quest.done .qbar>i{background:repeating-linear-gradient(-45deg,#ffffff33 0 5px,transparent 5px 10px),linear-gradient(#ffffff66,transparent 55%),linear-gradient(90deg,#ffe28a,#f0b030)!important}
+#quests:is(#_#_#_,#quests) .qRew{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:44px;padding:6px 6px 5px;border-radius:12px;font:800 13px/1 Rubik,system-ui,sans-serif;color:#fff;background:linear-gradient(#3a52b8,#22307a);box-shadow:inset 0 0 0 1.5px #7ab8ff77,inset 0 2px 0 #ffffff22,0 2px 0 #0007;text-shadow:0 1px 0 #0008}
+#quests:is(#_#_#_,#quests) .qRew .gGem{width:20px;height:auto;order:-1}
+#quests:is(#_#_#_,#quests) .quest.done .qRew{background:linear-gradient(#ffe7a0,#e8a830);color:#5a3000;text-shadow:none;box-shadow:inset 0 0 0 1.5px #fff6,0 2px 0 #7a4a08}
+#quests:is(#_#_#_,#quests) .quest.done{box-shadow:0 0 0 1.5px #ffd77a99,0 3px 8px #0006!important}
+#quests:is(#_#_#_,#quests) .quest.qz .wkClaim{margin:0!important}
+#quests:is(#_#_#_,#quests) .qMeta{flex-wrap:wrap;row-gap:4px}
+#quests:is(#_#_#_,#quests) .qMode{overflow:visible;text-overflow:clip}
+@media (max-width:360px){#quests:is(#_#_#_,#quests) .quest.qz{grid-template-columns:42px 1fr auto;gap:8px;padding:9px 8px!important}#quests:is(#_#_#_,#quests) .qTile{width:42px;height:42px;border-radius:12px}#quests:is(#_#_#_,#quests) .qTile>svg{width:28px;height:28px}#quests:is(#_#_#_,#quests) .qTile>svg.qLine{width:23px;height:23px}#quests:is(#_#_#_,#quests) .qStat{width:19px;height:19px;right:-5px;bottom:-5px}#quests:is(#_#_#_,#quests) .qStat svg{width:12px;height:12px}#quests:is(#_#_#_,#quests) .qRew{min-width:38px;padding:5px 4px 4px;font-size:12px}#quests:is(#_#_#_,#quests) .qRew .gGem{width:17px}#quests:is(#_#_#_,#quests) .qMid b{font-size:13.5px}#quests:is(#_#_#_,#quests) .qMode{font-size:9.5px;padding:3px 5px}}
+#quests:is(#_#_#_,#quests) .quest.qz .wkClaim{line-height:1.15;padding:7px 12px!important}#quests:is(#_#_#_,#quests) .quest.qz .wkClaim .gGem{width:14px;height:auto;vertical-align:-2px;margin-left:2px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -7622,7 +7652,8 @@ function claimGift(){const m=metaLoad(),G=giftState(m);if(!G.ready)return;const 
 function openQuests(){const m=metaLoad(),D=dailyGet(m);save('echoloop_meta',m);
   const G=giftState(m);const giftHTML=`<div class="gift"><b>${L('Подарок дня','Daily gift')}</b><div class="gdays">${GIFTS.map((v,i)=>`<span class="${i<(G.ready?G.next-1:G.next)?'got':''}${G.ready&&i===G.next-1?' now':''}"><i>${i+1}</i>${G.ready&&i===G.next-1||i>=(G.ready?G.next-1:G.next)?GEMI:'<em class="gChk">✓</em>'}<u>${v}</u></span>`).join('')}</div><button class="giftBtn" id="giftBtn" ${G.ready?'':'disabled'}>${G.ready?L('Забрать','Claim')+' +'+GIFTS[G.next-1]+' '+GEMI:L('Приходи завтра','Come back tomorrow')}</button></div>`;
   $('questList').innerHTML=giftHTML+D.q.map(s=>{const q=QUESTS.find(x=>x.id===s.id),p=Math.min(q.n,Math.floor(s.p)),pc=Math.round(p/q.n*100);const mn=q.m==='any'?L('любой режим','any mode'):L(...MODE_N[q.m]);
-    return `<div class="quest${s.done?' done':''}"><span class="medal" style="--ring:${s.done?'#ffd77a':'#8ff5e3'}"><svg viewBox="0 0 24 24">${s.done?'<path d="M6 12l4 4 8-9"/>':'<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>'}</svg></span><div><b>${q.t(q.n)}</b><small>${mn} · ${s.done?L('готово','done'):p+' / '+q.n} · +${Q_REWARD} ◆</small><i class="qbar"><i style="width:${pc}%"></i></i></div></div>`}).join('');
+    const cc=MODE_CC[q.m]||['#7ab8ff','#1c2a6e'],ic=q.m==='any'?`<svg class="qLine" viewBox="0 0 24 24">${QIC[q.id==='a_time'?'w_time':'w_modes']}</svg>`:MODE_IC[q.m];
+    return qCard({done:s.done,cc,ic,t:q.t(q.n),mode:mn,num:s.done?L('готово','done'):p+' / '+q.n,pc:s.done?100:pc,r:Q_REWARD})}).join('');
   const h=new Date(),left=Math.max(0,Math.ceil((new Date(h.getFullYear(),h.getMonth(),h.getDate()+1)-h)/36e5));
   $('questFoot').innerHTML=L(`Все три задания: ещё <b>+${Q_BONUS} ◆</b>. Серия дней: <b>${m.streak||0}</b>. Новые задания через ${left} ч.`,`All three: another <b>+${Q_BONUS} ◆</b>. Day streak: <b>${m.streak||0}</b>. New quests in ${left} h.`);
   $('questList').insertAdjacentHTML('beforeend',weekHTML(m));$('questList').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>weekClaim(b.dataset.w));
@@ -7712,7 +7743,10 @@ const WEEKLY=[{id:'w_games',n:15,r:100,t:n=>L(`Сыграй ${n} партий`,`
 function weekGet(m){const k=weekKey();if(!m.week||m.week.k!==k)m.week={k,games:0,modes:[],days:0,time:0,cl:{}};return m.week}
 function weekTrack(m,r){const w=weekGet(m);w.games++;w.time+=r.time||0;if(!w.modes.includes(r.mode))w.modes.push(r.mode)}
 function weekHTML(m){const w=weekGet(m),d=new Date(),left=7-((d.getDay()+6)%7);return `<div class="wkHead"><b>${L('Задания недели','Weekly quests')}</b><small>${L('обновятся через','reset in')} ${left} ${L('дн.','d')}</small></div>`+WEEKLY.map(q=>{const v=Math.min(q.n,q.v(w)),done=v>=q.n,cl=w.cl[q.id];
-  return `<div class="quest wk${cl?' done':''}"><span class="medal" style="--ring:${cl?'#ffd77a':done?'#5cff9d':'#c0a0ff'}"><svg viewBox="0 0 24 24">${cl?'<path d="M6 12l4 4 8-9"/>':'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><div><b>${q.t(q.n)}</b><small>${v} / ${q.n} · +${q.r} ◆</small><span class="qbar"><i style="width:${v/q.n*100}%"></i></span></div>${done&&!cl?`<button class="wkClaim" data-w="${q.id}">${L('Забрать','Claim')}</button>`:''}</div>`}).join('')}
+  return qCard({wk:1,done:cl,ready:done&&!cl,cc:['#c0a0ff','#3a1a7a'],ic:`<svg class="qLine" viewBox="0 0 24 24">${QIC[q.id]||QIC.w_games}</svg>`,t:q.t(q.n),mode:L('неделя','week'),num:cl?L('получено','claimed'):v+' / '+q.n,pc:cl?100:v/q.n*100,r:q.r,claim:done&&!cl?`<button class="wkClaim" data-w="${q.id}">${L('Забрать','Claim')}<br>+${q.r}${GEMI}</button>`:''})}).join('')}
+const QIC={w_games:'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11" r="1.1" fill="currentColor"/><circle cx="18" cy="13.8" r="1.1" fill="currentColor"/>',w_modes:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/>',w_days:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',w_time:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>'};
+function qCard(o){const bd=o.done?'<path d="M6 12.5l4 4 8-9"/>':o.wk?'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>':'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>';
+  return `<div class="quest qz${o.wk?' wk':''}${o.done?' done':''}${o.ready?' ready':''}" style="--qa:${o.cc[0]};--qb:${o.cc[1]}"><span class="qTile">${o.ic}<em class="qStat"><svg viewBox="0 0 24 24">${bd}</svg></em></span><div class="qMid"><b>${o.t}</b><span class="qMeta"><span class="qMode">${o.mode}</span><span class="qNum">${o.num}</span></span><span class="qbar"><i style="width:${Math.max(0,Math.min(100,o.pc))}%"></i></span></div>${o.claim||`<span class="qRew">+${o.r}${GEMI}</span>`}</div>`}
 function weekClaim(id){const m=metaLoad(),w=weekGet(m),q=WEEKLY.find(x=>x.id===id);if(!q||w.cl[id]||q.v(w)<q.n)return;w.cl[id]=1;if(WEEKLY.every(x=>w.cl[x.id]))m.weeksDone=(m.weeksDone||0)+1;save('echoloop_meta',m);save('echoloop_shards',load('echoloop_shards',0)+q.r);sfx('level');toast(L('Задание недели','Weekly quest'),'+'+q.r+' ◆','#c0a0ff');achSweep();openQuests()}
 function achSweep(){const m=metaLoad();let coins=0;for(const a of ACH){if(m.ach[a.id])continue;let ok=false;try{ok=!!a.c(m,null)}catch(_){}if(ok){m.ach[a.id]=Date.now();coins+=a.r;toast(L(...a.n),L(...a.d)+' · +'+a.r+' ◆',a.ring,a.ic)}}save('echoloop_meta',m);if(coins)save('echoloop_shards',load('echoloop_shards',0)+coins)}
 $('questBtn').onclick=()=>{initAudio();openQuests()};
