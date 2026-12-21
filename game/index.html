@@ -2680,6 +2680,32 @@ body[data-m=zen]:is(#_#_#_,body) :is(#over,#pause)>.panel .strip.quiet:active{tr
 #dock:is(#_#_#_,#dock) .dkMk .dkBtns .buy:only-child em{flex-basis:100%;text-align:center}
 #dock:is(#_#_#_,#dock) .dkMk .dkBtns .buy:only-child em{font-size:10px!important;letter-spacing:.08em!important;opacity:.85;display:block}
 #dock:is(#_#_#_,#dock) .dkMkSum i{text-transform:uppercase!important}
+
+/* Deep dock: contract work orders with kind icons + gold reward stamps; Aurora journal capsule pips + parchment note */
+#dock:is(#_#_#_,#dock)>.panel .dcBox{gap:8px}
+#dock:is(#_#_#_,#dock)>.panel .dcHead{display:flex!important;align-items:center;gap:7px}
+#dock:is(#_#_#_,#dock)>.panel .dcHead svg,#dock:is(#_#_#_,#dock)>.panel .dlCap{width:18px;height:18px;flex:none;fill:none;stroke:#ffe27a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #0008)}
+#dock:is(#_#_#_,#dock) .dockContracts{gap:7px}
+#dock:is(#_#_#_,#dock) .dockContracts li.dcK{--k:#6fd6e8;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;padding:6px 6px 6px 6px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--k) 16%,#06202c),#061a26 60%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 40%,transparent),0 2px 0 #0006;font:600 13.5px/1.25 Commissioner,system-ui,sans-serif;color:#dff6ff}
+#dock:is(#_#_#_,#dock) .dockContracts li.k-pearl{--k:#f4e6ff}
+#dock:is(#_#_#_,#dock) .dockContracts li.k-hunt{--k:#ff8a7a}
+#dock:is(#_#_#_,#dock) .dockContracts li.k-chest{--k:#f0b050}
+#dock:is(#_#_#_,#dock) .dockContracts li.k-safe{--k:#8af0a0}
+#dock:is(#_#_#_,#dock) .dockContracts li.k-relic{--k:#c89aff}
+#dock:is(#_#_#_,#dock) .dcIco{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--k);background:radial-gradient(circle at 35% 30%,#ffffff30 0 2px,transparent 7px),radial-gradient(circle,color-mix(in srgb,var(--k) 30%,#08303e),#041620 75%);box-shadow:inset 0 0 0 2px #f0c878,inset 0 0 0 3.5px #6a4414,0 2px 0 #0007}
+#dock:is(#_#_#_,#dock) .dcIco svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dock:is(#_#_#_,#dock) .dockContracts li .dcR{display:flex!important;align-items:center;gap:4px;padding:5px 8px 5px 9px;border-radius:9px;font:800 13px/1 'JetBrains Mono',monospace!important;letter-spacing:0!important;color:#3a1e04!important;background:linear-gradient(#ffe7a0,#f0b030);box-shadow:0 0 0 1.5px #7a4a08,inset 0 1px 0 #fff8,0 2px 0 #0007;white-space:nowrap}
+#dock:is(#_#_#_,#dock) .dockContracts li .dcR::after{content:"";width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6c0,#f0b020 55%,#9a5a08);box-shadow:0 0 0 1.2px #7a4a08}
+#dock:is(#_#_#_,#dock) .dlHead{display:flex;align-items:center;gap:7px;min-width:0}
+#dock:is(#_#_#_,#dock) .dlHead b{flex:none}
+#dock:is(#_#_#_,#dock) .dlPips{display:flex;gap:4px;margin-left:auto;flex:none}
+#dock:is(#_#_#_,#dock) .dlPips i{width:8px;height:13px;border-radius:4px;background:#04121c;box-shadow:inset 0 0 0 1.2px #f0c87866}
+#dock:is(#_#_#_,#dock) .dlPips i.on{background:linear-gradient(#bff8ff,#2ab8d8);box-shadow:inset 0 0 0 1.2px #f0c878,0 0 6px #6fe0ff99}
+#dock:is(#_#_#_,#dock) .dlHead em{font:800 12px/1 'JetBrains Mono',monospace;font-style:normal;color:#ffe27a;flex:none}
+#dock:is(#_#_#_,#dock)>.panel .dockBox.log p{position:relative;margin:4px 2px 2px;padding:10px 12px 10px 14px;border-radius:4px 10px 10px 4px;background:#f3e3b8;background-image:repeating-linear-gradient(0deg,transparent 0 19px,#8a5a1c22 19px 20px);box-shadow:inset 3px 0 0 #c86a3a,inset 0 0 0 1px #8a5a1c88,0 3px 0 #0006;color:#4a2a0c!important;font:italic 600 13px/1.5 Commissioner,system-ui,sans-serif!important;transform:rotate(-.5deg)}
+#dock:is(#_#_#_,#dock)>.panel .dockBox.log p::before{content:"";position:absolute;right:14px;top:-7px;width:34px;height:13px;background:#9ee8ff88;transform:rotate(4deg);box-shadow:0 1px 0 #0003}
+#dock:is(#_#_#_,#dock)>.panel .dockBox.log p.dlNone{color:#6a4a2a!important}
+@media (max-width:340px){#dock:is(#_#_#_,#dock) .dlPips{gap:3px}#dock:is(#_#_#_,#dock) .dlPips i{width:6px;height:11px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -2888,7 +2914,7 @@ body[data-m=zen]:is(#_#_#_,body) :is(#over,#pause)>.panel .strip.quiet:active{tr
     <div class="dkTabs" id="dkTabs"><button data-t="shop">Мастерская</button><button data-t="yard">Верфь</button><button data-t="market">Рынок</button></div>
     <p class="dkHint" id="dkHint"></p>
     <div class="perks" id="dockList"></div>
-    <div class="dockBox"><b>Контракты на погружение</b><ul class="dockContracts" id="dockContracts"></ul></div>
+    <div class="dockBox dcBox"><b class="dcHead"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2.5h6v3H9z"/><path d="M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>Контракты на погружение</b><ul class="dockContracts" id="dockContracts"></ul></div>
     <div class="dockBox log" id="dockLog"></div>
     <button class="strip dive" id="diveBtn">Погрузиться</button>
     <button class="strip quiet" data-back>В меню</button>
@@ -3202,6 +3228,7 @@ Object.assign(EN_DICT,{"Нейтрофил": "Neutrophil", "NK-клетка": "N
 Object.assign(EN_DICT,{"Карманные миры": "Pocket Worlds", "Карманные": "Pocket", "Миры": "Worlds", "Главная": "Home", "Магазин": "Shop", "Перейти": "Go", "Достижения": "Achievements", "Вперёд": "Next", "Волшебный котёл": "Magic Cauldron", "готовка · 120 рецептов": "cooking · 120 recipes", "Бросай продукты в котёл, следи за огнём и помешивай. Открывай рецепты со всего мира и лови редкие блюда.": "Toss ingredients into the cauldron, watch the fire and stir. Discover recipes from around the world and catch rare dishes.", "К котлу": "To the cauldron", "Котёл ждёт первых продуктов.": "The cauldron is waiting for its first ingredients.", "Рецептов": "Recipes", "Горный даунхилл": "Mountain Downhill", "велосипед · бесконечный спуск": "bike · endless descent", "Лети вниз по горам: трамплины, ущелья, мостики и грязь. Прокачивай велосипеды, крути сальто, выполняй задания.": "Fly down the mountains: ramps, gorges, bridges and mud. Upgrade bikes, pull flips, complete quests.", "Поехать": "Ride", "Поехать!": "Ride!", "Тропа ждёт первого заезда.": "The trail is waiting for your first run.", "Рекорд": "Best", "рекорд": "best", "очки": "score", "искры": "sparks", "ГАРАЖ": "GARAGE", "Велосипеды": "Bikes", "Покраска": "Paint", "Райдер": "Rider", "КУДА ЕДЕМ": "WHERE TO", "Назад в гараж": "Back to garage", "Камешки у ручья": "Pebbles by the Stream", "дзен · слияние · 12 камней": "zen · merge · 12 stones", "Соединяй одинаковые камешки в редкие самоцветы. Они копят росинки, даже когда игра закрыта. Слушай ручей и лови светорыбку.": "Merge matching pebbles into rare gems. They gather dewdrops even while the game is closed. Listen to the stream and catch the glowfish.", "К ручью": "To the stream", "Книга": "Book", "Сумка": "Bag", "Варить": "Brew", "Веди пальцем, чтобы плыть. Подплыви к добыче, и лодка сама её подберёт. Красная кнопка атакует тварей. «Всплыть» сохраняет груз, гибель отнимает 60%.": "Drag to swim. Swim up to loot and the sub picks it up. The red button attacks creatures. «Surface» keeps your cargo, death takes 60%."});
 Object.assign(EN_DICT,{"Тропа": "Trail", "Ручей": "Stream", "Подарки": "Gifts", "уровень": "level", "откроется на петле": "unlocks at loop", "Наряды для Люма и героя. Алмазы дают задания, подарки и достижения.": "Outfits for Lum and your hero. Diamonds come from quests, gifts and achievements."});
 Object.assign(EN_DICT,{"Пройдено уровней":"Levels cleared"});
+Object.assign(EN_DICT,{"Журнал «Авроры»":"«Aurora» journal"});
 for(const [k,v] of Object.entries(EN_DICT)){const K=k.toUpperCase();if(!(K in EN_DICT))EN_DICT[K]=v.toUpperCase()}
 let TR_RE=null;
 function trs(t){if(SET.lang!=='en'||!t||typeof t!=='string'||!/[А-Яа-яЁё]/.test(t))return t;
@@ -6182,8 +6209,10 @@ const dkChip=(k,lb,v,u)=>`<span class="dkChip ${k}"><svg viewBox="0 0 24 24" ari
 function openDock(){
   DP=null;S=null;IM=null;lastMode='deep';hideHud();if(typeof imHideHud==='function')imHideHud();dHideHud();
   const sv=dSave();save('echoloop_deep',sv);$('dockMoney').textContent=sv.money;$('dockBest').textContent=sv.best;
-  $('dockContracts').innerHTML=sv.contracts.map(c=>`<li><span>${c.txt}</span><b>+${c.r} кр</b></li>`).join('');
-  $('dockLog').innerHTML=sv.logs.length?`<b>Журнал «Авроры» · ${sv.logs.length}/${LOGS.length}</b><p>«${LOGS[sv.logs[sv.logs.length-1]].t}»</p>`:`<b>Журнал «Авроры» · 0/${LOGS.length}</b><p>Где-то в каньоне лежат капсулы с записями пропавшей экспедиции.</p>`;
+  {const IC={reach:'<path d="M12 3v13M7 11l5 5 5-5"/><path d="M5 20h14M8 23h8" opacity=".6"/>',pearl:'<path d="M3 13.5h18c0 4-4 7-9 7s-9-3-9-7z"/><path d="M4 10.5c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" opacity=".7"/><path d="M8 7l1 3.5M12 4.5v5M16 7l-1 3.5" opacity=".5"/><circle cx="12" cy="12.3" r="2.6" fill="#fff8e8" stroke="none"/>',hunt:'<path d="M8 21v-6c-3-1-4-4-3-7l3 2 1-5 3 4M16 21v-6c3-1 4-4 3-7l-3 2-1-5-3 4"/>',chest:'<path d="M3 11h18v9H3zM3 11a9 6 0 0118 0"/><path d="M3 14h18"/><rect x="10.5" y="12.5" width="3" height="4" rx=".6" fill="currentColor"/>',safe:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',relic:'<path d="M9 3h6M10 3v3c-3 1-5 4-5 8 0 4 3 7 7 7s7-3 7-7c0-4-2-7-5-8V3"/><path d="M7 13h10" opacity=".6"/><circle cx="12" cy="16.5" r="1.6" fill="currentColor"/>'};
+  $('dockContracts').innerHTML=sv.contracts.map(c=>`<li class="dcK k-${c.k}"><i class="dcIco"><svg viewBox="0 0 24 24">${IC[c.k]||IC.reach}</svg></i><span>${c.txt}</span><b class="dcR">+${c.r}</b></li>`).join('')}
+  {const n=sv.logs.length,pips=LOGS.map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
+  $('dockLog').innerHTML=`<div class="dlHead"><svg class="dlCap" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="5"/><path d="M7 9h10M7 15h10"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg><b>${L('Журнал «Авроры»','«Aurora» journal')}</b><span class="dlPips">${pips}</span><em>${n}/${LOGS.length}</em></div>`+(n?`<p>«${LOGS[sv.logs[n-1]].t}»</p>`:`<p class="dlNone">Где-то в каньоне лежат капсулы с записями пропавшей экспедиции.</p>`)}
   const own=k=>sv.parts[k]||0;
   $('dkInv').innerHTML=PKEYS.filter(k=>own(k)>0).map(k=>`<span class="pc">${pIco(k)}${own(k)}</span>`).join('');
   for(const t of $('dkTabs').children)t.classList.toggle('on',t.dataset.t===dockTab);
