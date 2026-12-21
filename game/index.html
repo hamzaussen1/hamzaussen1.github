@@ -4177,7 +4177,7 @@ function showVictory(){
 $('endlessBtn').onclick=()=>{if(!S)return;S.endless=true;S.mode='play';showOnly(null);$('hud').hidden=false;$('xpWrap').hidden=false;$('dashBtn').hidden=!isTouch;
   $('loopMax').textContent=' / ∞';S.p.hp=S.p.maxHp;S.rerolls++;banner('БЕСКОНЕЧНАЯ ПЕТЛЯ');};
 $('exitWinBtn').onclick=()=>{if(S)finish(true)};
-function toMenu(){if(typeof ST!=='undefined'&&ST){ST.done=null;storyEnd()}duck(false);$('againBtn').textContent='Ещё раз';if(ZN){znEnd();ZN=null}if(DN){dnEnd();DN=null;dnHideHud()}if(BK){BK=null;bkHideHud()}if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DP){DP=null;dHideHud()}if(IM){IM=null;imHideHud()}setMode(menuMode);S=null;hideHud();showOnly('menu');refreshBest()}
+function toMenu(){if(typeof ST!=='undefined'&&ST){ST.done=null;storyEnd()}duck(false);$('againBtn').textContent='Ещё раз';if(ZN){znEnd();ZN=null}znTipReset();if(DN){dnEnd();DN=null;dnHideHud()}if(BK){BK=null;bkHideHud()}if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DP){DP=null;dHideHud()}if(IM){IM=null;imHideHud()}setMode(menuMode);S=null;hideHud();showOnly('menu');refreshBest()}
 function updateHeroUI(){const h=HEROES[heroIdx],un=heroUnlocked(h);$('heroName').textContent=un?h.name:'???';$('heroTitle').textContent=h.title;
   $('heroDesc').textContent=un?h.desc:`Откроется, когда дойдёшь до ${h.unlock}-й петли.`;$('heroDesc').parentElement.classList.toggle('locked',!un);
   const pb=$('playBtn');pb.disabled=!un;pb.textContent=un?'Играть':`Закрыто · петля ${h.unlock}`;}
@@ -6577,7 +6577,8 @@ function dStart(){
    if(seenTips.d_start){const M=subById(sv.sub);dTip('d_sub_'+sv.sub,L(M.n,M.en)+'. '+L(M.how,M.howe)+'.')}}
   dTip('d_start',isTouch?'Веди пальцем, чтобы плыть. Подплыви к добыче, и лодка сама её подберёт. Красная кнопка атакует тварей. «Всплыть» сохраняет груз, гибель отнимает 60%.':'WASD — плыть, F — клешни, пробел — сонар, E — всплыть.');
 }
-function dTip(key,text,force){if(!force&&seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.remove('im');el.classList.add('dp');el.style.visibility='visible';tipTimer=force?8:6.5}
+function dTip(key,text,force){if(!force&&seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');el.textContent=text;el.hidden=false;el.classList.remove('im');el.classList.add('dp');el.style.visibility='visible';tipTimer=force?8:6.5;dTipPlace(el)}
+function dTipPlace(el){el.style.top='';el.style.bottom='';if(innerHeight>innerWidth){let bt=innerHeight;for(const id of ['dpClaw','dpSonar','dpSurface']){const b=$(id);if(b&&!b.hidden&&b.offsetHeight)bt=Math.min(bt,b.getBoundingClientRect().top)}if(bt<innerHeight){el.style.top='auto';el.style.bottom=Math.round(innerHeight-bt+8)+'px';return}}const dc=$('dpContracts');if(!dc||dc.hidden||!dc.offsetHeight)return;const r=dc.getBoundingClientRect(),t=el.getBoundingClientRect();if(t.top<r.bottom+6&&t.bottom>r.top-6)el.style.top=Math.round(r.bottom+8)+'px'}
 function dHideHud(){for(const id of ['dpHud','dpSonar','dpSurface','dpClaw'])$(id).hidden=true;$('tip').hidden=true;$('tip').classList.remove('dp');tipTimer=0}
 function genChunk(i){
   const R=dRng(Math.floor(DP.seed*1000)+i*7919),y0=i*CHUNK,dm=y0/10;
