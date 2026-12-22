@@ -3441,6 +3441,18 @@ body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;botto
 .ach.lk .achPg>i{flex:1;height:5px;border-radius:9px;background:#0a103a;box-shadow:inset 0 1px 1px #0008,0 0 0 1px #ffffff14;overflow:hidden}
 .ach.lk .achPg>i>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--ring) 60%,#fff 0%),var(--ring));box-shadow:0 0 6px var(--ring)}
 .ach.lk .achPg>em{font:800 9.5px/1 Rubik,sans-serif;font-style:normal;color:#c8d4ff;white-space:nowrap;letter-spacing:.02em}
+
+/* Shop: the free 'no hat' tile carried a bare ∅ where every other tile names its tier */
+#shop:is(#_#_#_,#shop) .sTier.sNo{font-size:9px!important;padding:2px 7px!important;background:linear-gradient(#6a78c8,#3a4690)!important;color:#eef2ff!important}
+/* Shop tabs: four tabs in a sideways scroller showed two and a half; lay them out as a grid so all four are visible */
+#shopTabs:is(#_#_#_,#shopTabs){display:grid!important;grid-template-columns:151fr 142fr;gap:6px 5px!important;overflow:visible!important;padding-inline:0!important;mask:none!important;-webkit-mask:none!important}
+#shopTabs:is(#_#_#_,#shopTabs)>.bTab{min-width:0!important;width:auto!important;justify-content:center;white-space:nowrap;padding-inline:6px!important;font-size:12px!important;flex:none!important}
+#shopTabs:is(#_#_#_,#shopTabs)>.bTab em{margin-left:5px!important}
+#shopTabs:is(#_#_#_,#shopTabs){margin-inline:0!important;width:auto!important}
+#shopTabs:is(#_#_#_,#shopTabs)>.bTab>i{margin-right:4px!important;flex:none}
+@media (orientation:landscape){#shopTabs:is(#_#_#_,#shopTabs){grid-template-columns:1.12fr 1.04fr 1.04fr .8fr}
+#shopTabs:is(#_#_#_,#shopTabs)>.bTab{font-size:11px!important;padding-inline:4px!important;letter-spacing:0!important}
+#shopTabs:is(#_#_#_,#shopTabs)>.bTab em{margin-left:4px!important;padding-inline:5px!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -8475,7 +8487,7 @@ function shopRender(){const s=shopLoad(),gems=load('echoloop_shards',0);$('shopG
   $('shopTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{shopCat=b.dataset.k;sfx('click');shopRender()});
   const on=$('shopTabs').querySelector('.on');if(on)try{const T=$('shopTabs');T.scrollLeft=Math.max(0,on.offsetLeft-T.offsetLeft-(T.clientWidth-on.offsetWidth)/2)}catch(e){}
   $('shopGrid').innerHTML=SHOP.filter(x=>x.cat===shopCat).map(it=>{const own=it.p===0||s.own[it.id],eq=s.eq[it.cat]===it.id||(!s.eq[it.cat]&&it.p===0);const src=shopThumbC[it.id]||(shopThumbC[it.id]=shopThumb(it)),T=it.p?shopTier(it.p):0,poor=!own&&gems<it.p;
-    return `<button class="sItem t${T}${eq?' eq':''}${own?' own':''}${poor?' poor':''}" data-id="${it.id}"><span class="sPic"><img src="${src}" alt="">${T?`<em class="sTier">${TN[T]}</em>`:''}${own?`<em class="sOwn">${eq?'★':'✓'}</em>`:''}</span><b>${L(...it.n)}</b><span class="sPrice">${eq?L('Надето','Equipped'):own?L('Надеть','Equip'):`${poor?SHOP_LK:GEMI}${it.p}`}</span>${poor?`<small class="sNeed">${L('ещё','need')} ${it.p-gems} ${GEMI}</small>`:''}</button>`}).join('')+(shopCat==='hat'?`<button class="sItem t0${!s.eq.hat?' eq':''} own" data-id=""><span class="sPic"><img src="${shopThumbC._none||(shopThumbC._none=shopThumb({cat:'hat',id:'',p:0}))}" alt=""><em class="sTier sNo">∅</em>${!s.eq.hat?'<em class="sOwn">★</em>':''}</span><b>${L('Без шапки','No hat')}</b><span class="sPrice">${!s.eq.hat?L('Надето','Equipped'):L('Снять','Take off')}</span></button>`:'');
+    return `<button class="sItem t${T}${eq?' eq':''}${own?' own':''}${poor?' poor':''}" data-id="${it.id}"><span class="sPic"><img src="${src}" alt="">${T?`<em class="sTier">${TN[T]}</em>`:''}${own?`<em class="sOwn">${eq?'★':'✓'}</em>`:''}</span><b>${L(...it.n)}</b><span class="sPrice">${eq?L('Надето','Equipped'):own?L('Надеть','Equip'):`${poor?SHOP_LK:GEMI}${it.p}`}</span>${poor?`<small class="sNeed">${L('ещё','need')} ${it.p-gems} ${GEMI}</small>`:''}</button>`}).join('')+(shopCat==='hat'?`<button class="sItem t0${!s.eq.hat?' eq':''} own" data-id=""><span class="sPic"><img src="${shopThumbC._none||(shopThumbC._none=shopThumb({cat:'hat',id:'',p:0}))}" alt=""><em class="sTier sNo">${L('Базовое','Basic')}</em>${!s.eq.hat?'<em class="sOwn">★</em>':''}</span><b>${L('Без шапки','No hat')}</b><span class="sPrice">${!s.eq.hat?L('Надето','Equipped'):L('Снять','Take off')}</span></button>`:'');
   $('shopGrid').querySelectorAll('.sItem').forEach(b=>b.onclick=()=>shopTap(b.dataset.id))}
 function shopTap(id){const s=shopLoad();if(!id){s.eq.hat='';save('echoloop_shop',s);shopApply();sfx('click');shopRender();return}const it=SHOP.find(x=>x.id===id);if(!it)return;
   if(!(it.p===0||s.own[id])){const gems=load('echoloop_shards',0);if(gems<it.p){sfx('deny');toast(L('Не хватает алмазов','Not enough gems'),L('Выполняй задания и открывай подарки','Do quests and open gifts'),'#ff6a8a');return}
