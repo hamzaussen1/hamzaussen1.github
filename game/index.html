@@ -3225,6 +3225,29 @@ body.dnOn.dnCook #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 11
 body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem{background:repeating-linear-gradient(90deg,transparent 0 30px,#00000010 30px 31px),linear-gradient(#f8ecc8,#e4cc94)!important;box-shadow:inset 0 0 0 2px #7a4a1c,inset 0 2px 0 #fff8,0 3px 0 #0006!important;border:0!important}
 body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem b{color:#3a2410!important;text-shadow:none!important}
 body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem small{color:#8a5a24!important;text-shadow:none!important;opacity:1!important}
+
+/* Echo level-up, short landscape (640x360): three stacked cards made the window 476px tall, so the 3rd card and Reroll / Skip were off screen.
+   Cards side by side (icon on top), the actions under them: the whole choice fits on one screen. */
+@media (orientation:landscape) and (max-height:620px){
+#levelup:is(#_#_#_,#levelup) > .panel{width:min(calc(100vw - 32px),860px)!important;max-width:none!important;padding:12px 16px 10px!important;gap:7px!important;max-height:calc(100dvh - 24px);box-sizing:border-box}
+#levelup:is(#_#_#_,#levelup) #luTitle{font-size:22px!important;margin:0!important}
+#levelup:is(#_#_#_,#levelup) #cards{flex-direction:row!important;align-items:stretch!important;gap:8px!important}
+#levelup:is(#_#_#_,#levelup) #cards > .opt{flex:1 1 0!important;min-width:0!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;padding:10px 10px 10px!important;min-height:0!important;height:auto!important}
+#levelup:is(#_#_#_,#levelup) #cards > .opt .medal{width:36px!important;height:36px!important;flex:0 0 36px!important;align-self:flex-start}
+#levelup:is(#_#_#_,#levelup) #cards > .opt .txt{width:100%;gap:3px!important}
+#levelup:is(#_#_#_,#levelup) #cards > .opt .txt .nm{font-size:15px!important;line-height:1.15!important}
+#levelup:is(#_#_#_,#levelup) #cards > .opt .txt .kind{font-size:9px!important;line-height:1.25!important}
+#levelup:is(#_#_#_,#levelup) #cards > .opt .txt .ds{font-size:11.5px!important;line-height:1.3!important}
+#levelup:is(#_#_#_,#levelup) #cards > .opt .txt .evoHint{font-size:10.5px!important;line-height:1.25!important;padding:5px 7px 5px 22px!important}
+#levelup:is(#_#_#_,#levelup) #luActions{margin-top:2px!important}
+#levelup:is(#_#_#_,#levelup) #luActions > .strip{min-height:42px!important;height:42px!important}
+}
+
+/* Echo HUD, small landscape phones (640x360): the loop card + HP bar bases pushed the pause button onto a second row under the HP bar */
+@media (orientation:landscape) and (max-height:620px) and (max-width:760px){
+#hud:is(#_#_#_,#hud) .loopInfo{width:clamp(150px,26vw,240px)}
+#hud:is(#_#_#_,#hud) .hpRow{flex:1 1 140px;min-width:0}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
