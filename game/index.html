@@ -8497,13 +8497,15 @@ function cbRender(){
   // top panel: hold, score, next
   if(L.land){cbSidePanels(L,C);cbEventDraw(L);return}
   const ps=Math.max(9,Math.min(Math.round(cs*.38),Math.floor(L.bw/14))),ty=L.oy-ps*3.6-12;
+  // on narrow phones the bar was squeezed into the board's width and the score text spilled out: let it use the empty cave on both sides
+  const ex=Math.max(0,Math.min(44,(W-L.bw)/2-12)),lx0=L.ox-ex,rx0=L.ox+L.bw+ex;
   cx.font='800 9px Commissioner, sans-serif';cx.textBaseline='middle';
   const tab=(txt,x,al)=>{const tw=cx.measureText(txt).width+14,th=14,tx=al?x-tw:x,yy=ty-th-6;cx.save();let gr=cx.createLinearGradient(0,yy,0,yy+th);gr.addColorStop(0,'#fff0b0');gr.addColorStop(.5,'#e0b048');gr.addColorStop(1,'#9a6418');cx.fillStyle=gr;cx.beginPath();cx.moveTo(tx+5,yy);cx.lineTo(tx+tw-5,yy);cx.quadraticCurveTo(tx+tw,yy,tx+tw,yy+5);cx.lineTo(tx+tw,yy+th);cx.lineTo(tx,yy+th);cx.lineTo(tx,yy+5);cx.quadraticCurveTo(tx,yy,tx+5,yy);cx.closePath();cx.fill();cx.strokeStyle='#3a2208';cx.lineWidth=1.5;cx.stroke();
     cx.fillStyle='rgba(255,255,255,.45)';cx.fillRect(tx+3,yy+2,tw-6,2);cx.textAlign='center';cx.fillStyle='#3a1a04';cx.fillText(txt,tx+tw/2,yy+th/2+1);cx.restore()};
-  tab(kTr('ЗАПАС','HOLD'),L.ox+6,0);tab(kTr('ДАЛЕЕ','NEXT'),L.ox+L.bw-6,1);cx.textBaseline='alphabetic';
-  cbPanel(L.ox,ty,ps*4.4,ps*3,1);if(C.hold){cbDrawFit(C.hold,L.ox,ty,ps*4.4,ps*3,C.canHold?1:.4)}else cbEmptyHold(L.ox,ty,ps*4.4,ps*3,ps)
-  let nbx=L.ox+L.bw,pcx=W/2;{let bx=nbx;for(let i=0;i<2;i++){const q=C.next[i],sc2=i?ps*.72:ps,w=4.4*sc2;bx-=w+(i?16:0);cbPanel(bx,ty,w,sc2*3,i?2:1);cbDrawFit(q,bx,ty,w,sc2*3,i?.75:1);if(i){const bx2=bx-2,by2=ty-2;cx.save();const bg=cx.createLinearGradient(0,by2-6,0,by2+6);bg.addColorStop(0,'#f4f4ff');bg.addColorStop(1,'#6a6c8a');cx.fillStyle=bg;cx.strokeStyle='#22243a';cx.lineWidth=1.2;cx.beginPath();cx.arc(bx2,by2,6,0,TAU);cx.fill();cx.stroke();cx.fillStyle='#22243a';cx.font='800 8px Commissioner, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('2',bx2,by2+.5);cx.restore()}}nbx=bx}
-  {const x0=L.ox+ps*4.4+12,x1=nbx-12,w=x1-x0;cbSW=w;const y0=ty-ps*1.05,h=ps*4.45,r=Math.min(14,h*.3);if(w>40){pcx=x0+w/2;cx.save();
+  tab(kTr('ЗАПАС','HOLD'),lx0+6,0);tab(kTr('ДАЛЕЕ','NEXT'),rx0-6,1);cx.textBaseline='alphabetic';
+  cbPanel(lx0,ty,ps*4.4,ps*3,1);if(C.hold){cbDrawFit(C.hold,lx0,ty,ps*4.4,ps*3,C.canHold?1:.4)}else cbEmptyHold(lx0,ty,ps*4.4,ps*3,ps)
+  let nbx=rx0,pcx=W/2;{let bx=nbx;for(let i=0;i<2;i++){const q=C.next[i],sc2=i?ps*.72:ps,w=4.4*sc2;bx-=w+(i?16:0);cbPanel(bx,ty,w,sc2*3,i?2:1);cbDrawFit(q,bx,ty,w,sc2*3,i?.75:1);if(i){const bx2=bx-2,by2=ty-2;cx.save();const bg=cx.createLinearGradient(0,by2-6,0,by2+6);bg.addColorStop(0,'#f4f4ff');bg.addColorStop(1,'#6a6c8a');cx.fillStyle=bg;cx.strokeStyle='#22243a';cx.lineWidth=1.2;cx.beginPath();cx.arc(bx2,by2,6,0,TAU);cx.fill();cx.stroke();cx.fillStyle='#22243a';cx.font='800 8px Commissioner, sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('2',bx2,by2+.5);cx.restore()}}nbx=bx}
+  {const x0=lx0+ps*4.4+12,x1=nbx-12,w=x1-x0;cbSW=w;const y0=ty-ps*1.05,h=ps*4.45,r=Math.min(14,h*.3);if(w>40){pcx=x0+w/2;cx.save();
     cx.shadowColor='rgba(0,0,0,.5)';cx.shadowBlur=10;cx.shadowOffsetY=4;let gr=cx.createLinearGradient(0,y0,0,y0+h);gr.addColorStop(0,'#4a2a8a');gr.addColorStop(.5,'#2a1660');gr.addColorStop(1,'#180c3c');cx.fillStyle=gr;rr(cx,x0,y0,w,h,r);cx.fill();cx.shadowColor='transparent';
     cx.save();rr(cx,x0,y0,w,h,r);cx.clip();const hg=cx.createRadialGradient(x0+w/2,y0,2,x0+w/2,y0,w*.7);hg.addColorStop(0,'rgba(200,170,255,.35)');hg.addColorStop(1,'rgba(200,170,255,0)');cx.fillStyle=hg;cx.fillRect(x0,y0,w,h);
      cx.globalAlpha=.18;cx.strokeStyle='#d8c8ff';cx.lineWidth=1;for(let i=0;i<5;i++){const fx=x0+w*(.1+i*.2);cx.beginPath();cx.moveTo(fx,y0+h);cx.lineTo(fx+w*.06,y0+h*.55);cx.lineTo(fx+w*.12,y0+h);cx.stroke()}cx.globalAlpha=1;cx.restore();
@@ -8514,7 +8516,7 @@ function cbRender(){
     cx.restore()}}
   cx.textAlign='center';cx.font='800 '+Math.round(ps*1.5)+'px Commissioner, sans-serif';cx.fillStyle='#1a0c30';cx.fillText(String(C.score),pcx,ty+ps*1.85+2);cx.fillStyle='#fff3d6';cx.fillText(String(C.score),pcx,ty+ps*1.85);
   cx.fillStyle='#c8b8ff';{const lt=kTr(`УРОВЕНЬ ${C.level} · РЯДЫ ${C.lines}`,`LEVEL ${C.level} · ROWS ${C.lines}`),mw=Math.max(40,cbSW-18);let fz=9;cx.font=`800 ${fz}px Commissioner, sans-serif`;while(fz>6.5&&cx.measureText(lt).width>mw){fz-=.5;cx.font=`800 ${fz}px Commissioner, sans-serif`}cx.fillText(lt,pcx,ty+ps*2.85)}
-  cx.fillStyle='#ffcf5a';cx.font='800 9px Commissioner, sans-serif';cx.fillText(kTr('РЕКОРД ','BEST ')+Math.max(C.best,C.score),pcx,ty+1);
+  cx.fillStyle='#ffcf5a';{const bt=kTr('РЕКОРД ','BEST ')+Math.max(C.best,C.score);let fz=9;cx.font=`800 ${fz}px Commissioner, sans-serif`;while(fz>6.5&&cx.measureText(bt).width>cbSW-14){fz-=.5;cx.font=`800 ${fz}px Commissioner, sans-serif`}cx.fillText(bt,pcx,ty+1)}
   cbEventDraw(L);
 }
 function cbEmptyHold(x0,y0,bw2,bh2,ps){const fs=Math.max(7,Math.round(ps*.55)),tyB=y0+bh2-8-fs*.5,av=Math.max(8,tyB-fs*.6-3-(y0+7)),z=Math.min(av/1.85,bw2*.15),mx=x0+bw2/2,my=y0+7+av/2+z*.1,pu=.5+.5*Math.sin((CB&&CB.time||0)*2);cx.save();
