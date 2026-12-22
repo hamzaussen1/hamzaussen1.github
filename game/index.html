@@ -3593,6 +3593,27 @@ body[data-m="cascade"] #over:is(#_#_#_,#over) .stats>div{padding:6px 6px 5px!imp
 body[data-m="cascade"] #over:is(#_#_#_,#over) .stats>div>span{font-size:8.5px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
 body[data-m="cascade"] #over:is(#_#_#_,#over) .stats>div>b{font-size:17px!important;line-height:1.1!important;margin-top:2px!important}
 }
+
+/* Deep and Echo results on short portrait phones: the windows ran 33-126px past the screen and 'В меню' was cut or hidden.
+   Four stats in one row and a tighter tip and build card bring them back. In any four-in-a-row layout Echo's small stat
+   icons sat on top of the numbers, so they are hidden there. */
+@media (orientation:portrait) and (max-height:760px){
+body:is([data-m="deep"],[data-m="echo"]) #over:is(#_#_#_,#over) .stats{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
+body:is([data-m="deep"],[data-m="echo"]) #over:is(#_#_#_,#over) .stats>div{padding:6px 6px 5px!important;min-height:0!important}
+body:is([data-m="deep"],[data-m="echo"]) #over:is(#_#_#_,#over) .stats>div>span{font-size:8.5px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+body:is([data-m="deep"],[data-m="echo"]) #over:is(#_#_#_,#over) .stats>div>b{font-size:17px!important;line-height:1.1!important;margin-top:2px!important}
+body:is([data-m="deep"],[data-m="echo"]) #over:is(#_#_#_,#over) #overTip{font-size:11.5px!important;line-height:1.35!important;padding-block:8px!important;margin-block:8px!important}
+body[data-m="echo"] #over:is(#_#_#_,#over) #buildO{padding-block:8px!important;margin-block:8px!important}
+body[data-m="echo"] #over:is(#_#_#_,#over)>.panel{row-gap:9px!important;gap:9px!important}
+body[data-m="echo"] #over:is(#_#_#_,#over) .overBtns{gap:8px!important}
+body[data-m="echo"] #over:is(#_#_#_,#over) .overBtns>.strip{min-height:0!important;padding-block:12px!important}
+body[data-m="echo"] #over:is(#_#_#_,#over) #shardLine{margin-block:0!important}
+body[data-m="echo"] #over:is(#_#_#_,#over) #buildO small,body[data-m="echo"] #over:is(#_#_#_,#over) #buildO p{font-size:11px!important;line-height:1.3!important}
+}
+@media (orientation:portrait) and (max-height:760px),(orientation:landscape) and (max-height:620px){
+body[data-m="echo"]:is(#_#_#_#_#_,body) #over>.panel .stats>div::after,body[data-m="echo"]:is(#_#_#_#_#_,body) #over>.panel .stats>div::before{display:none!important}
+body[data-m="echo"]:is(#_#_#_#_#_,body) #over>.panel .stats>div{background-image:linear-gradient(#0b3e3c,#072a28)!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
