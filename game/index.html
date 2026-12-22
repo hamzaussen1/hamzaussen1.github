@@ -3690,6 +3690,14 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
 #home:is(#_#_#_#_,#home) .hLum .homeSay{right:82%!important;left:auto!important;bottom:62%!important;width:min(42vw,165px)!important;max-width:min(42vw,165px)!important}
 #home:is(#_#_#_#_,#home) .hLum .homeSay::after{right:-8px!important;left:auto!important;bottom:14px!important;border:9px solid transparent!important;border-left-color:#fff!important;border-right:0!important}
 }
+
+/* Records and the Diner shop: the sticky 'Назад'/'Закрыть' floated over the scrolling list (rows showed round it; ~410px wide in a
+   608px panel in landscape). Same full-width band as the other sheets. The chef's bag and the Immune lab have short content, so they
+   keep their button width, but lose the dark drop-shadow smear around it. */
+:is(#rec,#crShop):is(#_#_#_#_#_,#rec,#crShop)>.panel>.strip{width:100%!important;margin-inline:0!important;filter:none!important;--band:#111b54;
+ box-shadow:inset 0 -5px 0 #c4600a,inset 0 3px 0 #fffbe0,0 4px 0 #8a4a10,0 0 0 10px var(--band),0 26px 0 10px var(--band),0 -16px 16px 10px color-mix(in srgb,var(--band) 90%,transparent)!important}
+#crShop:is(#_#_#_#_#_,#crShop)>.panel>.strip{--band:#f3e1bb}
+:is(#crBag,#imLabSheet):is(#_#_#_#_#_,#crBag,#imLabSheet)>.panel>:is(.strip,#imLabBack){filter:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
