@@ -3256,6 +3256,39 @@ body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem small{color:#8a5a24!im
 #ktMap .kmNode:is(#_#_#_#_,.kmNode)>.kmGift>img{width:22px;height:22px}
 #ktMap:is(#_#_#_,#ktMap) .kmNodes{row-gap:8px}
 }
+
+/* Immune disease map, short landscape (640x360): the 491px panel was centred in a 360px screen, so its title and subtitle sat above the top edge
+   (unreachable by scroll). Two columns: title, progress, Lab and Back on the left; the disease list scrolls on the right. */
+@media (orientation:landscape) and (max-height:620px){
+#imMap:is(#_#_#_,#imMap) > .panel{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto auto auto auto minmax(0,1fr);column-gap:18px;row-gap:8px;align-items:start;max-width:min(980px,calc(100vw - 24px))!important;width:100%;max-height:calc(100dvh - 28px);box-sizing:border-box;padding-top:22px!important;padding-bottom:14px!important}
+#imMap:is(#_#_#_,#imMap) > .panel > .lbl:first-child{grid-column:1/-1;grid-row:1;justify-self:center}
+#imMap:is(#_#_#_,#imMap) > .panel > h2{grid-column:1;grid-row:2;margin:0!important;font-size:22px!important;text-align:left}
+#imMap:is(#_#_#_,#imMap) > .panel > .imLvSub{grid-column:1;grid-row:3;margin:0!important;text-align:left}
+#imMap:is(#_#_#_,#imMap) > .panel > .imLvSyr{grid-column:1;grid-row:4;margin:2px 0!important;width:calc(100% - 44px);justify-self:center}
+#imMap:is(#_#_#_,#imMap) > .panel > #imLabBtn{grid-column:1;grid-row:5;margin:0!important;width:100%}
+#imMap:is(#_#_#_,#imMap) > .panel > .strip.quiet{grid-column:1;grid-row:6;align-self:end;margin:0!important;width:100%;position:static!important}
+#imMap:is(#_#_#_,#imMap) > .panel > .imLvList{grid-column:2;grid-row:2/7;max-height:calc(100dvh - 78px)!important;height:100%;margin:0!important;overflow-y:auto}
+}
+
+/* Immune battle prep, short landscape (640x360): the 626px stacked panel put "В бой" two screens down.
+   Two columns: the disease facts and star task on the left, defender choice + Go on the right; Back bottom-left. */
+@media (orientation:landscape) and (max-height:620px){
+#imPick:is(#_#_#_,#imPick) > .panel{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"lbl lbl" "t sub" "fact sel" "info grid" "task grid" "back go";grid-template-rows:auto auto auto auto minmax(0,1fr) auto;column-gap:18px;row-gap:7px;align-items:start;max-width:min(980px,calc(100vw - 24px))!important;width:100%;max-height:calc(100dvh - 28px);box-sizing:border-box;padding-top:22px!important;padding-bottom:14px!important}
+#imPick:is(#_#_#_,#imPick) > .panel > .lbl:first-child{grid-area:lbl;justify-self:center}
+#imPick:is(#_#_#_,#imPick) #ipTitle{grid-area:t;margin:0!important;font-size:21px!important;text-align:left}
+#imPick:is(#_#_#_,#imPick) #ipFact{grid-area:fact;margin:0!important;text-align:left;font-size:11.5px!important;line-height:1.35}
+#imPick:is(#_#_#_,#imPick) #ipInfo{grid-area:info;margin:0!important}
+#imPick:is(#_#_#_,#imPick) #ipTask{grid-area:task;margin:0!important}
+#imPick:is(#_#_#_,#imPick) #ipSub{grid-area:sub;margin:0!important;align-self:center}
+#imPick:is(#_#_#_,#imPick) #ipSel{grid-area:sel;margin:0!important}
+#imPick:is(#_#_#_,#imPick) #ipGrid{grid-area:grid;margin:0!important;max-height:100%;min-height:0;overflow-y:auto;align-self:stretch}
+#imPick:is(#_#_#_,#imPick) #ipGo{grid-area:go;margin:0!important;width:100%}
+#imPick:is(#_#_#_,#imPick) #ipGrid > button{padding-left:7px!important;padding-right:6px!important;column-gap:6px!important}
+#imPick:is(#_#_#_,#imPick) #ipGrid > button .medal{width:30px!important;height:30px!important}
+#imPick:is(#_#_#_,#imPick) #ipGrid > button .medal img{width:34px!important;height:34px!important}
+#imPick:is(#_#_#_,#imPick) #ipGrid > button b{font-size:10.5px!important;letter-spacing:-.01em}
+#imPick:is(#_#_#_,#imPick) #ipBack{grid-area:back;margin:0!important;width:100%;position:static!important;align-self:end}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
