@@ -3636,6 +3636,22 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
    text showed around it (in landscape it was also 72% wide). Full width, with a band in the panel's navy and a short fade above. */
 #settings:is(#_#_#_#_#_#_,#settings) #setDone{width:100%!important;margin-inline:0!important;margin-top:16px!important;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;
  box-shadow:0 0 0 2px #2a1408,0 5px 0 #6a3a08,0 0 0 10px #0d1645,0 14px 0 10px #0d1645,0 -16px 16px 10px #0d1645e6!important}
+
+/* Trail garage at 360px: the stats grid had two fixed 152px columns in a 266px card, so the right column's bars ran past the card edge. */
+#bkGarage:is(#_#_#_,#bkGarage) .tbStats{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:10px!important}
+#bkGarage:is(#_#_#_,#bkGarage) .tbSt{min-width:0}
+#bkGarage:is(#_#_#_,#bkGarage) .tbSt>span{width:auto!important;flex:0 0 auto;min-width:0;white-space:nowrap}
+#bkGarage:is(#_#_#_,#bkGarage) .tbSt>i{min-width:22px}
+#bkGarage:is(#_#_#_,#bkGarage) .tbSt u{min-width:0}
+/* Garage 'Назад' and the recipe book's 'Закрыть' are sticky over scrolling content: give each a band in its panel's colour with a short fade above,
+   so cards no longer show around them. */
+@media (orientation:portrait){
+#bkGarage:is(#_#_#_#_,#bkGarage) #bkGBack{filter:none!important;box-shadow:inset 0 2px 0 #ffffff33,0 5px 0 #2a1408,0 0 0 10px #1a2f0c,0 14px 0 10px #1a2f0c,0 -16px 16px 10px #1a2f0ce6!important}
+}
+#crBook:is(#_#_#_#_,#crBook) > .panel > .strip{filter:none!important;width:100%!important;margin-inline:0!important;box-shadow:inset 0 -5px 0 #c4600a,inset 0 3px 0 #fffbe0,0 4px 0 #8a4a10,0 0 0 10px #f6ead2,0 14px 0 10px #f6ead2,0 -16px 16px 10px #f6ead2e6!important}
+@media (orientation:landscape) and (max-height:620px){
+#crBook:is(#_#_#_#_,#crBook) .crProg .crSteps{flex-wrap:wrap!important;overflow:visible!important;row-gap:4px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
