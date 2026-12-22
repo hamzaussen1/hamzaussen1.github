@@ -3564,6 +3564,23 @@ body[data-m="immune"] #over:is(#_#_#_,#over) .stats>div>span{letter-spacing:0!im
 @media (orientation:portrait) and (max-height:760px),(orientation:landscape) and (max-height:620px){
 body[data-m="immune"] #over:is(#_#_#_,#over) .stats>div>span{font-size:8.5px!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
 }
+
+/* Kitchen results on short portrait phones: after a loss (with a tip) the window was 681px tall and 'В меню' fell below the edge.
+   Four stats in one row and a tighter tip bring it back on screen. */
+@media (orientation:portrait) and (max-height:760px){
+body[data-m="kitchen"] #over:is(#_#_#_,#over) .stats{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
+body[data-m="kitchen"] #over:is(#_#_#_,#over) .stats>div{padding:6px 6px 5px!important;min-height:0!important}
+body[data-m="kitchen"] #over:is(#_#_#_,#over) .stats>div>span{font-size:8.5px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+body[data-m="kitchen"] #over:is(#_#_#_,#over) .stats>div>b{font-size:17px!important;line-height:1.1!important;margin-top:2px!important}
+body[data-m="kitchen"] #over:is(#_#_#_,#over) #overTip{font-size:11.5px!important;line-height:1.35!important;padding-block:8px!important;margin-block:8px!important}
+}
+
+/* Kitchen results on narrow phones: the cake picture covered the end of 'Уровень пройден'. Tuck the cake into the corner
+   and nudge the tag left so both read. */
+@media (max-width:420px){
+body[data-m="kitchen"]:is(#_#_#_#_#_,body) #over>.panel::after{left:auto!important;right:-6px!important;top:-34px!important;width:72px!important;height:64px!important;background-size:contain!important}
+body[data-m="kitchen"]:is(#_#_#_#_#_,body) #over>.panel>#overEyebrow{transform:translateX(-22px)}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -9037,7 +9054,7 @@ function ktFinish(win){const K=KT;K.mode='over';$('over').classList.toggle('ktLo
   if(win){const first=!sv.done[g];sv.done[g]=1;if(first&&g%2===1)reward=KUNL[(g-1)/2];save('echoloop_kitchen',sv)}
   const doneN=sv.done.filter(Boolean).length,earn=win?6+Math.floor(g/2):Math.floor(K.wave*1.5);save('echoloop_shards',load('echoloop_shards',0)+earn);K.lastWin=win;
   $('newRec').hidden=!reward;setLbl('overEyebrow',win?kTr('УРОВЕНЬ ПРОЙДЕН','LEVEL CLEAR'):kTr('ТОРТ СЪЕДЕН','CAKE EATEN'));
-  const lv=(K.loc+1)+'-'+(K.cfg.n+1);$('overTitle').textContent=win?(g===71?kTr('Кухня спасена!','The kitchen is saved!'):kTr('Уровень '+lv+' пройден','Level '+lv+' cleared')):kTr('Жуки добрались до торта','Bugs reached the cake');
+  const lv=(K.loc+1)+'-'+(K.cfg.n+1);$('overTitle').textContent=win?(g===71?kTr('Кухня спасена!','The kitchen is saved!'):kTr('Уровень '+String(lv).replace('-','\u2011')+' пройден','Level '+String(lv).replace('-','\u2011')+' cleared')):kTr('Жуки добрались до торта','Bugs reached the cake');
   $('overText').textContent=win?(reward?kTr('Новое: '+kName(reward)+'. '+KIT[reward].desc+'.','New: '+kName(reward)+'. '+(KIT[reward].de||'')+'.'):kTr('Пройдено уровней: ','Levels cleared: ')+doneN+' / 72.'):kTr('Отбито волн: '+Math.max(0,K.wave-1)+'. Совет: сначала поставь 2–3 сахарницы у торта, а желе ставь перед стрелками.','Waves held: '+Math.max(0,K.wave-1)+'. Tip: start with 2–3 sugar bowls near the cake and put jelly in front of shooters.');
   setStatLabels([kTr('Уровень','Level'),kTr('Жуков','Bugs'),kTr('Построено','Built'),kTr('Время','Time')]);$('sLoop').textContent=lv;$('sKills').textContent=K.kills;$('sLvl').textContent=K.built;$('sTime').textContent=fmtTime(K.t);
   $('buildO').innerHTML=reward?`<div class="bItem"><span class="medal" style="--ring:#ffd36b"><img src="${ktIconURL(reward)}" alt="" style="width:34px;height:34px"></span><span><b>${kName(reward)}</b><small>${KIT[reward].base?kTr('новое слияние','new fusion'):kTr('новый предмет','new item')}</small></span></div>`:'';
