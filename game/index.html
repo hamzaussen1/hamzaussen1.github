@@ -3323,6 +3323,34 @@ body #bkLoc .tlC.lock:is(#_#_#_#_,.tlC)::after{inset:0 auto 0 0!important;width:
 #crBook:is(#_#_#_,#crBook) > .panel > h2{font-size:21px!important;margin:2px 0 6px!important}
 #crBook:is(#_#_#_,#crBook) > .panel > .strip{position:sticky!important;bottom:4px!important;width:min(240px,50vw)!important;margin:10px auto 0!important;padding-block:7px!important;font-size:13px!important;z-index:5;box-shadow:0 0 0 3px #f6ead2,0 6px 0 3px #f6ead2,0 -3px 8px 4px #f6ead2b0,0 4px 0 #8a4a10!important}
 }
+
+/* Recipe book: the dish record opens at the top of a long scrolling book, so a tap on a dish further down showed nothing on screen.
+   The record card now sticks to the top of the sheet while the book scrolls, with a close button. */
+#crBook:is(#_#_#_,#crBook) #crBookInfo:has(.crInfo){position:sticky;top:6px;z-index:4}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo{position:relative;padding-right:40px!important;box-shadow:inset 0 0 0 1.5px var(--rc),0 3px 0 rgba(120,70,30,.3),0 8px 18px 2px rgba(60,30,10,.28)!important;animation:crInfoIn .22s ease-out}
+@keyframes crInfoIn{from{transform:translateY(-6px);opacity:0}}
+#crBook:is(#_#_#_,#crBook) .crInfoX{position:absolute;top:7px;right:7px;width:28px;height:28px;padding:0;border:0;border-radius:50%;cursor:pointer;
+background:radial-gradient(circle at 40% 32%,#fff6e0,#e8cfa0 70%,#c9a06a);box-shadow:inset 0 0 0 1.5px #8a5a2a,0 2px 0 #6a3a14}
+#crBook:is(#_#_#_,#crBook) .crInfoX::before,#crBook:is(#_#_#_,#crBook) .crInfoX::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.4px;border-radius:2px;background:#6a3a14;transform:translate(-50%,-50%) rotate(45deg)}
+#crBook:is(#_#_#_,#crBook) .crInfoX::after{transform:translate(-50%,-50%) rotate(-45deg)}
+#crBook:is(#_#_#_,#crBook) .crInfoX:active{transform:scale(.92)}
+@media (orientation:landscape) and (max-height:620px){
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo{padding-block:5px!important;align-items:center}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo img{width:52px!important;height:52px!important}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo>div:not(.crSt){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:1px}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo>div>:is(b,small,p){grid-column:1/-1}
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crInfo>div>small{margin:0 0 2px!important}
+}
+
+/* record card stat names were the dark-theme #cfe8e4 on cream paper */
+#crBook:is(#_#_#_,#crBook) #crBookInfo .crSt .nm{color:#5a3214;font-weight:800}
+
+/* Kitchen map at 640x360 still overflowed by 16px: trim the panel's outer margin and the right column gaps */
+@media (orientation:landscape) and (max-height:400px){
+#ktMap:is(#_#_#_,#ktMap) > .panel{margin-block:6px!important;padding-bottom:10px!important}
+#ktMap:is(#_#_#_,#ktMap) .kmR{gap:5px!important}
+#ktMap:is(#_#_#_,#ktMap) .kmNodes{row-gap:4px!important;padding-block:2px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -11198,10 +11226,10 @@ let crBookSel=null;
 function crOpenBook(){const sv=DN.sv,d=crDisc(sv),N=CR_DISH.length;const steps=[[8,L('Железный котёл','Iron cauldron')],[12,L('5-й слот','5th slot')],[22,L('Серебряный котёл','Silver cauldron')],[30,L('6-й слот','6th slot')],[40,L('Золотой котёл','Golden cauldron')],[60,L('Звёздный котёл','Star cauldron')]];
   $('crBookTop').innerHTML=`<div class="crProg"><div><b>${d}</b> / ${N} ${L('блюд открыто','dishes found')}</div><div class="crLuckL">${L('Удача повара','Chef luck')} <b>+${crLuckBase(sv)}%</b>${sv.buff?` <small>(+${sv.buff.luck}% ${L('бафф','buff')})</small>`:''}</div><div class="bar"><i style="width:${d/N*100}%"></i>${steps.map(([n])=>`<u style="left:${n/N*100}%"></u>`).join('')}</div><div class="crSteps">${steps.map(([n,t2])=>`<span class="${d>=n?'on':''}"><b>${n}</b>${t2}</span>`).join('')}</div><p>${L('Каждое новое блюдо: +1% удачи. Золотая версия: ещё +2%.','Each new dish: +1% luck. A golden version: +2% more.')}</p></div>`;
   let h='';for(let t2=4;t2>=0;t2--){const R=CR_R[t2],list=CR_DISH.filter(x=>x[3]===t2);const got=list.filter(x=>sv.book[x[0]]).length;h+=`<div class="crSec" style="--rc:${R.c}"><span>${L(...R.n)}</span><small>${got}/${list.length}</small></div><div class="crGrid">`+list.map(x=>{const e=sv.book[x[0]];return `<button class="crCell${e?'':' unk'}${crBookSel===x[0]?' sel':''}" data-id="${x[0]}" style="--rc:${R.c}"><img alt="" src="${crDishURL(x[0],e&&e.g,!e)}">${e?`<b>${L(x[1],x[2])}</b>${e.g?'<i class="gold">★</i>':''}<em style="color:${CR_RKC[crRank({id:x[0],st:e.best})]}">${crRank({id:x[0],st:e.best})}</em>`:'<b>???</b>'}</button>`}).join('')+'</div>'}
-  $('crBookGrid').innerHTML=h;$('crBookGrid').querySelectorAll('.crCell').forEach(b=>b.onclick=()=>{crBookSel=b.dataset.id;sfx('tick');crBookInfo();$('crBookGrid').querySelectorAll('.crCell').forEach(c=>c.classList.toggle('sel',c===b))});crBookInfo();crSheet('crBook')}
+  $('crBookGrid').innerHTML=h;$('crBookGrid').querySelectorAll('.crCell').forEach(b=>b.onclick=()=>{crBookSel=b.dataset.id;sfx('tick');crBookInfo();$('crBookGrid').querySelectorAll('.crCell').forEach(c=>c.classList.toggle('sel',c===b))});$('crBookInfo').onclick=ev=>{if(!ev.target.closest('.crInfoX'))return;crBookSel=null;sfx('tick');crBookInfo();$('crBookGrid').querySelectorAll('.crCell.sel').forEach(c=>c.classList.remove('sel'))};crBookInfo();crSheet('crBook')}
 function crBookInfo(){const box=$('crBookInfo'),id=crBookSel;if(!id){box.innerHTML=`<p class="crHint">${L('Нажми на блюдо, чтобы увидеть рекорд.','Tap a dish to see its record.')}</p>`;return}const d=CR_D[id],e=DN.sv.book[id],R=CR_R[d.r];
-  if(!e){const nm=x=>x[0]==='#'?L(...CR_GRP[x.slice(1)]):L(CR_ING[x][0],CR_ING[x][1]);box.innerHTML=`<div class="crInfo unk" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,0,1)}"><div><b>???</b><small style="color:${R.c}">${L(...R.n)}</small><p>${L('Подсказка: ','Hint: ')}<b>${nm(d.need[0])}</b>${d.need.length>1?L(' и ещё ',' and ')+(d.need.length-1)+L(' продукта',' more'):''}.</p></div></div>`;return}
-  box.innerHTML=`<div class="crInfo" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,e.g,0)}"><div><b>${L(...d.n)}${e.g?' <i class="gold">★</i>':''}</b><small style="color:${R.c}">${L(...R.n)} · ${L('сварено','cooked')} ${e.n}×</small>${e.best.map((v,i)=>`<div class="crSt crSm" style="--sc:${CR_STN[i][4]}"><div><div class="nm">${L(CR_STN[i][0],CR_STN[i][1])}</div><div class="bar"><i style="width:${v}%"></i></div></div><b>${v}</b></div>`).join('')}</div></div>`}
+  if(!e){const nm=x=>x[0]==='#'?L(...CR_GRP[x.slice(1)]):L(CR_ING[x][0],CR_ING[x][1]);box.innerHTML=`<div class="crInfo unk" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,0,1)}"><div><b>???</b><small style="color:${R.c}">${L(...R.n)}</small><p>${L('Подсказка: ','Hint: ')}<b>${nm(d.need[0])}</b>${d.need.length>1?L(' и ещё ',' and ')+(d.need.length-1)+L(' продукта',' more'):''}.</p></div><button class="crInfoX" aria-label="${L('Закрыть','Close')}"></button></div>`;return}
+  box.innerHTML=`<div class="crInfo" style="--rc:${R.c}"><img alt="" src="${crDishURL(id,e.g,0)}"><div><b>${L(...d.n)}${e.g?' <i class="gold">★</i>':''}</b><small style="color:${R.c}">${L(...R.n)} · ${L('сварено','cooked')} ${e.n}×</small>${e.best.map((v,i)=>`<div class="crSt crSm" style="--sc:${CR_STN[i][4]}"><div><div class="nm">${L(CR_STN[i][0],CR_STN[i][1])}</div><div class="bar"><i style="width:${v}%"></i></div></div><b>${v}</b></div>`).join('')}</div><button class="crInfoX" aria-label="${L('Закрыть','Close')}"></button></div>`}
 function crOpenBag(){const sv=DN.sv,box=$('crBagList');const merges=crMerges();
   let h=merges.map(id=>`<button class="crMerge" data-m="${id}"><img alt="" src="${crDishURL(id,1,0)}"><span><b>${L('Объединить 3 × ','Merge 3 × ')}${L(...CR_D[id].n)}</b><small>${L('→ Золотое блюдо: статы +10, цена ×3','→ Golden dish: stats +10, price ×3')}</small></span></button>`).join('');
   const list=sv.bag.map((d,i)=>({d,i})).sort((a,b)=>CR_D[b.d.id].r-CR_D[a.d.id].r||crSum(b.d)-crSum(a.d));
