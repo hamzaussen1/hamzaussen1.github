@@ -3409,6 +3409,17 @@ body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;botto
 #guide:is(#_#_#_,#guide) .gSkip{font-size:14px!important;letter-spacing:.01em!important;padding-inline:12px!important;flex:1.2 1 0%!important;white-space:nowrap}
 #guide:is(#_#_#_,#guide) .gNext{flex:2.1 1 0%!important}
 #guide:is(#_#_#_,#guide) .gSkip{flex:1.25 1 0%!important;min-width:120px}
+
+/* Toasts that pop during play (Diner, Trail, Zen queue them live): compact and clear of the pause/exit buttons */
+#toast.inPlay:is(#_#_#_,#toast){padding:5px 16px 5px 6px!important;min-width:min(270px,calc(100vw - 32px))!important;top:calc(max(10px,env(safe-area-inset-top)) + 54px)}
+#toast.inPlay:is(#_#_#_,#toast) .medal{width:36px!important;height:36px!important}
+#toast.inPlay:is(#_#_#_,#toast) .medal svg{width:18px!important;height:18px!important}
+#toast.inPlay:is(#_#_#_,#toast) b{font-size:13.5px!important}
+#toast.inPlay:is(#_#_#_,#toast) small{font-size:10.5px!important;margin-top:1px!important}
+#toast.inPlay:is(#_#_#_,#toast) .tRew{padding:4px 8px 4px 9px!important;font-size:12px!important}
+@media (orientation:landscape) and (max-height:620px){
+#toast.inPlay:is(#_#_#_,#toast){top:max(6px,env(safe-area-inset-top))!important;right:calc(max(14px,env(safe-area-inset-right)) + 58px)!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -8323,7 +8334,7 @@ const ACH=[
 const toastQ=[];let toastBusy=false;
 (function(){const el=document.getElementById('shardLine');if(!el||!window.MutationObserver)return;const fx=()=>{const parts=el.innerHTML.split(/\s*·\s*(?![^<]*<\/span>)/).map(x=>x.trim()).filter(Boolean);const out=parts.map(x=>{if(/^<span class="sc /.test(x))return x;const t=x.replace(/<[^>]+>/g,'');const k=/задани|quest/i.test(t)?'q':/\sкр$|\scr$/i.test(t)?'cr':/геро|hero/i.test(t)?'h':'c';return `<span class="sc sc-${k}">${x}</span>`}).join('');if(out!==el.innerHTML)el.innerHTML=out};new MutationObserver(fx).observe(el,{childList:true,characterData:true,subtree:true})})();
 function toast(title,sub,ring,ic){toastQ.push({title,sub,ring,ic});if(!toastBusy){toastBusy=true;setTimeout(toastNext,80)}}
-function toastNext(){if(!$('over').hidden||!$('bkSum').hidden||(S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')){toastBusy=true;setTimeout(toastNext,800);return}const t=toastQ.shift();if(!t){toastBusy=false;return}toastBusy=true;const el=$('toast');
+function toastNext(){if(!$('over').hidden||!$('bkSum').hidden||(S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')){toastBusy=true;setTimeout(toastNext,800);return}const t=toastQ.shift();if(!t){toastBusy=false;return}toastBusy=true;const el=$('toast');el.classList.toggle('inPlay',!!(ZN||DN||BK));
   const rm=/^(.*?)\s*·\s*(\+\d+\s*◆)\s*$/.exec(t.sub||''),sub=rm?rm[1]:(t.sub||'');
   el.innerHTML=`<span class="medal" style="--ring:${t.ring||'#ffd77a'}"><svg viewBox="0 0 24 24">${t.ic||'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><span class="tTx"><b>${t.title}</b><small>${sub}</small></span>${rm?`<span class="tRew">${rm[2].replace(/\s+/g,'')}</span>`:''}`;
   el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');sfx('level');vibe(30);setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{el.hidden=true;toastNext()},350)},toastQ.length>1?1500:2600)}
