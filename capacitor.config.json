@@ -1,0 +1,21 @@
+{
+  "appId": "io.github.hamzaussen1.pocketworlds",
+  "appName": "Карманные миры",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#06323E"
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "style": "DARK",
+      "insetsHandling": "css"
+    },
+    "SplashScreen": {
+      "launchAutoHide": true
+    }
+  }
+}

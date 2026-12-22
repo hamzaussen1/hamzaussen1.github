@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Карманные миры</string>
+    <string name="title_activity_main">Карманные миры</string>
+    <string name="package_name">io.github.hamzaussen1.pocketworlds</string>
+    <string name="custom_url_scheme">io.github.hamzaussen1.pocketworlds</string>
+</resources>

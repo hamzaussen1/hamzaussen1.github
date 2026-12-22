@@ -8,9 +8,13 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/build.js && electron .",
-    "dist": "node tools/build.js && electron-builder --win --dir"
+    "dist": "node tools/build.js && electron-builder --win --dir",
+    "android": "node tools/build.js && npx cap sync android && cd android && ./gradlew bundleRelease"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
     "electron": "33.2.1",
     "electron-builder": "25.1.8",
     "esbuild": "^0.24.2"
