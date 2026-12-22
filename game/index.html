@@ -3420,6 +3420,21 @@ body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;botto
 @media (orientation:landscape) and (max-height:620px){
 #toast.inPlay:is(#_#_#_,#toast){top:max(6px,env(safe-area-inset-top))!important;right:calc(max(14px,env(safe-area-inset-right)) + 58px)!important}
 }
+
+/* Short landscape: Quests and the Records hero list were one 574px-wide column (966px and 2448px to scroll); two columns, gift and headers full width */
+@media (orientation:landscape) and (max-height:620px){
+#questList:is(#_#_#_,#questList){display:grid!important;grid-template-columns:1fr 1fr;gap:8px 10px;align-items:stretch}
+#questList:is(#_#_#_,#questList)>*{margin:0!important;min-width:0}
+#questList:is(#_#_#_,#questList)>:is(.gift,.wkHead){grid-column:1/-1}
+#questList:is(#_#_#_,#questList)>.wkHead{margin-top:6px!important}
+#questList:is(#_#_#_,#questList)>.quest{padding:8px!important;grid-template-columns:40px minmax(0,1fr) 48px!important;column-gap:8px!important}
+#questList:is(#_#_#_,#questList)>.quest .qTile{width:40px!important;height:40px!important}
+#questList:is(#_#_#_,#questList)>.quest .qTile>svg{width:26px!important;height:26px!important}
+#questList:is(#_#_#_,#questList)>.quest .qMid>b{font-size:13px!important;line-height:1.2!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#questList:is(#_#_#_,#questList)>.quest .qRew{width:48px!important;min-width:0!important;padding-inline:2px!important;font-size:12px!important}
+#heroRec:is(#_#_#_,#heroRec){display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px 10px!important}
+#heroRec:is(#_#_#_,#heroRec)>*{margin:0!important;min-width:0}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
