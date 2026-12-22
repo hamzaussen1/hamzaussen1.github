@@ -3655,6 +3655,12 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
 @media (orientation:landscape) and (max-height:620px){
 #crBook:is(#_#_#_#_,#crBook) .crProg .crSteps{flex-wrap:wrap!important;overflow:visible!important;row-gap:4px!important}
 }
+
+/* 'Назад'/'Понятно' at the bottom of the upgrade tree, chronicle, quests and how-to sheets is sticky over a scrolling list:
+   rows showed around it, and in landscape it was only ~415px wide in a 608px panel. Full width on a band in the panel's colour. */
+:is(#tree,#lore,#quests,#how):is(#_#_#_#_#_,#tree,#lore,#quests,#how)>.panel>.strip{width:100%!important;margin-inline:0!important;filter:none!important;--band:#0e1748;
+ box-shadow:inset 0 -5px 0 #c4600a,inset 0 3px 0 #fffbe0,0 4px 0 #8a4a10,0 0 0 10px var(--band),0 26px 0 10px var(--band),0 -16px 16px 10px color-mix(in srgb,var(--band) 90%,transparent)!important}
+:is(#tree,#lore):is(#_#_#_#_#_,#tree,#lore)>.panel>.strip{--band:#0b3a39}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
