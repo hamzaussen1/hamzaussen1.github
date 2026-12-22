@@ -3453,6 +3453,19 @@ body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;botto
 @media (orientation:landscape){#shopTabs:is(#_#_#_,#shopTabs){grid-template-columns:1.12fr 1.04fr 1.04fr .8fr}
 #shopTabs:is(#_#_#_,#shopTabs)>.bTab{font-size:11px!important;padding-inline:4px!important;letter-spacing:0!important}
 #shopTabs:is(#_#_#_,#shopTabs)>.bTab em{margin-left:4px!important;padding-inline:5px!important}}
+
+/* Worlds picker in short landscape: the round arrow covered the names (Иммун…, Глубин…, Каскад…) and the second row ran 37px past the screen */
+@media (orientation:landscape) and (max-height:620px){
+#modes:is(#_#_#_,#modes) .modeGrid{gap:9px 12px!important}
+#modes:is(#_#_#_,#modes) .modeCard .mcIc{display:none!important}
+#modes:is(#_#_#_,#modes) .modeCard .mcBar{padding-inline:9px 6px!important;gap:4px!important}
+#modes:is(#_#_#_,#modes) .modeCard .mcTx b{font-size:14.5px!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#modes:is(#_#_#_,#modes) .modeCard .mcGo{width:22px!important;height:22px!important;flex:none}
+}
+@media (orientation:landscape) and (max-height:400px){
+#modes:is(#_#_#_,#modes) .modeCard .mcArt{height:47px!important}
+#modes:is(#_#_#_,#modes) .modeCard .mcArt img{height:100%!important;object-fit:cover}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
