@@ -13326,7 +13326,7 @@ const ZN_ST=[
  ['Речной камень','River stone','peb',['#a9bccb','#627b8c','#283946'],{band:'#f2f4ee',asp:.7}],
  ['Яшма','Jasper','peb',['#ec9a72','#b04a2c','#561a10'],{spk:'#ffd0b0',mott:'#7a2414',asp:.8}],
  ['Агат','Agate','peb',['#f8dcaa','#d48a38','#6a3010'],{agate:1,asp:.78}],
- ['Нефрит','Jade','cab',['#c4f4c0','#4cab68','#11502c'],{cloud:'#eaffea',asp:.8}],
+ ['Нефрит','Jade','cab',['#bdecb0','#3f9c5c','#0e4626'],{jade:1,asp:.8}],
  ['Бирюза','Turquoise','cab',['#b2f6ec','#38c2b4','#0c5c58'],{veins:'#3a2814',asp:.86}],
  ['Лазурит','Lapis lazuli','cab',['#7894ff','#2a3fba','#0a1258'],{gold:1,asp:.84}],
  ['Аметист','Amethyst','crys',['#f0d4ff','#9c5ce2','#3a1468'],{}],
@@ -13418,7 +13418,16 @@ function znPaint(g,l,R){const [ru,,kind,col,ex]=ZN_ST[l-1],[c1,c2,c3]=col,rng=zn
       for(let s=0;s<=40;s++){const a=s/40*TAU,rr2=k*R*.085*(1+Math.sin(a*3+k)*.06+Math.sin(a*5)*.04);const x=cx0+Math.cos(a)*rr2,y=cy0+Math.sin(a)*rr2*asp;s?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.fill()}
     g.globalAlpha=.7;g.fillStyle='#fffaf0';g.beginPath();g.ellipse(cx0,cy0,R*.08,R*.05,0,0,TAU);g.fill();g.globalAlpha=1}
   if(ex.cloud){for(let k=0;k<14;k++){g.globalAlpha=.06+rng()*.1;g.fillStyle=ex.cloud;g.beginPath();g.ellipse((rng()-.5)*R*1.6,(rng()-.5)*R*1.4*asp,R*(.2+rng()*.35),R*(.08+rng()*.14),rng()*3,0,TAU);g.fill()}g.globalAlpha=1}
-  if(ex.veins){g.strokeStyle=ex.veins;for(let k=0;k<9;k++){let x=(rng()-.5)*R*2,y=(rng()-.5)*R*2*asp,a=rng()*TAU;g.lineWidth=R*(.012+rng()*.03);g.globalAlpha=.45+rng()*.4;g.beginPath();g.moveTo(x,y);for(let s=0;s<9;s++){a+=(rng()-.5)*1.4;x+=Math.cos(a)*R*.14;y+=Math.sin(a)*R*.14;g.lineTo(x,y)}g.stroke()}g.globalAlpha=1}
+  if(ex.veins){/* turquoise: a connected spiderweb matrix of brown veins with ochre patches, not random scribbles */
+    for(let k=0;k<12;k++){g.globalAlpha=.12+rng()*.14;g.fillStyle=rng()<.5?'#7ad8c4':'#5ab0d0';g.beginPath();g.ellipse((rng()-.5)*R*1.8,(rng()-.5)*R*1.6*asp,R*(.15+rng()*.3),R*(.1+rng()*.2),rng()*3,0,TAU);g.fill()}
+    const sp=R*.3,N=Math.ceil(2.4*R/sp)+1,pt=[];for(let a=0;a<N;a++){pt[a]=[];for(let b=0;b<N;b++)pt[a][b]=[-R*1.2+a*sp+(rng()-.5)*sp*.7,(-R*1.2+b*sp+(rng()-.5)*sp*.7)*asp]}
+    g.lineCap='round';g.lineJoin='round';const edge=(p,q)=>{const mx=(p[0]+q[0])/2+(rng()-.5)*sp*.35,my=(p[1]+q[1])/2+(rng()-.5)*sp*.35;g.lineWidth=R*(.01+rng()*rng()*.04);g.globalAlpha=.4+rng()*.4;g.beginPath();g.moveTo(p[0],p[1]);g.quadraticCurveTo(mx,my,q[0],q[1]);g.stroke()};
+    g.strokeStyle=ex.veins;for(let a=0;a<N;a++)for(let b=0;b<N;b++){if(a+1<N&&rng()<.72)edge(pt[a][b],pt[a+1][b]);if(b+1<N&&rng()<.72)edge(pt[a][b],pt[a][b+1]);if(a+1<N&&b+1<N&&rng()<.18)edge(pt[a][b],pt[a+1][b+1])}
+    for(let k=0;k<7;k++){const q=pt[1+Math.floor(rng()*(N-2))][1+Math.floor(rng()*(N-2))];g.globalAlpha=.35+rng()*.3;g.fillStyle=rng()<.5?'#6a4a22':'#a07838';g.beginPath();g.ellipse(q[0],q[1],R*(.03+rng()*.05),R*(.02+rng()*.04),rng()*3,0,TAU);g.fill()}g.globalAlpha=1}
+  if(ex.jade){/* jade: translucent body with dark green fibrous streaks and light passing through the lower side */
+    for(let k=0;k<9;k++){const y0=(rng()-.5)*R*1.4*asp,a=-.35+rng()*.3;g.save();g.rotate(a);gr=g.createLinearGradient(0,y0-R*.12,0,y0+R*.12);gr.addColorStop(0,'rgba(20,90,50,0)');{const dk=rng()<.6;gr.addColorStop(.5,`rgba(${dk?'20,90,50':'230,255,230'},${dk?.2+rng()*.2:.08+rng()*.08})`)}gr.addColorStop(1,'rgba(20,90,50,0)');g.fillStyle=gr;g.beginPath();g.moveTo(-R*1.3,y0-R*.08);for(let q=0;q<=10;q++)g.lineTo(-R*1.3+q*R*.26,y0-R*.08+Math.sin(q*1.1+k)*R*.05);for(let q=10;q>=0;q--)g.lineTo(-R*1.3+q*R*.26,y0+R*.08+Math.sin(q*.9+k)*R*.05);g.closePath();g.fill();g.restore()}
+    g.strokeStyle='rgba(16,70,38,.35)';g.lineWidth=R*.008;for(let k=0;k<40;k++){const x=(rng()-.5)*R*1.8,y=(rng()-.5)*R*1.5*asp,l=R*(.08+rng()*.15);g.beginPath();g.moveTo(x,y);g.lineTo(x+l,y-l*.35);g.stroke()}
+    gr=g.createRadialGradient(R*.28,R*.42*asp,0,R*.28,R*.42*asp,R*.7);gr.addColorStop(0,'rgba(200,255,190,.55)');gr.addColorStop(1,'rgba(160,240,160,0)');g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(-R,-R,R*2,R*2);g.globalCompositeOperation='source-over'}
   if(ex.gold){for(let k=0;k<10;k++){g.globalAlpha=.15+rng()*.2;g.fillStyle='#d8e0ff';g.beginPath();g.ellipse((rng()-.5)*R*1.8,(rng()-.5)*R*1.6*asp,R*(.1+rng()*.25),R*(.03+rng()*.06),rng()*3,0,TAU);g.fill()}
     for(let k=0;k<46;k++){const x=(rng()-.5)*R*1.9,y=(rng()-.5)*R*1.9*asp,r=R*(.015+rng()*.035);g.globalAlpha=.9;g.fillStyle='#e8b84a';g.beginPath();g.arc(x,y,r,0,TAU);g.fill();g.fillStyle='#fff4c0';g.beginPath();g.arc(x-r*.3,y-r*.3,r*.45,0,TAU);g.fill()}g.globalAlpha=1}
   if(ex.moon){/* moonstone: milky layered body with a floating blue adularescent sheen, not a flat white oval */
