@@ -3397,6 +3397,13 @@ background:radial-gradient(circle at 40% 32%,#fff6e0,#e8cfa0 70%,#c9a06a);box-sh
 /* Kitchen cake topper sat on the Again button: smaller and moved onto the frame's top-left corner, clear of the right column */
 body[data-m=kitchen]:is(#_#_#_#_#_,body) #over>.panel::after{width:58px!important;height:52px!important;top:-26px!important;right:auto!important;left:18px!important;transform:rotate(-8deg)!important}
 }
+
+/* Deep over: "в доке48 кр" ran together (the value's 1px left margin) */
+body[data-m=deep]:is(#_#_#_,body) #shardLine:is(#_#_#_,#shardLine) .sc b{margin-left:4px}
+@media (orientation:landscape) and (max-height:620px){
+/* Deep porthole ornament sat on the "В док" button: move it to the empty corner under the buttons */
+body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;bottom:16px!important;right:20px!important;width:46px!important;height:46px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
