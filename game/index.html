@@ -3509,6 +3509,12 @@ body[data-m="echo"] #tip:not(.tipSide):is(#_#_#_,#tip){top:auto!important;bottom
 }
 
 @media (orientation:portrait) and (max-height:760px) and (max-width:370px){#levelup:is(#_#_#_,#levelup) #luActions:is(#_#_#_,#luActions)>.strip .luBi{display:none!important}}
+
+/* Deep dock, short landscape: the sticky 'Погрузиться' button floated over the list with nothing behind it, so text and 'Собрать'
+   buttons showed on both sides of it and through the gap above. Make it full width with a dark deck band behind it. */
+@media (orientation:landscape) and (max-height:620px){
+#dock:is(#_#_#_,#dock) #diveBtn:is(#_#_#_,#diveBtn){width:100%!important;margin-inline:0!important;margin-top:14px!important;box-shadow:0 0 0 2px #2a1408,0 4px 0 #6a3a08,0 0 0 10px #0a1f33,0 -14px 14px 10px #0a1f33e6!important;filter:none!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
