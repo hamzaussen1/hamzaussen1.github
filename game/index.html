@@ -13332,7 +13332,7 @@ const ZN_ST=[
  ['Аметист','Amethyst','crys',['#f0d4ff','#9c5ce2','#3a1468'],{}],
  ['Лунный камень','Moonstone','cab',['#eef0f4','#b2b8c8','#5c6478'],{moon:1,asp:.82}],
  ['Опал','Opal','cab',['#fff8f2','#e6dced','#9097b2'],{opal:1,asp:.8}],
- ['Звёздный сапфир','Star sapphire','cab',['#86b0ff','#1f50ca','#06185a'],{star:1,asp:.88}],
+ ['Звёздный сапфир','Star sapphire','cab',['#6c96f0','#1a3fae','#050f44'],{star:1,asp:.88}],
  ['Сердце ручья','Heart of the stream','orb',['#e2fff8','#3fe2ca','#06504f'],{}]];
 const ZN_MAX=ZN_ST.length;
 const ZN_UP=[
@@ -13431,7 +13431,11 @@ function znPaint(g,l,R){const [ru,,kind,col,ex]=ZN_ST[l-1],[c1,c2,c3]=col,rng=zn
     const hues=[150,175,200,220,35,300,120,190];for(let k=0;k<30;k++){const x=(rng()-.5)*R*1.7,y=(rng()-.5)*R*1.5*asp,r=R*(.14+rng()*.24),h=hues[Math.floor(rng()*hues.length)];gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`hsla(${h},95%,62%,.75)`);gr.addColorStop(.6,`hsla(${h+20},90%,66%,.3)`);gr.addColorStop(1,`hsla(${h},90%,70%,0)`);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
     gr=g.createRadialGradient(-R*.2,-R*.25*asp,R*.1,0,0,R*1.1);gr.addColorStop(0,'rgba(255,252,248,.28)');gr.addColorStop(.6,'rgba(240,240,250,.14)');gr.addColorStop(1,'rgba(200,210,235,.06)');g.fillStyle=gr;g.fillRect(-R*1.2,-R*1.2,R*2.4,R*2.4);
     for(let k=0;k<22;k++){const x=(rng()-.5)*R*1.5,y=(rng()-.5)*R*1.2*asp,s2=R*(.035+rng()*.06),h=hues[Math.floor(rng()*hues.length)];g.globalAlpha=.3+rng()*.35;gr=g.createLinearGradient(x-s2,y-s2,x+s2,y+s2);gr.addColorStop(0,`hsl(${h},100%,72%)`);gr.addColorStop(1,`hsl(${h+40},100%,55%)`);g.fillStyle=gr;g.beginPath();const n=4+Math.floor(rng()*2),a0=rng()*TAU;for(let q=0;q<n;q++){const a=a0+q/n*TAU,rr=s2*(.5+rng()*.6);q?g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.8):g.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.8)}g.closePath();g.fill()}g.globalAlpha=1}
-  if(ex.star){for(let k=0;k<60;k++){g.globalAlpha=.06+rng()*.08;g.strokeStyle='#cfe0ff';g.lineWidth=R*.01;const a=Math.floor(rng()*3)*Math.PI/3,x=(rng()-.5)*R*1.8,y=(rng()-.5)*R*1.6*asp;g.beginPath();g.moveTo(x-Math.cos(a)*R*.2,y-Math.sin(a)*R*.2);g.lineTo(x+Math.cos(a)*R*.2,y+Math.sin(a)*R*.2);g.stroke()}g.globalAlpha=1}
+  if(ex.star){/* star sapphire: silky rutile sheen plus a crisp six-rayed asterism floating on the dome */
+    for(let k=0;k<90;k++){g.globalAlpha=.05+rng()*.08;g.strokeStyle='#cfe0ff';g.lineWidth=R*.008;const a=Math.floor(rng()*3)*Math.PI/3,x=(rng()-.5)*R*1.8,y=(rng()-.5)*R*1.6*asp,l=R*(.1+rng()*.2);g.beginPath();g.moveTo(x-Math.cos(a)*l,y-Math.sin(a)*l);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke()}g.globalAlpha=1;
+    const sx=-R*.08,sy=-R*.12*asp;gr=g.createRadialGradient(sx,sy,0,sx,sy,R*.55);gr.addColorStop(0,'rgba(200,225,255,.6)');gr.addColorStop(1,'rgba(150,190,255,0)');g.fillStyle=gr;g.fillRect(-R,-R,R*2,R*2);
+    g.save();g.translate(sx,sy);g.globalCompositeOperation='lighter';for(let k=0;k<3;k++){g.save();g.rotate(k*Math.PI/3+.15);const L2=R*(k===0?1.05:.9);gr=g.createLinearGradient(-L2,0,L2,0);gr.addColorStop(0,'rgba(190,215,255,0)');gr.addColorStop(.42,'rgba(210,230,255,.55)');gr.addColorStop(.5,'rgba(255,255,255,.95)');gr.addColorStop(.58,'rgba(210,230,255,.55)');gr.addColorStop(1,'rgba(190,215,255,0)');g.fillStyle=gr;g.beginPath();g.moveTo(-L2,0);g.quadraticCurveTo(0,-R*.035,L2,0);g.quadraticCurveTo(0,R*.035,-L2,0);g.fill();g.restore()}
+     gr=g.createRadialGradient(0,0,0,0,0,R*.14);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(1,'rgba(220,235,255,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,R*.14,0,TAU);g.fill();g.restore()}
   // shading: darker underside, lit rim, a soft inner core for polished stones
   gr=g.createLinearGradient(0,-R*asp,0,R*asp);gr.addColorStop(0,'rgba(255,255,255,.12)');gr.addColorStop(.55,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,10,16,.5)');g.fillStyle=gr;g.fillRect(-R*1.5,-R*1.5,R*3,R*3);
   if(kind==='cab'){gr=g.createRadialGradient(0,R*.25*asp,R*.1,0,R*.2*asp,R*.9);gr.addColorStop(0,'rgba(255,255,255,.22)');gr.addColorStop(1,'rgba(255,255,255,0)');g.globalCompositeOperation='lighter';g.fillStyle=gr;g.fillRect(-R,-R,R*2,R*2);g.globalCompositeOperation='source-over'}
