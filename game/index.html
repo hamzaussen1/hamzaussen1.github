@@ -3614,6 +3614,13 @@ body[data-m="echo"] #over:is(#_#_#_,#over) #buildO small,body[data-m="echo"] #ov
 body[data-m="echo"]:is(#_#_#_#_#_,body) #over>.panel .stats>div::after,body[data-m="echo"]:is(#_#_#_#_#_,body) #over>.panel .stats>div::before{display:none!important}
 body[data-m="echo"]:is(#_#_#_#_#_,body) #over>.panel .stats>div{background-image:linear-gradient(#0b3e3c,#072a28)!important}
 }
+
+/* Kitchen pause: in the 'Торты целы' cell the three cakes took the width and the count broke into '3 /' and '3'.
+   Put the cakes above the count so it reads in one line. */
+body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktPzC{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important}
+body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktPzC>span:not(.ktCk){min-width:0}
+body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktPzC>span:not(.ktCk)>b{white-space:nowrap!important}
+body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
