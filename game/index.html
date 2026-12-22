@@ -3404,6 +3404,11 @@ body[data-m=deep]:is(#_#_#_,body) #shardLine:is(#_#_#_,#shardLine) .sc b{margin-
 /* Deep porthole ornament sat on the "В док" button: move it to the empty corner under the buttons */
 body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;bottom:16px!important;right:20px!important;width:46px!important;height:46px!important}
 }
+
+/* Guide (Lume) buttons: "Пропустить" filled its 114px pill edge to edge (16px type, no side padding) in every mode */
+#guide:is(#_#_#_,#guide) .gSkip{font-size:14px!important;letter-spacing:.01em!important;padding-inline:12px!important;flex:1.2 1 0%!important;white-space:nowrap}
+#guide:is(#_#_#_,#guide) .gNext{flex:2.1 1 0%!important}
+#guide:is(#_#_#_,#guide) .gSkip{flex:1.25 1 0%!important;min-width:120px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
