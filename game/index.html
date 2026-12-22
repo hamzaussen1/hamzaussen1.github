@@ -3483,6 +3483,12 @@ body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;botto
 @media (orientation:landscape) and (max-height:620px){
 body[data-m="kitchen"] #tip.kt:is(#_#_#_,#tip){top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:min(560px,calc(100vw - 190px))!important;max-width:none!important;font-size:12.5px!important;line-height:1.3!important;padding-block:7px!important;min-height:0!important}
 }
+
+/* Immune tip, short landscape: it was centred over the core and the cells around it, the very cells it tells you to tap (it swallows taps).
+   Move it to the bottom edge, between the cell buttons on the left and the heat button on the right. */
+@media (orientation:landscape) and (max-height:620px){
+body[data-m="immune"] #tip.im:is(#_#_#_,#tip){top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important;width:min(440px,calc(100vw - 250px))!important;max-width:none!important;font-size:12px!important;line-height:1.28!important;padding-block:6px!important;min-height:0!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
