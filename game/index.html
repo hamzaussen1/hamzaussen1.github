@@ -3698,6 +3698,18 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
  box-shadow:inset 0 -5px 0 #c4600a,inset 0 3px 0 #fffbe0,0 4px 0 #8a4a10,0 0 0 10px var(--band),0 26px 0 10px var(--band),0 -16px 16px 10px color-mix(in srgb,var(--band) 90%,transparent)!important}
 #crShop:is(#_#_#_#_#_,#crShop)>.panel>.strip{--band:#f3e1bb}
 :is(#crBag,#imLabSheet):is(#_#_#_#_#_,#crBag,#imLabSheet)>.panel>:is(.strip,#imLabBack){filter:none!important}
+
+/* Kitchen map on short portrait phones (360x640): the level card and 'Играть' were below the fold, so the screen's main action
+   needed a scroll. The picture and the level discs are a bit smaller, and the card with 'Играть' sticks to the bottom on a
+   wooden band while the discs scroll under it; 'В меню' stays at the end of the list. */
+@media (orientation:portrait) and (max-height:760px){
+#ktMap:is(#_#_#_#_,#ktMap) #kmArt{max-height:88px!important;object-fit:cover}
+#ktMap:is(#_#_#_#_,#ktMap) .kmNode{max-width:54px!important;font-size:14px!important}
+#ktMap:is(#_#_#_#_,#ktMap) .kmNodes{gap:6px 6px!important}
+#ktMap:is(#_#_#_#_,#ktMap) #kmInfo{position:sticky;bottom:0;z-index:5;padding-top:8px;background:#5a2c0e;
+ box-shadow:0 0 0 12px #5a2c0e,0 -18px 18px 10px #5a2c0ee6;border-radius:2px;margin-bottom:16px}
+#ktMap:is(#_#_#_#_,#ktMap) #kmInfo .kmCard{margin-bottom:8px!important;padding:7px 10px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
