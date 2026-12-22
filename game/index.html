@@ -3515,6 +3515,29 @@ body[data-m="echo"] #tip:not(.tipSide):is(#_#_#_,#tip){top:auto!important;bottom
 @media (orientation:landscape) and (max-height:620px){
 #dock:is(#_#_#_,#dock) #diveBtn:is(#_#_#_,#diveBtn){width:100%!important;margin-inline:0!important;margin-top:14px!important;box-shadow:0 0 0 2px #2a1408,0 4px 0 #6a3a08,0 0 0 10px #0a1f33,0 -14px 14px 10px #0a1f33e6!important;filter:none!important}
 }
+
+/* Echo chest 'Редкий дар': make it feel like a treasure, not a plain level-up. Slow gold rays behind the window, gold title,
+   a light sweep across each rare card, gold medallions. */
+@property --luA{syntax:'<angle>';inherits:false;initial-value:0deg}
+#levelup.gold:is(#_#_#_,#levelup)::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:repeating-conic-gradient(from var(--luA) at 50% var(--rayY,34%),#ffd77a2e 0 7deg,transparent 7deg 20deg);
+ -webkit-mask:radial-gradient(circle at 50% var(--rayY,34%),#000 0,#000a 22%,transparent 62%);mask:radial-gradient(circle at 50% var(--rayY,34%),#000 0,#000a 22%,transparent 62%);
+ animation:luRays 40s linear infinite}
+#levelup.gold:is(#_#_#_,#levelup)::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 50% var(--rayY,34%),#ffd77a40,#ffb23a14 26%,transparent 48%)}
+#levelup.gold:is(#_#_#_,#levelup)>.panel{position:relative;z-index:1}
+@keyframes luRays{to{--luA:360deg}}
+#levelup.gold:is(#_#_#_,#levelup)>.panel>h2{background-image:linear-gradient(180deg,#fff6cf 0,#ffe08a 45%,#f2a92c 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:#ffd77a!important;
+ filter:drop-shadow(0 2px 0 #4a2a00) drop-shadow(0 0 10px #ffd77a66);text-shadow:none!important}
+#levelup.gold:is(#_#_#_,#levelup) .opt{position:relative;overflow:hidden;box-shadow:inset 4px 0 0 #ffd77a,inset 0 0 0 1.5px #ffd77a99,0 0 14px #ffd77a22!important}
+#levelup.gold:is(#_#_#_,#levelup) .opt::after{content:'';position:absolute;inset:-20% auto -20% -60%;width:42%;pointer-events:none;z-index:3;
+ background:linear-gradient(100deg,transparent,#fff6cf38 45%,#ffffff55 50%,#fff6cf38 55%,transparent);transform:skewX(-18deg);
+ animation:luSweep 3.6s cubic-bezier(.45,0,.2,1) infinite}
+#levelup.gold:is(#_#_#_,#levelup) .opt:nth-child(2)::after{animation-delay:.35s}
+#levelup.gold:is(#_#_#_,#levelup) .opt:nth-child(3)::after{animation-delay:.7s}
+@keyframes luSweep{0%{left:-60%}38%,100%{left:130%}}
+@media (prefers-reduced-motion:reduce){#levelup.gold:is(#_#_#_,#levelup)::before,#levelup.gold:is(#_#_#_,#levelup) .opt::after{animation:none}#levelup.gold:is(#_#_#_,#levelup) .opt::after{display:none}}
+@media (orientation:landscape) and (max-height:620px){#levelup.gold:is(#_#_#_,#levelup){--rayY:22%}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
