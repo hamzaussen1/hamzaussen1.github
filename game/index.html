@@ -13322,7 +13322,7 @@ let ZN=null;
 const ZL=(a,b)=>SET.lang==='en'?b:a;
 // ru, en, kind, [light, mid, dark], extras
 const ZN_ST=[
- ['Галька','Pebble','peb',['#d4d8d2','#8f9690','#4a514d'],{spk:'#2a302d',asp:.84}],
+ ['Галька','Pebble','peb',['#ebe4d6','#a8a092','#4e473e'],{gran:1,mott:'#d9d0bf',asp:.7}],
  ['Речной камень','River stone','peb',['#a9bccb','#627b8c','#283946'],{band:'#f2f4ee',asp:.7}],
  ['Яшма','Jasper','peb',['#ec9a72','#b04a2c','#561a10'],{spk:'#ffd0b0',mott:'#7a2414',asp:.8}],
  ['Агат','Agate','peb',['#f8dcaa','#d48a38','#6a3010'],{agate:1,asp:.78}],
@@ -13411,6 +13411,9 @@ function znPaint(g,l,R){const [ru,,kind,col,ex]=ZN_ST[l-1],[c1,c2,c3]=col,rng=zn
   if(ex.spk){for(let k=0;k<160;k++){g.globalAlpha=.25+rng()*.55;g.fillStyle=rng()<.7?ex.spk:c1;g.beginPath();g.arc((rng()-.5)*R*2,(rng()-.5)*R*2*asp,R*(.012+rng()*.03),0,TAU);g.fill()}g.globalAlpha=1}
   if(ex.band){const a=-.45+rng()*.2;g.save();g.rotate(a);g.fillStyle=ex.band;g.globalAlpha=.9;g.beginPath();g.moveTo(-R*1.3,-R*.09);for(let k=0;k<=12;k++)g.lineTo(-R*1.3+k*R*.217,-R*.1+Math.sin(k*1.3)*R*.025);for(let k=12;k>=0;k--)g.lineTo(-R*1.3+k*R*.217,R*.06+Math.sin(k*1.7)*R*.03);g.closePath();g.fill();
     g.globalAlpha=.35;g.fillRect(-R*1.3,R*.12,R*2.6,R*.03);g.fillRect(-R*1.3,-R*.17,R*2.6,R*.02);g.restore();g.globalAlpha=1}
+  if(ex.gran){/* granite pebble: flecks of dark mica, white quartz and pinkish feldspar instead of a uniform pepper */
+    const fc=['#2c2824','#3a342e','#f6f1e8','#fffaf0','#c99a84','#7a6e62'];for(let k=0;k<260;k++){const x=(rng()-.5)*R*2,y=(rng()-.5)*R*2*asp,r=R*(.012+rng()*rng()*.06),c=fc[Math.floor(rng()*fc.length)];g.globalAlpha=.35+rng()*.5;g.fillStyle=c;g.beginPath();const n=4+Math.floor(rng()*3),a0=rng()*TAU;for(let q=0;q<n;q++){const a=a0+q/n*TAU,rr=r*(.6+rng()*.6);q?g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):g.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
+    g.globalAlpha=.55;g.strokeStyle='#fbf7ee';g.lineWidth=R*.035;g.lineCap='round';g.beginPath();let qx=-R*1.1,qy=R*.25*asp;g.moveTo(qx,qy);for(let k=0;k<10;k++){qx+=R*.24;qy+=(rng()-.62)*R*.12;g.lineTo(qx,qy)}g.stroke();g.globalAlpha=.25;g.lineWidth=R*.012;g.beginPath();g.moveTo(-R*.9,R*.36*asp);g.quadraticCurveTo(0,R*.2*asp,R*.9,R*.42*asp);g.stroke();g.globalAlpha=1}
   if(ex.agate){const cx0=R*.15,cy0=R*.1*asp,cols=['#fff2d8','#e8a050','#b86424','#f6d8a8','#8a4418','#ffe8c4'];for(let k=11;k>=1;k--){g.fillStyle=cols[k%cols.length];g.globalAlpha=.85;g.beginPath();
       for(let s=0;s<=40;s++){const a=s/40*TAU,rr2=k*R*.085*(1+Math.sin(a*3+k)*.06+Math.sin(a*5)*.04);const x=cx0+Math.cos(a)*rr2,y=cy0+Math.sin(a)*rr2*asp;s?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();g.fill()}
     g.globalAlpha=.7;g.fillStyle='#fffaf0';g.beginPath();g.ellipse(cx0,cy0,R*.08,R*.05,0,0,TAU);g.fill();g.globalAlpha=1}
