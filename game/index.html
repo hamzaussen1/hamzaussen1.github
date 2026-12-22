@@ -3661,6 +3661,24 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
 :is(#tree,#lore,#quests,#how):is(#_#_#_#_#_,#tree,#lore,#quests,#how)>.panel>.strip{width:100%!important;margin-inline:0!important;filter:none!important;--band:#0e1748;
  box-shadow:inset 0 -5px 0 #c4600a,inset 0 3px 0 #fffbe0,0 4px 0 #8a4a10,0 0 0 10px var(--band),0 26px 0 10px var(--band),0 -16px 16px 10px color-mix(in srgb,var(--band) 90%,transparent)!important}
 :is(#tree,#lore):is(#_#_#_#_#_,#tree,#lore)>.panel>.strip{--band:#0b3a39}
+
+/* Mode lobby in landscape: the left column was '1fr' with an automatic minimum, so a long mode name (Иммунитет, Глубина) widened it
+   and pushed the right column (info card, play button, settings) off the screen. Both columns now have fixed limits that fit 608px,
+   and the name is a little smaller so it doesn't touch the diamond counter. */
+@media (orientation:landscape) and (max-height:620px){
+#menu:is(#_#_#_#_,#menu) .menuWrap{grid-template-columns:minmax(0,1fr) minmax(0,min(300px,50%))!important;column-gap:16px!important}
+#menu:is(#_#_#_#_,#menu) .lobbyBar{min-width:0}
+#menu:is(#_#_#_#_,#menu) .lobbyBar b#lobbyName{font-size:22px!important;letter-spacing:0!important}
+#menu:is(#_#_#_#_,#menu) .lobbyBar{gap:8px!important}
+#menu:is(#_#_#_#_,#menu) .menuBottom>.menuRow{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important}
+#menu:is(#_#_#_#_,#menu) .menuBottom{min-width:0}
+#menu:is(#_#_#_#_,#menu) .menuBottom>.playBtn{max-width:calc(100% + 24px)!important}
+#menu:is(#_#_#_#_,#menu) .menuBottom>.heroSel{max-width:calc(100% + 12px)!important}
+#menu:is(#_#_#_#_,#menu) .menuBottom{gap:8px!important}
+#menu:is(#_#_#_#_,#menu) .heroSel #heroName{font-size:18px!important;line-height:1.1!important}
+#menu:is(#_#_#_#_,#menu) .heroSel #heroTitle{font-size:10.5px!important;line-height:1.25!important}
+#menu:is(#_#_#_#_,#menu) .heroSel #heroDesc{font-size:11.5px!important;line-height:1.3!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
