@@ -3498,6 +3498,17 @@ body[data-m="immune"] #tip.im:is(#_#_#_,#tip){top:auto!important;bottom:calc(env
 @media (orientation:landscape) and (max-height:620px){
 body[data-m="echo"] #tip:not(.tipSide):is(#_#_#_,#tip){top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 46px)!important;font-size:12.5px!important;line-height:1.28!important;padding-block:7px!important;min-height:0!important}
 }
+
+/* Echo level-up on short portrait phones (360x640, 375x667): with three long cards the window ran ~32px past the screen and cut 'Пропустить'.
+   Put Reroll and Skip side by side, so the window fits without scrolling. */
+@media (orientation:portrait) and (max-height:760px){
+#levelup:is(#_#_#_,#levelup) #luActions{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+#levelup:is(#_#_#_,#levelup) #luActions>.strip{min-width:0!important;width:auto!important;margin:0!important;padding-inline:6px!important;font-size:11.5px!important;letter-spacing:.02em!important;gap:4px!important;white-space:nowrap;min-height:46px;height:46px}
+#levelup:is(#_#_#_,#levelup) #luActions:is(#_#_#_,#luActions)>.strip:is(#_#_#_,#rerollBtn,#skipBtn){padding:6px 5px!important;font-size:11px!important;letter-spacing:0!important;justify-content:center;gap:3px!important}
+#levelup:is(#_#_#_,#levelup) #luActions:is(#_#_#_,#luActions)>.strip .luBi{width:14px!important;height:14px!important;margin:0!important;flex:none}
+}
+
+@media (orientation:portrait) and (max-height:760px) and (max-width:370px){#levelup:is(#_#_#_,#levelup) #luActions:is(#_#_#_,#luActions)>.strip .luBi{display:none!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
