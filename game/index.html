@@ -3289,6 +3289,29 @@ body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem small{color:#8a5a24!im
 #imPick:is(#_#_#_,#imPick) #ipGrid > button b{font-size:10.5px!important;letter-spacing:-.01em}
 #imPick:is(#_#_#_,#imPick) #ipBack{grid-area:back;margin:0!important;width:100%;position:static!important;align-self:end}
 }
+
+/* Trail "Куда едем", short landscape (640x360): each location card was 282px tall in a 227px scroll box, so no card was ever fully visible.
+   Cards turn sideways (art left, text right, ~132px) and the list fills the height between the header and Back. */
+@media (orientation:landscape) and (max-height:620px){
+#bkLoc:is(#_#_#_,#bkLoc) #bkLList{max-height:calc(100dvh - 128px);gap:8px;margin:4px -2px 6px}
+#bkLoc:is(#_#_#_,#bkLoc) > .panel{padding-top:16px!important;padding-bottom:12px!important;max-height:calc(100dvh - 16px);box-sizing:border-box}
+#bkLoc:is(#_#_#_,#bkLoc) #bkLBack{margin:0 auto!important}
+#bkLoc:is(#_#_#_,#bkLoc) #bkLBack{position:static!important}
+body #bkLoc .tlC:is(#_#_#_,.tlC){display:grid!important;grid-template-columns:42% minmax(0,1fr);align-items:stretch;min-height:118px}
+body #bkLoc .tlC:is(#_#_#_,.tlC) canvas{width:100%;height:100%;min-height:118px;border-radius:10px 0 0 10px}
+body #bkLoc .tlC:is(#_#_#_,.tlC) .tlI{padding:8px 9px 8px 10px!important;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+body #bkLoc .tlC:is(#_#_#_,.tlC) .tlI b{font-size:14.5px!important;line-height:1.1}
+body #bkLoc .tlC:is(#_#_#_,.tlC) .tlI small{font-size:10.5px!important;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body #bkLoc .tlC:is(#_#_#_,.tlC) .tlTags{margin-top:2px!important;flex-wrap:wrap;row-gap:3px}
+body #bkLoc .tlC:is(#_#_#_,.tlC) .tlTags span{font-size:9px!important;padding:2px 6px!important}
+body #bkLoc .tlC:is(#_#_#_,.tlC) .tlRec{font-size:10px!important;margin-top:3px!important;align-self:flex-start}
+body #bkLoc .tlC.lock:is(#_#_#_,.tlC) .tlLock{font-size:10px!important;padding:4px 9px 4px 6px!important;margin-top:3px!important;align-self:flex-start}
+body #bkLoc .tlC.lock:is(#_#_#_,.tlC) .tlLock svg{width:13px;height:13px}
+body #bkLoc .tlC.lock:is(#_#_#_,.tlC) .tlNeed{margin-top:4px!important;max-width:none}
+/* the art already carries the padlock; the progress row below says what unlocks it */
+body #bkLoc .tlC.lock:is(#_#_#_,.tlC) .tlLock{display:none!important}
+body #bkLoc .tlC.lock:is(#_#_#_#_,.tlC)::after{inset:0 auto 0 0!important;width:42%;height:auto!important;border-radius:10px 0 0 10px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
