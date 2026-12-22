@@ -552,7 +552,7 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .kmArr{width:44px;height:44px;border-radius:50%;background:#fff3d6;color:#3a2418;font:900 26px/1 Commissioner,sans-serif;box-shadow:0 3px 0 #3a2418,inset 0 0 0 2px #3a2418}.kmArr:disabled{opacity:.3}.kmArr:active{transform:translateY(2px)}
 #kmArt{position:static;inset:auto;width:100%;height:auto;aspect-ratio:12/5;border-radius:18px;box-shadow:0 0 0 2px #3a2418,0 6px 0 #140c08;display:block}
 .ktMapSheet #kmInfo .strip{width:100%}.kmL,.kmR{display:contents}#ktMap .kmL>[data-back]{order:9}
-@media (orientation:landscape) and (max-height:900px) and (min-width:700px){
+@media (orientation:landscape) and (max-height:900px) and (min-width:600px){
 #ktMap .panel{max-width:940px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;grid-template-areas:"lbl lbl" "l r";align-items:start}#ktMap .panel>.lbl{grid-area:lbl;justify-self:center}#ktMap .kmL,#ktMap .kmR{display:flex;flex-direction:column;gap:10px;min-width:0}#ktMap .kmL{grid-area:l}#ktMap .kmR{grid-area:r}
 #ktPick .panel{max-width:960px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:22px;row-gap:8px;grid-template-areas:"lbl lbl" "t sel" "sub sel" "grid fuse" "grid go" "grid back";grid-template-rows:auto auto auto 1fr auto auto;align-items:start}
 #ktPick .panel>.lbl{grid-area:lbl;justify-self:center}#ktPick #kpTitle{grid-area:t;margin:0}#ktPick #kpSub{grid-area:sub;text-align:left}#ktPick .kpSel{grid-area:sel;align-self:center}#ktPick .kpGrid{grid-area:grid;max-height:calc(100vh - 150px)}#ktPick .kpFuse{grid-area:fuse;align-self:start}#ktPick #kpGo{grid-area:go}#ktPick #kpBack{grid-area:back}
@@ -3049,7 +3049,7 @@ body[data-m=echo] #banner.show{padding-block:12px;background:radial-gradient(ell
 #story:is(#_#_#_,#story) #storySkip:active{transform:scale(.96)}
 
 /* Trail garage landscape: fit preview to screen height so Go and Back never overlap */
-@media (orientation:landscape) and (max-height:900px) and (min-width:700px){#bkGarage:is(#_#_#_,#bkGarage) #tgPrev{height:clamp(84px,calc(100dvh - 252px),170px)}#bkGarage:is(#_#_#_,#bkGarage) #bkGBack{position:static}#bkGarage:is(#_#_#_,#bkGarage) #bkGList{max-height:calc(100dvh - 110px)}}
+@media (orientation:landscape) and (max-height:900px) and (min-width:600px){#bkGarage:is(#_#_#_,#bkGarage) #tgPrev{height:clamp(84px,calc(100dvh - 252px),170px)}#bkGarage:is(#_#_#_,#bkGarage) #bkGBack{position:static}#bkGarage:is(#_#_#_,#bkGarage) #bkGList{max-height:calc(100dvh - 110px)}}
 
 /* Landscape phones: Echo game pick side by side, Settings in two columns */
 @media (orientation:landscape) and (max-height:620px){
@@ -3247,6 +3247,14 @@ body[data-m=bike]:is(#_#_#_#_,body) #pause #buildP .bItem small{color:#8a5a24!im
 @media (orientation:landscape) and (max-height:620px) and (max-width:760px){
 #hud:is(#_#_#_,#hud) .loopInfo{width:clamp(150px,26vw,240px)}
 #hud:is(#_#_#_,#hud) .hpRow{flex:1 1 140px;min-width:0}
+}
+
+/* Kitchen map, landscape phones: level nodes shrink to ~37px but the reward badge stayed 36px, so badges covered the neighbouring level numbers */
+@media (orientation:landscape) and (max-height:620px){
+#ktMap .kmNode:is(#_#_#_#_,.kmNode)>.kmGift{width:23px;height:23px;right:-8px;bottom:-6px;box-shadow:0 0 0 1px #5a2e12,0 0 0 2.5px #e8b860,0 0 0 3.5px #6a3a14,0 2px 0 3.5px #241006,0 3px 5px 2px #0007}
+#ktMap .kmNode.done:is(#_#_#_#_,.kmNode)>.kmGift{box-shadow:0 0 0 1px #5a2e12,0 0 0 2.5px #ffd36b,0 0 0 3.5px #6a3a14,0 2px 0 3.5px #241006,0 0 8px 3px #ffd36b66}
+#ktMap .kmNode:is(#_#_#_#_,.kmNode)>.kmGift>img{width:22px;height:22px}
+#ktMap:is(#_#_#_,#ktMap) .kmNodes{row-gap:8px}
 }
 </style>
 
