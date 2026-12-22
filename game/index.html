@@ -3581,6 +3581,18 @@ body[data-m="kitchen"] #over:is(#_#_#_,#over) #overTip{font-size:11.5px!importan
 body[data-m="kitchen"]:is(#_#_#_#_#_,body) #over>.panel::after{left:auto!important;right:-6px!important;top:-34px!important;width:72px!important;height:64px!important;background-size:contain!important}
 body[data-m="kitchen"]:is(#_#_#_#_#_,body) #over>.panel>#overEyebrow{transform:translateX(-22px)}
 }
+
+/* Echo 'Выбери игру': the sticky 'Назад' floated over the Endless card with nothing behind it, so card text showed above and
+   below the button. Give it a band in the panel's colour with a short fade above. */
+#echoPick:is(#_#_#_#_#_#_,#echoPick)>.panel>[data-back]{box-shadow:inset 0 0 0 1.5px #7fffe0aa,0 0 0 10px #0c2a2e,0 -16px 16px 10px #0c2a2ee6!important;z-index:6}
+/* Cascade results on short portrait phones: the window was 46px taller than the screen and 'В меню' was cut.
+   Four stats in one row bring it back. */
+@media (orientation:portrait) and (max-height:760px){
+body[data-m="cascade"] #over:is(#_#_#_,#over) .stats{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
+body[data-m="cascade"] #over:is(#_#_#_,#over) .stats>div{padding:6px 6px 5px!important;min-height:0!important}
+body[data-m="cascade"] #over:is(#_#_#_,#over) .stats>div>span{font-size:8.5px!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+body[data-m="cascade"] #over:is(#_#_#_,#over) .stats>div>b{font-size:17px!important;line-height:1.1!important;margin-top:2px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
