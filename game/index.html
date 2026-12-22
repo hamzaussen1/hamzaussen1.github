@@ -3351,6 +3351,28 @@ background:radial-gradient(circle at 40% 32%,#fff6e0,#e8cfa0 70%,#c9a06a);box-sh
 #ktMap:is(#_#_#_,#ktMap) .kmR{gap:5px!important}
 #ktMap:is(#_#_#_,#ktMap) .kmNodes{row-gap:4px!important;padding-block:2px!important}
 }
+
+/* Trail run summary, short landscape (640x360): the stacked panel was 519px tall and every button ("Ещё заезд", Trails, Bikes, Menu)
+   sat below the screen. Two columns: results and coins on the left, the four actions stacked on the right. */
+@media (orientation:landscape) and (max-height:620px){
+#bkSum:is(#_#_#_,#bkSum) > .panel{display:grid!important;grid-template-columns:minmax(0,1fr) clamp(170px,30%,250px);column-gap:16px;row-gap:6px;align-items:start;align-content:start;max-width:min(940px,calc(100vw - 24px))!important;width:100%;box-sizing:border-box;padding-top:22px!important;padding-bottom:16px!important;margin-block:12px 4px!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel > :is(#bkAgain,.btnrow > *){padding-block:9px!important;font-size:14px!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel > .btnrow > *{padding-block:8px!important;font-size:13px!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel > *{grid-column:1;margin-inline:0!important;min-width:0}
+#bkSum:is(#_#_#_,#bkSum) > .panel > .lbl:first-child{grid-column:1/-1;grid-row:1;justify-self:center}
+#bkSum:is(#_#_#_,#bkSum) > .panel > h2{grid-column:1/-1;grid-row:2;margin:0 0 2px!important;font-size:22px!important}
+#bkSum:is(#_#_#_,#bkSum) #bkSumStats{grid-row:3/5;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:0!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel{max-height:none!important;height:auto!important;overflow:visible!important;flex-shrink:0!important}
+#bkSum:is(#_#_#_,#bkSum) #bkSumNote{display:flex;flex-direction:column;gap:5px}
+#bkSum:is(#_#_#_,#bkSum) #bkSumNote > *{margin:0!important}
+#bkSum:is(#_#_#_,#bkSum) #bkSumStats > div{padding:5px 10px 4px!important}
+#bkSum:is(#_#_#_,#bkSum) #bkSumStats > div b{font-size:18px!important;line-height:1.1}
+#bkSum:is(#_#_#_,#bkSum) #bkSumNote{margin:0!important}
+#bkSum:is(#_#_#_,#bkSum) #bkSumNote .bsCoins > span{padding-block:4px!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel > #bkAgain{grid-column:2;grid-row:3;width:100%;margin:0!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel > .btnrow{grid-column:2;grid-row:4/span 4;display:flex!important;flex-direction:column;gap:8px;width:100%;margin:2px 0 0!important}
+#bkSum:is(#_#_#_,#bkSum) > .panel > .btnrow > *{width:100%!important;flex:none!important;margin:0!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
