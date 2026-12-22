@@ -3679,6 +3679,17 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
 #menu:is(#_#_#_#_,#menu) .heroSel #heroTitle{font-size:10.5px!important;line-height:1.25!important}
 #menu:is(#_#_#_#_,#menu) .heroSel #heroDesc{font-size:11.5px!important;line-height:1.3!important}
 }
+
+/* Home screen, portrait: Lum (the fairy) sat on top of the 'Продолжить' card, hiding the mode name, and its greeting bubble
+   covered both right-hand cards for the first seconds. The side columns sit a little higher, Lum is smaller and below the cards,
+   and the bubble opens to Lum's left, over the scenery, not over buttons. */
+@media (orientation:portrait){
+#home:is(#_#_#_#_,#home) .hSideL,#home:is(#_#_#_#_,#home) .hSideR{top:calc(max(10px,env(safe-area-inset-top)) + 200px)!important}
+#home:is(#_#_#_#_,#home) .hLum .homeLumBtn{width:min(27vw,100px)!important}
+#home:is(#_#_#_#_,#home) .hLum{bottom:calc(max(6px,env(safe-area-inset-bottom)) + 152px)!important}
+#home:is(#_#_#_#_,#home) .hLum .homeSay{right:82%!important;left:auto!important;bottom:62%!important;width:min(42vw,165px)!important;max-width:min(42vw,165px)!important}
+#home:is(#_#_#_#_,#home) .hLum .homeSay::after{right:-8px!important;left:auto!important;bottom:14px!important;border:9px solid transparent!important;border-left-color:#fff!important;border-right:0!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
