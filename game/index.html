@@ -3621,6 +3621,21 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktPzC{flex-direction:co
 body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktPzC>span:not(.ktCk){min-width:0}
 body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktPzC>span:not(.ktCk)>b{white-space:nowrap!important}
 body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!important}
+
+/* Pause windows: when the list inside (#buildP) scrolls, its last card was simply cut by the edge, which read as a defect.
+   Fade the edges that have more content past them; a list that fits gets no fade. Driven by the list's own scroll. */
+@property --pzFt{syntax:'<length>';inherits:false;initial-value:0px}
+@property --pzFb{syntax:'<length>';inherits:false;initial-value:0px}
+@supports (animation-timeline:scroll()){
+#pause:is(#_#_#_,#pause) #buildP{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--pzFt),#000 calc(100% - var(--pzFb)),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 var(--pzFt),#000 calc(100% - var(--pzFb)),transparent 100%);
+ animation:pzFade linear both;animation-timeline:scroll(self)}
+@keyframes pzFade{0%{--pzFt:0px;--pzFb:34px}8%{--pzFt:22px}92%{--pzFb:34px}100%{--pzFt:22px;--pzFb:0px}}
+}
+
+/* Settings: the sticky 'Готово' floated over 'Открыть всё' and 'Сбросить весь прогресс' with nothing behind it, so their edges and
+   text showed around it (in landscape it was also 72% wide). Full width, with a band in the panel's navy and a short fade above. */
+#settings:is(#_#_#_#_#_#_,#settings) #setDone{width:100%!important;margin-inline:0!important;margin-top:16px!important;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:6;
+ box-shadow:0 0 0 2px #2a1408,0 5px 0 #6a3a08,0 0 0 10px #0d1645,0 14px 0 10px #0d1645,0 -16px 16px 10px #0d1645e6!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
