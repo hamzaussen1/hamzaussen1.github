@@ -3466,6 +3466,17 @@ body[data-m=deep]:is(#_#_#_#_,body) #over>.panel::after{top:auto!important;botto
 #modes:is(#_#_#_,#modes) .modeCard .mcArt{height:47px!important}
 #modes:is(#_#_#_,#modes) .modeCard .mcArt img{height:100%!important;object-fit:cover}
 }
+
+/* Immune stats, short landscape: the coloured stripe on the left of each stat sat over the first letter ("ВОЛНА", "ЭНЕРГИЯ", "150") */
+@media (orientation:landscape) and (max-height:620px){
+#imHud:is(#_#_#_,#imHud) .imTop .imStat{padding-left:11px!important;padding-right:4px!important}
+#imHud:is(#_#_#_,#imHud) .imTop .imStat::before{left:4px!important;width:3px!important;top:7px;height:calc(100% - 14px)}
+#imHud:is(#_#_#_,#imHud) .imTop .imStat :is(b,span){padding-left:0!important;white-space:nowrap}
+}
+@media (orientation:landscape) and (max-height:620px) and (max-width:760px){
+#imHud:is(#_#_#_,#imHud) .imTop .imStat b{font-size:12px!important;letter-spacing:-.035em!important}
+#imHud:is(#_#_#_,#imHud) .imTop .imStat span{letter-spacing:.04em!important;font-size:8px!important}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
