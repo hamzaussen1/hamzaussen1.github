@@ -9724,10 +9724,33 @@ const KART={
     if(a>.3){g.fillStyle='#fff';for(let i=0;i<7;i++)g.fillRect((14+i*4)*u,(-30-i*3+Math.random()*4)*u,2*u,2*u)}
     g.fillStyle='rgba(255,255,255,.55)';rr(g,-14*u,-8*u,4*u,30*u,2*u);g.fill();g.fillStyle='#fff';rr(g,-11*u,-6*u,22*u,14*u,5*u);g.fill();kFace(g,u,0,{mood:a?'happy2':st.mood,blink:st.blink,lx:st.lx,gap:6,sc:.75})},
   spoon(g,u,st,it,t,face){const a=it.anim>0?Math.sin(it.anim/.4*Math.PI):0,cock=it.t!==undefined&&it.t<.6?(.6-it.t)/.6:0,ang=-.35+cock*.5-a*1.6;
-    g.fillStyle='#a0522d';rr(g,-24*u,16*u,48*u,14*u,5*u);g.fill();g.stroke();g.fillStyle='#c8904a';g.beginPath();g.moveTo(-10*u,18*u);g.lineTo(0,-4*u);g.lineTo(10*u,18*u);g.closePath();g.fill();g.stroke();
-    g.save();g.translate(0,-2*u);g.rotate(ang);g.fillStyle='#d8dde4';rr(g,-34*u,-3*u,36*u,6*u,3*u);g.fill();g.stroke();g.beginPath();g.ellipse(-38*u,-4*u,11*u,8*u,0,0,TAU);g.fill();g.stroke();
-    if(!(it.anim>0)){g.fillStyle='#8a3a1a';g.beginPath();g.arc(-38*u,-9*u,7*u,0,TAU);g.fill();g.stroke();kGloss(g,-40*u,-12*u,2*u,1.4*u,.6)}g.restore();
-    g.fillStyle='#fff';rr(g,-11*u,18*u,22*u,10*u,4*u);g.fill();kFace(g,u,22*u,{mood:a?'happy2':st.mood,blink:st.blink,lx:st.lx,gap:5,sc:.6})},
+    /* wooden catapult: a plank cart on two spoked wheels, an A-frame with a rope-wrapped axle, a counterweight sack, and a carved wooden spoon arm holding a meatball */
+    const wd=(x,y,w,h,r,c1,c2)=>{const wg=g.createLinearGradient(0,y,0,y+h);wg.addColorStop(0,c1);wg.addColorStop(1,c2);g.fillStyle=wg;rr(g,x,y,w,h,r);g.fill();g.stroke()};
+    // A-frame behind
+    g.fillStyle='#b8783a';for(const sx of[-1,1]){g.beginPath();g.moveTo(sx*13*u,17*u);g.lineTo(sx*2.5*u,-4*u);g.lineTo(sx*7*u,-4*u);g.lineTo(sx*19*u,17*u);g.closePath();g.fill();g.stroke()}
+    g.strokeStyle='rgba(90,50,20,.5)';g.lineWidth=.8*u;g.beginPath();g.moveTo(-14*u,12*u);g.lineTo(-6*u,-1*u);g.moveTo(14*u,12*u);g.lineTo(6*u,-1*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
+    wd(-12*u,6*u,24*u,4.5*u,1.5*u,'#d8a060','#9a6030');
+    // spoon arm
+    g.save();g.translate(0,-2*u);g.rotate(ang);
+    {const ag=g.createLinearGradient(0,-3*u,0,3*u);ag.addColorStop(0,'#f0c080');ag.addColorStop(.5,'#d89a52');ag.addColorStop(1,'#a8682a');g.fillStyle=ag;g.beginPath();g.moveTo(6*u,-2.4*u);g.lineTo(-28*u,-3.2*u);g.lineTo(-28*u,3.2*u);g.lineTo(6*u,2.4*u);g.quadraticCurveTo(9*u,0,6*u,-2.4*u);g.closePath();g.fill();g.stroke();
+     g.strokeStyle='rgba(110,60,20,.45)';g.lineWidth=.7*u;g.beginPath();g.moveTo(4*u,-.6*u);g.quadraticCurveTo(-12*u,-1.6*u,-26*u,-.4*u);g.moveTo(2*u,1.2*u);g.quadraticCurveTo(-10*u,.8*u,-24*u,1.6*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
+     const bg=g.createRadialGradient(-40*u,-7*u,1*u,-38*u,-4*u,12*u);bg.addColorStop(0,'#f4c888');bg.addColorStop(1,'#a8682a');g.fillStyle=bg;g.beginPath();g.ellipse(-38*u,-4*u,11.5*u,8.5*u,0,0,TAU);g.fill();g.stroke();
+     g.fillStyle='rgba(110,60,20,.35)';g.beginPath();g.ellipse(-38*u,-5.5*u,8*u,4.5*u,0,0,TAU);g.fill();}
+    if(!(it.anim>0)){const mg=g.createRadialGradient(-40*u,-12*u,1*u,-38*u,-9*u,7.5*u);mg.addColorStop(0,'#c0603a');mg.addColorStop(1,'#6a2a14');g.fillStyle=mg;g.beginPath();g.arc(-38*u,-9*u,7*u,0,TAU);g.fill();g.stroke();
+     g.fillStyle='rgba(60,20,8,.5)';for(const [mx,my] of[[-36,-11],[-41,-8],[-35,-6.5]]){g.beginPath();g.arc(mx*u,my*u,.9*u,0,TAU);g.fill()}g.fillStyle='#5aa84a';g.beginPath();g.ellipse(-39*u,-15.5*u,2*u,1*u,.4,0,TAU);g.fill();kGloss(g,-40.5*u,-12*u,2*u,1.4*u,.6)}
+    g.restore();
+    // axle hub with rope wraps
+    g.fillStyle='#7a5a3a';g.beginPath();g.arc(0,-2*u,3.6*u,0,TAU);g.fill();g.lineWidth=2*u;g.stroke();g.strokeStyle='#e8d0a0';g.lineWidth=1*u;for(const k of[-1.2,0,1.2]){g.beginPath();g.moveTo((k-1)*u,-5*u);g.lineTo((k+1)*u,1*u);g.stroke()}g.strokeStyle=OUT;g.lineWidth=3*u;
+    // counterweight sack hanging from the short end, swinging opposite the arm
+    {const ca=-ang*.5;g.save();g.translate(0,-2*u);g.rotate(ang);g.translate(7*u,0);g.rotate(-ang);g.strokeStyle='#c8a870';g.lineWidth=1.2*u;g.beginPath();g.moveTo(0,0);g.lineTo(0,5*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=2.4*u;g.fillStyle='#c8a870';g.beginPath();g.moveTo(-3*u,5*u);g.quadraticCurveTo(-6*u,13*u,0,13*u);g.quadraticCurveTo(6*u,13*u,3*u,5*u);g.closePath();g.fill();g.stroke();g.strokeStyle='rgba(120,90,50,.6)';g.lineWidth=.7*u;g.beginPath();g.moveTo(-2*u,8*u);g.lineTo(2*u,9*u);g.stroke();g.restore();g.strokeStyle=OUT;g.lineWidth=3*u}
+    // plank cart
+    wd(-26*u,15*u,52*u,13*u,4*u,'#c8803c','#8a4a1c');
+    g.strokeStyle='rgba(80,40,14,.55)';g.lineWidth=1*u;g.beginPath();g.moveTo(-26*u,21.5*u);g.lineTo(26*u,21.5*u);g.moveTo(-12*u,15*u);g.lineTo(-12*u,21.5*u);g.moveTo(14*u,21.5*u);g.lineTo(14*u,28*u);g.stroke();
+    g.fillStyle='#4a4a52';for(const [nx,ny] of[[-22,18],[22,18],[-22,25],[22,25]]){g.beginPath();g.arc(nx*u,ny*u,1*u,0,TAU);g.fill()}
+    g.fillStyle='rgba(255,230,180,.35)';rr(g,-24*u,16*u,48*u,2*u,1*u);g.fill();g.strokeStyle=OUT;g.lineWidth=3*u;
+    // spoked wheels
+    for(const wx of[-18,18]){g.fillStyle='#6a3a18';g.beginPath();g.arc(wx*u,29*u,5.5*u,0,TAU);g.fill();g.lineWidth=2.2*u;g.stroke();g.strokeStyle='#c8904a';g.lineWidth=1*u;for(let k=0;k<4;k++){const sa=k*Math.PI/4;g.beginPath();g.moveTo(wx*u+Math.cos(sa)*4.5*u,29*u+Math.sin(sa)*4.5*u);g.lineTo(wx*u-Math.cos(sa)*4.5*u,29*u-Math.sin(sa)*4.5*u);g.stroke()}g.fillStyle='#c8c8d0';g.beginPath();g.arc(wx*u,29*u,1.4*u,0,TAU);g.fill();g.strokeStyle=OUT;g.lineWidth=3*u}
+    g.fillStyle='#fff6e4';rr(g,-10*u,16.5*u,20*u,10*u,4*u);g.fill();g.lineWidth=1.2*u;g.strokeStyle='#8a4a1c';g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;kFace(g,u,21.5*u,{mood:a?'happy2':st.mood,blink:st.blink,lx:st.lx,gap:5,sc:.6})},
   coffee(g,u,st,it,t,face){g.fillStyle='#5a2a1a';rr(g,-26*u,-36*u,52*u,66*u,8*u);g.fill();g.stroke();g.fillStyle='#7a3a22';rr(g,-26*u,-36*u,52*u,14*u,8*u);g.fill();g.stroke();
     g.fillStyle=Math.sin(t*4)>0?'#7af0a8':'#3a8a5a';g.beginPath();g.arc(16*u,-29*u,2.6*u,0,TAU);g.fill();
     g.fillStyle='#2a1208';rr(g,-18*u,-18*u,36*u,6*u,2*u);g.fill();
