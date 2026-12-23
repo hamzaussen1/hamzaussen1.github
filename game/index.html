@@ -9366,10 +9366,29 @@ function drawKItem0(g,k,x,y,s,it,t){g.save();g.translate(x,y);const u=s/100,st=k
     if(it.rec&&it.rec.hot){g.globalCompositeOperation='lighter';g.globalAlpha=.55+.25*Math.sin(t*12);g.drawImage(glow('rgba(255,120,40,1)'),-18*u,-52*u+pop2,36*u,30*u);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
   else if(k==='jelly'){// spring wobble: bigger after a hit
     it.wob=(it.wob||0)*.92+(it.flash>0?.5:0);const w=Math.sin(t*9+(it.seed||0))*(.03+Math.min(.12,it.wob*.05)),f=it.max?clamp(it.hp/it.max,.4,1):1;g.translate(0,28*u);g.scale((1+w)*(.7+.3*f),(1-w)*(.7+.3*f));g.translate(0,-28*u);
-    const sweet=it.rec&&it.rec.sweet;const gr=g.createLinearGradient(0,-32*u,0,30*u);gr.addColorStop(0,sweet?'#ffc0e0':'#ff9ab8');gr.addColorStop(1,sweet?'#e0558a':'#d93a6a');g.fillStyle=gr;g.globalAlpha=.94;
-    g.beginPath();g.moveTo(-32*u,28*u);g.lineTo(-27*u,-18*u);g.quadraticCurveTo(-27*u,-32*u,-14*u,-32*u);g.lineTo(14*u,-32*u);g.quadraticCurveTo(27*u,-32*u,27*u,-18*u);g.lineTo(32*u,28*u);g.closePath();g.fill();g.globalAlpha=1;g.stroke();
-    g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=2*u;for(const yy of [-12,6])g.beginPath(),g.moveTo(-29*u,yy*u),g.lineTo(29*u,yy*u),g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
-    g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(-16*u,-18*u,5*u,10*u,.2,0,TAU);g.fill();g.beginPath();g.arc(-8*u,-26*u,2.5*u,0,TAU);g.fill();
+    const sweet=it.rec&&it.rec.sweet;
+    /* molded jelly: a dessert plate, fluted sides, three layers (dark raspberry, clear with berries and mint suspended, light top), a cream dollop with a cherry, gloss streaks */
+    g.fillStyle='#f4f6fa';g.beginPath();g.ellipse(0,29*u,38*u,5.5*u,0,0,TAU);g.fill();g.lineWidth=2*u;g.stroke();g.strokeStyle='#8ab0d8';g.lineWidth=1*u;g.beginPath();g.ellipse(0,28.6*u,33*u,3.8*u,0,0,TAU);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
+    const jp=()=>{g.beginPath();g.moveTo(-32*u,28*u);g.lineTo(-27*u,-18*u);g.quadraticCurveTo(-27*u,-32*u,-14*u,-32*u);g.lineTo(14*u,-32*u);g.quadraticCurveTo(27*u,-32*u,27*u,-18*u);g.lineTo(32*u,28*u);g.closePath()};
+    const C1=sweet?'#ffd0e8':'#ffb0c8',C2=sweet?'#ff8ac0':'#f05a88',C3=sweet?'#c8407a':'#a81e4a';
+    g.globalAlpha=.95;const gr=g.createLinearGradient(0,-32*u,0,30*u);gr.addColorStop(0,C1);gr.addColorStop(.5,C2);gr.addColorStop(1,C3);g.fillStyle=gr;jp();g.fill();g.globalAlpha=1;
+    g.save();jp();g.clip();
+    // layers
+    g.fillStyle=crRGBA(C3,.55);g.beginPath();g.moveTo(-34*u,14*u);for(let x=-34;x<=34;x+=4)g.lineTo(x*u,(14+Math.sin(x*.4)*1.2)*u);g.lineTo(34*u,32*u);g.lineTo(-34*u,32*u);g.closePath();g.fill();
+    g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.moveTo(-34*u,-12*u);for(let x=-34;x<=34;x+=4)g.lineTo(x*u,(-12+Math.sin(x*.4+1)*1.2)*u);g.lineTo(34*u,-34*u);g.lineTo(-34*u,-34*u);g.closePath();g.fill();
+    // suspended berries and mint
+    for(const [bx,by,br,bc] of[[-18,3,3.4,'#5a1a6a'],[17,-2,3,'#c8102e'],[8,9,2.6,'#5a1a6a'],[-6,-5,2.4,'#c8102e'],[22,10,2.2,'#ffb020']]){g.globalAlpha=.7;g.fillStyle=bc;g.beginPath();g.arc(bx*u,by*u,br*u,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc((bx-br*.35)*u,(by-br*.35)*u,br*.3*u,0,TAU);g.fill();g.globalAlpha=1}
+    g.globalAlpha=.6;g.fillStyle='#4ac06a';g.beginPath();g.ellipse(-12*u,12*u,3.6*u,1.6*u,.5,0,TAU);g.fill();g.globalAlpha=1;
+    // fluted ridges with light on the left edge of each
+    for(let k=-3;k<=3;k++){const xt=k*7.5*u,xb=k*9.2*u;g.strokeStyle='rgba(120,10,40,.28)';g.lineWidth=1.6*u;g.beginPath();g.moveTo(xt+2*u,-30*u);g.lineTo(xb+2.4*u,28*u);g.stroke();g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1.2*u;g.beginPath();g.moveTo(xt-1*u,-30*u);g.lineTo(xb-1.2*u,28*u);g.stroke()}
+    // tiny bubbles
+    g.fillStyle='rgba(255,255,255,.5)';for(let k=0;k<9;k++){g.beginPath();g.arc(((k*17)%50-25)*u,(-24+(k*11)%44)*u,(.6+(k%3)*.4)*u,0,TAU);g.fill()}
+    g.restore();g.strokeStyle=OUT;g.lineWidth=3*u;jp();g.stroke();
+    g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(-17*u,-16*u,4*u,10*u,.2,0,TAU);g.fill();g.beginPath();g.arc(-9*u,-26*u,2.3*u,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(20*u,4*u,2*u,12*u,-.1,0,TAU);g.fill();
+    // cream dollop and cherry
+    if(!sweet){g.fillStyle='#fffaf2';g.beginPath();g.moveTo(-12*u,-31*u);g.quadraticCurveTo(-13*u,-37*u,-6*u,-38*u);g.quadraticCurveTo(-4*u,-44*u,2*u,-42*u);g.quadraticCurveTo(9*u,-43*u,8*u,-37*u);g.quadraticCurveTo(13*u,-36*u,12*u,-31*u);g.closePath();g.fill();g.lineWidth=2*u;g.stroke();g.strokeStyle='rgba(200,180,150,.6)';g.lineWidth=1*u;g.beginPath();g.moveTo(-7*u,-35*u);g.quadraticCurveTo(0,-38*u,6*u,-34*u);g.stroke();
+     g.strokeStyle='#4a7a2a';g.lineWidth=1.4*u;g.beginPath();g.moveTo(3*u,-46*u);g.quadraticCurveTo(6*u,-53*u,10*u,-55*u);g.stroke();const cg=g.createRadialGradient(0,-47*u,1*u,2*u,-45*u,5*u);cg.addColorStop(0,'#ff6a6a');cg.addColorStop(1,'#a8101e');g.fillStyle=cg;g.beginPath();g.arc(2*u,-45*u,4.6*u,0,TAU);g.fill();g.strokeStyle=OUT;g.lineWidth=2*u;g.stroke();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(.4*u,-46.6*u,1.2*u,0,TAU);g.fill()}
+    g.strokeStyle=OUT;g.lineWidth=3*u;
     // bite marks when hurt
     if(it.max&&it.hp/it.max<.6){g.fillStyle='rgba(120,20,50,.35)';for(const [a,b2] of [[18,-26],[24,-20]]){g.beginPath();g.arc(a*u,b2*u,5*u,0,TAU);g.fill()}}
     face(-4*u,{gap:10});
