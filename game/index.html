@@ -9514,10 +9514,29 @@ const KART={
     if(bitten||it.anim>0){g.globalAlpha=.55;g.fillStyle='#b8e07a';for(let i=0;i<3;i++){const ph=(t*1.4+i/3)%1;g.beginPath();g.arc((20+ph*14)*u,(-10-ph*24)*u,(4+ph*7)*u,0,TAU);g.fill()}g.globalAlpha=1}},
   garlic2(g,u,st,it,t,face){g.strokeStyle='#a8823a';g.lineWidth=4*u;g.beginPath();g.moveTo(-26*u,-16*u);g.quadraticCurveTo(0,-40*u,26*u,-16*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
     kGarlic(g,u,-17*u,4*u,.62,t,1);kGarlic(g,u,17*u,4*u,.62,t,2);kGarlic(g,u,0,-2*u,.8,t,3);face(6*u,{gap:7,sc:.9})},
-  picks(g,u,st,it,t,face,two){const a=it.anim>0?Math.sin(it.anim/.28*Math.PI):0;const n=two?7:5;
-    for(let i=0;i<n;i++){const an=(i-(n-1)/2)*(two?.16:.12)+Math.sin(t*2+i)*.02,len=(30+((i*7)%5)*2)*u;g.save();g.translate(0,-4*u);g.rotate(an);g.fillStyle='#f0d8a8';rr(g,-1.8*u,-len-(i===2?a*10*u:0),3.6*u,len,1.6*u);g.fill();g.stroke();g.fillStyle=two?'#ff6b4a':'#e8c890';g.beginPath();g.arc(0,-len-(i===2?a*10*u:0),2.2*u,0,TAU);g.fill();g.restore()}
-    const gr=g.createLinearGradient(-20*u,0,20*u,0);gr.addColorStop(0,'#3aa0d8');gr.addColorStop(1,'#1f6aa0');g.fillStyle=gr;g.beginPath();g.moveTo(-20*u,-6*u);g.lineTo(20*u,-6*u);g.lineTo(16*u,30*u);g.lineTo(-16*u,30*u);g.closePath();g.fill();g.stroke();
-    g.fillStyle='rgba(255,255,255,.35)';rr(g,-15*u,-2*u,5*u,26*u,2.5*u);g.fill();g.fillStyle='#fff';rr(g,-12*u,6*u,24*u,16*u,6*u);g.fill();kFace(g,u,12*u,{mood:a?'angry':st.mood,blink:st.blink,lx:st.lx,gap:6,sc:.8})},
+  picks(g,u,st,it,t,face,two){const a=it.anim>0?Math.sin(it.anim/.28*Math.PI):0;const n=two?9:7;
+    /* toothpick holder: a blue-and-white porcelain barrel with a glazed rim and painted flowers; birch toothpicks with pointed tips and grain, the double version has frilled party tops */
+    for(let i=0;i<n;i++){const an=(i-(n-1)/2)*(two?.13:.11)+Math.sin(t*2+i)*.02,len=(31+((i*7)%5)*2.2)*u,lift=(i===Math.floor(n/2)?a*10*u:0);g.save();g.translate(0,-4*u);g.rotate(an);g.translate(0,-lift);
+      const pg=g.createLinearGradient(-1.8*u,0,1.8*u,0);pg.addColorStop(0,'#c8a068');pg.addColorStop(.45,'#f8e4b8');pg.addColorStop(1,'#b08850');g.fillStyle=pg;g.beginPath();g.moveTo(-1.7*u,0);g.lineTo(-1.7*u,-len+4*u);g.lineTo(0,-len);g.lineTo(1.7*u,-len+4*u);g.lineTo(1.7*u,0);g.closePath();g.fill();g.save();g.strokeStyle='#7a5228';g.lineWidth=.9*u;g.stroke();g.restore();
+      g.strokeStyle='rgba(140,100,50,.5)';g.lineWidth=.5*u;g.beginPath();g.moveTo(-.5*u,-4*u);g.lineTo(-.4*u,-len+6*u);g.stroke();
+      if(two){const fy=-len+5*u,fc=['#ff5a4a','#ffd24a','#5ac8ff','#ff8ad8','#7ae07a'][i%5];g.fillStyle=fc;for(let k=0;k<7;k++){const fa=k/7*TAU;g.beginPath();g.ellipse(Math.cos(fa)*2*u,fy+Math.sin(fa)*1.4*u,1.6*u,1.1*u,fa,0,TAU);g.fill()}g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(-.8*u,fy-.6*u,.8*u,0,TAU);g.fill()}
+      g.restore()}
+    g.strokeStyle=OUT;g.lineWidth=3*u;
+    // barrel body
+    const bp=()=>{g.beginPath();g.moveTo(-18*u,-6*u);g.bezierCurveTo(-22*u,6*u,-21*u,20*u,-16*u,30*u);g.lineTo(16*u,30*u);g.bezierCurveTo(21*u,20*u,22*u,6*u,18*u,-6*u);g.closePath()};
+    const gr=g.createLinearGradient(-21*u,0,21*u,0);gr.addColorStop(0,'#c8d8ec');gr.addColorStop(.35,'#ffffff');gr.addColorStop(.75,'#e4eef8');gr.addColorStop(1,'#9ab0cc');g.fillStyle=gr;bp();g.fill();
+    g.save();bp();g.clip();
+    // cobalt bands and painted flowers
+    g.fillStyle='#2a5ab0';g.fillRect(-24*u,-4*u,48*u,2.6*u);g.fillRect(-24*u,25.5*u,48*u,2.6*u);g.strokeStyle='#2a5ab0';g.lineWidth=.8*u;g.beginPath();for(let x=-20;x<=20;x+=4){g.moveTo(x*u,.4*u);g.quadraticCurveTo((x+2)*u,-1.4*u,(x+4)*u,.4*u)}g.stroke();
+    const fl=(fx,fy,r)=>{g.fillStyle='#3a6ac8';for(let k=0;k<5;k++){const fa=k/5*TAU;g.beginPath();g.ellipse(fx*u+Math.cos(fa)*r*u,fy*u+Math.sin(fa)*r*u,r*.75*u,r*.5*u,fa,0,TAU);g.fill()}g.fillStyle='#ffd86a';g.beginPath();g.arc(fx*u,fy*u,r*.45*u,0,TAU);g.fill()};
+    fl(-15,10,2.4);fl(15,9,2.2);fl(-14,21,1.8);fl(14,21,1.9);g.strokeStyle='#3a6ac8';g.lineWidth=.8*u;g.beginPath();g.moveTo(-15*u,12*u);g.quadraticCurveTo(-18*u,17*u,-14*u,20*u);g.moveTo(15*u,11*u);g.quadraticCurveTo(18*u,16*u,14*u,20*u);g.stroke();
+    g.fillStyle='rgba(255,255,255,.55)';rr(g,-16*u,-1*u,4*u,24*u,2*u);g.fill();g.fillStyle='rgba(60,90,140,.18)';g.beginPath();g.ellipse(10*u,16*u,6*u,13*u,0,0,TAU);g.fill();
+    g.restore();g.strokeStyle=OUT;g.lineWidth=3*u;bp();g.stroke();
+    // glazed rim with the dark opening
+    g.fillStyle='#1a2030';g.beginPath();g.ellipse(0,-6*u,17*u,3.6*u,0,0,TAU);g.fill();g.fillStyle='#e8f0fa';g.beginPath();g.ellipse(0,-6*u,19*u,4.4*u,0,0,TAU);g.ellipse(0,-5.6*u,15.6*u,2.8*u,0,0,TAU,true);g.fill('evenodd');g.lineWidth=2*u;g.beginPath();g.ellipse(0,-6*u,19*u,4.4*u,0,0,TAU);g.stroke();g.lineWidth=3*u;
+    g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(-9*u,-7.6*u,5*u,1*u,-.1,0,TAU);g.fill();
+    g.fillStyle='rgba(255,255,255,.92)';rr(g,-11*u,5*u,22*u,16*u,6*u);g.fill();g.strokeStyle='#2a5ab0';g.lineWidth=1*u;g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
+    kFace(g,u,12*u,{mood:a?'angry':st.mood,blink:st.blink,lx:st.lx,gap:6,sc:.8})},
   pan(g,u,st,it,t,face){const sw=it.anim>0?Math.sin(it.anim/.3*Math.PI)*-.9:Math.sin(t*1.5+(it.seed||0))*.04;g.translate(0,26*u);g.rotate(sw);g.translate(0,-26*u);
     /* cast-iron skillet: a turned wooden handle with grain, a brass ferrule with rivets and a hanging hole; a thick rim with two pour spouts, a seasoned cooking surface with rings, oil sheen and a warm glow */
     {const hg=g.createLinearGradient(-6*u,0,6*u,0);hg.addColorStop(0,'#5a3418');hg.addColorStop(.35,'#a8683a');hg.addColorStop(.6,'#8a5028');hg.addColorStop(1,'#4a2810');g.fillStyle=hg;g.beginPath();g.moveTo(-4.4*u,12*u);g.lineTo(-5.6*u,30*u);g.quadraticCurveTo(0,34.5*u,5.6*u,30*u);g.lineTo(4.4*u,12*u);g.closePath();g.fill();g.stroke();
