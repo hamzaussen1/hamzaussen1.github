@@ -10066,9 +10066,34 @@ function drawKItem(g,k,x,y,s,it,t){it=it||{};const F=KIT[k],u=s/100;
 // ---- new insects (head is +y, toward the cake)
 const KBART={
   cater(g,u,b,t,ph,chomp,dead){const grow=b.max0||b.max?clamp((b.max0||b.max)/((KBUG.cater.hp)*(KT?KT.cfg.hpMul:1)),1,1.7):1;g.scale(grow*.9,grow*.9);
-    for(let i=4;i>=0;i--){const y=(-26+i*10)*u,wob=Math.sin(ph*1.2-i*.9)*3*u,sq=1+Math.sin(ph*1.2-i*.9)*.08;g.fillStyle=i%2?'#7ad04a':'#5ab83a';g.beginPath();g.ellipse(wob,y,11*u*sq,7*u/sq,0,0,TAU);g.fill();g.stroke();
-      g.fillStyle='#ffd36b';g.beginPath();g.arc(wob-5*u,y-1*u,1.8*u,0,TAU);g.arc(wob+5*u,y-1*u,1.8*u,0,TAU);g.fill();g.strokeStyle='#3a6a1a';g.lineWidth=2*u;g.beginPath();g.moveTo(wob-10*u,y+3*u);g.lineTo(wob-14*u,y+5*u);g.moveTo(wob+10*u,y+3*u);g.lineTo(wob+14*u,y+5*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=2.5*u}
-    const hy=(24+chomp*2)*u;g.fillStyle='#8ae05a';g.beginPath();g.arc(0,hy,11*u,0,TAU);g.fill();g.stroke();g.strokeStyle=OUT;g.lineWidth=2*u;for(const sd of [-1,1]){g.beginPath();g.moveTo(sd*4*u,hy+8*u);g.quadraticCurveTo(sd*8*u,hy+16*u,sd*(10+Math.sin(t*6+sd)*2)*u,hy+18*u);g.stroke();g.fillStyle='#ff6b4a';g.beginPath();g.arc(sd*(10+Math.sin(t*6+sd)*2)*u,hy+18*u,2*u,0,TAU);g.fill()}kBugEyes(g,u,hy+2*u,3.2,dead,4.5)},
+    /* plump garden caterpillar: glossy banded segments with a yellow back stripe, ringed spiracles, stubby suction prolegs and bristles, a tail horn, true legs behind an amber head capsule with cheeks and chewing mandibles */
+    const seg=k=>{const y=(-26+k*10)*u,w=Math.sin(ph*1.2-k*.9);return {y,wob:w*3*u,sq:1+w*.08}};
+    {const {y,wob}=seg(0);g.save();g.translate(wob,y-6*u);g.rotate(Math.sin(t*3)*.15);g.strokeStyle=OUT;g.lineWidth=3.6*u;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(3*u,-6*u,1*u,-11*u);g.stroke();
+     g.strokeStyle='#ff9a3a';g.lineWidth=2*u;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(3*u,-6*u,1*u,-11*u);g.stroke();g.fillStyle='#ffe08a';g.beginPath();g.arc(1*u,-11*u,1*u,0,TAU);g.fill();g.restore()}// tail horn
+    for(let k=0;k<5;k++){const {y,wob,sq}=seg(k),rx=11*u*sq,ry=7.4*u/sq,step=Math.sin(ph*1.2-k*.9);
+      // stubby prolegs that grip as the wave passes
+      for(const sd of[-1,1]){const lx=wob+sd*(rx+1.2*u),ly=y+2*u+step*1.4*u;g.fillStyle='#3e8a22';g.strokeStyle=OUT;g.lineWidth=1.8*u;g.beginPath();g.ellipse(lx,ly,3*u,2.4*u,0,0,TAU);g.fill();g.stroke();g.fillStyle='#c8f0a0';g.beginPath();g.ellipse(lx+sd*.8*u,ly+.4*u,1.2*u,.8*u,0,0,TAU);g.fill()}
+      const sg=g.createRadialGradient(wob-4*u,y-3*u,1*u,wob,y,rx*1.15);sg.addColorStop(0,k%2?'#b4f070':'#a4e860');sg.addColorStop(.6,k%2?'#6cc838':'#5ab830');sg.addColorStop(1,'#2e7a1a');
+      g.fillStyle=sg;g.strokeStyle=OUT;g.lineWidth=2.4*u;g.beginPath();g.ellipse(wob,y,rx,ry,0,0,TAU);g.fill();g.stroke();
+      g.save();g.beginPath();g.ellipse(wob,y,rx,ry,0,0,TAU);g.clip();
+       g.fillStyle='rgba(255,224,90,.85)';g.beginPath();g.ellipse(wob,y,2.6*u,ry+1*u,0,0,TAU);g.fill();g.fillStyle='rgba(255,250,200,.6)';g.fillRect(wob-.6*u,y-ry,1.2*u,ry*2);// back stripe
+       g.fillStyle='rgba(20,70,10,.35)';g.beginPath();g.ellipse(wob,y+ry*.95,rx,2*u,0,0,TAU);g.fill();// crease
+       g.fillStyle='rgba(255,255,255,.4)';g.beginPath();g.ellipse(wob-5*u,y-3*u,3.4*u,1.5*u,-.3,0,TAU);g.fill();g.restore();// gloss
+      for(const sd of[-1,1]){const sx=wob+sd*7*u,sy=y;g.fillStyle='#1e3a10';g.beginPath();g.arc(sx,sy,1.9*u,0,TAU);g.fill();g.fillStyle='#fff6d0';g.beginPath();g.arc(sx,sy,1.05*u,0,TAU);g.fill();// ringed spiracle
+       g.strokeStyle='rgba(30,60,10,.7)';g.lineWidth=.7*u;g.lineCap='round';for(const a of[-.5,.2]){g.beginPath();g.moveTo(wob+sd*(rx-1*u),y+a*ry);g.lineTo(wob+sd*(rx+2.6*u),y+a*ry-1.6*u);g.stroke()}}// bristles
+      g.lineCap='butt'}
+    const hy=(24+chomp*2)*u;
+    // true legs: three small dark pairs behind the head
+    g.strokeStyle='#2a3a14';g.lineWidth=1.8*u;g.lineCap='round';for(let k=0;k<2;k++)for(const sd of[-1,1]){const y=hy-(9+k*4)*u,sw=Math.sin(t*8+k*2+sd)*1.2*u;g.beginPath();g.moveTo(sd*8*u,y);g.lineTo(sd*12.5*u,y+2*u+sw);g.stroke()}g.lineCap='butt';
+    // head capsule
+    g.strokeStyle=OUT;g.lineWidth=2.4*u;const hg=g.createRadialGradient(-4*u,hy-4*u,1*u,0,hy,12*u);hg.addColorStop(0,'#ffe9a0');hg.addColorStop(.55,'#f2b850');hg.addColorStop(1,'#b86a1a');g.fillStyle=hg;g.beginPath();g.arc(0,hy,11*u,0,TAU);g.fill();g.stroke();
+    g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-5*u,hy-5*u,3.4*u,1.8*u,-.5,0,TAU);g.fill();
+    if(!dead){g.fillStyle='rgba(255,110,90,.45)';for(const sd of[-1,1]){g.beginPath();g.ellipse(sd*7*u,hy+5*u,2.6*u,1.6*u,0,0,TAU);g.fill()}}// cheeks
+    // short clubbed antennae
+    for(const sd of[-1,1]){const ax=sd*(9+Math.sin(t*6+sd)*1.4)*u,ay=hy+12*u;g.strokeStyle=OUT;g.lineWidth=1.8*u;g.lineCap='round';g.beginPath();g.moveTo(sd*5*u,hy+8*u);g.quadraticCurveTo(sd*8*u,hy+11*u,ax,ay);g.stroke();g.fillStyle='#ff6b4a';g.beginPath();g.arc(ax,ay,1.8*u,0,TAU);g.fill();g.fillStyle='#ffd0b0';g.beginPath();g.arc(ax-.5*u,ay-.5*u,.6*u,0,TAU);g.fill()}g.lineCap='butt';
+    // chewing mandibles
+    {const op=dead?0:(.5+chomp*1.5);for(const sd of[-1,1]){g.fillStyle='#5a2e0a';g.beginPath();g.moveTo(sd*1*u,hy+9.5*u);g.quadraticCurveTo(sd*(3.6+op)*u,hy+11*u,sd*(1.4+op*.6)*u,hy+13.4*u);g.lineTo(sd*.6*u,hy+10.6*u);g.closePath();g.fill()}}
+    kBugEyes(g,u,hy+2*u,3.2,dead,4.5)},
   cricket(g,u,b,t,ph,chomp,dead){const hop=b.hop>0?Math.sin(b.hop/.55*Math.PI):0;kLegs(g,u,ph,2,18,4,9,'#4a5a1a',2.4);
     /* field cricket: muscular striped jumping thighs with spined shins, folded wings with a ribbed song file and veins, long cerci, a glossy helmet pronotum, a round head with a cheek sheen and long whipping antennae */
     for(const sd of[-1,1]){const kx=sd*(18-hop*6)*u,ky=(-22+hop*6)*u,fx=sd*(10+hop*8)*u,fy=(-38-hop*10)*u;
