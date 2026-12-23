@@ -5968,7 +5968,7 @@ function echoGround(B){if(echoGP[B.floor])return echoGP[B.floor];const N=320,c=d
   return echoGP[B.floor]=cx.createPattern(c,'repeat')}
 const echoPlantC={};function echoPlant(B,bi,kind,v){const key=bi+'_'+kind+'_'+v;if(echoPlantC[key])return echoPlantC[key];const S=72,c=document.createElement('canvas');c.width=c.height=S*2;const g=c.getContext('2d');g.scale(2,2);g.translate(S/2,S*.75);g.lineCap='round';g.lineJoin='round';
   /* painted ground plants in the biome's moss colours: kind 0 fern, 1 clover, 2 grass tuft, 3 flowers; v turns each into 3 shapes */
-  const L=crShade(B.patch,.42),M=crShade(B.patch,.2),D=crShade(B.patch,-.12),O='rgba(8,30,24,.28)',rnd=(i)=>{const q=Math.sin((i+1)*12.9898+v*78.233+kind*37.7)*43758.5;return q-Math.floor(q)};
+  const L=crShade(B.patch,.3),M=crShade(B.patch,.14),D=crShade(B.patch,-.12),O='rgba(8,30,24,.28)',rnd=(i)=>{const q=Math.sin((i+1)*12.9898+v*78.233+kind*37.7)*43758.5;return q-Math.floor(q)};
   g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.ellipse(0,1,kind===3?9:15,4,0,0,TAU);g.fill();
   if(kind===0){const fr=4+v;for(let f=0;f<fr;f++){const a=-Math.PI/2+(f-(fr-1)/2)*.5+(rnd(f)-.5)*.2,len=20+rnd(f+9)*10;g.save();g.rotate(a+Math.PI/2);
      g.strokeStyle=D;g.lineWidth=1.3;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(3,-len*.5,1,-len);g.stroke();
@@ -8465,8 +8465,13 @@ function cbPaintBoard(L){const pad=22,w=L.bw+pad*2,h=L.bh+pad*2,c=document.creat
   {const lg=g.createRadialGradient(pad+L.bw/2,pad-cs,cs,pad+L.bw/2,pad+L.bh*.3,L.bh*.7);lg.addColorStop(0,'rgba(170,140,255,.28)');lg.addColorStop(1,'rgba(170,140,255,0)');g.fillStyle=lg;g.fillRect(pad,pad,L.bw,L.bh)}
   for(let k=0;k<7;k++){const side=k%2,bx=side?pad+L.bw:pad,by=pad+L.bh*(.25+R()*.75),n=2+Math.floor(R()*3),hue=R()<.5?[150,120,255]:[90,220,230];
    for(let j=0;j<n;j++){const len=cs*(1.4+R()*2.2),wd=cs*(.35+R()*.3),a=(side?Math.PI:0)+(R()-.5)*1.1-(side?-.35:.35);g.save();g.translate(bx,by+(R()-.5)*cs);g.rotate(a);
-    const cg=g.createLinearGradient(0,-wd,0,wd);cg.addColorStop(0,`rgba(${hue},.20)`);cg.addColorStop(.5,`rgba(${hue},.09)`);cg.addColorStop(1,`rgba(${hue},.03)`);g.fillStyle=cg;g.beginPath();g.moveTo(0,-wd);g.lineTo(len*.82,-wd*.7);g.lineTo(len,0);g.lineTo(len*.82,wd*.7);g.lineTo(0,wd);g.closePath();g.fill();
-    g.strokeStyle=`rgba(${hue},.22)`;g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(len,0);g.stroke();g.restore()}}
+    const cg=g.createLinearGradient(0,-wd,0,wd);cg.addColorStop(0,`rgba(${hue},.30)`);cg.addColorStop(.5,`rgba(${hue},.15)`);cg.addColorStop(1,`rgba(${hue},.05)`);g.fillStyle=cg;g.beginPath();g.moveTo(0,-wd);g.lineTo(len*.82,-wd*.7);g.lineTo(len,0);g.lineTo(len*.82,wd*.7);g.lineTo(0,wd);g.closePath();g.fill();
+    g.strokeStyle=`rgba(${hue},.34)`;g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(len,0);g.stroke();g.strokeStyle=`rgba(255,255,255,.12)`;g.beginPath();g.moveTo(len*.1,-wd*.55);g.lineTo(len*.78,-wd*.42);g.stroke();g.restore()}}
+  // a geode floor: faint glowing crystal grit along the bottom of the well and a misty band of depth in the middle
+  {const fy=pad+L.bh;const fg2=g.createLinearGradient(0,fy-cs*3,0,fy);fg2.addColorStop(0,'rgba(120,90,255,0)');fg2.addColorStop(1,'rgba(120,90,255,.22)');g.fillStyle=fg2;g.fillRect(pad,fy-cs*3,L.bw,cs*3);
+   for(let i=0;i<Math.round(L.bw/cs*7);i++){const x=pad+R()*L.bw,h2=cs*(.12+R()*.45),w2=h2*(.25+R()*.15),hue2=R()<.5?'190,170,255':'130,230,240',a2=(R()-.5)*.9;g.save();g.translate(x,fy+1);g.rotate(a2);g.fillStyle=`rgba(${hue2},${.16+R()*.18})`;g.beginPath();g.moveTo(-w2,0);g.lineTo(-w2*.8,-h2*.8);g.lineTo(0,-h2);g.lineTo(w2*.8,-h2*.8);g.lineTo(w2,0);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.18)';g.fillRect(-w2*.5,-h2*.8,w2*.3,h2*.6);g.restore()}
+   const mg2=g.createLinearGradient(0,pad+L.bh*.35,0,pad+L.bh*.65);mg2.addColorStop(0,'rgba(150,120,255,0)');mg2.addColorStop(.5,'rgba(150,120,255,.06)');mg2.addColorStop(1,'rgba(150,120,255,0)');g.fillStyle=mg2;g.fillRect(pad,pad+L.bh*.35,L.bw,L.bh*.3);
+   g.fillStyle='rgba(220,210,255,.5)';for(let i=0;i<40;i++){const x=pad+R()*L.bw,y=pad+R()*L.bh,r2=.4+R()*.9;g.globalAlpha=.25+R()*.4;g.beginPath();g.arc(x,y,r2,0,TAU);g.fill()}g.globalAlpha=1}
   g.restore();
   for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++){const X=pad+x*cs,Y=pad+y*cs,q=cs*.07,ix=X+q,iy=Y+q,iw=cs-q*2,r=cs*.2,cxm=X+cs/2,cym=Y+cs/2;
     // carved socket: dark recess with an inner bevel (shadow top-left, lit rim bottom-right)
