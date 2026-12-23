@@ -9968,10 +9968,31 @@ function kPot(g,u,x,y,s,t){g.save();g.translate(x,y);g.scale(s,s);
   const rg=g.createLinearGradient(-30*u,0,30*u,0);rg.addColorStop(0,'#8a94a0');rg.addColorStop(.4,'#ffffff');rg.addColorStop(1,'#7a848e');g.fillStyle=rg;g.beginPath();g.ellipse(0,-6*u,30*u,6*u,0,0,TAU);g.ellipse(0,-5.6*u,26.4*u,4.2*u,0,0,TAU,true);g.fill('evenodd');g.beginPath();g.ellipse(0,-6*u,30*u,6*u,0,0,TAU);g.stroke();
   g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=1*u;g.beginPath();g.ellipse(0,-6.4*u,28.4*u,5*u,0,Math.PI*1.05,Math.PI*1.6);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
   g.restore()}
-function kMeat(g,u,x,y,r,rot,big){g.save();g.translate(x,y);g.rotate(rot);const mg=g.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);mg.addColorStop(0,big?'#d0603a':'#b8704a');mg.addColorStop(1,big?'#6a1a0a':'#5a2a12');g.fillStyle=mg;g.beginPath();for(let i=0;i<14;i++){const a=i/14*TAU,rr2=r*(1+Math.sin(i*2.7)*.06);g.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}g.closePath();g.fill();g.strokeStyle=OUT;g.lineWidth=2.5*u;g.stroke();
-  g.fillStyle='rgba(60,20,5,.5)';for(let i=0;i<6;i++){g.beginPath();g.arc(Math.cos(i*1.7)*r*.5,Math.sin(i*1.7)*r*.5,r*.09,0,TAU);g.fill()}g.fillStyle='#4a9a2a';for(let i=0;i<3;i++){g.fillRect(Math.cos(i*2.4)*r*.35,Math.sin(i*2.4)*r*.35,r*.14,r*.08)}
-  g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(-r*.35,-r*.4,r*.25,r*.14,-.5,0,TAU);g.fill();
-  if(big){g.rotate(-rot);g.strokeStyle='#3a2418';g.lineWidth=2*u;g.beginPath();g.moveTo(0,-r);g.quadraticCurveTo(r*.3,-r*1.4,r*.2,-r*1.6);g.stroke();g.fillStyle=Math.sin(rot*8)>0?'#ffd36b':'#ff6b4a';g.beginPath();g.arc(r*.2,-r*1.65,r*.16,0,TAU);g.fill()}g.restore()}
+function kMeat(g,u,x,y,r,rot,big){g.save();g.translate(x,y);
+  /* meatball: a lumpy seared ball with crusty high points, a tomato-sauce cap that drips, parsley flakes, parmesan shreds and a soft rim light; the big one is a bomb with a twisted fuse */
+  g.save();g.rotate(rot);
+  const lump=()=>{g.beginPath();for(let i=0;i<=48;i++){const a=i/48*TAU,rr2=r*(1+Math.sin(a*5)*.035+Math.sin(a*3+1)*.025);i?g.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2):g.moveTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}g.closePath()};
+  const mg=g.createRadialGradient(-r*.35,-r*.35,r*.05,0,0,r*1.05);mg.addColorStop(0,big?'#d07a4a':'#c4865a');mg.addColorStop(.55,big?'#8a3a1a':'#8a4a24');mg.addColorStop(1,big?'#4a140a':'#4a200c');g.fillStyle=mg;lump();g.fill();
+  g.save();lump();g.clip();
+  // crust: dark seared pits and light crumbs
+  for(let i=0;i<18;i++){const a=i*2.39996,d=r*Math.sqrt((i+.5)/18)*.92,px=Math.cos(a)*d,py=Math.sin(a)*d;g.fillStyle=i%3?'rgba(50,15,5,.45)':'rgba(255,200,150,.35)';g.beginPath();g.ellipse(px,py,r*(.06+(i%4)*.015),r*(.04+(i%3)*.012),a,0,TAU);g.fill()}
+  // sauce cap
+  g.rotate(-rot);const sg=g.createLinearGradient(0,-r,0,0);sg.addColorStop(0,'#ff5a3a');sg.addColorStop(1,'#c81e12');g.fillStyle=sg;g.beginPath();g.moveTo(-r*1.1,-r*.45);g.quadraticCurveTo(-r*.8,-r*.28,-r*.62,-r*.4);g.quadraticCurveTo(-r*.52,-r*.05,-r*.36,-r*.32);g.quadraticCurveTo(-r*.1,-r*.22,r*.08,-r*.36);g.quadraticCurveTo(r*.24,r*.02,r*.4,-r*.32);g.quadraticCurveTo(r*.7,-r*.24,r*1.1,-r*.5);g.lineTo(r*1.1,-r*1.2);g.lineTo(-r*1.1,-r*1.2);g.closePath();g.fill();
+  g.fillStyle='rgba(255,200,170,.55)';g.beginPath();g.ellipse(-r*.3,-r*.62,r*.28,r*.1,-.4,0,TAU);g.fill();
+  g.fillStyle='rgba(120,10,5,.5)';for(const [qx,qy] of[[-.2,-.45],[.3,-.55],[.05,-.75]]){g.beginPath();g.arc(qx*r,qy*r,r*.05,0,TAU);g.fill()}
+  // parsley and parmesan
+  g.fillStyle='#3a9a2a';for(const [qx,qy,qa] of[[-.35,-.4,.3],[.2,-.7,1.2],[.45,-.35,2],[-.05,-.85,.6]]){g.beginPath();g.ellipse(qx*r,qy*r,r*.09,r*.045,qa,0,TAU);g.fill()}
+  g.strokeStyle='#fff4c8';g.lineWidth=r*.04;g.lineCap='round';for(const [qx,qy,qa] of[[-.1,-.55,.4],[.35,-.6,-.7],[-.5,-.6,1]]){g.beginPath();g.moveTo(qx*r,qy*r);g.lineTo(qx*r+Math.cos(qa)*r*.14,qy*r+Math.sin(qa)*r*.14);g.stroke()}g.lineCap='butt';
+  // rim light
+  g.strokeStyle='rgba(255,220,180,.35)';g.lineWidth=r*.08;g.beginPath();g.arc(r*.06,r*.06,r*.95,.2,1.5);g.stroke();
+  g.restore();
+  g.strokeStyle=OUT;g.lineWidth=2.5*u;lump();g.stroke();g.restore();
+  g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.ellipse(-r*.42,-r*.5,r*.16,r*.08,-.6,0,TAU);g.fill();
+  if(big){g.strokeStyle='#3a2418';g.lineWidth=2.6*u;g.beginPath();g.moveTo(0,-r*.95);g.quadraticCurveTo(r*.3,-r*1.4,r*.2,-r*1.6);g.stroke();g.strokeStyle='#e8c890';g.lineWidth=1*u;g.setLineDash([2*u,2*u]);g.beginPath();g.moveTo(0,-r*.95);g.quadraticCurveTo(r*.3,-r*1.4,r*.2,-r*1.6);g.stroke();g.setLineDash([]);
+    g.fillStyle='#5a5a62';rr(g,-r*.16,-r*1.08,r*.32,r*.16,r*.05);g.fill();g.lineWidth=1.6*u;g.strokeStyle=OUT;g.stroke();
+    const fl=.75+.25*Math.sin(rot*8);g.globalCompositeOperation='lighter';g.fillStyle='rgba(255,170,60,.5)';g.beginPath();g.arc(r*.2,-r*1.66,r*.3*fl,0,TAU);g.fill();g.globalCompositeOperation='source-over';
+    g.fillStyle='#ffd36b';g.beginPath();for(let i=0;i<8;i++){const a=i/8*TAU,d=(i%2?.1:.22)*r*fl;g.lineTo(r*.2+Math.cos(a)*d,-r*1.66+Math.sin(a)*d)}g.closePath();g.fill();g.fillStyle='#fff6d0';g.beginPath();g.arc(r*.2,-r*1.66,r*.06,0,TAU);g.fill()}
+  g.restore()}
 // item wrapper: fusions without own art reuse the base with a golden aura; overlays for pot armor, webs, dust and coffee boost
 const KFZFILTER={pepper2:'saturate(1.5) brightness(1.08)',ice2:'hue-rotate(150deg) saturate(1.3)',salt2:'',picks2:'',blender2:'hue-rotate(-30deg) saturate(1.3)',melon2:'hue-rotate(160deg) saturate(1.2)'};
 function drawKItem(g,k,x,y,s,it,t){it=it||{};const F=KIT[k],u=s/100;
