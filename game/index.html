@@ -10037,10 +10037,27 @@ const KBART={
       g.fillStyle='#ffd36b';g.beginPath();g.arc(wob-5*u,y-1*u,1.8*u,0,TAU);g.arc(wob+5*u,y-1*u,1.8*u,0,TAU);g.fill();g.strokeStyle='#3a6a1a';g.lineWidth=2*u;g.beginPath();g.moveTo(wob-10*u,y+3*u);g.lineTo(wob-14*u,y+5*u);g.moveTo(wob+10*u,y+3*u);g.lineTo(wob+14*u,y+5*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=2.5*u}
     const hy=(24+chomp*2)*u;g.fillStyle='#8ae05a';g.beginPath();g.arc(0,hy,11*u,0,TAU);g.fill();g.stroke();g.strokeStyle=OUT;g.lineWidth=2*u;for(const sd of [-1,1]){g.beginPath();g.moveTo(sd*4*u,hy+8*u);g.quadraticCurveTo(sd*8*u,hy+16*u,sd*(10+Math.sin(t*6+sd)*2)*u,hy+18*u);g.stroke();g.fillStyle='#ff6b4a';g.beginPath();g.arc(sd*(10+Math.sin(t*6+sd)*2)*u,hy+18*u,2*u,0,TAU);g.fill()}kBugEyes(g,u,hy+2*u,3.2,dead,4.5)},
   cricket(g,u,b,t,ph,chomp,dead){const hop=b.hop>0?Math.sin(b.hop/.55*Math.PI):0;kLegs(g,u,ph,2,18,4,9,'#4a5a1a',2.4);
-    for(const sd of [-1,1]){g.strokeStyle='#5a6a1a';g.lineWidth=4*u;g.beginPath();g.moveTo(sd*6*u,-6*u);g.lineTo(sd*(18-hop*6)*u,(-22+hop*6)*u);g.lineTo(sd*(10+hop*8)*u,(-38-hop*10)*u);g.stroke()}g.strokeStyle=OUT;g.lineWidth=2.5*u;
-    const gr=g.createLinearGradient(0,-30*u,0,20*u);gr.addColorStop(0,'#8a9a3a');gr.addColorStop(1,'#4a6a1a');g.fillStyle=gr;g.beginPath();g.ellipse(0,-8*u,10*u,24*u,0,0,TAU);g.fill();g.stroke();
-    g.fillStyle='rgba(60,80,20,.6)';g.beginPath();g.ellipse(0,-12*u,8*u,18*u,0,0,TAU);g.fill();
-    const hy=(18+chomp*2)*u;g.fillStyle='#6a7a2a';g.beginPath();g.ellipse(0,hy,9*u,10*u,0,0,TAU);g.fill();g.stroke();g.strokeStyle='#3a4a10';g.lineWidth=1.5*u;for(const sd of [-1,1]){g.beginPath();g.moveTo(sd*3*u,hy+8*u);g.quadraticCurveTo(sd*20*u,hy+30*u,sd*(30+Math.sin(t*5+sd)*6)*u,hy+20*u);g.stroke()}g.strokeStyle=OUT;kBugEyes(g,u,hy+3*u,3,dead,5)},
+    /* field cricket: muscular striped jumping thighs with spined shins, folded wings with a ribbed song file and veins, long cerci, a glossy helmet pronotum, a round head with a cheek sheen and long whipping antennae */
+    for(const sd of[-1,1]){const kx=sd*(18-hop*6)*u,ky=(-22+hop*6)*u,fx=sd*(10+hop*8)*u,fy=(-38-hop*10)*u;
+      g.save();g.translate(sd*6*u,-6*u);const ang=Math.atan2(ky+6*u,kx-sd*6*u),len=Math.hypot(kx-sd*6*u,ky+6*u);g.rotate(ang);const tg=g.createLinearGradient(0,-4*u,0,4*u);tg.addColorStop(0,'#aaba4a');tg.addColorStop(1,'#4a5a12');g.fillStyle=tg;g.beginPath();g.ellipse(len*.5,0,len*.55,4.6*u,0,0,TAU);g.fill();g.lineWidth=2*u;g.stroke();g.strokeStyle='rgba(40,50,10,.55)';g.lineWidth=.8*u;for(let k=1;k<5;k++){const x=len*k/5;g.beginPath();g.moveTo(x-1.4*u,-3*u);g.lineTo(x+1.4*u,3*u);g.stroke()}g.restore();
+      g.strokeStyle=OUT;g.lineWidth=3*u;g.lineCap='round';g.beginPath();g.moveTo(kx,ky);g.lineTo(fx,fy);g.stroke();g.strokeStyle='#7a8a2a';g.lineWidth=1.6*u;g.beginPath();g.moveTo(kx,ky);g.lineTo(fx,fy);g.stroke();g.strokeStyle='#2a3008';g.lineWidth=1*u;for(let k=1;k<5;k++){const qx=kx+(fx-kx)*k/5,qy=ky+(fy-ky)*k/5;g.beginPath();g.moveTo(qx,qy);g.lineTo(qx+sd*2*u,qy+1.4*u);g.stroke()}g.lineCap='butt'}
+    g.strokeStyle=OUT;g.lineWidth=2.5*u;
+    // cerci
+    g.strokeStyle='#4a5a1a';g.lineWidth=1.6*u;for(const sd of[-1,1]){g.beginPath();g.moveTo(sd*3*u,-30*u);g.quadraticCurveTo(sd*7*u,-38*u,sd*8*u,-44*u);g.stroke()}g.strokeStyle=OUT;g.lineWidth=2.5*u;
+    // body and wings
+    const gr=g.createLinearGradient(-10*u,0,10*u,0);gr.addColorStop(0,'#5a7018');gr.addColorStop(.4,'#98ac40');gr.addColorStop(1,'#3a5010');g.fillStyle=gr;g.beginPath();g.ellipse(0,-8*u,10*u,24*u,0,0,TAU);g.fill();g.stroke();
+    const wing=()=>{g.beginPath();g.moveTo(-8.5*u,2*u);g.quadraticCurveTo(-10*u,-22*u,0,-31*u);g.quadraticCurveTo(10*u,-22*u,8.5*u,2*u);g.closePath()};const wg=g.createLinearGradient(0,-31*u,0,2*u);wg.addColorStop(0,'#6a7a22');wg.addColorStop(1,'#3e5214');g.fillStyle=wg;wing();g.fill();
+    g.save();wing();g.clip();g.strokeStyle='rgba(200,220,120,.45)';g.lineWidth=.7*u;g.beginPath();g.moveTo(0,2*u);g.lineTo(0,-31*u);for(let k=0;k<6;k++){const y=(-26+k*5)*u;g.moveTo(0,y);g.quadraticCurveTo(-5*u,y-2*u,-10*u,y+1*u);g.moveTo(0,y);g.quadraticCurveTo(5*u,y-2*u,10*u,y+1*u)}g.stroke();
+      g.strokeStyle='rgba(30,40,8,.5)';g.lineWidth=.6*u;for(let k=0;k<8;k++){const y=(-6+k*1.2)*u;g.beginPath();g.moveTo(-6*u,y);g.lineTo(6*u,y);g.stroke()}
+      g.fillStyle='rgba(255,255,220,.3)';g.beginPath();g.ellipse(-4*u,-16*u,1.6*u,9*u,.1,0,TAU);g.fill();g.restore();g.lineWidth=1.6*u;wing();g.stroke();g.lineWidth=2.5*u;
+    // pronotum
+    const pg=g.createRadialGradient(-2*u,4*u,.5*u,0,6*u,10*u);pg.addColorStop(0,'#c0d060');pg.addColorStop(1,'#4a6012');g.fillStyle=pg;rr(g,-9*u,1*u,18*u,10*u,4*u);g.fill();g.stroke();g.fillStyle='rgba(255,255,220,.5)';g.beginPath();g.ellipse(-4*u,4*u,2.6*u,1.2*u,-.2,0,TAU);g.fill();
+    const hy=(18+chomp*2)*u;
+    // antennae
+    g.strokeStyle='#3a4a10';g.lineWidth=1.3*u;for(const sd of[-1,1]){g.beginPath();g.moveTo(sd*3*u,hy+8*u);g.quadraticCurveTo(sd*20*u,hy+30*u,sd*(30+Math.sin(t*5+sd)*6)*u,hy+20*u);g.stroke()}g.strokeStyle=OUT;
+    const hg=g.createRadialGradient(-3*u,hy-3*u,1*u,0,hy,11*u);hg.addColorStop(0,'#b0c050');hg.addColorStop(1,'#4a5a14');g.fillStyle=hg;g.beginPath();g.ellipse(0,hy,9*u,10*u,0,0,TAU);g.fill();g.stroke();
+    g.strokeStyle='#3a4a10';g.lineWidth=1.2*u;for(const sd of[-1,1]){g.beginPath();g.moveTo(sd*2.6*u,hy+8.6*u);g.lineTo(sd*3.6*u,hy+11*u);g.stroke()}g.strokeStyle=OUT;g.lineWidth=2.5*u;
+    g.fillStyle='rgba(255,255,220,.45)';g.beginPath();g.ellipse(-4*u,hy-4*u,2.4*u,1.4*u,-.4,0,TAU);g.fill();kBugEyes(g,u,hy+3*u,3,dead,5)},
   lady(g,u,b,t,ph,chomp,dead){kLegs(g,u,ph,3,20,-6,8,'#1a1010',2.4);const sh=b.sh>0;
     /* ladybird: a domed red shell with seven spots, a seam, a gloss and cracks as it is broken; once the shell is gone the split wing cases flare open over fluttering lace wings and a ribbed black body */
     const spots=[[-9,-12,4],[9,-12,4],[-11,2,3.4],[11,2,3.4],[-6,-21,2.4],[6,-21,2.4],[0,-26,2.6]];
