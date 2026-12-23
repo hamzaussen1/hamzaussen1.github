@@ -9337,10 +9337,12 @@ $('kpBack').onclick=()=>{initAudio();sfx('click');ktOpenMap(Math.floor(kpG/12))}
 // living preview of the location on the map
 const KMSHOW=[['sugar','toaster','jelly','ant','roach'],['pepper','pan','toaster2','beetle','bomber'],['lemon','ice','swatter','snail','wasp'],['kettle','salt','garlic2','slug','termite'],['coffee','blender','donut','spider','flea'],['melon','popcorn','lemon2','cricket','lady']];
 function kmDraw(t){const c=$('kmArt');if(!c)return;const g=c.getContext('2d'),w=c.width,h=c.height,Lc=LOCS[kmLoc],P=KPAL[Lc.id];
-  const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,P.bg[0]);bg.addColorStop(1,P.bg[1]);g.fillStyle=bg;g.fillRect(0,0,w,h);
-  const cs=h/3.7,ox=w*.06,oy=h*.15,cols=6,rows=3;g.fillStyle=P.frame[1];rr(g,ox-12,oy-12,cs*cols+24,cs*rows+24,18);g.fill();
-  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const odd=(i+j)%2;g.fillStyle=P.tile[odd][0];g.fillRect(ox+i*cs,oy+j*cs,cs,cs)}
-  g.strokeStyle=P.line;g.lineWidth=1.5;for(let i=0;i<=cols;i++){g.beginPath();g.moveTo(ox+i*cs,oy);g.lineTo(ox+i*cs,oy+rows*cs);g.stroke()}
+  const cs=h/3.7,ox=w*.06,oy=h*.15,cols=6,rows=3;
+  /* the preview is a crop of the location's real in-game board: wall, frame and textured tiles come from the same painter, cached per location */
+  const key=Lc.id+':'+w+'x'+h;if(!kmDraw.c||kmDraw.c.key!==key){let img=null;const sW=W,sH=H,sD=DPR;try{W=w;H=h;DPR=1;img=ktPaintBg({ox,oy,cw:cs,ch:cs,bw:cs*cols,bh:cs*rows},P,Lc.id)}catch(e){img=null}finally{W=sW;H=sH;DPR=sD}kmDraw.c={key,img}}
+  if(kmDraw.c.img){g.drawImage(kmDraw.c.img,0,0,w,h)}
+  else{const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,P.bg[0]);bg.addColorStop(1,P.bg[1]);g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle=P.frame[1];rr(g,ox-12,oy-12,cs*cols+24,cs*rows+24,18);g.fill();
+   for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const odd=(i+j)%2;g.fillStyle=P.tile[odd][0];g.fillRect(ox+i*cs,oy+j*cs,cs,cs)}}
   if(Lc.burn){const x=ox+cs*4.5,y=oy+cs*.5;g.fillStyle='#16161a';g.beginPath();g.arc(x,y,cs*.42,0,TAU);g.fill();g.strokeStyle=Math.sin(t*2)>.3?'#ff7a3a':'#4a4c56';g.lineWidth=4;for(const k of [.36,.24])g.beginPath(),g.arc(x,y,cs*k,0,TAU),g.stroke()}
   const sh=KMSHOW[kmLoc];const items=[[sh[0],0,1],[sh[1],1,0],[sh[2],1,2]];for(const [k,i,j] of items)drawKItem(g,k,ox+(i+.5)*cs,oy+(j+.5)*cs,cs*.9,{type:k,seed:i+j},t);
   for(let n=0;n<2;n++){const k=sh[3+n],ph=((t*.08+n*.5)%1),x=ox+cs*cols-ph*cs*(cols-1.6),y=oy+(n?2.5:.5)*cs;drawKBug(g,{type:k,hp:1,max:1,ph:t*8+n,seed:n+1,born:-9,eat:0,slow:0,burn:0,flash:0,sh:KBUG[k].shield||0,shMax:KBUG[k].shield||0},x,y,cs*1.02,t,0)}
