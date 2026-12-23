@@ -6767,16 +6767,25 @@ function drawTcell(g,x,y,r,t,hpf){
   if(hpf!==undefined&&hpf<1){g.strokeStyle='#5cff9d';g.lineWidth=1.4;g.beginPath();g.arc(x,y,r+3,-Math.PI/2,-Math.PI/2+TAU*hpf);g.stroke()}
 }
 // adipocyte: one big lipid droplet in a thin membrane, the nucleus squeezed into a crescent at the rim
-let FATSPR=null;function fatSpr(){if(FATSPR)return FATSPR;const S=96,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);const r=40;
+let FATSPR=[];function fatSpr(v){v=v||0;if(FATSPR[v])return FATSPR[v];const S=96,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');g.translate(S/2,S/2);const r=40;
+  /* adipocyte: thin pink cytoplasm rim with organelles, one big translucent lipid droplet with an oily sheen, the nucleus squeezed to the edge; 3 variants turn the nucleus so a lobule is not a row of copies */
+  const na=[.55,2.45,-1.25][v%3],nx=Math.cos(na),ny=Math.sin(na);
   g.fillStyle='rgba(60,10,30,.35)';g.beginPath();g.ellipse(2,5,r,r*.92,0,0,TAU);g.fill();
   let mg=g.createRadialGradient(-10,-12,4,0,0,r);mg.addColorStop(0,'#ffe8ee');mg.addColorStop(.75,'#f2b8c8');mg.addColorStop(1,'#c87a98');g.fillStyle=mg;g.beginPath();g.arc(0,0,r,0,TAU);g.fill();
-  const lr=r*.84;let lg=g.createRadialGradient(-lr*.35,-lr*.4,lr*.08,0,0,lr);lg.addColorStop(0,'#fffbe6');lg.addColorStop(.45,'#fde9a8');lg.addColorStop(.85,'#f0c870');lg.addColorStop(1,'#d8a050');g.fillStyle=lg;g.beginPath();g.arc(-2,1,lr,0,TAU);g.fill();
-  g.save();g.beginPath();g.arc(-2,1,lr,0,TAU);g.clip();g.fillStyle='rgba(255,255,255,.18)';for(let i=0;i<7;i++){const a=i*.9,d=lr*.5;g.beginPath();g.arc(-2+Math.cos(a)*d,1+Math.sin(a)*d,3+i%3*2,0,TAU);g.fill()}
-  g.strokeStyle='rgba(180,120,40,.25)';g.lineWidth=2;g.beginPath();g.arc(-2,1,lr-3,.2,1.6);g.stroke();g.restore();
-  g.beginPath();g.ellipse(r*.66,r*.36,r*.3,r*.15,-.95,0,TAU);let ng=g.createRadialGradient(r*.6,r*.3,1,r*.66,r*.36,r*.3);ng.addColorStop(0,'#a888e8');ng.addColorStop(1,'#5a3aa0');g.fillStyle=ng;g.fill();g.strokeStyle='rgba(40,20,80,.6)';g.lineWidth=1.2;g.stroke();
-  g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(-lr*.42,-lr*.48,lr*.2,lr*.1,-.6,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.arc(-lr*.1,-lr*.62,lr*.05,0,TAU);g.fill();
+  g.fillStyle='rgba(150,50,90,.45)';for(let k=0;k<26;k++){const a=k/26*TAU+v,d=r*(.86+((k*7)%5)*.025);g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,.9+(k%3)*.5,0,TAU);g.fill()}// organelles in the rim
+  const lr=r*.8,lx=-nx*r*.07,ly=-ny*r*.07;
+  let lg=g.createRadialGradient(lx-lr*.35,ly-lr*.4,lr*.08,lx,ly,lr);lg.addColorStop(0,'#fffbe6');lg.addColorStop(.45,'#fde9a8');lg.addColorStop(.85,'#f0c870');lg.addColorStop(1,'#d09040');g.fillStyle=lg;g.beginPath();g.arc(lx,ly,lr,0,TAU);g.fill();
+  g.save();g.beginPath();g.arc(lx,ly,lr,0,TAU);g.clip();
+  g.globalCompositeOperation='lighter';for(const [h,a0] of[[190,.2],[300,.9],[60,1.6]]){g.strokeStyle=`hsla(${h},90%,70%,.16)`;g.lineWidth=5;g.beginPath();g.arc(lx+lr*.1,ly+lr*.12,lr*.62,a0,a0+1.1);g.stroke()}g.globalCompositeOperation='source-over';// oily sheen
+  g.fillStyle='rgba(255,255,255,.2)';for(let i=0;i<8;i++){const a=i*.85+v,d=lr*(.35+(i%3)*.15);g.beginPath();g.arc(lx+Math.cos(a)*d,ly+Math.sin(a)*d,2+i%3*1.6,0,TAU);g.fill()}
+  g.strokeStyle='rgba(160,100,30,.3)';g.lineWidth=2.4;g.beginPath();g.arc(lx,ly,lr-2,.3,2.2);g.stroke();g.restore();
+  g.strokeStyle='rgba(150,90,30,.45)';g.lineWidth=1;g.beginPath();g.arc(lx,ly,lr,0,TAU);g.stroke();
+  for(let k=0;k<4;k++){const a=na+(k-1.5)*.5,d=r*.86;g.fillStyle='rgba(255,236,170,.85)';g.beginPath();g.arc(Math.cos(a+1.6)*d,Math.sin(a+1.6)*d,1.6+k%2,0,TAU);g.fill()}// tiny droplets in the rim
+  const ex=nx*r*.68,ey=ny*r*.68,ang=na+Math.PI/2;g.save();g.translate(ex,ey);g.rotate(ang);g.beginPath();g.ellipse(0,0,r*.32,r*.14,0,0,TAU);let ng=g.createRadialGradient(-r*.06,-r*.04,1,0,0,r*.32);ng.addColorStop(0,'#b498f0');ng.addColorStop(1,'#5a3aa0');g.fillStyle=ng;g.fill();g.strokeStyle='rgba(40,20,80,.7)';g.lineWidth=1.2;g.stroke();
+  g.fillStyle='rgba(40,16,90,.55)';for(const [qx,qy,qr] of[[-r*.16,0,1.4],[-r*.05,-r*.05,1.1],[r*.1,r*.04,1.3],[r*.18,-r*.03,1]])g.beginPath(),g.arc(qx,qy,qr,0,TAU),g.fill();g.fillStyle='#2c1460';g.beginPath();g.arc(r*.02,r*.02,2.1,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(-r*.1,-r*.06,r*.09,r*.035,0,0,TAU);g.fill();g.restore();
+  g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(lx-lr*.42,ly-lr*.48,lr*.2,lr*.1,-.6,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.arc(lx-lr*.1,ly-lr*.62,lr*.05,0,TAU);g.fill();
   g.strokeStyle='rgba(120,30,70,.55)';g.lineWidth=1.6;g.beginPath();g.arc(0,0,r-.8,0,TAU);g.stroke();g.strokeStyle='rgba(255,230,240,.6)';g.lineWidth=1.2;g.beginPath();g.arc(0,0,r-3,3.5,4.9);g.stroke();
-  return FATSPR=c}
+  return FATSPR[v]=c}
 function drawFat(g,group){
   g.lineCap='round';const t=performance.now()/1000;
   // shared connective-tissue pad so a group reads as one lobule of fat
@@ -6787,7 +6796,7 @@ function drawFat(g,group){
    g.strokeStyle='rgba(150,20,40,.7)';g.lineWidth=1.6;for(let i=0;i<P.length;i++){const [x,y]=P[i],a=i*1.9+.6,w=Math.sin(t*2+i)*.8;g.beginPath();g.moveTo(x+Math.cos(a)*24,y+Math.sin(a)*24);g.bezierCurveTo(x+Math.cos(a+.6)*19+w,y+Math.sin(a+.6)*19,x+Math.cos(a+1.1)*21,y+Math.sin(a+1.1)*21+w,x+Math.cos(a+1.6)*25,y+Math.sin(a+1.6)*25);g.stroke()}
    g.fillStyle='rgba(255,240,245,.22)';for(const [x,y] of P){g.beginPath();g.ellipse(x-7,y-12,13,6,-.4,0,TAU);g.fill()}
   g.restore();
-  const fs=fatSpr();for(const [c,r] of group){const [x,y]=cellC(c,r),br=1+Math.sin(t*1.1+c*1.7+r)*.025;g.drawImage(fs,x-19*br,y-19*br,38*br,38*br)}
+  for(const [c,r] of group){const fs=fatSpr((c*2+r*5)%3);const [x,y]=cellC(c,r),br=1+Math.sin(t*1.1+c*1.7+r)*.025;g.drawImage(fs,x-19*br,y-19*br,38*br,38*br)}
 }
 function hexPath(g,x,y,r){g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
 
