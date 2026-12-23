@@ -3710,6 +3710,40 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
  box-shadow:0 0 0 12px #5a2c0e,0 -18px 18px 10px #5a2c0ee6;border-radius:2px;margin-bottom:16px}
 #ktMap:is(#_#_#_#_,#ktMap) #kmInfo .kmCard{margin-bottom:8px!important;padding:7px 10px!important}
 }
+
+/* Trail garage, one layout for every screen: header, workshop preview, tabs, a list that scrolls on its own,
+   and a footer with 'Назад' and 'Поехать!' that is always on screen (on a 360x640 phone 'Поехать!' used to sit
+   below the fold and the sticky 'Назад' covered the bike card). Landscape puts the list in a right-hand column. */
+#bkGarage:is(#_#_#_#_#_,#bkGarage){overflow:hidden;padding-block:calc(env(safe-area-inset-top,0px) + 10px) calc(env(safe-area-inset-bottom,0px) + 10px)}
+#bkGarage:is(#_#_#_#_#_,#bkGarage)>.panel{display:flex;flex-direction:column;gap:8px;height:min(100%,860px);margin:auto;max-width:520px;padding:14px 12px 12px!important;box-sizing:border-box;overflow:hidden}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGTop{flex:none}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) .tgPrevW{position:relative;flex:none;height:clamp(92px,23dvh,190px)}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #tgPrev{display:block;width:100%;height:100%!important;margin:0}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #tgBadge{position:absolute;left:8px;bottom:8px;padding:4px 10px;border-radius:999px;font:800 11px/1.2 Rubik,sans-serif;letter-spacing:.03em;color:#3a1c0a;background:linear-gradient(#fff4c8,#f4d27a);box-shadow:0 0 0 1.5px #2a1408,0 2px 0 #1a0c04;pointer-events:none}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #tgBadge.try{color:#fff;background:linear-gradient(#7ab8ff,#2f74c8);text-shadow:0 1px 0 #0a2a60}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #tgBadge:empty{display:none}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #tgTabs{flex:none;margin:0}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGList{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:thin;-webkit-mask:linear-gradient(#000 calc(100% - 14px),#0000);mask:linear-gradient(#000 calc(100% - 14px),#0000)}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGFoot{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:10px;align-items:stretch}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGFoot>.strip{grid-area:auto!important;position:static!important;margin:0!important;width:100%!important;min-height:50px;padding:8px 10px!important;filter:none!important}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGBack{box-shadow:inset 0 2px 0 #ffd8a055,inset 0 -4px 0 #3a1a08,0 0 0 2.5px #2a1408,0 4px 0 #2a1408!important;font-size:15px!important}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGo small{font:800 11.5px/1.2 Commissioner,sans-serif;letter-spacing:0;text-transform:none;color:#6a3a0a!important;text-shadow:none!important}
+#bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGo small:empty{display:none}
+@media (orientation:landscape) and (min-width:560px){
+ #bkGarage:is(#_#_#_#_#_,#bkGarage)>.panel{display:grid;max-width:1000px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top tabs" "prev list" "foot list";column-gap:16px;row-gap:8px}
+ #bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGTop{grid-area:top;align-self:center}
+ #bkGarage:is(#_#_#_#_#_,#bkGarage) .tgPrevW{grid-area:prev;height:100%;min-height:0;align-self:stretch}
+ #bkGarage:is(#_#_#_#_#_,#bkGarage) #tgTabs{grid-area:tabs}
+ #bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGList{grid-area:list}
+ #bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGFoot{grid-area:foot}}
+@media (max-height:420px){#bkGarage:is(#_#_#_#_#_,#bkGarage)>.panel{padding:10px 10px 8px!important;row-gap:6px}#bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGFoot>.strip{min-height:42px}}
+
+/* while the phone turns, layout jumps once instead of animating every button through the in-between sizes */
+body.rz *,body.rz *::before,body.rz *::after{transition:none!important}
+
+/* Immune disease map on a short phone: the list shrinks so 'В меню' stays fully on screen */
+@media (orientation:portrait){#imMap:is(#_#_#_#_,#imMap) .imLvList{max-height:max(150px,min(52vh,calc(100dvh - 372px)))!important}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -4035,11 +4069,10 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
 <div class="overlay sheet bkSheet" id="bkGarage" hidden>
   <div class="panel">
     <div class="bkGTop"><span class="lbl" data-echo="ГАРАЖ">ГАРАЖ</span><span class="bkPill"><i class="coin"></i><b id="bkGCoins">0</b></span></div>
-    <canvas id="tgPrev"></canvas>
+    <div class="tgPrevW"><canvas id="tgPrev"></canvas><span id="tgBadge"></span></div>
     <div id="tgTabs"><button data-t="bike">Велосипеды</button><button data-t="up">Прокачка</button><button data-t="paint">Покраска</button><button data-t="rider">Райдер</button></div>
     <div id="bkGList"></div>
-    <button class="strip" id="bkGo">Поехать!</button>
-    <button class="strip quiet" id="bkGBack">Назад</button>
+    <div class="bkGFoot"><button class="strip quiet" id="bkGBack">Назад</button><button class="strip" id="bkGo"><span>Поехать!</span><small id="bkGoSub"></small></button></div>
   </div>
 </div>
 <div class="overlay sheet bkSheet" id="bkLoc" hidden>
@@ -4215,7 +4248,7 @@ const $=id=>document.getElementById(id);
 const cv=$('cv'),cx=cv.getContext('2d');
 const STEP=1/60,ARENA=820,FINAL_LOOP=15,CELL=64,TAU=Math.PI*2;
 let W=0,H=0,DPR=1,ZOOM=1;
-function resize(){DPR=Math.min((typeof LOWFX!=='undefined'&&LOWFX)?1:2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ZOOM=Math.max(.86,Math.min(1.1,Math.sqrt(W*H)/700));}
+function resize(){DPR=Math.min((typeof LOWFX!=='undefined'&&LOWFX)?1:2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;const cw=Math.round(W*DPR),ch=Math.round(H*DPR);/* a rotation fires several resizes: only reallocate the canvas when its size really changes */if(cv.width!==cw)cv.width=cw;if(cv.height!==ch)cv.height=ch;ZOOM=Math.max(.86,Math.min(1.1,Math.sqrt(W*H)/700));}
 addEventListener('resize',resize);resize();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -12744,7 +12777,14 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
    else{// air: lean buttons set a spin speed (not a torque), so the rotation is steady and stops when you let go
      const wmax=7.2*B.flip;let tw=0,kk=7;
      if(leanIn){D.lh=(D.lh||0)+dt;tw=leanIn*wmax*clamp(.5+D.lh*2,.5,1)}// a tap turns slowly, holding reaches full speed
-     else{D.lh=0;let ta=trLandAng(D)-C.a;ta=((ta%TAU)+TAU*1.5)%TAU-Math.PI;if(Math.abs(ta)<.9){tw=clamp(ta*2.2,-1.6,1.6);kk=5}else kk=7}// hands off: the spin dies out and the nose eases toward the landing
+     else{// hands off = "доворот": finish the rotation so the wheels meet the slope at touchdown.
+      // Aim at the landing angle the shortest way, or the long way round if the bike is already spinning that way
+      // fast enough to get there in time (so a released flip completes instead of stalling upside down).
+      const la=trLandAng(D),tl=D._tl;let ta=la-C.a;ta=((ta%TAU)+TAU*1.5)%TAU-Math.PI;
+      if(tl>0&&D.air>.1){const T0=Math.max(.2,tl-.06),alt=ta-Math.sign(ta)*TAU,fast=Math.abs(C.w)>2.2;
+       const pick=fast&&Math.sign(C.w)!==Math.sign(ta)&&Math.abs(alt)<Math.abs(ta)+1&&Math.abs(alt)/T0<wmax*1.05?alt:ta;// a tap never turns into a free flip
+       const need=pick/T0;tw=clamp(need,-wmax*.95,wmax*.95);if(Math.abs(pick)<.08)tw=0;kk=Math.abs(pick)<.35?5:7}
+      else if(Math.abs(ta)<.9){tw=clamp(ta*2.2,-1.6,1.6);kk=5}else kk=7;D.lh=0}
      tq+=(tw-C.w)*I*kk}}
   // leaving a lip: the rider soaks up the kick (only after a real stretch on the ground, not a graze mid-air)
   if(air&&alive&&(D.gT||0)>.15)C.w=clamp(C.w,-2,2);D.gT=air?0:(D.gT||0)+dt;
@@ -12763,7 +12803,7 @@ function trStep(D,dt){const C=D.C,B=D.spec,G=D.G,T=D.T,inp=D.inp,alive=!D.crash;
    for(const[q,rad]of bp){const p=trLocal(C,q[0],q[1]),g2=trGround(T,p.x,p.y,rad+4);if(g2&&g2.d<rad){trCrash(D,'head');break}}}
   const sp=Math.hypot(C.vx,C.vy);if(sp>1150){C.vx*=1150/sp;C.vy*=1150/sp}}
 // where will we land? match the bike to that slope (gaps/unknown: a gentle nose-down along the arc)
-function trLandAng(D){const C=D.C,T=D.T;let x=C.x,y=C.y,vx=C.vx,vy=C.vy;for(let i=0;i<40;i++){x+=vx*.03;y+=vy*.03;vy+=TR_G*.03;const gy=trH(T,x);if(!isNaN(gy)&&y>gy-26){const h0=trH(T,x-20),h1=trH(T,x+20);if(!isNaN(h0)&&!isNaN(h1))return clamp(Math.atan2(h1-h0,40),-.7,.9);break}}
+function trLandAng(D){const C=D.C,T=D.T;let x=C.x,y=C.y,vx=C.vx,vy=C.vy;D._tl=-1;for(let i=0;i<60;i++){x+=vx*.025;y+=vy*.025;vy+=TR_G*.025;const gy=trH(T,x);if(!isNaN(gy)&&y>gy-26){const h0=trH(T,x-20),h1=trH(T,x+20);if(!isNaN(h0)&&!isNaN(h1)){D._tl=(i+1)*.025;return clamp(Math.atan2(h1-h0,40),-.7,.9)}break}}
   return clamp(Math.atan2(C.vy,C.vx)*.5,-.4,.5)}
 /* Rolling envelope: the path a wheel CENTRE of radius r takes over the trail (y down).
    Sharp corners, step edges, logs and lips become smooth arcs, so the bike rolls instead of snagging or snapping. */
@@ -13476,7 +13516,7 @@ let trHudC={};
 function trHud(){const D=BK;if(!D)return;const set=(id,v)=>{if(trHudC[id]!==v){trHudC[id]=v;$(id).innerHTML=v}};const C=D.C,sp=C?Math.hypot(C.vx,C.vy)/TR_PX*3.6:0;
   set('tsSpd',String(Math.round(sp)));set('bkDist',String(Math.floor(D.dist)));set('bkBest',L('рекорд ','best ')+Math.floor(Math.max(D.sv.best,D.dist)));set('bkCoins',String(D.coins));set('bkScore',String(D.score));
   set('bkLives',[0,1,2].map(i=>`<i class="${i<D.lives?'on':''}"></i>`).join(''));const bb=$('bkBoost');bb.style.setProperty('--m',(D.boostT>0?D.boostT/2.5:D.boost)*100+'%');bb.classList.toggle('ready',D.boost>=1&&D.boostT<=0);bb.classList.toggle('act',D.boostT>0)}
-function trPopY(H){let y=H*.3;if(innerHeight>innerWidth){const t=$('bkTasks');if(t&&!t.hidden&&t.offsetHeight&&t.childElementCount){const r=t.getBoundingClientRect();y=Math.min(H*.46,Math.max(y,r.bottom+42))}}return y}
+function trPopY(H){const now=performance.now(),c=trPopY.c;if(c&&c.H===H&&now-c.t<300)return c.y;/* layout read at most ~3x a second, not every frame */let y=H*.3;if(innerHeight>innerWidth){const t=$('bkTasks');if(t&&!t.hidden&&t.offsetHeight&&t.childElementCount){const r=t.getBoundingClientRect();y=Math.min(H*.46,Math.max(y,r.bottom+42))}}trPopY.c={H,t:now,y};return y}
 function trPop(D,txt,sub,col){D.pops.push({txt,sub,col:col||'#fff',t:0});if(D.pops.length>3)D.pops.shift()}
 function trLand(D,nx,ny){const C=D.C,B=D.spec,air=D.air,turns=D.airRot/TAU,n=Math.floor(Math.abs(turns)+.22);
   trThud(clamp(((D.bott||0)/700)+air*.15,0,1));const sa=Math.atan2(nx,-ny);let da=C.a-sa;da=((da%TAU)+TAU*1.5)%TAU-Math.PI;const bott=D.bott||0;D.bott=0;
@@ -13522,9 +13562,9 @@ function trSuspTxt(b){return b.mag?L('Магнитная подвеска спе
 function trBikeTab(sv){const vid=trGView||sv.bike,b=TR_BIKES.find(x=>x.id===vid)||TR_BIKES[0],own=sv.owned.includes(b.id),on=sv.bike===b.id,I=TR_BINFO[b.id],cur=trSpec(sv),s2=trSpec(sv,b.id),poor=!own&&sv.coins<b.price;
  const tiles=TR_BIKES.map(q=>{const o=sv.owned.includes(q.id),Q=TR_BINFO[q.id];return `<button class="tbT${q.id===vid?' on':''}${o?'':' lock'}" data-v="${q.id}" style="--c:${Q.col}"><canvas data-b="${q.id}"></canvas><b>${L(...Q.sn)}</b><small>${L(...Q.cls)}</small>${sv.bike===q.id?'<em class="tbCur">✓</em>':o?'':`<span class="tbP"><i class="coin"></i>${q.price}</span>`}</button>`}).join('');
  const stats=TR_SK.map(([k,ru,en])=>{const n=trStars(k,s2[k]||1),nc=trStars(k,cur[k]||1),df=on?0:n-nc;return `<div class="tbSt"><span>${L(ru,en)}</span><i>${[0,1,2,3,4].map(m=>`<u class="${m<n?'on':''}"></u>`).join('')}</i><em class="${df>0?'up':df<0?'dn':''}">${df>0?'▲':df<0?'▼':''}</em></div>`}).join('');
- return `<div class="tbRow">${tiles}</div><div class="tbD" style="--c:${I.col}"><div class="tbH"><b>${L(...b.n)}</b><span class="tbC">${L(...I.cls)}</span></div><p class="tbS">${trSuspTxt(b)}</p>
+ return `<div class="tbRow">${tiles}</div><div class="tbD" style="--c:${I.col}"><div class="tbH"><b>${L(...b.n)}</b><span class="tbC">${L(...I.cls)}</span></div><p class="tbS">${trSuspTxt(b)}</p><button class="tbBuy${on?' on':''}${own?' own':''}" data-k="b:${b.id}" ${poor?'disabled':''}>${on?L('Ты едешь на нём','You ride this one'):own?L('Взять этот','Ride this one'):L('Купить за ','Buy for ')+'<i class="coin"></i>'+b.price}</button>${poor?`<p class="bkNote tbNeed">${L('Не хватает','You need')} <b>${b.price-sv.coins}</b> ${L('монет — собирай их на трассе','more coins — collect them on the trail')}</p>`:''}
   <p class="tbPro"><i>+</i>${L(...I.pro)}</p><p class="tbCon"><i>−</i>${L(...I.con)}</p><div class="tbStats">${stats}</div>${on?'':`<small class="tbLg">${L('▲ лучше, ▼ хуже твоего велосипеда','▲ better, ▼ worse than your bike')}</small>`}
-  <button class="tbBuy${on?' on':''}${own?' own':''}" data-k="b:${b.id}" ${poor?'disabled':''}>${on?L('Ты едешь на нём','You ride this one'):own?L('Взять этот','Ride this one'):L('Купить за ','Buy for ')+'<i class="coin"></i>'+b.price}</button>${poor?`<p class="bkNote tbNeed">${L('Не хватает','You need')} <b>${b.price-sv.coins}</b> ${L('монет — собирай их на трассе','more coins — collect them on the trail')}</p>`:''}</div>`}
+  </div>`}
 function trFigTiles(box,sv){const L0=trLook(sv),bk=TR_BIKES.find(x=>x.id===sv.bike)||TR_BIKES[0],dpr=Math.min(2,window.devicePixelRatio||1);box.querySelectorAll('canvas[data-f]').forEach(c=>{const f=TR_FIG.find(x=>x.id===c.dataset.f);if(!f)return;const w=Math.round(56*dpr),h=w;c.width=w;c.height=h;const g=c.getContext('2d');
   const bgc=f.acc?crShade(f.acc,-.55):'#1c2c64',rg=g.createRadialGradient(w*.4,h*.32,2,w/2,h/2,w*.7);rg.addColorStop(0,crShade(bgc,.28));rg.addColorStop(1,crShade(bgc,-.35));g.fillStyle=rg;g.beginPath();g.arc(w/2,h/2,w/2,0,TAU);g.fill();
   g.save();g.beginPath();g.arc(w/2,h/2,w/2-2*dpr,0,TAU);g.clip();const sc=w/40;try{trBikePic(g,w/2-9*sc,h/2+57*sc,sc,bk,trLook(Object.assign({},sv,{fig:f.id})),1,0)}catch(e){}g.restore();
@@ -13546,6 +13586,7 @@ function bkOpenGarage(){if($('bkGarage').hidden){trGView=null;trBikeTiles.sl=nul
   else if(trGTab==='up'){const b=TR_BIKES.find(x=>x.id===sv.bike),u=sv.up[b.id];h=`<p class="bkNote">${L('Прокачка для','Upgrades for')} <b>${L(...b.n)}</b></p>`+TR_UP.map(q=>{const lv=u[q.id],cost=trUpCost(b,lv),max=lv>=5;return `<div class="bkCard"><div class="nm"><b>${L(...q.n)}</b><small>${L(...q.d)}</small><div class="tgLv">${[0,1,2,3,4].map(i=>`<i class="${i<lv?'on':''}"></i>`).join('')}</div></div><button data-k="u:${q.id}" ${max||sv.coins<cost?'disabled':''}>${max?L('Макс.','Max'):'<i class="coin"></i>'+cost}</button></div>`}).join('')}
   else if(trGTab==='paint'){h='<div class="tgGrid">'+TR_PAINT.map(p=>{const own=!p.price||sv.skins.includes('p:'+p.id),on=sv.paint===p.id;return `<div class="tgSw${on?' on':''}"><i style="background:${p.stock?'conic-gradient('+Object.values(TR_STOCK).map(x=>x[0]).join(',')+','+TR_STOCK.city[0]+')':`linear-gradient(135deg,${crShade(p.c,.35)},${p.c} 50%,${crShade(p.c,-.35)})`};box-shadow:inset 0 0 0 3px ${p.c2}"></i><b>${L(...p.n)}</b>${buyBtn(own,on,p.price,'p:'+p.id)}</div>`}).join('')+'</div>'}
   else{h=`<p class="bkNote">${L('Фигура','Figure')}</p><div class="tgGrid">`+TR_FIG.map(p=>{const own=!p.price||sv.skins.includes('f:'+p.id),on=(sv.fig||'rider')===p.id;return `<div class="tgSw${on?' on':''}"><canvas class="tgFig" data-f="${p.id}" style="--ink:${p.ink||'#ffffff'}"></canvas><b>${L(...p.n)}</b>${buyBtn(own,on,p.price,'f:'+p.id)}</div>`}).join('')+`</div><p class="bkNote">${L('Форма','Jersey')}</p><div class="tgGrid">`+TR_JERSEY.map(p=>{const own=sv.skins.includes('j:'+p.id),on=sv.jersey===p.id;return `<div class="tgSw${on?' on':''}"><i style="background:linear-gradient(180deg,${p.c} 60%,${p.p} 60%);box-shadow:inset 0 0 0 3px ${p.c2}"></i><b>${L(...p.n)}</b>${buyBtn(own,on,p.price,'j:'+p.id)}</div>`}).join('')+`</div><p class="bkNote">${L('Шлем','Helmet')}</p><div class="tgGrid">`+TR_HELMET.map(p=>{const own=sv.skins.includes('h:'+p.id),on=sv.helmet===p.id;return `<div class="tgSw${on?' on':''}"><i style="background:radial-gradient(circle at 35% 30%,${crShade(p.c,.5)},${p.c} 55%,${crShade(p.c,-.4)});box-shadow:inset 0 0 0 3px ${p.c2}"></i><b>${L(...p.n)}</b>${buyBtn(own,on,p.price,'h:'+p.id)}</div>`}).join('')+'</div>'}
+  {const cb=TR_BIKES.find(x=>x.id===sv.bike)||TR_BIKES[0],vw=trGTab==='bike'&&trGView&&trGView!==sv.bike?TR_BIKES.find(x=>x.id===trGView):null,bd=$('tgBadge');bd.textContent=vw?L('Примерка: ','Trying: ')+L(...TR_BINFO[vw.id].sn):L('Твой велосипед','Your bike');bd.classList.toggle('try',!!vw);$('bkGoSub').textContent=L('на «','on “')+L(...TR_BINFO[cb.id].sn)+L('»','”')}
   box.innerHTML=h;box.querySelectorAll('button[data-k]').forEach(bt=>bt.onclick=()=>{const s2=trSave0(),[k,id]=bt.dataset.k.split(':');
    if(k==='b'){const b=TR_BIKES.find(x=>x.id===id);if(!s2.owned.includes(id)){if(s2.coins<b.price)return;s2.coins-=b.price;s2.owned.push(id);sfx('level')}else sfx('click');s2.bike=id}
    else if(k==='u'){const b=TR_BIKES.find(x=>x.id===s2.bike),lv=s2.up[b.id][id],cost=trUpCost(b,lv);if(lv>=5||s2.coins<cost)return;s2.coins-=cost;s2.up[b.id][id]++;sfx('level')}
@@ -13935,7 +13976,9 @@ function znStart(){S=null;IM=null;DP=null;if(CB){CB=null;cbHideHud()}if(KT){KT=n
   setTimeout(()=>znTip('zn_start',ZL('Перетащи камень на такой же — получится новый самоцвет. Камни копят росинки, даже когда игра закрыта.','Drag a stone onto a matching one to make a new gem. Stones collect dew even while the game is closed.')),900)}
 function znAn(){return{pop:1,ox:0,oy:0,tc:0,em:rnd(1,4),rip:rnd(0,4)}}
 function znTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.remove('im','dp','cb','kt');el.style.visibility='visible';tipTimer=7;znTipPlace(el)}
-function znTipPlace(el){if(!ZN)return;const L=znLay(ZN),P=L.P,bh=Math.min(74,P.h*.23),y=P.y+12+bh+10;const st=el.style;st.top=Math.round(y)+'px';st.bottom='auto';st.left=Math.round(P.x+8)+'px';st.transform='none';st.boxSizing='border-box';st.setProperty('width',Math.round(P.w-16)+'px','important');st.setProperty('max-width',Math.round(P.w-16)+'px','important')}
+function znTipPlace(el){if(!ZN)return;const L=znLay(ZN),B=L.B,P=L.P,land=W>H*1.15,w=Math.round(Math.min(B.w-8,420)),x=Math.round(B.x+(B.w-w)/2);/* over the bottom edge of the pond, never on the throw button or the upgrade list */const st=el.style;st.top='auto';st.bottom=Math.round(land?H-(B.y+B.h)+6:H-P.y+8)+'px';st.left=x+'px';st.transform='none';st.boxSizing='border-box';st.setProperty('width',w+'px','important');st.setProperty('max-width',w+'px','important')}
+{let rzT=0;addEventListener('resize',()=>{document.body.classList.add('rz');clearTimeout(rzT);rzT=setTimeout(()=>{document.body.classList.remove('rz');const el=$('tip');if(!el||el.hidden)return;const m=document.body.dataset.m;
+  try{if(m==='zen'&&ZN)znTipPlace(el);else if(m==='deep')dTipPlace(el);else if(m==='cascade')cbTipPlace(el);else if(m==='bike'){el.hidden=true;tipTimer=0}}catch(e){}},200)})}
 function znTipReset(){const st=$('tip').style;st.top=st.bottom=st.left=st.transform=st.boxSizing='';st.removeProperty('width');st.removeProperty('max-width')}
 function znEnd(){znTipReset();if(!ZN)return;for(const f of ZN.fly)ZN.sv.s[f.i]=f.l;ZN.fly=[];if(ZN.away>0)znCollect();znSv();znAmb(false);$('tip').hidden=true;tipTimer=0}
 function znPause(){const Z=ZN;if(!Z||Z.mode!=='play')return;Z.mode='pause';Z.drag=null;duck(true);znSv();const sv=Z.sv,top=Math.max(0,...sv.s);
