@@ -12343,7 +12343,7 @@ function crSceneLive(g,L2,t,D,k){const cs=L2.cs,lv=crLv(D.sv),ph=D.ph,cx0=L2.cx,
    crBall(g,hx,hy,cs*.035,cs*.035,'#a06a38',.4);g.fillStyle=crRGBA(liq,.85);g.beginPath();g.ellipse(tx,ty,cs*.05,cs*.05*k2,0,0,TAU);g.fill();g.restore()}
   if(sh===4&&cook){g.save();g.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const r=cs*(.75+i*.18),a0=t*(2+i)*(i%2?-1:1);for(let s2=0;s2<24;s2++){const a=a0+s2/24*TAU;g.strokeStyle=crRGBA(crHueHex(s2*15+t*120),.5-i*.12);g.lineWidth=cs*.025;g.beginPath();g.ellipse(cx0,lyW+cs*.2,r,r*.32,0,a,a+TAU/30);g.stroke()}}g.restore()}
   // table + dish
-  crTable(g,L2.px,L2.py,cs*.62,t);const dS=cs*.62,tY=L2.py-cs*.1;
+  {const hz=DN.cam&&H>W*1.15&&((ph==='reveal'&&DN.pt>=.42)||ph==='card');const fa=hz?(ph==='card'?0:clamp(1-(DN.pt-.42)/.4,0,1)):1;if(fa>0){g.save();g.globalAlpha*=fa;crTable(g,L2.px,L2.py,cs*.62,t);g.restore()}}const dS=cs*.62,tY=L2.py-cs*.1;
   if((ph==='reveal'&&D.pt>=.42)||ph==='card'){const r=D.res,tier=CR_D[r.id].fail?0:D.tier;
    /* on tall screens the finished dish flies to a big hero spot above the result card instead of the small side table */
    const C=D.cam,hero=C&&H>W*1.15;let tx2=L2.px,ty2=tY,hs=1;if(hero){tx2=C.fx+(W*.5-C.ax)/C.z;ty2=C.fy+(H*.27-C.ay)/C.z;hs=Math.min(W*.5,H*.24)/(1.12*dS*C.z)}
