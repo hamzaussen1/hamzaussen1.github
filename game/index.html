@@ -3737,6 +3737,9 @@ body[data-m=kitchen]:is(#_#_#_#_#_,body) #pause #buildP .ktCk{margin:0 0 0 2px!i
  #bkGarage:is(#_#_#_#_#_,#bkGarage) #tgTabs{grid-area:tabs}
  #bkGarage:is(#_#_#_#_#_,#bkGarage) #bkGList{grid-area:list}
  #bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGFoot{grid-area:foot}}
+@media (orientation:portrait) and (max-height:720px) and (max-width:370px){#bkGarage:is(#_#_#_#_#_,#bkGarage) .tbBuy{padding:8px 10px;margin-top:4px}#bkGarage:is(#_#_#_#_#_,#bkGarage) .tbD{padding:9px 10px 10px}#bkGarage:is(#_#_#_#_#_,#bkGarage) .tbH b{font-size:15px}#bkGarage:is(#_#_#_#_#_,#bkGarage) .tbS{margin:2px 0 0}}
+@media (orientation:portrait) and (max-height:720px){#bkGarage:is(#_#_#_#_#_,#bkGarage) .tgPrevW{height:clamp(88px,15dvh,150px)}#bkGarage:is(#_#_#_#_#_,#bkGarage) .tbT canvas{max-height:52px}}
+@media (orientation:portrait) and (max-height:700px) and (max-width:370px){#bkGarage:is(#_#_#_#_#_,#bkGarage) .tgPrevW{height:84px}}
 @media (max-height:420px){#bkGarage:is(#_#_#_#_#_,#bkGarage)>.panel{padding:10px 10px 8px!important;row-gap:6px}#bkGarage:is(#_#_#_#_#_,#bkGarage) .bkGFoot>.strip{min-height:42px}}
 
 /* while the phone turns, layout jumps once instead of animating every button through the in-between sizes */
@@ -13715,7 +13718,7 @@ function trWorkshop(g,w,h){const fy=h*.74,u=h/170;
   const vg=g.createRadialGradient(w/2,h*.5,h*.3,w/2,h*.5,w*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(10,4,0,.55)');g.fillStyle=vg;g.fillRect(0,0,w,h);
   // lamp cord + shade
   g.strokeStyle='#1a1a1a';g.lineWidth=1.2*u;g.beginPath();g.moveTo(w*.5,0);g.lineTo(w*.5,h*.08);g.stroke();g.fillStyle='#2a4a3a';g.beginPath();g.moveTo(w*.5-14*u,h*.08+5*u);g.lineTo(w*.5-5*u,h*.08-3*u);g.lineTo(w*.5+5*u,h*.08-3*u);g.lineTo(w*.5+14*u,h*.08+5*u);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.25)';g.fillRect(w*.5-6*u,h*.08-2*u,3*u,5*u)}
-function trGarageLoop(now){if($('bkGarage').hidden)return;const c=$('tgPrev'),r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}const g=c.getContext('2d'),w=c.width,h=c.height,t=(now-trGT0)/1000,sv=trSave0();
+function trGarageLoop(now){if($('bkGarage').hidden)return;const c=$('tgPrev'),r=c.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);if(c.width!==Math.round(r.width*dpr)||c.height!==Math.round(r.height*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)}const g=c.getContext('2d'),w=c.width,h=c.height,t=(now-trGT0)/1000,sv=trSave0();
   if(!trGBg||trGBg.width!==w||trGBg.height!==h){trGBg=document.createElement('canvas');trGBg.width=w;trGBg.height=h;trWorkshop(trGBg.getContext('2d'),w,h)}g.drawImage(trGBg,0,0);
   {const lx=w*.5,ly=h*.08,fl=.92+Math.sin(t*7)*.03+Math.sin(t*13.1)*.02;g.save();g.globalCompositeOperation='lighter';const cg=g.createRadialGradient(lx,ly,2,lx,h*.75,h*.95);cg.addColorStop(0,`rgba(255,220,150,${.32*fl})`);cg.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=cg;g.beginPath();g.moveTo(lx-h*.06,ly);g.lineTo(lx-w*.38,h);g.lineTo(lx+w*.38,h);g.lineTo(lx+h*.06,ly);g.fill();g.restore();
    g.fillStyle=`rgba(255,240,190,${fl})`;g.beginPath();g.arc(lx,ly+h*.03,h*.028,0,TAU);g.fill();g.save();g.globalCompositeOperation='lighter';g.drawImage(glow('rgba(255,210,120,1)'),lx-h*.12,ly-h*.09,h*.24,h*.24);g.restore();
