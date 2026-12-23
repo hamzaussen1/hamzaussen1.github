@@ -10067,9 +10067,26 @@ const KBART={
     g.beginPath();g.moveTo(-8*u,-34*u);g.quadraticCurveTo(-15*u,0,-11*u,24*u+st2*30*u);g.quadraticCurveTo(0,34*u,11*u,24*u+st2*30*u);g.quadraticCurveTo(15*u,0,8*u,-34*u);g.quadraticCurveTo(0,-40*u,-8*u,-34*u);g.fill();g.stroke();
     g.fillStyle='rgba(120,60,10,.35)';for(let i=0;i<5;i++){g.beginPath();g.ellipse(((i%2)*2-1)*4*u,(-24+i*9)*u,2.5*u,4*u,0,0,TAU);g.fill()}kGloss(g,-5*u,0,2.5*u,12*u,.5);
     g.strokeStyle=OUT;g.lineWidth=2.4*u;for(const sd of [-1,1]){const sw=Math.sin(t*3+sd+b.seed)*3*u;g.beginPath();g.moveTo(sd*4*u,26*u);g.lineTo(sd*9*u+sw,40*u);g.stroke();g.fillStyle='#f0a85a';g.beginPath();g.arc(sd*9*u+sw,41*u,3.6*u,0,TAU);g.fill();g.stroke();g.fillStyle='#111';g.beginPath();g.arc(sd*9*u+sw,42*u,1.6*u,0,TAU);g.fill()}if(dead)kBugEyes(g,u,40*u,3,dead,9)},
-  spider(g,u,b,t,ph,chomp,dead){g.strokeStyle='#1a1418';g.lineWidth=2.4*u;for(let i=0;i<4;i++)for(const sd of [-1,1]){const sw=Math.sin(ph+i*1.3+(sd>0?Math.PI:0))*4*u,yy=(-6+i*6)*u;g.beginPath();g.moveTo(sd*6*u,yy);g.quadraticCurveTo(sd*18*u,yy-10*u+sw,sd*24*u,yy+8*u+sw);g.stroke()}g.strokeStyle=OUT;
-    g.fillStyle='#2a2028';g.beginPath();g.arc(0,-10*u,13*u,0,TAU);g.fill();g.stroke();g.fillStyle='#e8302a';g.beginPath();g.moveTo(-3*u,-16*u);g.lineTo(3*u,-16*u);g.lineTo(-3*u,-6*u);g.lineTo(3*u,-6*u);g.closePath();g.fill();
-    const hy=(10+chomp*2)*u;g.fillStyle='#3a3038';g.beginPath();g.arc(0,hy,8*u,0,TAU);g.fill();g.stroke();kBugEyes(g,u,hy+2*u,2.4,dead,3.5,dead?undefined:'#ff4a4a');if(!dead){g.fillStyle='#ff4a4a';g.beginPath();g.arc(-2*u,hy+6*u,1.4*u,0,TAU);g.arc(2*u,hy+6*u,1.4*u,0,TAU);g.fill()}},
+  spider(g,u,b,t,ph,chomp,dead){
+    /* fuzzy jumping spiderling: a silk thread from the spinnerets, jointed banded legs, a velvety plum abdomen with pale chevrons and a fringe of hairs, a furry head with two big glossy eyes, side eyes, pedipalps and tiny fangs */
+    g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.8*u;g.beginPath();g.moveTo(0,-23*u);g.quadraticCurveTo(Math.sin(t*2)*4*u,-34*u,0,-46*u);g.stroke();
+    for(let i=0;i<4;i++)for(const sd of[-1,1]){const sw=Math.sin(ph+i*1.3+(sd>0?Math.PI:0))*4*u,yy=(-6+i*6)*u,kx=sd*(18+i%2)*u,ky=yy-9*u+sw+(i-1.5)*3*u,ex=sd*25*u,ey=yy+8*u+sw+(i-1.5)*5*u;
+      g.strokeStyle=OUT;g.lineWidth=3*u;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(sd*6*u,yy);g.lineTo(kx,ky);g.lineTo(ex,ey);g.stroke();g.strokeStyle='#5a3a4c';g.lineWidth=1.5*u;g.beginPath();g.moveTo(sd*6*u,yy);g.lineTo(kx,ky);g.lineTo(ex,ey);g.stroke();
+      g.strokeStyle='#d8b088';g.lineWidth=1.5*u;for(const f of[.45,.75]){const qx=kx+(ex-kx)*f,qy=ky+(ey-ky)*f;g.beginPath();g.moveTo(qx-(ex-kx)*.05,qy-(ey-ky)*.05);g.lineTo(qx+(ex-kx)*.05,qy+(ey-ky)*.05);g.stroke()}g.fillStyle='#6a4a5a';g.beginPath();g.arc(kx,ky,1.3*u,0,TAU);g.fill();g.lineCap='butt';g.lineJoin='miter'}
+    g.strokeStyle=OUT;g.lineWidth=2.5*u;
+    // abdomen
+    const ab=()=>{g.beginPath();g.ellipse(0,-10*u,12*u,14*u,0,0,TAU)};const ag=g.createRadialGradient(-4*u,-16*u,1*u,0,-10*u,15*u);ag.addColorStop(0,'#6a4a62');ag.addColorStop(.6,'#3a2434');ag.addColorStop(1,'#1e1018');g.fillStyle=ag;ab();g.fill();
+    g.save();ab();g.clip();g.fillStyle='#e8c89a';for(let k=0;k<3;k++){const y=(-18+k*6)*u,w=(7-k*1.6)*u;g.beginPath();g.moveTo(-w,y);g.lineTo(0,y+3.4*u);g.lineTo(w,y);g.lineTo(w*.7,y+1.6*u);g.lineTo(0,y+4.8*u);g.lineTo(-w*.7,y+1.6*u);g.closePath();g.fill()}g.fillStyle='#ffe8c0';g.beginPath();g.arc(-4*u,-22*u,1.2*u,0,TAU);g.arc(4*u,-22*u,1.2*u,0,TAU);g.fill();
+      g.fillStyle='rgba(255,230,240,.35)';g.beginPath();g.ellipse(-5*u,-15*u,2.6*u,5*u,-.3,0,TAU);g.fill();g.restore();
+    g.strokeStyle='#6a4a5a';g.lineWidth=.9*u;for(let k=0;k<22;k++){const a=k/22*TAU,cx2=Math.cos(a)*12*u,cy2=-10*u+Math.sin(a)*14*u;g.beginPath();g.moveTo(cx2,cy2);g.lineTo(cx2+Math.cos(a)*2.2*u,cy2+Math.sin(a)*2.2*u);g.stroke()}g.strokeStyle=OUT;g.lineWidth=2.5*u;ab();g.stroke();
+    // head
+    const hy=(10+chomp*2)*u;
+    g.strokeStyle='#4a3040';g.lineWidth=2*u;for(const sd of[-1,1]){g.beginPath();g.moveTo(sd*3*u,hy+5*u);g.quadraticCurveTo(sd*7*u,hy+9*u,sd*5*u,hy+12*u);g.stroke();g.fillStyle='#d8b088';g.beginPath();g.arc(sd*5*u,hy+12*u,1.6*u,0,TAU);g.fill()}g.strokeStyle=OUT;g.lineWidth=2.5*u;
+    const hg=g.createRadialGradient(-2*u,hy-3*u,.5*u,0,hy,10*u);hg.addColorStop(0,'#5a3a50');hg.addColorStop(1,'#1e1018');g.fillStyle=hg;g.beginPath();g.ellipse(0,hy,9*u,8.5*u,0,0,TAU);g.fill();g.stroke();
+    g.fillStyle='#e8c89a';g.beginPath();g.ellipse(0,hy-5*u,4*u,1.6*u,0,0,TAU);g.fill();
+    g.fillStyle='#f0f0f0';for(const sd of[-1,1]){g.beginPath();g.moveTo(sd*1.6*u,hy+7*u);g.lineTo(sd*2.6*u,hy+10.5*u);g.lineTo(sd*3.4*u,hy+7*u);g.closePath();g.fill()}
+    if(dead)kBugEyes(g,u,hy+2*u,2.4,dead,3.5);
+    else{for(const sd of[-1,1]){g.fillStyle='#120a10';g.beginPath();g.arc(sd*7.4*u,hy-1*u,1.4*u,0,TAU);g.fill();const eg=g.createRadialGradient(sd*3*u-1*u,hy+.6*u,.3*u,sd*3.3*u,hy+2*u,3.6*u);eg.addColorStop(0,'#5a4a6a');eg.addColorStop(1,'#08040a');g.fillStyle=eg;g.beginPath();g.arc(sd*3.3*u,hy+2*u,3.4*u,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(sd*3.3*u-1.2*u,hy+.8*u,1.2*u,0,TAU);g.fill();g.beginPath();g.arc(sd*3.3*u+1*u,hy+3.2*u,.5*u,0,TAU);g.fill()}}},
   termite(g,u,b,t,ph,chomp,dead){kLegs(g,u,ph,3,20,-4,8,'#9a7046',2.4);
     /* soldier termite: a soft pearly abdomen in ringed segments with the dark wood it ate showing through, a creamy thorax, an amber armoured head with pores, beaded antennae and serrated mandibles that throw sawdust */
     const ab=()=>{g.beginPath();g.ellipse(0,-14*u,10.5*u,16*u,0,0,TAU)};const ag=g.createRadialGradient(-4*u,-20*u,1*u,0,-14*u,17*u);ag.addColorStop(0,'#fffaf0');ag.addColorStop(.6,'#f0dcc0');ag.addColorStop(1,'#c8a880');g.fillStyle=ag;ab();g.fill();
