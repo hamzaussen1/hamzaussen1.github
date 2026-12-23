@@ -9618,11 +9618,32 @@ const KART={
     g.fillStyle='#e8302a';rr(g,-8*u,-38*u,16*u,9*u,2.5*u);g.fill();g.stroke();g.strokeStyle='rgba(0,0,0,.3)';g.lineWidth=1.2*u;for(let k=-1;k<=1;k++){g.beginPath();g.moveTo(k*4*u,-36*u);g.lineTo(k*4*u,-31*u);g.stroke()}g.strokeStyle=OUT;g.lineWidth=3*u;
     if(f>0){g.fillStyle='#fff8ec';for(let k=0;k<6;k++){g.beginPath();g.arc((-7+k*2.8)*u+Math.sin(t*20+k)*2*u,(-40-f*7-(k%3)*3)*u,(2.5+f*3.5)*u,0,TAU);g.fill()}}
     face(6*u,{gap:7,mood:f>.2?'angry':st.mood,blink:st.blink,lx:st.lx,sc:.8})},
-  honey(g,u,st,it,t,face){const gl=g.createLinearGradient(0,-20*u,0,30*u);gl.addColorStop(0,'#ffc840');gl.addColorStop(1,'#d07a10');g.fillStyle=gl;rr(g,-24*u,-16*u,48*u,46*u,14*u);g.fill();g.stroke();
-    g.fillStyle='rgba(255,240,180,.45)';rr(g,-18*u,-10*u,6*u,30*u,3*u);g.fill();g.fillStyle='#fff3d6';rr(g,-26*u,-24*u,52*u,12*u,5*u);g.fill();g.stroke();
-    g.fillStyle='#e85a4a';for(let i=0;i<5;i++){g.beginPath();g.arc((-20+i*10)*u,-18*u,2.2*u,0,TAU);g.fill()}
-    const dr=((t*.5+(it.seed||0))%1);g.fillStyle='#ffb020';g.beginPath();g.moveTo(14*u,-12*u);g.quadraticCurveTo(18*u,-4*u+dr*16*u,15*u,(-2+dr*18)*u);g.quadraticCurveTo(12*u,(-4+dr*16)*u,14*u,-12*u);g.fill();
-    g.fillStyle='#fff';rr(g,-12*u,2*u,24*u,16*u,6*u);g.fill();kFace(g,u,8*u,{mood:it.anim>0?'happy2':st.mood,blink:st.blink,lx:st.lx,gap:6,sc:.8});
+  honey(g,u,st,it,t,face){
+    /* honey pot: a glass jar of glowing honey with a honeycomb shadow inside, a gingham cloth cover tied with twine, a wooden dipper, a slow drip down the side and a kraft label */
+    const jar=()=>{g.beginPath();g.moveTo(-20*u,-14*u);g.bezierCurveTo(-30*u,-6*u,-29*u,24*u,-20*u,30*u);g.lineTo(20*u,30*u);g.bezierCurveTo(29*u,24*u,30*u,-6*u,20*u,-14*u);g.closePath()};
+    const gl=g.createLinearGradient(-26*u,0,26*u,0);gl.addColorStop(0,'#c86a08');gl.addColorStop(.3,'#ffc23a');gl.addColorStop(.55,'#ffd860');gl.addColorStop(1,'#b05a06');g.fillStyle=gl;jar();g.fill();
+    g.save();jar();g.clip();
+    const lg=g.createRadialGradient(-4*u,4*u,2*u,0,8*u,26*u);lg.addColorStop(0,'rgba(255,245,190,.55)');lg.addColorStop(1,'rgba(255,245,190,0)');g.fillStyle=lg;g.fillRect(-30*u,-16*u,60*u,48*u);
+    // honeycomb seen through the glass
+    g.strokeStyle='rgba(150,70,0,.2)';g.lineWidth=.9*u;const hr=4.6;for(let row=0;row<8;row++)for(let col=-4;col<=4;col++){const cx=(col*hr*1.75+(row%2)*hr*.875)*u,cy=(-12+row*hr*1.5)*u;g.beginPath();for(let k=0;k<6;k++){const a2=Math.PI/6+k*Math.PI/3;g[k?'lineTo':'moveTo'](cx+Math.cos(a2)*hr*u,cy+Math.sin(a2)*hr*u)}g.closePath();g.stroke()}
+    // honey surface line and bubbles
+    g.fillStyle='rgba(255,230,140,.6)';g.beginPath();g.ellipse(0,-9*u,22*u,2.6*u,0,0,TAU);g.fill();
+    g.fillStyle='rgba(255,250,220,.7)';for(const [bx2,by2,br] of[[-14,16,1.4],[16,6,1.1],[10,22,.9],[-6,-2,.8]]){g.beginPath();g.arc(bx2*u,by2*u,br*u,0,TAU);g.fill()}
+    // glass gloss
+    g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(-21*u,-6*u);g.quadraticCurveTo(-25*u,10*u,-20*u,24*u);g.lineTo(-17*u,24*u);g.quadraticCurveTo(-21*u,10*u,-17*u,-6*u);g.closePath();g.fill();
+    g.fillStyle='rgba(255,255,255,.3)';g.beginPath();g.ellipse(18*u,8*u,1.6*u,10*u,.05,0,TAU);g.fill();
+    g.restore();g.strokeStyle=OUT;g.lineWidth=3*u;jar();g.stroke();
+    // drip running down the side, refilling slowly
+    const dr=((t*.35+(it.seed||0))%1),dl=4+dr*20;g.fillStyle='#ffb020';g.beginPath();g.moveTo(10*u,-14*u);g.lineTo(10*u,(-14+dl)*u);g.arc(12.2*u,(-14+dl)*u,2.2*u,Math.PI,0,true);g.lineTo(14.4*u,-14*u);g.closePath();g.fill();g.lineWidth=1.4*u;g.stroke();g.fillStyle='rgba(255,255,255,.65)';g.fillRect(10.8*u,(-12)*u,.9*u,(dl-3)*u);g.lineWidth=3*u;
+    // kraft label with a hexagon
+    g.fillStyle='#f4e2bc';rr(g,-13*u,1*u,26*u,18*u,4*u);g.fill();g.strokeStyle='#8a5a28';g.lineWidth=1.2*u;g.stroke();g.setLineDash([1.6*u,1.4*u]);rr(g,-11*u,3*u,22*u,14*u,3*u);g.stroke();g.setLineDash([]);g.strokeStyle=OUT;g.lineWidth=3*u;
+    kFace(g,u,10*u,{mood:it.anim>0?'happy2':st.mood,blink:st.blink,lx:st.lx,gap:6,sc:.75});
+    // wooden dipper resting in the jar, behind the cloth
+    g.save();g.translate(-8*u,-18*u);g.rotate(-.55);const wg=g.createLinearGradient(-2*u,0,2*u,0);wg.addColorStop(0,'#8a5228');wg.addColorStop(.5,'#d8a060');wg.addColorStop(1,'#7a4420');g.fillStyle=wg;rr(g,-1.8*u,-18*u,3.6*u,18*u,1.8*u);g.fill();g.lineWidth=2*u;g.stroke();g.fillStyle='#5a3418';g.beginPath();g.arc(0,-15.5*u,.9*u,0,TAU);g.fill();g.lineWidth=3*u;g.restore();
+    // gingham cloth cover with a frilled edge, tied with twine
+    const cloth=()=>{g.beginPath();g.moveTo(-26*u,-12*u);for(let k=0;k<=10;k++){const x=-26+k*5.2;g.quadraticCurveTo((x+2.6)*u,(-6+(k%2)*1.5)*u,(x+5.2)*u,-12*u)}g.lineTo(22*u,-18*u);g.quadraticCurveTo(0,-28*u,-22*u,-18*u);g.closePath()};
+    g.fillStyle='#fff6ee';cloth();g.fill();g.save();cloth();g.clip();g.fillStyle='rgba(220,60,60,.55)';for(let x=-28;x<30;x+=6)g.fillRect(x*u,-30*u,3*u,26*u);for(let y=-28;y<-4;y+=6)g.fillRect(-30*u,y*u,60*u,3*u);g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(-8*u,-21*u,10*u,3*u,-.1,0,TAU);g.fill();g.restore();g.strokeStyle='#5a2a24';g.lineWidth=1.8*u;cloth();g.stroke();g.strokeStyle=OUT;
+    g.strokeStyle='#b8925a';g.lineWidth=2*u;g.beginPath();g.moveTo(-23*u,-13*u);g.quadraticCurveTo(0,-10*u,23*u,-13*u);g.stroke();g.strokeStyle='#b8925a';g.lineWidth=1.6*u;g.beginPath();g.moveTo(18*u,-12*u);g.quadraticCurveTo(24*u,-6*u,21*u,-2*u);g.moveTo(18*u,-12*u);g.quadraticCurveTo(27*u,-10*u,27*u,-5*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
     const bx=Math.sin(t*1.3+(it.seed||0))*22*u,by=-36*u+Math.sin(t*2.6)*5*u;g.fillStyle='#ffd23a';g.beginPath();g.ellipse(bx,by,5*u,4*u,0,0,TAU);g.fill();g.fillStyle='#3a2418';g.fillRect(bx-1*u,by-4*u,2*u,8*u);g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(bx-2*u,by-5*u,3*u,2*u*Math.abs(Math.sin(t*40)),0,0,TAU);g.fill()},
   lemon(g,u,st,it,t,face){const a=it.anim>0?Math.sin(it.anim/.28*Math.PI):0;g.translate(0,28*u);g.scale(1+a*.12,1-a*.15);g.translate(0,-28*u);
     const gr=g.createRadialGradient(-8*u,-8*u,3*u,0,0,32*u);gr.addColorStop(0,'#fff7a0');gr.addColorStop(.6,'#ffe14a');gr.addColorStop(1,'#e0b010');g.fillStyle=gr;g.beginPath();g.ellipse(0,2*u,28*u,26*u,0,0,TAU);g.fill();g.stroke();
