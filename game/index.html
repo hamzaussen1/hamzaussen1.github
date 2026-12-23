@@ -10070,9 +10070,26 @@ const KBART={
   spider(g,u,b,t,ph,chomp,dead){g.strokeStyle='#1a1418';g.lineWidth=2.4*u;for(let i=0;i<4;i++)for(const sd of [-1,1]){const sw=Math.sin(ph+i*1.3+(sd>0?Math.PI:0))*4*u,yy=(-6+i*6)*u;g.beginPath();g.moveTo(sd*6*u,yy);g.quadraticCurveTo(sd*18*u,yy-10*u+sw,sd*24*u,yy+8*u+sw);g.stroke()}g.strokeStyle=OUT;
     g.fillStyle='#2a2028';g.beginPath();g.arc(0,-10*u,13*u,0,TAU);g.fill();g.stroke();g.fillStyle='#e8302a';g.beginPath();g.moveTo(-3*u,-16*u);g.lineTo(3*u,-16*u);g.lineTo(-3*u,-6*u);g.lineTo(3*u,-6*u);g.closePath();g.fill();
     const hy=(10+chomp*2)*u;g.fillStyle='#3a3038';g.beginPath();g.arc(0,hy,8*u,0,TAU);g.fill();g.stroke();kBugEyes(g,u,hy+2*u,2.4,dead,3.5,dead?undefined:'#ff4a4a');if(!dead){g.fillStyle='#ff4a4a';g.beginPath();g.arc(-2*u,hy+6*u,1.4*u,0,TAU);g.arc(2*u,hy+6*u,1.4*u,0,TAU);g.fill()}},
-  termite(g,u,b,t,ph,chomp,dead){kLegs(g,u,ph,3,20,-4,8,'#8a6a4a',2.4);g.fillStyle='#f0dcc0';g.beginPath();g.ellipse(0,-14*u,10*u,16*u,0,0,TAU);g.fill();g.stroke();g.strokeStyle='rgba(140,100,60,.5)';g.lineWidth=1.5*u;for(const yy of [-22,-15,-8])g.beginPath(),g.moveTo(-8*u,yy*u),g.lineTo(8*u,yy*u),g.stroke();g.strokeStyle=OUT;g.lineWidth=2.5*u;
-    g.fillStyle='#e8d0b0';g.beginPath();g.ellipse(0,4*u,7*u,7*u,0,0,TAU);g.fill();g.stroke();const hy=(18+chomp*2)*u;g.fillStyle='#a0602a';g.beginPath();g.ellipse(0,hy,10*u,11*u,0,0,TAU);g.fill();g.stroke();
-    g.fillStyle='#5a2a10';for(const sd of [-1,1]){g.beginPath();g.moveTo(sd*4*u,hy+9*u);g.quadraticCurveTo(sd*(8+chomp*3)*u,hy+20*u,sd*(1-chomp*2)*u,hy+22*u);g.lineTo(sd*2*u,hy+12*u);g.closePath();g.fill();g.stroke()}if(dead)kBugEyes(g,u,hy,2.6,dead,4)},
+  termite(g,u,b,t,ph,chomp,dead){kLegs(g,u,ph,3,20,-4,8,'#9a7046',2.4);
+    /* soldier termite: a soft pearly abdomen in ringed segments with the dark wood it ate showing through, a creamy thorax, an amber armoured head with pores, beaded antennae and serrated mandibles that throw sawdust */
+    const ab=()=>{g.beginPath();g.ellipse(0,-14*u,10.5*u,16*u,0,0,TAU)};const ag=g.createRadialGradient(-4*u,-20*u,1*u,0,-14*u,17*u);ag.addColorStop(0,'#fffaf0');ag.addColorStop(.6,'#f0dcc0');ag.addColorStop(1,'#c8a880');g.fillStyle=ag;ab();g.fill();
+    g.save();ab();g.clip();g.fillStyle='rgba(110,60,25,.32)';g.beginPath();g.ellipse(1*u,-12*u,5*u,11*u,0,0,TAU);g.fill();g.fillStyle='rgba(110,60,25,.22)';for(const [qx,qy] of[[-2,-18],[3,-8],[0,-4]]){g.beginPath();g.ellipse(qx*u,qy*u,2*u,1.4*u,0,0,TAU);g.fill()}
+      for(let k=0;k<6;k++){const y=(-27+k*5)*u;g.strokeStyle='rgba(150,105,60,.55)';g.lineWidth=1.1*u;g.beginPath();g.moveTo(-11*u,y);g.quadraticCurveTo(0,y+2.6*u,11*u,y);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.7*u;g.beginPath();g.moveTo(-10*u,y+1.1*u);g.quadraticCurveTo(0,y+3.7*u,10*u,y+1.1*u);g.stroke()}
+      g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(-5*u,-20*u,2.2*u,6*u,-.15,0,TAU);g.fill();g.restore();g.strokeStyle=OUT;g.lineWidth=2.5*u;ab();g.stroke();
+    // thorax in two plates
+    for(const [ty,tr] of[[1,6.5],[6.5,5.6]]){const tg=g.createRadialGradient(-2*u,(ty-2)*u,.5*u,0,ty*u,tr*u);tg.addColorStop(0,'#fff4e0');tg.addColorStop(1,'#d8b890');g.fillStyle=tg;g.beginPath();g.ellipse(0,ty*u,tr*1.1*u,tr*.75*u,0,0,TAU);g.fill();g.lineWidth=2*u;g.stroke()}g.lineWidth=2.5*u;
+    const hy=(18+chomp*2)*u;
+    // beaded antennae
+    for(const sd of[-1,1]){for(let k=0;k<6;k++){const f=k/5,ax=sd*(8+f*8)*u,ay=hy+(3+f*12)*u;g.fillStyle=k%2?'#c88a4a':'#a8682a';g.beginPath();g.arc(ax,ay,(1.4-f*.3)*u,0,TAU);g.fill()}}
+    // mandibles
+    for(const sd of[-1,1]){const mg=g.createLinearGradient(sd*2*u,hy+9*u,sd*8*u,hy+22*u);mg.addColorStop(0,'#7a3a14');mg.addColorStop(1,'#2a1006');g.fillStyle=mg;g.beginPath();g.moveTo(sd*4*u,hy+9*u);g.quadraticCurveTo(sd*(8+chomp*3)*u,hy+20*u,sd*(1-chomp*2)*u,hy+22*u);g.lineTo(sd*2*u,hy+12*u);g.closePath();g.fill();g.stroke();g.fillStyle='#fff0d8';for(let k=0;k<3;k++){const f=.35+k*.2,qx=sd*(3+(5+chomp*3)*f)*u-sd*1.6*u,qy=hy+(11+f*9)*u;g.beginPath();g.moveTo(qx,qy);g.lineTo(qx-sd*1.4*u,qy+.6*u);g.lineTo(qx,qy+1.4*u);g.closePath();g.fill()}}
+    // head
+    const hg=g.createRadialGradient(-3*u,hy-4*u,1*u,0,hy,12*u);hg.addColorStop(0,'#f0a860');hg.addColorStop(.55,'#b8682a');hg.addColorStop(1,'#6a3010');g.fillStyle=hg;g.beginPath();g.ellipse(0,hy,10*u,11.5*u,0,0,TAU);g.fill();g.stroke();
+    g.fillStyle='rgba(70,25,5,.45)';for(const [qx,qy] of[[-4,-4],[4,-3],[-1,-7],[2,1],[-5,2],[5,4]]){g.beginPath();g.arc(qx*u,hy+qy*u,.8*u,0,TAU);g.fill()}
+    g.strokeStyle='rgba(70,25,5,.5)';g.lineWidth=1*u;g.beginPath();g.moveTo(0,hy-10*u);g.lineTo(0,hy+3*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=2.5*u;
+    g.fillStyle='rgba(255,230,200,.7)';g.beginPath();g.ellipse(-4*u,hy-6*u,3*u,1.6*u,-.5,0,TAU);g.fill();
+    if(chomp>.3){g.fillStyle='#c8945a';for(let k=0;k<5;k++){const a=k*1.3+t*6,d=(8+((t*20+k*3)%6))*u;g.globalAlpha=.75;g.fillRect(Math.cos(a)*d*.6-1*u,hy+22*u+Math.abs(Math.sin(a))*d*.4,2*u,1.2*u)}g.globalAlpha=1}
+    if(dead)kBugEyes(g,u,hy,2.6,dead,4)},
   flea(g,u,b,t,ph,chomp,dead){g.scale(.62,.62);const j=Math.abs(Math.sin(ph*.5));g.translate(-j*14*u,0);
     /* flea: armoured chestnut plates with a rim light, backward bristles, coiled spring legs with thick thighs, a small helmet head with beady eyes and a short piercing beak */
     kLegs(g,u,ph,2,16,0,8,'#3a2010',2.2);
