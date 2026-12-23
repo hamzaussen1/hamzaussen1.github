@@ -9642,15 +9642,38 @@ const KART={
     g.strokeStyle='rgba(255,170,210,.55)';g.lineWidth=2*u;for(let i=0;i<3;i++){const ph=(t*.8+i/3)%1;g.globalAlpha=1-ph;g.beginPath();g.arc(0,0,(30+ph*26)*u,-.6,.6);g.stroke();g.beginPath();g.arc(0,0,(30+ph*26)*u,Math.PI-.6,Math.PI+.6);g.stroke()}g.globalAlpha=1;g.strokeStyle=OUT;g.lineWidth=3*u},
   pot(g,u,st,it,t){kPot(g,u,0,0,1,t);g.fillStyle='#fff';g.beginPath();g.ellipse(-8*u,8*u,4.4*u,4.8*u,0,0,TAU);g.ellipse(8*u,8*u,4.4*u,4.8*u,0,0,TAU);g.fill();kFace(g,u,8*u,{mood:st.mood,blink:st.blink,lx:st.lx,gap:8,sc:.7})},
   melon(g,u,st,it,t,face){const a=it.anim>0?Math.sin(it.anim/.4*Math.PI):0,ready=it.t!==undefined&&it.t<.8;
-    g.fillStyle='#2a2e36';for(const x of[-22,18])rr(g,x*u,26*u,6*u,6*u,2*u),g.fill();
-    const lg=g.createLinearGradient(0,6*u,0,30*u);lg.addColorStop(0,'#6a707c');lg.addColorStop(1,'#30343c');g.fillStyle=lg;rr(g,-30*u,8*u,60*u,22*u,9*u);g.fill();g.stroke();
-    g.fillStyle=ready?'#5ad05a':'#ff5a3a';g.beginPath();g.arc(20*u,19*u,3*u,0,TAU);g.fill();g.lineWidth=1.5*u;g.stroke();g.lineWidth=3*u;
-    // golden waffle peeks out when the lid lifts
-    g.fillStyle='#f0b850';rr(g,-24*u,(2-a*3)*u,46*u,8*u,2*u);g.fill();g.strokeStyle='#9a6420';g.lineWidth=1.5*u;g.beginPath();for(let k=1;k<6;k++){g.moveTo((-24+k*7.6)*u,(2-a*3)*u);g.lineTo((-24+k*7.6)*u,(10-a*3)*u)}g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
+    /* retro waffle iron: mint enamel shell with a chrome band, rubber feet, a coiled cord, a temperature dial and ready lamp; the lid is embossed with a waffle grid and has a bakelite handle on a chrome hinge */
+    const EN1='#9ae0cc',EN2='#4aa892',EN3='#2a6a5c';
+    g.strokeStyle=OUT;g.lineWidth=3*u;
+    // cord coiling out behind
+    g.save();g.strokeStyle='#2a2e36';g.lineWidth=2*u;g.beginPath();g.moveTo(-28*u,20*u);g.bezierCurveTo(-38*u,22*u,-40*u,30*u,-34*u,32*u);for(let k=0;k<3;k++)g.arc((-31+k*3.2)*u,31*u,1.8*u,Math.PI,0,k%2===1);g.stroke();g.restore();
+    g.fillStyle='#24262c';for(const x of[-24,18])rr(g,x*u,27*u,7*u,5*u,2*u),g.fill();
+    // base
+    {const lg=g.createLinearGradient(0,6*u,0,30*u);lg.addColorStop(0,EN1);lg.addColorStop(.55,EN2);lg.addColorStop(1,EN3);g.fillStyle=lg;rr(g,-30*u,8*u,60*u,22*u,9*u);g.fill();g.stroke();
+     const cb=g.createLinearGradient(0,13*u,0,18*u);cb.addColorStop(0,'#f4f8fc');cb.addColorStop(.5,'#9aa4b0');cb.addColorStop(1,'#e0e6ee');g.fillStyle=cb;g.fillRect(-29*u,13*u,58*u,4*u);g.strokeStyle='rgba(30,40,50,.5)';g.lineWidth=.8*u;g.strokeRect(-29*u,13*u,58*u,4*u);
+     g.fillStyle='rgba(255,255,255,.35)';rr(g,-25*u,20*u,30*u,2.4*u,1.2*u);g.fill();
+     // dial with ticks
+     g.fillStyle='#f4efe4';g.beginPath();g.arc(6*u,23*u,4.2*u,0,TAU);g.fill();g.strokeStyle=OUT;g.lineWidth=1.4*u;g.stroke();g.strokeStyle='#5a4a3a';g.lineWidth=.6*u;for(let k=0;k<5;k++){const aa=Math.PI*.8+k*Math.PI*.35;g.beginPath();g.moveTo(6*u+Math.cos(aa)*3.2*u,23*u+Math.sin(aa)*3.2*u);g.lineTo(6*u+Math.cos(aa)*4*u,23*u+Math.sin(aa)*4*u);g.stroke()}
+     const da=ready?Math.PI*1.9:Math.PI*1.2;g.strokeStyle='#e8302a';g.lineWidth=1.2*u;g.beginPath();g.moveTo(6*u,23*u);g.lineTo(6*u+Math.cos(da)*3*u,23*u+Math.sin(da)*3*u);g.stroke();
+     // ready lamp with glow
+     const lc=ready?'90,220,110':'255,90,60';g.save();g.globalCompositeOperation='lighter';const gg=g.createRadialGradient(20*u,23*u,0,20*u,23*u,8*u);gg.addColorStop(0,`rgba(${lc},.55)`);gg.addColorStop(1,`rgba(${lc},0)`);g.fillStyle=gg;g.beginPath();g.arc(20*u,23*u,8*u,0,TAU);g.fill();g.restore();
+     g.fillStyle=`rgb(${lc})`;g.beginPath();g.arc(20*u,23*u,2.8*u,0,TAU);g.fill();g.strokeStyle=OUT;g.lineWidth=1.4*u;g.stroke();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(19.2*u,22.2*u,.9*u,0,TAU);g.fill();g.lineWidth=3*u}
+    // golden waffle peeks out when the lid lifts, with a grid of wells and a little syrup
+    {const wy=(2-a*3)*u;const wg=g.createLinearGradient(0,wy,0,wy+8*u);wg.addColorStop(0,'#ffd27a');wg.addColorStop(1,'#d08a30');g.fillStyle=wg;rr(g,-25*u,wy,48*u,8.5*u,2.5*u);g.fill();g.strokeStyle='#8a5418';g.lineWidth=1.3*u;g.beginPath();for(let k=1;k<7;k++){g.moveTo((-25+k*6.9)*u,wy);g.lineTo((-25+k*6.9)*u,wy+8.5*u)}g.moveTo(-25*u,wy+4.2*u);g.lineTo(23*u,wy+4.2*u);g.stroke();
+     g.fillStyle='rgba(255,250,220,.5)';for(let k=0;k<6;k++){g.fillRect((-23.6+k*6.9)*u,wy+1*u,2.4*u,1.2*u)}g.strokeStyle=OUT;g.lineWidth=3*u}
     g.save();g.translate(-28*u,6*u);g.rotate(-a*.75-(ready?Math.sin(t*8)*.03:0));g.translate(28*u,-6*u);
-    const tg=g.createLinearGradient(0,-22*u,0,6*u);tg.addColorStop(0,'#8a909c');tg.addColorStop(1,'#3e434c');g.fillStyle=tg;rr(g,-31*u,-20*u,62*u,26*u,11*u);g.fill();g.stroke();
-    g.strokeStyle='rgba(255,255,255,.18)';g.lineWidth=2*u;g.beginPath();for(let k=-2;k<=2;k++){g.moveTo(k*11*u,-17*u);g.lineTo(k*11*u,3*u)}g.moveTo(-26*u,-10*u);g.lineTo(26*u,-10*u);g.stroke();g.strokeStyle=OUT;g.lineWidth=3*u;
-    g.fillStyle='#e8302a';rr(g,26*u,-12*u,14*u,7*u,3*u);g.fill();g.stroke();kGloss(g,-18*u,-15*u,6*u,2.5*u,.45);
+    // hinge
+    {const hg=g.createLinearGradient(0,2*u,0,9*u);hg.addColorStop(0,'#f4f8fc');hg.addColorStop(1,'#7a8490');g.fillStyle=hg;rr(g,-33*u,0,8*u,8*u,3*u);g.fill();g.lineWidth=1.6*u;g.stroke();g.lineWidth=3*u}
+    // lid
+    {const tg=g.createLinearGradient(0,-22*u,0,6*u);tg.addColorStop(0,EN1);tg.addColorStop(.6,EN2);tg.addColorStop(1,EN3);g.fillStyle=tg;rr(g,-31*u,-20*u,62*u,26*u,11*u);g.fill();g.stroke();
+     g.save();rr(g,-27*u,-17*u,54*u,20*u,8*u);g.clip();
+     for(let r=0;r<3;r++)for(let c=0;c<7;c++){const x=(-24+c*8)*u,y=(-15.5+r*6.3)*u;g.fillStyle='rgba(20,70,60,.35)';rr(g,x,y,6*u,4.8*u,1.4*u);g.fill();g.fillStyle='rgba(255,255,255,.22)';g.fillRect(x+.5*u,y+.4*u,5*u,.9*u)}
+     g.restore();
+     const cb2=g.createLinearGradient(0,1*u,0,5*u);cb2.addColorStop(0,'#f4f8fc');cb2.addColorStop(1,'#8a94a0');g.fillStyle=cb2;rr(g,-29*u,1.6*u,58*u,3*u,1.5*u);g.fill();
+     // bakelite handle
+     const bh=g.createLinearGradient(0,-13*u,0,-4*u);bh.addColorStop(0,'#ff6a4a');bh.addColorStop(.5,'#d8301e');bh.addColorStop(1,'#8a1a10');g.fillStyle=bh;rr(g,26*u,-13*u,15*u,8*u,4*u);g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.45)';rr(g,28*u,-12*u,10*u,2*u,1*u);g.fill();
+     g.fillStyle='#c8ccd4';g.fillRect(24*u,-11*u,3*u,4*u);
+     kGloss(g,-18*u,-15*u,6*u,2.5*u,.5)}
     kFace(g,u,-6*u,{mood:a?'happy2':st.mood,blink:st.blink,lx:st.lx,gap:8,sc:.85});g.restore();
     if(it.steam>0||a){g.fillStyle='rgba(255,255,255,.5)';for(let k=0;k<3;k++){const ph=(t*1.5+k*.33)%1;g.globalAlpha=(1-ph)*.6;g.beginPath();g.arc((-10+k*10)*u,(-24-ph*18)*u,(3+ph*4)*u,0,TAU);g.fill()}g.globalAlpha=1}},
   mwave(g,u,st,it,t,face){const ch=it.charge!==undefined?it.charge:.6,z=it.anim>0;g.fillStyle='#e8e8ee';rr(g,-34*u,-22*u,68*u,52*u,8*u);g.fill();g.stroke();
