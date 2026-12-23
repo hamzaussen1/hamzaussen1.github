@@ -555,6 +555,10 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .kmArr{width:44px;height:44px;border-radius:50%;background:#fff3d6;color:#3a2418;font:900 26px/1 Commissioner,sans-serif;box-shadow:0 3px 0 #3a2418,inset 0 0 0 2px #3a2418}.kmArr:disabled{opacity:.3}.kmArr:active{transform:translateY(2px)}
 #kmArt{position:static;inset:auto;width:100%;height:auto;aspect-ratio:12/5;border-radius:18px;box-shadow:0 0 0 2px #3a2418,0 6px 0 #140c08;display:block}
 .ktMapSheet #kmInfo .strip{width:100%}.kmL,.kmR{display:contents}#ktMap .kmL>[data-back]{order:9}
+/* never let the level grid or the cards shrink under each other on short screens: the sheet scrolls instead */
+#ktMap:is(#_#_#_#_#_,#ktMap) .kmL>*,#ktMap:is(#_#_#_#_#_,#ktMap) .kmR>*{flex-shrink:0}
+#ktMap:is(#_#_#_#_#_,#ktMap) #kmInfo::before{content:"";position:absolute;left:-6px;right:-6px;top:-20px;height:20px;background:linear-gradient(rgba(26,12,5,0),rgba(26,12,5,.72));pointer-events:none;border-radius:0}
+@media (orientation:portrait) and (max-height:720px){#ktMap:is(#_#_#_#_#_,#ktMap) #kmArt{max-height:min(88px,13dvh)!important}#ktMap:is(#_#_#_#_#_,#ktMap) .kmNodes{gap:4px 6px}}
 @media (orientation:landscape) and (max-height:900px) and (min-width:600px){
 #ktMap .panel{max-width:940px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:24px;row-gap:10px;grid-template-areas:"lbl lbl" "l r";align-items:start}#ktMap .panel>.lbl{grid-area:lbl;justify-self:center}#ktMap .kmL,#ktMap .kmR{display:flex;flex-direction:column;gap:10px;min-width:0}#ktMap .kmL{grid-area:l}#ktMap .kmR{grid-area:r}
 #ktPick .panel{max-width:960px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:22px;row-gap:8px;grid-template-areas:"lbl lbl" "t sel" "sub sel" "grid fuse" "grid go" "grid back";grid-template-rows:auto auto auto 1fr auto auto;align-items:start}
@@ -9312,7 +9316,9 @@ function kmRender(){const sv=ktSave(),Lc=LOCS[kmLoc],box=$('kmNodes');$('kmName'
     b.onclick=()=>{initAudio();if(!open){sfx('hurt');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return}sfx('click');kmInfo(g)};
     box.appendChild(b)}
   const doneN=sv.done.slice(kmLoc*12,kmLoc*12+12).filter(Boolean).length;$('kmProg').style.width=(doneN/12*100)+'%';$('kmProgN').textContent=doneN+' / 12';$('kmProg').parentNode.classList.toggle('full',doneN>=12);
-  let cur=kmLoc*12;for(let i=0;i<12;i++)if(kmOpen(kmLoc*12+i)&&!sv.done[kmLoc*12+i]){cur=kmLoc*12+i;break}kmInfo(kmOpen(cur)?cur:null)}
+  let cur=kmLoc*12;for(let i=0;i<12;i++)if(kmOpen(kmLoc*12+i)&&!sv.done[kmLoc*12+i]){cur=kmLoc*12+i;break}kmInfo(kmOpen(cur)?cur:null);
+  /* on short screens the sticky level card can cover the lower rows: scroll the sheet so the current level sits above it */
+  requestAnimationFrame(()=>{const sh=$('ktMap'),c=$('kmNodes').querySelector('.cur'),inf=$('kmInfo');if(!sh||sh.hidden||!c||!inf)return;const cr=c.getBoundingClientRect(),ir=inf.getBoundingClientRect();if(cr.bottom>ir.top-6)sh.scrollTop+=cr.bottom-ir.top+14})}
 function kmInfo(g){const box=$('kmInfo');if(g===null){box.innerHTML=`<p>${kTr('Пройди прошлую локацию, чтобы открыть эту.','Clear the previous location to open this one.')}</p>`;return}
   const cfg=ktCfg(g),sv=ktSave(),rew=g%2===1?KUNL[(g-1)/2]:null,bugs=Object.keys(KBUG).filter(k=>!KBUG[k].boss&&KBUG[k].from<=g).slice(-4);
   for(const n of $('kmNodes').children)n.classList.toggle('cur',n.getAttribute('aria-label').endsWith((cfg.loc+1)+'-'+(cfg.n+1)));
