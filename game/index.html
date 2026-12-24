@@ -5707,6 +5707,8 @@ function paintPass(g,r){let sd=r*977|0;const R=()=>((sd=(sd*16807)%2147483647)/2
   for(let i=0;i<r*4;i++){const a=R()*TAU,d=Math.sqrt(R())*r*1.1;g.fillStyle=R()<.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.08)';g.beginPath();g.arc(Math.cos(a)*d,Math.sin(a)*d,.25+R()*.55,0,TAU);g.fill()}
   g.restore()}
 let NOHALO=0;
+/* small enemies are drawn up to 30% larger than their hitbox so they read on a phone; the hitbox stays the same */
+const evs=e=>e.type==='boss'?1:clamp(13.5/ET[e.type].r,1,1.3);
 function enemySprite(e,fr){const key=e.type+fr;const d=ET[e.type];return mkSprite(key,d.r*2.3,g=>{// body on its own layer, then a dark sticker outline behind it and the halo behind that
   const c=g.canvas,L=document.createElement('canvas');L.width=c.width;L.height=c.height;const q=L.getContext('2d');q.setTransform(g.getTransform());q.lineJoin=q.lineCap='round';
   NOHALO=1;try{DRAW[e.type](q,d.r,fr)}finally{NOHALO=0}paintPass(q,d.r);
@@ -6279,7 +6281,7 @@ function render(){
   cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   // shadows
   cx.fillStyle='rgba(0,0,0,.28)';cx.beginPath();
-  for(const e of S.enemies){if(!(Math.abs(e.x-cam.x)<vw&&Math.abs(e.y-cam.y)<vh))continue;cx.moveTo(e.x+e.r*.8,e.y+e.r*.95);cx.ellipse(e.x,e.y+e.r*.95,e.r*.8,e.r*.28,0,0,TAU)}
+  for(const e of S.enemies){if(!(Math.abs(e.x-cam.x)<vw&&Math.abs(e.y-cam.y)<vh))continue;const er=e.r*evs(e);cx.moveTo(e.x+er*.85,e.y+er*.95);cx.ellipse(e.x,e.y+er*.95,er*.85,er*.3,0,0,TAU)}
   for(const e of S.echoes){cx.moveTo(e.x+10,e.y+13);cx.ellipse(e.x,e.y+13,10,3.5,0,0,TAU)}
   cx.moveTo(p.x+11,p.y+p.r);cx.ellipse(p.x,p.y+p.r,11,4,0,0,TAU);cx.fill();
   // creatures (sorted by y for depth)
@@ -6289,12 +6291,12 @@ function render(){
       cx.beginPath();cx.moveTo(e.x,e.y);cx.lineTo(e.x+e.cdx*L,e.y+e.cdy*L);cx.stroke();cx.lineCap='butt';cx.strokeStyle='rgba(255,200,190,.8)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(e.x,e.y);cx.lineTo(e.x+e.cdx*L*k,e.y+e.cdy*L*k);cx.stroke()}
     if(e.type==='boss'){drawBoss(e,S.time);continue}
     const fr=Math.floor(S.time*ANIM[e.type]+e.ph)%FRAMES[e.type];
-    let img=enemySprite(e,fr);if(e.fl>0)img=whiteOf(e.type+fr,img);
-    const bob=e.type==='eraser'?Math.sin(S.time*3+e.ph)*2:0,sc=Math.min(1,e.born*5)*(e.r/ET[e.type].r);
+    const img=enemySprite(e,fr),wimg=e.fl>0?whiteOf(e.type+fr,img):null,vs=evs(e);
+    const bob=e.type==='eraser'?Math.sin(S.time*3+e.ph)*2:0,sc=Math.min(1,e.born*5)*(e.r/ET[e.type].r)*vs;
     if(e.elite){cx.globalCompositeOperation='lighter';cx.globalAlpha=.7;cx.drawImage(glow('rgba(255,200,80,1)'),e.x-e.r*2,e.y-e.r*2,e.r*4,e.r*4);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.strokeStyle='#ffd77a';cx.lineWidth=2;cx.beginPath();cx.arc(e.x,e.y,e.r*1.25,-Math.PI/2,-Math.PI/2+TAU*e.hp/e.maxHp);cx.stroke()}
-    {const pr=.55+.45*Math.sin(S.time*4+e.ph),gy=e.y+e.r*.95,rx=e.r*1.2,ry=e.r*.42;cx.save();cx.translate(e.x,gy);cx.scale(1,ry/rx);const rg=cx.createRadialGradient(0,0,rx*.35,0,0,rx*1.15);rg.addColorStop(0,'rgba(255,60,70,0)');rg.addColorStop(.7,`rgba(255,60,70,${.4+.25*pr})`);rg.addColorStop(1,'rgba(255,60,70,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(0,0,rx*1.15,0,TAU);cx.fill();cx.strokeStyle=`rgba(255,150,130,${.65+.3*pr})`;cx.lineWidth=2*rx/ry;cx.setLineDash([rx*.35,rx*.22]);cx.lineDashOffset=-S.time*rx*.8;cx.beginPath();cx.arc(0,0,rx*.92,0,TAU);cx.stroke();cx.setLineDash([]);cx.restore()}
+    {const pr=.55+.45*Math.sin(S.time*4+e.ph),gy=e.y+e.r*vs*.95,rx=e.r*vs*1.2,ry=e.r*vs*.42;cx.save();cx.translate(e.x,gy);cx.scale(1,ry/rx);const rg=cx.createRadialGradient(0,0,rx*.35,0,0,rx*1.15);rg.addColorStop(0,'rgba(255,60,70,0)');rg.addColorStop(.7,`rgba(255,60,70,${.4+.25*pr})`);rg.addColorStop(1,'rgba(255,60,70,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(0,0,rx*1.15,0,TAU);cx.fill();cx.strokeStyle=`rgba(255,150,130,${.65+.3*pr})`;cx.lineWidth=2*rx/ry;cx.setLineDash([rx*.35,rx*.22]);cx.lineDashOffset=-S.time*rx*.8;cx.beginPath();cx.arc(0,0,rx*.92,0,TAU);cx.stroke();cx.setLineDash([]);cx.restore()}
     const sq=e.fl>0?.8:1+Math.sin(S.time*9+e.ph)*.05;
-    cx.save();cx.translate(e.x,e.y+bob+e.r*(1-sq));cx.scale(e.face*sc*(2-sq),sc*sq);cx.drawImage(img,-img.half,-img.half,img.half*2,img.half*2);cx.restore();
+    cx.save();cx.translate(e.x,e.y+bob+e.r*vs*(1-sq));cx.scale(e.face*sc*(2-sq),sc*sq);cx.drawImage(img,-img.half,-img.half,img.half*2,img.half*2);/* hit flash over the painted sprite, not a flat white blob */if(wimg){cx.globalAlpha=.7;cx.drawImage(wimg,-img.half,-img.half,img.half*2,img.half*2);cx.globalAlpha=1}cx.restore();
     if(e.elite){const y=e.y-e.r*1.35-8;cx.fillStyle='#ffd77a';cx.strokeStyle='#7a4a12';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(e.x-10,y+7);cx.lineTo(e.x-10,y-2);cx.lineTo(e.x-5,y+2);cx.lineTo(e.x,y-6);cx.lineTo(e.x+5,y+2);cx.lineTo(e.x+10,y-2);cx.lineTo(e.x+10,y+7);cx.closePath();cx.fill();cx.stroke()}
     if(e.type==='brute'&&e.hp<e.maxHp){cx.fillStyle='rgba(255,255,255,.15)';cx.fillRect(e.x-16,e.y-e.r-10,32,2.5);cx.fillStyle=e.col;cx.fillRect(e.x-16,e.y-e.r-10,32*e.hp/e.maxHp,2.5)}
   }
