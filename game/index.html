@@ -7550,7 +7550,7 @@ function dUpdate(dt){
   if(s.x-s.r<L){s.x=L+s.r;if(spd>118*D.st.speed+15)dHurt((spd-118*D.st.speed-15)*.25,'Удар о скалу');s.vx=Math.abs(s.vx)*.3;dBurst(s.x-s.r,s.y,'#9ab',4,60)}
   if(s.x+s.r>Rr){s.x=Rr-s.r;if(spd>118*D.st.speed+15)dHurt((spd-118*D.st.speed-15)*.25,'Удар о скалу');s.vx=-Math.abs(s.vx)*.3;dBurst(s.x+s.r,s.y,'#9ab',4,60)}
   for(const r of D.rocks){const dx=s.x-r.x,dy=s.y-r.y,d=Math.hypot(dx,dy);if(d<r.r+s.r&&d>0){const push=(r.r+s.r-d);s.x+=dx/d*push;s.y+=dy/d*push;if(spd>118*D.st.speed+15)dHurt((spd-118*D.st.speed-15)*.25,'Удар о скалу');const dot=s.vx*dx/d+s.vy*dy/d;if(dot<0){s.vx-=dx/d*dot*1.3;s.vy-=dy/d*dot*1.3}}}
-  D.camY+=(s.y-D.camY)*Math.min(1,dt*5);D.camX+=(s.x+s.vx*.3-D.camX)*Math.min(1,dt*3.5);if(s.chomp>0)s.chomp-=dt;
+  D.camY+=(s.y-D.camY)*Math.min(1,dt*5);D.camX+=(s.x+s.vx*.3-D.camX)*Math.min(1,dt*3.5);/* look-ahead: while diving the sub rides higher on screen so more of the water below is in view, and lower while climbing */D.lead=(D.lead||0)+(clamp(s.vy/260,-1,1)*(W>H?.15:.07)-(D.lead||0))*Math.min(1,dt*1.6);if(s.chomp>0)s.chomp-=dt;
   for(const r of D.res)if(r.sink>0&&!r.held){r.sink-=dt;r.y+=26*dt}
   const dm=depthM(s.y);if(dm>D.maxD){D.maxD=dm;if(dm%10===0)dProgress()}
   const z=zoneAt(dm);if(z!==D.zone){D.zone=z;banner(z.name.toUpperCase());if(z.d===450)dTip('d_abyss','Бездна: здесь водится удильщик. Его огонёк похож на добычу. Не плыви к одиноким огням.')}
@@ -8045,11 +8045,16 @@ function dBack(D,dm,post){let t=D.t,cy=D.camY,dk=post?clamp((dm-25)/260,0,1):1,s
   // twinkling bioluminescent motes
   if(dm>100){cx.globalCompositeOperation='lighter';const n=18;for(let i=0;i<n;i++){const x=((i*211.7)%W),y=(((i*137.3)-cy*.15)%H+H)%H,a=(1-wTw)*Math.max(0,Math.sin(t*(.6+i%4*.3)+i*1.9))**3*.7;if(a<.03)continue;const c=wTr>.5?'255,150,70':i%3===0?'210,130,255':i%3===1?'110,230,220':'130,170,255';glow(x,y,6,c,a*.5);cx.fillStyle=`rgba(${c},${a})`;cx.fillRect(x-.8,y-.8,1.6,1.6)}cx.globalCompositeOperation='source-over'}
 }
+/* lowest HUD edge above the sub's column (the task note, the gauges): the look-ahead never lifts the sub under them */
+let dHudFC=null;function dHudFloor(){const key=W+'x'+H,now=performance.now();if(dHudFC&&dHudFC.key===key&&now-dHudFC.at<1000)return dHudFC.v;
+  let v=0;const hud=$('dpHud');if(hud&&!hud.hidden)for(const el of hud.querySelectorAll('.dpContracts,.dpBars,.gauge,.dpRead,#dpPause')){const r=el.getBoundingClientRect();if(r.width&&r.bottom<H*.6&&r.right>W/2-70&&r.left<W/2+70)v=Math.max(v,r.bottom)}
+  dHudFC={key,at:now,v};return v}
 function dRender(){
   const D=DP,s=D.sub;cx.setTransform(DPR,0,0,DPR,0,0);
-  const k=Math.min(W,H*.62)/400,dm=depthM(D.camY),[c1,c2]=waterCol(dm);
+  /* landscape phones used to draw the dive at 0.6x (the sub ~60px wide on an 844px screen); fit 500 units of height instead, ~30% larger, and the look-ahead keeps the view below as deep as before */
+  const k=W>H?Math.min(W/400,H/500):Math.min(W,H*.62)/400,dm=depthM(D.camY),[c1,c2]=waterCol(dm);
   const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);cx.fillStyle=gr;cx.fillRect(0,0,W,H);dBack(D,dm);
-  const sh=shakeOn?D.shake:0;const ox=W/2-(D.camX||0)*k+(sh?rnd(-sh,sh):0),oy=H*.45+(sh?rnd(-sh,sh):0);
+  const sh=shakeOn?D.shake:0;const ox=W/2-(D.camX||0)*k+(sh?rnd(-sh,sh):0),oy=Math.min(H*.45,Math.max(H*(.45-(D.lead||0)),dHudFloor()+32*k))+(sh?rnd(-sh,sh):0);
   // far silhouettes (parallax) and haze
   cx.save();cx.translate(ox,oy);cx.scale(k,k);const py=D.camY*.5;
   for(const f of D.far){const yy=f.y-py;if(yy<-oy/k-400||yy>(H-oy)/k+40)continue;cx.fillStyle='rgba(4,20,26,.35)';
