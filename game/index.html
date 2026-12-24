@@ -11018,7 +11018,10 @@ const crShade=(c,t)=>t>0?crMix(c,'#ffffff',t):crMix(c,'#000000',-t);
 const crRGBA=(c,a)=>{const A=crHex(c);return `rgba(${A[0]},${A[1]},${A[2]},${a===undefined?1:a})`};
 function crBall(g,x,y,rx,ry,c,hl){const gr=g.createRadialGradient(x-rx*.35,y-ry*.4,Math.min(rx,ry)*.08,x,y,Math.max(rx,ry)*1.05);gr.addColorStop(0,crShade(c,hl===undefined?.55:hl));gr.addColorStop(.45,c);gr.addColorStop(1,crShade(c,-.5));g.fillStyle=gr;g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fill()}
 function crSpec(g,x,y,rx,ry,a,rot){g.fillStyle=`rgba(255,255,255,${a===undefined?.7:a})`;g.beginPath();g.ellipse(x,y,rx,ry,rot===undefined?-.5:rot,0,TAU);g.fill()}
-function crGlow(g,col,x,y,R,a){if(a<=0)return;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,a);g.drawImage(glow(crRGBA(col)),x-R,y-R,R*2,R*2);g.restore()}
+/* big glows (the hearth, the pot, the finished dish) are filled with a radial gradient: stretching the 64 px glow sprite over hundreds of pixels was the slowest thing on the Cauldron screen. Same colour stops as glow(), so they look identical; small glows keep the cheap sprite. */
+function crGlow(g,col,x,y,R,a){if(a<=0||!(R>0))return;g.save();g.globalCompositeOperation='lighter';g.globalAlpha=Math.min(1,a);const c=crRGBA(col);
+  if(R*Math.abs(g.getTransform().a)>40){const gr=g.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,c);gr.addColorStop(.35,c.replace(/[\d.]+\)$/,'.35)'));gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-R,y-R,R*2,R*2)}
+  else g.drawImage(glow(c),x-R,y-R,R*2,R*2);g.restore()}
 function crStar(g,x,y,r,col,n,ir){g.fillStyle=col;g.beginPath();n=n||5;for(let k=0;k<n*2;k++){const a=k/(n*2)*TAU-Math.PI/2,q=k%2?r*(ir||.45):r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
 const crHue=t=>`hsl(${(t*120)%360},95%,65%)`;
 
@@ -12415,7 +12418,7 @@ function dnStart(){S=null;IM=null;DP=null;if(CB){CB=null;cbHideHud()}if(KT){KT=n
   DN={mode:'play',sv:crSave0(),t:0,ph:'idle',pt:0,sel:[],pot:[],list:[],res:null,parts:[],cam:null,shake:0,flash:0,stat:{brews:0,earned:0,top:-1,rankS:0},t0:Date.now(),stick:null,spin:0,filt:'all'};
   crSv();showOnly(null);for(const id of['dnHud','crSide','dnPanel'])$(id).hidden=false;$('crCard').hidden=true;$('crCook').hidden=true;$('dnPanel').classList.remove('away');$('crSide').classList.remove('away');crHud();crTray();sfx('bubble');
   if(!seenTips.cr_first2){seenTips.cr_first2=1;save('echoloop_tips',seenTips);setTimeout(()=>dnTip('cr_t2',L('Брось продукты в котёл: они падают прямо в воду. Подбирай их как в настоящем рецепте: например, свёкла + капуста + картошка — это борщ.','Drop ingredients into the pot. Combine them like a real recipe: beetroot + cabbage + potato makes borscht.')),600)}}
-function dnHideHud(){for(const id of['dnHud','dnPanel','crSide','crCard','crCook'])$(id).hidden=true;$('tip').hidden=true;tipTimer=0}
+function dnHideHud(){for(const id of['dnHud','dnPanel','crSide','crCard','crCook'])$(id).hidden=true;crBgCamC=null;crBgCamK=crBgCamL='';$('tip').hidden=true;tipTimer=0}
 function dnTip(key,text){if(key&&seenTips[key])return;if(key){seenTips[key]=1;save('echoloop_tips',seenTips)}const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.remove('im','dp','cb','kt');el.style.visibility='visible';tipTimer=8}
 // leaving the mode: ingredients go back, an unclaimed dish goes into the bag
 function dnEnd(){const D=DN;if(!D)return;if(D.ph==='idle')D.sel=[];if(D.ph==='cook'){for(const k of D.list)D.sv.inv[k]++}
@@ -12592,6 +12595,13 @@ const crCloudC={};function crCloud(col){if(crCloudC[col])return crCloudC[col];co
   g.filter='blur(2px)';g.fillStyle='rgba(255,255,255,.55)';for(const [x,y,r] of [[44,46,8],[70,42,9],[58,62,7]]){g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
   g.filter='none';g.globalCompositeOperation='destination-in';const m=g.createRadialGradient(64,64,30,64,64,64);m.addColorStop(0,'#000');m.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=m;g.fillRect(0,0,128,128);
   return crCloudC[col]=c}
+/* steam over the pot: each puff is pre-drawn at the size it shows on screen (sizes step by 12%, three tilts) and copied 1:1, instead of stretching and rotating a small sprite over ~300 px per puff every frame, which was the single slowest thing while cooking */
+const crSteamC=new Map();
+function crSteamBlit(g,big,col,x,y,d,rot){const m=g.getTransform(),sc=Math.hypot(m.a,m.b),Dd=d*sc;
+  if(Dd<24||m.b||m.c){g.save();g.translate(x,y);g.rotate(rot);g.drawImage(big?crCloud(col):crPuff(col),-d/2,-d/2,d,d);g.restore();return}
+  const bk=Math.round(Math.log(Dd)/Math.log(1.12)),S=Math.round(Math.pow(1.12,bk)),rq=big?Math.max(-1,Math.min(1,Math.round(rot/.35))):0,key=(big?'c':'p')+col+'|'+bk+'|'+rq;
+  let c=crSteamC.get(key);if(c)crSteamC.delete(key);else{c=document.createElement('canvas');c.width=c.height=S;const q=c.getContext('2d');q.translate(S/2,S/2);q.rotate(rq*.35);q.drawImage(big?crCloud(col):crPuff(col),-S/2,-S/2,S,S);if(crSteamC.size>=48)crSteamC.delete(crSteamC.keys().next().value)}
+  crSteamC.set(key,c);const px=m.a*x+m.c*y+m.e,py=m.b*x+m.d*y+m.f;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(c,Math.round(px-S/2),Math.round(py-S/2));g.restore()}
 function crPuff(col){if(crPuffC[col])return crPuffC[col];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,crRGBA(col,.7));gr.addColorStop(.5,crRGBA(col,.35));gr.addColorStop(1,crRGBA(col,0));g.fillStyle=gr;g.fillRect(0,0,64,64);return crPuffC[col]=c}
 function crCol(c,t){return c==='rainbow'?crHueHex(t*240):c}
 function crRays(g,x,y,R,col,t,a,n){g.save();g.translate(x,y);g.globalCompositeOperation='lighter';n=n||12;for(let i=0;i<n;i++){const an=i/n*TAU+t*.35,w=.09+.05*Math.sin(t*2+i);const c=col==='rainbow'?crHueHex(i*30+t*80):col;const gr=g.createRadialGradient(0,0,R*.1,0,0,R);gr.addColorStop(0,crRGBA(c,.55*a));gr.addColorStop(1,crRGBA(c,0));g.fillStyle=gr;g.beginPath();g.moveTo(0,0);g.arc(0,0,R,an-w,an+w);g.closePath();g.fill()}g.restore()}
@@ -12647,15 +12657,22 @@ function crSceneLive(g,L2,t,D,k){const cs=L2.cs,lv=crLv(D.sv),ph=D.ph,cx0=L2.cx,
    const x=L2.px+(tx-L2.px)*a*a,y=tY+(ty-tY)*a-Math.sin(a*Math.PI)*cs*.4;g.save();g.globalAlpha=1-a*.6;g.translate(x,y);g.scale(1-a*.75,1-a*.75);crDish(g,f.id,0,0,dS,t,{gold:f.g,still:1});g.restore()}
   // particles
   for(const p of D.parts){const a=clamp(p.life/p.max,0,1),col=crCol(p.col,t+p.x*.01);
-   if(p.kind==='steam'||p.kind==='cloud'){const cl=p.kind==='cloud',ci=p.col==='rainbow'?crHueHex(Math.floor((t*120+p.x)/30)*30):p.col;g.globalAlpha=cl?Math.min(.58,a)*Math.min(1,(p.max-p.life)*8+.25):a*.34*Math.min(1,(p.max-p.life)*3);const s2=p.sz*2.2;g.save();g.translate(p.x,p.y);g.rotate(p.rot||0);g.drawImage(cl||p.sz>11?crCloud(ci):crPuff(ci),-s2,-s2,s2*2,s2*2);g.restore();g.globalAlpha=1}
+   if(p.kind==='steam'||p.kind==='cloud'){const cl=p.kind==='cloud',ci=p.col==='rainbow'?crHueHex(Math.floor((t*120+p.x)/30)*30):p.col;g.globalAlpha=cl?Math.min(.58,a)*Math.min(1,(p.max-p.life)*8+.25):a*.34*Math.min(1,(p.max-p.life)*3);const s2=p.sz*2.2;crSteamBlit(g,cl||p.sz>11,ci,p.x,p.y,s2*2,p.rot||0);g.globalAlpha=1}
    else if(p.kind==='ring'){const k=1-a,rr=p.sz*(1+k*2.6);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a*.8;g.strokeStyle=col;g.lineWidth=Math.max(1,p.sz*.22*a);g.beginPath();g.ellipse(p.x,p.y,rr,rr*.42,0,0,TAU);g.stroke();g.globalAlpha=a*.35;g.lineWidth=p.sz*.6*a;g.stroke();g.restore()}
    else if(p.kind==='spark'){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(p.x,p.y,p.sz,0,TAU);g.fill();g.globalAlpha=a*.6;g.drawImage(glow(crRGBA(col)),p.x-p.sz*4,p.y-p.sz*4,p.sz*8,p.sz*8);g.restore()}
    else if(p.kind==='coin'){g.save();g.translate(p.x,p.y);g.scale(Math.abs(Math.sin(t*10+p.x)),1);crBall(g,0,0,p.sz,p.sz,'#ffc83a',.6);g.restore()}
    else{g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(p.x,p.y,p.sz,0,TAU);g.fill();g.globalAlpha=1}}
   g.globalAlpha=1}
+/* the kitchen wall as seen through the camera, kept at screen resolution: while the camera holds still (most of the cooking) it is copied 1:1 instead of stretching the whole background every frame */
+let crBgCamC=null,crBgCamK='',crBgCamL='';
+function crBgCam(L2,lv,c){const k=[W,H,DPR,lv,c.ax,c.ay,c.z,c.fx,c.fy].map(v=>typeof v==='number'?v.toFixed(2):v).join('|');
+  if(crBgCamC&&k===crBgCamK)return crBgCamC;if(k!==crBgCamL){crBgCamL=k;return null}
+  const c2=crBgCamC||document.createElement('canvas');c2.width=Math.round(W*DPR);c2.height=Math.round(H*DPR);const g=c2.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#050c0e';g.fillRect(0,0,W,H);
+  g.translate(c.ax,c.ay);g.scale(c.z,c.z);g.translate(-c.fx,-c.fy);g.drawImage(crBg(L2,lv),0,0,W,H);crBgCamC=c2;crBgCamK=k;return c2}
 function dnRender(){const D=DN;if(!D)return;const L2=crLayout(),t=D.t,c=D.cam||crCamTarget(L2);cx.setTransform(DPR,0,0,DPR,0,0);cx.fillStyle='#050c0e';cx.fillRect(0,0,W,H);
-  cx.save();const sh=shakeOn?D.shake:0;cx.translate(c.ax+(sh?rnd(-sh,sh):0),c.ay+(sh?rnd(-sh,sh)*.6:0));cx.scale(c.z,c.z);cx.translate(-c.fx,-c.fy);
-  cx.drawImage(crBg(L2,crLv(D.sv)),0,0,W,H);crSceneLive(cx,L2,t,D,c.k);cx.restore();
+  cx.save();const sh=shakeOn?D.shake:0,lvB=crLv(D.sv),bc=sh?null:crBgCam(L2,lvB,c);if(bc){cx.setTransform(1,0,0,1,0,0);cx.drawImage(bc,0,0);cx.setTransform(DPR,0,0,DPR,0,0)}
+  cx.translate(c.ax+(sh?rnd(-sh,sh):0),c.ay+(sh?rnd(-sh,sh)*.6:0));cx.scale(c.z,c.z);cx.translate(-c.fx,-c.fy);
+  if(!bc)cx.drawImage(crBg(L2,lvB),0,0,W,H);crSceneLive(cx,L2,t,D,c.k);cx.restore();
   const zf=clamp((c.z-1)/.5,0,1);if(zf>0){const vg=cx.createRadialGradient(W/2,H*.42,Math.min(W,H)*.3,W/2,H*.42,Math.max(W,H)*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,`rgba(0,0,0,${.55*zf})`);cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
   if(D.ph==='cook'&&D.shown===4){cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle=crRGBA(crHueHex(t*90),.08);cx.fillRect(0,0,W,H);cx.restore()}
   if(D.flash>0){cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle=`rgba(255,250,230,${D.flash*.5})`;cx.fillRect(0,0,W,H);cx.restore()}}
