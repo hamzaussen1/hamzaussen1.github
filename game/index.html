@@ -7738,6 +7738,13 @@ for(const t of $('dkTabs').children)t.onclick=()=>{initAudio();dockTab=t.dataset
 
 /* ---------- art: rusty teal bathyscaphe in murky water ---------- */
 const darkC=document.createElement('canvas'),darkG=darkC.getContext('2d');
+/* cached full-size layers of the dive backdrop: water colour + glow pools (under the cliffs), the glow pools added after the darkness, and the static vignette */
+const dLay=[0,1,2].map(()=>{const c=document.createElement('canvas');return{c,g:c.getContext('2d'),redraw:true,any:false}});let dLayK=null;
+function dLayPrep(D,dm){const w=cv.width,h=cv.height,k=dLayK;const sz=!k||k.w!==w||k.h!==h;
+  const re=sz||Math.abs(k.dm-dm)>2||Math.abs(D.t-k.t)>.25||k.rv!==(D.reveal>0);
+  for(let i=0;i<3;i++){const L=dLay[i];L.redraw=i===2?sz:re;if(!L.redraw)continue;if(L.c.width!==w||L.c.height!==h){L.c.width=w;L.c.height=h}L.g.setTransform(1,0,0,1,0,0);L.g.globalCompositeOperation='source-over';L.g.clearRect(0,0,w,h);L.g.setTransform(DPR,0,0,DPR,0,0)}
+  if(re)dLayK={w,h,dm,t:D.t,rv:D.reveal>0};
+  if(sz){const g=dLay[2].g,vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,6,10,.45)');g.fillStyle=vg;g.fillRect(0,0,W,H);dLay[2].any=true}}
 function lerpCol(a,b,t){const pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16);const r=((pa>>16)+(((pb>>16)-(pa>>16))*t))|0,g=(((pa>>8)&255)+((((pb>>8)&255)-((pa>>8)&255))*t))|0,bl=((pa&255)+(((pb&255)-(pa&255))*t))|0;return `rgb(${r},${g},${bl})`}
 function waterCol(dm){let i=0;for(let k=0;k<ZONES.length;k++)if(dm>=ZONES[k].d)i=k;const z=ZONES[i],n=ZONES[i+1];const t=n?clamp((dm-z.d)/(n.d-z.d),0,1):0;return[lerpCol(z.top,n?n.top:z.bot,t),lerpCol(z.bot,n?n.bot:z.bot,t)]}
 function drawArm(g,x0,y0,x1,y1,x2,y2,open,t){
@@ -8121,15 +8128,17 @@ function dWalls(g,top,bot,col,edge){
     edgeP();g.strokeStyle='rgba(2,8,10,.7)';g.lineWidth=5;g.stroke();g.strokeStyle=edge;g.lineWidth=2;g.stroke()}
 }
 // painted deep-water backdrop: zone glows, parallax cliffs, distant life
-function dBack(D,dm,post){let t=D.t,cy=D.camY,dk=post?clamp((dm-25)/260,0,1):1,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+function dBack(D,dm,post,zL){let t=D.t,cy=D.camY,dk=post?clamp((dm-25)/260,0,1):1,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
   const wTw=1-sm(80,220,dm),wMid=sm(120,220,dm)*(1-sm(420,560,dm)),wAby=sm(420,560,dm)*(1-sm(800,900,dm)),wTr=sm(780,900,dm);
   // zone glow pools
-  const glow=(x,y,r,col,a)=>{a*=dk;if(a<.01)return;const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.fillRect(x-r,y-r,r*2,r*2)};
-  if(post)cx.globalCompositeOperation='lighter';const pk=post?.55:1;
-  glow(W*.5,-H*.1,H*.75,'150,230,225',.22*wTw*(post?0:1));
-  glow(W*.3+Math.sin(t*.07)*W*.1,H*.4,H*.6,'40,70,150',.22*wMid*pk);glow(W*.85,H*.85,H*.45,'30,90,140',.16*wMid*pk);
-  glow(W*.7+Math.sin(t*.05)*W*.15,H*.4,H*.55,'90,40,140',.2*wAby*pk);glow(W*.15,H*.8,H*.45,'20,110,120',.16*wAby*pk);
-  glow(W*.5,H*1.15,H*.75,'200,70,30',.3*wTr*pk);glow(W*.2,H*1.05,H*.4,'240,120,40',.14*wTr*pk);cx.globalCompositeOperation='source-over';
+  let zd=0;const glow=(x,y,r,col,a,G=cx)=>{a*=dk;if(a<.01)return;if(G!==cx)zd++;const g=G.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);G.fillStyle=g;G.fillRect(x-r,y-r,r*2,r*2)};
+  /* zone glow pools are screen-sized soft gradients that drift very slowly: with zL they are painted into a cached full-size layer a few times a second (or when the depth moves) and copied 1:1 every frame, instead of up to 8 full-screen gradient fills a frame */
+  if(!zL||zL.redraw){const G=zL?zL.g:cx;if(post)G.globalCompositeOperation='lighter';const pk=post?.55:1;
+  glow(W*.5,-H*.1,H*.75,'150,230,225',.22*wTw*(post?0:1),G);
+  glow(W*.3+Math.sin(t*.07)*W*.1,H*.4,H*.6,'40,70,150',.22*wMid*pk,G);glow(W*.85,H*.85,H*.45,'30,90,140',.16*wMid*pk,G);
+  glow(W*.7+Math.sin(t*.05)*W*.15,H*.4,H*.55,'90,40,140',.2*wAby*pk,G);glow(W*.15,H*.8,H*.45,'20,110,120',.16*wAby*pk,G);
+  glow(W*.5,H*1.15,H*.75,'200,70,30',.3*wTr*pk,G);glow(W*.2,H*1.05,H*.4,'240,120,40',.14*wTr*pk,G);G.globalCompositeOperation='source-over';if(zL)zL.any=zd||!post}
+  if(zL&&zL.any){cx.save();cx.setTransform(1,0,0,1,0,0);cx.globalCompositeOperation=post?'lighter':'source-over';cx.drawImage(zL.c,0,0);cx.restore()}
   // parallax cliff layers (both sides)
   const pal=[[18,62,70],[12,38,64],[24,20,48],[34,14,14]],rim=[[150,220,215],[110,150,230],[170,120,230],[240,120,60]];
   const zc=(arr)=>{const w=[wTw,wMid,wAby,wTr];let r=0,g=0,b=0,S=0;for(let i=0;i<4;i++){r+=arr[i][0]*w[i];g+=arr[i][1]*w[i];b+=arr[i][2]*w[i];S+=w[i]}S=S||1;return[r/S|0,g/S|0,b/S|0]};
@@ -8172,7 +8181,7 @@ function dRender(){
   const D=DP,s=D.sub;cx.setTransform(DPR,0,0,DPR,0,0);
   /* landscape phones used to draw the dive at 0.6x (the sub ~60px wide on an 844px screen); fit 500 units of height instead, ~30% larger, and the look-ahead keeps the view below as deep as before */
   const k=W>H?Math.min(W/400,H/500):Math.min(W,H*.62)/400,dm=depthM(D.camY),[c1,c2]=waterCol(dm);
-  const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);cx.fillStyle=gr;cx.fillRect(0,0,W,H);dBack(D,dm);
+  dLayPrep(D,dm);{const L=dLay[0];if(L.redraw){const gr=L.g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);L.g.fillStyle=gr;L.g.fillRect(0,0,W,H)}dBack(D,dm,0,L)}
   const sh=shakeOn?D.shake:0;const ox=W/2-(D.camX||0)*k+(sh?rnd(-sh,sh):0),oy=Math.min(H*.45,Math.max(H*(.45-(D.lead||0)),dHudFloor()+32*k))+(sh?rnd(-sh,sh):0);
   // far silhouettes (parallax) and haze
   cx.save();cx.translate(ox,oy);cx.scale(k,k);const py=D.camY*.5;
@@ -8183,7 +8192,7 @@ function dRender(){
   {// marine snow and soft caustics
    cx.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const x=((i*137.5)%W+Math.sin(D.t*.3+i)*14+W)%W,y=((i*89.3)%H-(D.t*(4+i%5))%H+H)%H,a=.12+.1*Math.sin(D.t+i);cx.fillStyle=`rgba(210,245,240,${a})`;cx.beginPath();cx.arc(x,y,.8+(i%3)*.6,0,TAU);cx.fill()}
    if(dm<120){const a=(1-dm/120)*.07;cx.strokeStyle=`rgba(200,255,245,${a})`;cx.lineWidth=2;for(let i=0;i<9;i++){cx.beginPath();for(let x=0;x<=W;x+=24){const y=H*(.08+i*.1)+Math.sin(x*.02+D.t*1.3+i)*10+Math.sin(x*.05-D.t+i*2)*5;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}}
-   cx.globalCompositeOperation='source-over';const vg=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,6,10,.45)');cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
+   cx.globalCompositeOperation='source-over';cx.setTransform(1,0,0,1,0,0);cx.drawImage(dLay[2].c,0,0);cx.setTransform(DPR,0,0,DPR,0,0)}
   if(dm<260){cx.globalCompositeOperation='lighter';const a=(1-dm/260)*.1;for(let i=0;i<6;i++){const x=W*(.05+i*.18)+Math.sin(D.t*.2+i)*24;cx.fillStyle=`rgba(170,240,230,${a})`;cx.beginPath();cx.moveTo(x-16,0);cx.lineTo(x+26,0);cx.lineTo(x+150,H);cx.lineTo(x+50,H);cx.closePath();cx.fill()}cx.globalCompositeOperation='source-over'}
   cx.save();cx.translate(ox,oy);cx.scale(k,k);cx.translate(0,-D.camY);
   const top=D.camY-oy/k-40,bot=D.camY+(H-oy)/k+40;
@@ -8280,7 +8289,7 @@ function dRender(){
     for(const q of D.missiles){const [qx,qy]=P(q.x,q.y);lg=g.createRadialGradient(qx,qy,0,qx,qy,30*k);lg.addColorStop(0,'rgba(0,0,0,.7)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.beginPath();g.arc(qx,qy,30*k,0,TAU);g.fill()}
     const [gx,gy]=P(...lampSphere(s));lg=g.createRadialGradient(gx,gy,0,gx,gy,lr*.6);lg.addColorStop(0,'rgba(0,0,0,.9)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.beginPath();g.arc(gx,gy,lr*.6,0,TAU);g.fill();
     cx.setTransform(1,0,0,1,0,0);cx.drawImage(darkC,0,0);cx.setTransform(DPR,0,0,DPR,0,0)}
-  dBack(D,dm,1);
+  dBack(D,dm,1,dLay[1]);
   cx.globalCompositeOperation='lighter';
   // the sub's own lights: glowing sphere, spotlight beam, dome glow
   for(const q of D.missiles){const [x,y]=P(q.x,q.y);cx.globalAlpha=.85;cx.drawImage(glow('rgba(255,170,80,1)'),x-12*k,y-12*k,24*k,24*k)}
