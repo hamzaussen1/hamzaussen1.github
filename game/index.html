@@ -14617,15 +14617,17 @@ function znGoalNew(sv){const gq=sv.gq||0;let k=ZN_GOALS[(gq*3+Math.floor(Math.ra
   return{k,n,c:0}}
 function znGoalTxt(q){const nm=l=>ZL(...ZN_ST[l-1].slice(0,2));return q.k==='merge'?ZL(`Соедини камни: ${q.c} из ${q.n}`,`Merge stones: ${q.c} of ${q.n}`):q.k==='level'?ZL(`Получи камень «${nm(q.n)}»`,`Make a ${nm(q.n)}`):q.k==='combo'?ZL(`Сделай комбо ×${q.n}`,`Make a ×${q.n} combo`):q.k==='bubble'?ZL(`Лопни пузыри: ${q.c} из ${q.n}`,`Pop bubbles: ${q.c} of ${q.n}`):ZL(`Поймай гостей ручья: ${q.c} из ${q.n}`,`Catch visitors: ${q.c} of ${q.n}`)}
 function znGoalProg(Z,k,v){const q=Z.sv.q;if(!q||q.k!==k||q.c>=q.n)return;if(k==='level'||k==='combo'){if(v>=q.n)q.c=q.n}else q.c=Math.min(q.n,q.c+(v||1));if(q.c>=q.n)znGoalDone(Z)}
-function znGoalDone(Z){const sv=Z.sv;sv.gq=(sv.gq||0)+1;const r=Math.max(25,znRate(Z)*(70+Math.min(60,sv.gq*4)));sv.d+=r;sv.tot+=r;Z.goalFx=1.4;banner(ZL('ЦЕЛЬ ВЫПОЛНЕНА · +','GOAL DONE · +')+znFmt(r));setTimeout(()=>sfx('level'),60);vibe([15,30,15]);
+function znGoalDone(Z){const sv=Z.sv;sv.gq=(sv.gq||0)+1;const r=Math.max(25,znRate(Z)*(70+Math.min(60,sv.gq*4)));sv.d+=r;sv.tot+=r;/* no screen-wide banner any more: the goal strip itself turns gold and the reward flies into the dew counter as drops */
+  Z.goalFx=2;Z.goalRw=r;const gp=Z._gpill||{x:12,y:60,w:220},N=14;Z.dewHold=(Z.dewHold||0)+r;Z.gdrop=Z.gdrop||[];
+  for(let k=0;k<N;k++)Z.gdrop.push({t:-.35-k*.055,dur:rnd(.6,.85),x0:gp.x+18+Math.random()*(gp.w-36),y0:gp.y+13,sx:rnd(-60,90),sy:rnd(-35,25),v:r/N});setTimeout(()=>sfx('level'),60);vibe([15,30,15]);
   if(sv.gq%3===0){const e=znEmpty(Z);if(e.length){const i=e[Math.floor(Math.random()*e.length)];Z.res[i]=true;Z.fly.push({i,l:Math.max(1,Math.min(ZN_MAX-1,sv.f-1)),t:0,dur:.7,type:'drop',ph:0})}}
   sv.q=znGoalNew(sv);znSv()}
 function znCombo(Z,p,L){Z.cmb=Z.cmbT>0?Z.cmb+1:1;Z.cmbT=3.2;znGoalProg(Z,'merge');znGoalProg(Z,'combo',Z.cmb);
   if(Z.cmb>=2){/* the bonus grows with the chain up to ×12 and then holds: at most ~4 s of income per merge, so a long chain is a treat, not an endless snowball */const ck=Math.min(Z.cmb,12),v=znRate(Z)*(.5+ck*.29)+2*ck;Z.sv.d+=v;Z.sv.tot+=v;/* one combo label that follows the chain: it jumps to the newest merge and re-pops, instead of a new label per merge piling up */{const txt=ZL('КОМБО ×','COMBO ×')+Z.cmb+' +'+znFmt(v);let c=Z.txt.find(t=>t.cmb);if(c){c.x=p.x;c.y=p.y-L.R*2;c.s=txt;c.life=.05}else Z.txt.push({x:p.x,y:p.y-L.R*2,s:txt,life:0,big:1,cmb:1})}
     znRing(p.x,p.y,L.R*(2.2+Z.cmb*.4),['#8ff5e3','#ffd27a','#ff9ad8','#b4a0ff'][Math.min(3,Z.cmb-2)],1.1);if(Z.cmb>=3){vibe(18);znSnd(()=>sPlink(PENTA[Math.min(PENTA.length-1,4+Z.cmb)],.1))}}}
-function znLifeInit(Z){if(Z.evT!==undefined)return;Z.evT=rnd(9,14);Z.bub=[];Z.frog=null;Z.dfly=null;Z.rain=0;Z.bubQ=0;Z.bubT=0;Z.cmb=0;Z.cmbT=0;Z.goalFx=0;Z.popN=0;if(!Z.sv.q)Z.sv.q=znGoalNew(Z.sv)}
+function znLifeInit(Z){if(Z.evT!==undefined)return;Z.evT=rnd(9,14);Z.bub=[];Z.frog=null;Z.dfly=null;Z.rain=0;Z.bubQ=0;Z.bubT=0;Z.cmb=0;Z.cmbT=0;Z.goalFx=0;Z.gdrop=[];Z.dewHold=0;Z.dewPulse=0;Z.popN=0;if(!Z.sv.q)Z.sv.q=znGoalNew(Z.sv)}
 function znLifeUpdate(Z,L,dt){znLifeInit(Z);const sv=Z.sv,WW=L.land?L.P.x:W,BOT=L.land?H:L.P.y;
-  Z.cmbT-=dt;if(Z.cmbT<=0)Z.cmb=0;Z.goalFx=Math.max(0,Z.goalFx-dt);
+  Z.cmbT-=dt;if(Z.cmbT<=0)Z.cmb=0;Z.goalFx=Math.max(0,Z.goalFx-dt);if(Z.dewPulse>0)Z.dewPulse=Math.max(0,Z.dewPulse-dt);if(Z.gdrop&&Z.gdrop.length){for(const d of Z.gdrop){d.t+=dt;if(d.t>=d.dur&&!d.in){d.in=1;Z.dewHold=Math.max(0,(Z.dewHold||0)-d.v);Z.dewPulse=.3}}Z.gdrop=Z.gdrop.filter(d=>!d.in);if(!Z.gdrop.length)Z.dewHold=0}
   if(Z.away<=0){Z.evT-=dt;if(Z.evT<0&&!Z.frog&&!Z.dfly&&Z.rain<=0&&!Z.bubQ&&!Z.bub.length){Z.evT=rnd(17,28);const r=Math.random(),e=znEmpty(Z);
     if(r<.32){Z.bubQ=6+Math.floor(Math.random()*4);znTip('zn_bub',ZL('Со дна поднимаются пузыри. Лопай их тапом, в каждом росинки!','Bubbles rise from the bottom. Tap to pop them for dew!'))}
     else if(r<.58&&e.length){const i=e[Math.floor(Math.random()*e.length)];Z.res[i]=true;Z.frog={i,t:0,life:9,hop:0};znTip('zn_frog',ZL('На пустой камень села лягушка. Тапни её, и она оставит подарок!','A frog sat on an empty stone. Tap it for a gift!'))}
@@ -14670,12 +14672,17 @@ function znDflyDraw(g,d,t){g.save();g.translate(d.x,d.yy);g.scale(d.dir*1.6,1.6)
 function znRainDraw(g,Z,L,t){if(!(Z.rain>0))return;const a=Math.min(1,Z.rain/2,(15-Z.rain)/1.2),hr=k=>{const v=Math.sin(k*91.7)*43758.5;return v-Math.floor(v)};
   g.save();g.globalAlpha=.18*a;g.fillStyle='#0a1e28';g.fillRect(0,0,W,H);g.globalAlpha=.5*a;g.strokeStyle='#d8f4f4';g.lineWidth=1;g.beginPath();
   for(let k=0;k<80;k++){const sp=420+hr(k+3)*160,x=((hr(k)*W*1.3+t*70)%(W*1.3))-W*.15,y=((hr(k+9)*(H+60)+t*sp)%(H+60))-30;g.moveTo(x,y);g.lineTo(x-4,y+13)}g.stroke();g.restore()}
-function znGoalHud(g,Z,t,FT){const sv=Z.sv,q=sv.q;if(!q)return;const gy=60,txt=znGoalTxt(q);g.save();g.font=`700 11px ${FT}`;const gw=Math.min(W-24,Math.max(190,g.measureText(txt).width+86)),gl=Z.goalFx>0?Z.goalFx/1.4:0;
+function znGoalHud(g,Z,t,FT){const sv=Z.sv,q=sv.q;if(!q)return;const gy=60,dn=Z.goalFx>.25,txt=dn?ZL('Цель выполнена','Goal done')+' · +'+znFmt(Z.goalRw||0):znGoalTxt(q);g.save();g.font=`700 11px ${FT}`;const gw=Math.min(W-24,Math.max(190,g.measureText(txt).width+86)),gl=Z.goalFx>0?Math.min(1,Z.goalFx/1.4):0;Z._gpill={x:12,y:gy,w:gw};
+  if(dn){const k=2-Z.goalFx,sc=1+.09*Math.exp(-k*5)*Math.cos(k*16);g.translate(12+gw/2,gy+13);g.scale(sc,sc);g.translate(-12-gw/2,-gy-13)}
   g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=8;g.shadowOffsetY=2;g.fillStyle='rgba(3,22,26,.82)';rr(g,12,gy,gw,26,13);g.fill();g.shadowColor='transparent';
   g.strokeStyle=gl?`rgba(255,226,140,${.5+gl*.5})`:'rgba(143,245,227,.35)';g.lineWidth=1.2;g.stroke();
-  const pr=q.k==='level'||q.k==='combo'?(q.c>=q.n?1:0):q.c/q.n;g.save();rr(g,12,gy,gw,26,13);g.clip();const pg=g.createLinearGradient(12,0,12+gw,0);pg.addColorStop(0,'rgba(143,245,227,.22)');pg.addColorStop(1,'rgba(143,245,227,.08)');g.fillStyle=pg;g.fillRect(12,gy,gw*pr,26);if(gl){g.fillStyle=`rgba(255,226,140,${gl*.35})`;g.fillRect(12,gy,gw,26)}g.restore();
-  const cx2=27,cy2=gy+13;g.strokeStyle='#ffd27a';g.lineWidth=1.5;g.beginPath();g.arc(cx2,cy2,6.5,0,TAU);g.stroke();g.beginPath();g.arc(cx2,cy2,3.2,0,TAU);g.stroke();g.fillStyle='#ffd27a';g.beginPath();g.arc(cx2,cy2,1.2,0,TAU);g.fill();
-  g.font=`700 11px ${FT}`;znText(g,znFit(g,txt,gw-84),40,cy2,`700 11px ${FT}`,'#e8fff8');
+  const pr=q.k==='level'||q.k==='combo'?(q.c>=q.n?1:0):q.c/q.n;g.save();rr(g,12,gy,gw,26,13);g.clip();const pg=g.createLinearGradient(12,0,12+gw,0);pg.addColorStop(0,'rgba(143,245,227,.22)');pg.addColorStop(1,'rgba(143,245,227,.08)');g.fillStyle=pg;g.fillRect(12,gy,gw*pr,26);if(gl){g.fillStyle=`rgba(255,226,140,${gl*.35})`;g.fillRect(12,gy,gw,26)}
+  if(dn){const gg=g.createLinearGradient(0,gy,0,gy+26);gg.addColorStop(0,'rgba(255,236,160,.55)');gg.addColorStop(1,'rgba(214,150,40,.45)');g.fillStyle=gg;g.fillRect(12,gy,gw,26);
+   const sx=12-60+(gw+120)*Math.min(1,(2-Z.goalFx)/.9),sh=g.createLinearGradient(sx-30,0,sx+30,0);sh.addColorStop(0,'rgba(255,255,255,0)');sh.addColorStop(.5,'rgba(255,255,255,.7)');sh.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=sh;g.fillRect(12,gy,gw,26)}
+  g.restore();
+  const cx2=27,cy2=gy+13;if(dn){g.fillStyle='#fff2b0';g.beginPath();g.arc(cx2,cy2,8,0,TAU);g.fill();g.strokeStyle='#8a5a10';g.lineWidth=2.2;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(cx2-4,cy2);g.lineTo(cx2-1,cy2+3.2);g.lineTo(cx2+4.2,cy2-3.2);g.stroke()}
+  else{g.strokeStyle='#ffd27a';g.lineWidth=1.5;g.beginPath();g.arc(cx2,cy2,6.5,0,TAU);g.stroke();g.beginPath();g.arc(cx2,cy2,3.2,0,TAU);g.stroke();g.fillStyle='#ffd27a';g.beginPath();g.arc(cx2,cy2,1.2,0,TAU);g.fill()}
+  g.font=`700 11px ${FT}`;znText(g,znFit(g,txt,gw-84),40,cy2,`${dn?800:700} 11px ${FT}`,dn?'#4a2a00':'#e8fff8');
   znText(g,ZL('ЦЕЛЬ','GOAL'),12+gw-26,cy2,`800 8px ${FT}`,'rgba(255,210,122,.85)','right');znDropIcon(g,12+gw-14,cy2,6);
   // combo meter under the goal
   if(Z.cmb>=2&&Z.cmbT>0){const cw=92,side=12+gw+8+cw<=W-8,cx3=side?12+gw+8:W-12-cw,cy3=side?gy+3:gy+30;g.fillStyle='rgba(40,18,40,.86)';rr(g,cx3,cy3,cw,20,10);g.fill();g.strokeStyle='#ff9ad8';g.lineWidth=1;g.stroke();g.fillStyle='rgba(255,154,216,.35)';g.save();rr(g,cx3,cy3,cw,20,10);g.clip();g.fillRect(cx3,cy3,cw*Math.min(1,Z.cmbT/3.2),20);g.restore();
@@ -14759,7 +14766,7 @@ function znRender(){const Z=ZN,sv=Z.sv,t=Z.t,g=cx;g.setTransform(DPR,0,0,DPR,0,0
   // fireflies
   g.save();g.globalCompositeOperation='lighter';for(const p of Z.ffl){const b=.5+.5*Math.sin(p.ph*2.3+p.k*3);g.globalAlpha=b*.9;g.drawImage(glow('rgba(200,255,150,1)'),p.x-7,p.y-7,14,14);g.fillStyle='#f4ffd0';g.fillRect(p.x-.7,p.y-.7,1.4,1.4)}g.restore();
   if(Z.dfly)znDflyDraw(g,Z.dfly,t);znRainDraw(g,Z,L,t);
-  znHud(g,Z,L,t);znGoalHud(g,Z,t,'Commissioner,sans-serif');
+  znHud(g,Z,L,t);znGoalHud(g,Z,t,'Commissioner,sans-serif');znGoalDrops(g,Z);
   if(Z.away>0)znAwayCard(g,Z,t)}
 function znFishDraw(g,f,t){const s=f.dir,len=46;g.save();g.translate(f.x,f.y);g.scale(s,1);g.rotate(Math.cos(f.t*1.3)*.15);g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.drawImage(glow('rgba(255,210,120,1)'),-len*1.3,-len*.8,len*2.6,len*1.6);g.globalCompositeOperation='source-over';
   const w=Math.sin(t*8)*6;g.globalAlpha=.85;
@@ -14807,11 +14814,15 @@ function znPebble(g,x,y,r){g.save();g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=
   g.save();g.fillStyle='#86c85a';g.beginPath();g.ellipse(x-r*.35,y-r*.9,r*.45,r*.18,-.3,0,TAU);g.fill();g.fillStyle='#b0e880';g.beginPath();g.ellipse(x-r*.4,y-r*.95,r*.2,r*.07,-.3,0,TAU);g.fill();g.restore()}
 function znText(g,s,x,y,font,col,al){g.font=font;g.fillStyle=col;g.textAlign=al||'left';g.textBaseline='middle';g.fillText(s,x,y)}
 function znFit(g,s,w){if(g.measureText(s).width<=w)return s;while(s.length>3&&g.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'}
+// reward drops flying from the goal strip into the dew counter
+function znGoalDrops(g,Z){const ds=Z.gdrop;if(!ds||!ds.length)return;g.save();for(const d of ds){if(d.t<0)continue;const u=Math.min(1,d.t/d.dur),e=u*u*(3-2*u),a=1-e,b=e;
+  const px=a*a*d.x0+2*a*b*(d.x0+d.sx)+b*b*34,py=a*a*d.y0+2*a*b*(d.y0+d.sy)+b*b*30,sz=5.5*(1-.35*e)*(u<.12?u/.12:1);
+  g.globalAlpha=.35;g.fillStyle='#8ff5e3';g.beginPath();g.arc(px,py,sz*1.9,0,TAU);g.fill();g.globalAlpha=1;znDropIcon(g,px,py,sz)}g.restore()}
 function znHud(g,Z,L,t){const sv=Z.sv,H2=[];Z.hits=H2;const FT='Commissioner,sans-serif';
   // dew counter
-  const rate=znRate(Z),num=znFmt(sv.d);g.save();g.font=`900 22px ${FT}`;const nw=g.measureText(num).width;const pw=Math.max(150,nw+98);
+  const rate=znRate(Z),num=znFmt(Math.max(0,sv.d-(Z.dewHold||0)));g.save();g.font=`900 22px ${FT}`;const nw=g.measureText(num).width;const pw=Math.max(150,nw+98);
   znSlab(g,12,10,pw,42,21,1);
-  znDropIcon(g,34,30,11);znText(g,num,52,25,`900 21px ${FT}`,'#ffb35a');znText(g,'+'+znFmt(rate)+ZL('/с','/s'),52,42,`700 10px ${FT}`,'#8ff5e3');
+  {const pu=Z.dewPulse>0?Z.dewPulse/.3:0;if(pu){g.save();g.globalCompositeOperation='lighter';const rg=g.createRadialGradient(34,30,0,34,30,26);rg.addColorStop(0,`rgba(143,245,227,${.5*pu})`);rg.addColorStop(1,'rgba(143,245,227,0)');g.fillStyle=rg;g.fillRect(8,4,52,52);g.restore()}znDropIcon(g,34,30,11*(1+.35*pu))}znText(g,num,52,25,`900 21px ${FT}`,'#ffb35a');znText(g,'+'+znFmt(rate)+ZL('/с','/s'),52,42,`700 10px ${FT}`,'#8ff5e3');
   znText(g,ZL('РОСИНКИ','DEW'),12+pw-12,22,`700 8px ${FT}`,'rgba(191,255,238,.55)','right');
   let hx=12+pw+10;
   if(Z.boost>0){g.fillStyle='rgba(60,34,8,.8)';rr(g,hx,16,74,30,15);g.fill();g.strokeStyle='#ffd27a';g.stroke();znText(g,`×2 · ${Math.ceil(Z.boost)}${ZL('с','s')}`,hx+37,31,`800 12px ${FT}`,'#ffd27a','center');hx+=84}
