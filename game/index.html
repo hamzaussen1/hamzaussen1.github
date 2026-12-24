@@ -3205,6 +3205,16 @@ body.dnOn.dnCook #tip:is(#_#_#_,#tip){top:calc(env(safe-area-inset-top,0px) + 11
 #imHud:is(#_#_#_,#imHud) .imWaveBtn{width:max(136px,calc((100vw - 57.2vh)/2 - 72px));padding:7px 12px;font-size:10.5px;line-height:1.22}
 }
 
+/* Immune, landscape phones: the map now lies across the screen (21x12), so the stats become one thin row on top, the wave button takes the rest of
+   that row, and the board sits right under them between the vitamin slots and the ability buttons. */
+@media (orientation:landscape) and (max-height:620px){
+#imHud:is(#_#_#_,#imHud) .imTop{width:min(400px,50vw);grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#imHud:is(#_#_#_,#imHud) .imWaveBtn{width:auto;max-width:calc(100vw - 2*(max(12px,env(safe-area-inset-left,0px)) + 54px) - min(400px,50vw) - 12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap;padding:9px 16px;font-size:11.5px;line-height:1.25}
+}
+@media (orientation:landscape) and (max-height:620px) and (max-width:760px){
+#imHud:is(#_#_#_,#imHud) .imWaveBtn{padding:8px 10px;font-size:10px;letter-spacing:0}
+}
+
 /* Deep, small landscape phones (640x360): the bars' 230px basis pushed the pause button onto a second row under the gauge */
 @media (orientation:landscape) and (max-height:620px) and (max-width:760px){
 #dpHud:is(#_#_#_,#dpHud) .dpBars{flex:1 1 150px;min-width:0}
@@ -6364,12 +6374,13 @@ function render(){
 /* =====================================================================
    MODE 2 · ИММУНИТЕТ — оборона тимуса в центре (стены + защитники)
    ===================================================================== */
-const IMW=360,IMH=630,CS=30,GW=12,GH=21;
-const ICORE={x:180,y:300,r:36};
-const CORE_CELLS=[[5,9],[6,9],[5,10],[6,10]];
-const FAT=[[[2,4],[3,4],[2,5]],[[9,6],[9,7]],[[1,14],[2,14]],[[8,15],[9,15],[9,16]],[[4,18]],[[10,11]],[[6,3]]];
-const GLU=[[3,7],[8,4],[7,14],[2,11],[9,19]];
-const WOUNDS=[{c:0,r:2,dx:-1,dy:0},{c:11,r:2,dx:1,dy:0},{c:0,r:17,dx:-1,dy:0},{c:11,r:17,dx:1,dy:0},{c:6,r:20,dx:0,dy:1},{c:5,r:0,dx:0,dy:-1},{c:0,r:10,dx:-1,dy:0},{c:11,r:10,dx:1,dy:0}];
+/* the map is authored portrait (12x21); on a landscape screen imSetOrient lays it across (21x12) so the board fills the width */
+let IMW=360,IMH=630,GW=12,GH=21;const CS=30;
+let ICORE={x:180,y:300,r:36};
+let CORE_CELLS=[[5,9],[6,9],[5,10],[6,10]];
+let FAT=[[[2,4],[3,4],[2,5]],[[9,6],[9,7]],[[1,14],[2,14]],[[8,15],[9,15],[9,16]],[[4,18]],[[10,11]],[[6,3]]];
+let GLU=[[3,7],[8,4],[7,14],[2,11],[9,19]];
+let WOUNDS=[{c:0,r:2,dx:-1,dy:0},{c:11,r:2,dx:1,dy:0},{c:0,r:17,dx:-1,dy:0},{c:11,r:17,dx:1,dy:0},{c:6,r:20,dx:0,dy:1},{c:5,r:0,dx:0,dy:-1},{c:0,r:10,dx:-1,dy:0},{c:11,r:10,dx:1,dy:0}];
 const DECOR={cells:Array.from({length:90},()=>({x:rnd(-30,IMW+30),y:rnd(-30,IMH+30),r:rnd(10,24),a:rnd(0,TAU),n:rnd(.25,.4)})),
   fibers:Array.from({length:14},()=>({x:rnd(0,IMW),y:rnd(0,IMH),a:rnd(0,Math.PI),l:rnd(80,200),w:rnd(.6,1.6)})),
   caps:Array.from({length:6},()=>{const pts=[];let x=rnd(0,IMW),y=rnd(0,IMH),a=rnd(0,TAU);for(let i=0;i<9;i++){pts.push([x,y]);a+=rnd(-.6,.6);x+=Math.cos(a)*30;y+=Math.sin(a)*30}return pts})};
@@ -6481,7 +6492,7 @@ function imMix(C,n){if(C.classic){const list=[],add=(t,k)=>{for(let i=0;i<k;i++)
   for(const t in C.w){const k=Math.max(t==='virus'?1:0,Math.round(total*C.w[t]/ws*(t==='fungus'?.55:t==='parasite'?.7:t==='bact'?.75:1)));for(let i=0;i<k;i++)list.push(t)}return list}
 
 function imTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.add('im');el.style.visibility='visible';tipTimer=6;}
-function imStart(lv,deck){lv=lv||0;imLv=lv;const C=IMLV[lv];deck=deck||imDeckFor(lv);
+function imStart(lv,deck){lv=lv||0;imLv=lv;const C=IMLV[lv];deck=deck||imDeckFor(lv);imSetOrient(W>H,true);
   if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DN){DN=null;dnHideHud()}if(BK){BK=null;bkHideHud()}
   S=null;lastMode='immune';hideHud();if(DP){DP=null;dHideHud()}
   const grid=[];for(let c=0;c<GW;c++){grid[c]=[];for(let r=0;r<GH;r++)grid[c][r]={b:null,block:null,glu:false}}
@@ -6709,7 +6720,7 @@ function imPause(){if(!IM||IM.mode!=='play')return;IM.mode='pause';IM.painting=f
 function imResume(){if(!IM||IM.mode!=='pause')return;IM.mode='play';duck(false);showOnly(null)}
 function setStatLabels(a){document.querySelectorAll('#over .stats span').forEach((s,i)=>s.textContent=a[i])}
 function imFinish(win){
-  $('againBtn').textContent='Ещё раз';const M=IM;M.mode='over';imHideHud();
+  $('againBtn').textContent='Ещё раз';const M=IM;M.mode='over';imHideHud();$('banner').classList.remove('show');/* a late «cell limit» banner must not sit on the result sheet */
   const best=load('echoloop_imbest',{wave:0,win:false}),reached=win?M.maxWave:Math.max(0,M.wave-1);
   $('newRec').hidden=!(reached>best.wave||(win&&!best.win));save('echoloop_imbest',{wave:Math.max(best.wave,reached),win:best.win||win});
   setLbl('overEyebrow',win?'ПОБЕДА':'ЯДРО ПАЛО');
@@ -7181,10 +7192,31 @@ function drawImMenu(t){
 }
 
 // portrait: keep the board below the stats + wave bar (on short phones they covered its top 3 rows); landscape keeps the HUD in the side margins
-let imHudTopC=null;function imHudTop(){if(W>H)return 0;const key=W+'x'+H,now=performance.now(),c=imHudTopC&&imHudTopC.key===key?imHudTopC:null;if(c&&now-c.at<1000)return c.v;const r=$('imWaveBtn').getBoundingClientRect();if(!r.height)return c?c.v:0;imHudTopC={key,at:now,v:Math.max(c?c.v:0,Math.ceil(r.bottom)+4)};return imHudTopC.v}
+/* landscape: mirror the whole map across its diagonal (x<->y). Gameplay is unchanged (paths, ranges and distances are symmetric under it),
+   but the board becomes 21x12 and fills a wide screen instead of a thin column. Live state is mirrored too, so turning the phone mid-wave just works. */
+let imLand=false;
+function imSwapXY(o){if(!o||typeof o!=='object')return;const sw=(a,b)=>{const t=o[a];o[a]=o[b];o[b]=t};
+  if('ty' in o&&!('tx' in o)){o.y=o.ty;sw('x','y');o.ty=o.y;return}// a vitamin capsule: land it, then mirror
+  if('x' in o||'y' in o)sw('x','y');if('vx' in o)sw('vx','vy');if('tx' in o)sw('tx','ty');if('ox' in o)sw('ox','oy');if('c' in o)sw('c','r');if('dx' in o)sw('dx','dy');
+  if(typeof o.ang==='number')o.ang=Math.PI/2-o.ang}
+function imSetOrient(land,fresh){if(land===imLand)return;imLand=land;
+  [IMW,IMH]=[IMH,IMW];[GW,GH]=[GH,GW];ICORE={x:ICORE.y,y:ICORE.x,r:ICORE.r};
+  const T=([c,r])=>[r,c];CORE_CELLS=CORE_CELLS.map(T);FAT=FAT.map(g=>g.map(T));GLU=GLU.map(T);WOUNDS=WOUNDS.map(w=>({c:w.r,r:w.c,dx:w.dy,dy:w.dx}));
+  for(const d of [...DECOR.cells,...DECOR.fibers]){imSwapXY(d);d.a=Math.PI/2-d.a}DECOR.caps.forEach((pts,i)=>DECOR.caps[i]=pts.map(T));for(const d of PLEX)imSwapXY(d);
+  const M=IM;if(fresh||!M)return;
+  const seen=new Set(),sw=o=>{if(o&&!seen.has(o)){seen.add(o);imSwapXY(o)}};
+  for(const k of ['pg','units','bld','shots','parts','rings','caps','fx'])for(const o of (M[k]||[]))sw(o);
+  const g=[];for(let c=0;c<GW;c++){g[c]=[];for(let r=0;r<GH;r++){const q=M.grid[r][c];g[c][r]=q;if(q.b)sw(q.b)}}M.grid=g;
+  M.dn=[];M.sel=null;M.painting=false;$('imSheet').hidden=true;imField()}
+let imHudTopC=null;function imHudTop(){if(W>H)return imHudTopL();const key=W+'x'+H,now=performance.now(),c=imHudTopC&&imHudTopC.key===key?imHudTopC:null;if(c&&now-c.at<1000)return c.v;const r=$('imWaveBtn').getBoundingClientRect();if(!r.height)return c?c.v:0;imHudTopC={key,at:now,v:Math.max(c?c.v:0,Math.ceil(r.bottom)+4)};return imHudTopC.v}
+/* landscape: the HUD is one row on top; the board goes under it and leaves the side columns to the vitamin and ability buttons */
+let imHudTopLC=null;function imHudTopL(){const key=W+'x'+H,now=performance.now(),c=imHudTopLC&&imHudTopLC.key===key?imHudTopLC:null;if(c&&now-c.at<1000)return c.v;
+  let b=0;for(const el of [document.querySelector('#imHud .imTop'),$('imWaveBtn'),$('imPause')]){const r=el&&el.getBoundingClientRect();if(r&&r.height)b=Math.max(b,r.bottom)}
+  let sd=0;for(const id of ['antiBtn','feverBtn']){const r=$(id).getBoundingClientRect();if(r.width)sd=Math.max(sd,W-r.left)}{const r=$('vitBar').getBoundingClientRect();if(r.width)sd=Math.max(sd,r.right)}
+  if(!b)return c?c.v:0;imHudTopLC={key,at:now,v:Math.ceil(b)+5,side:sd?Math.ceil(sd)+4:92};return imHudTopLC.v}
 function imRender(){
-  const M=IM;cx.setTransform(DPR,0,0,DPR,0,0);
-  const top=imHudTop(),k=Math.min(W/IMW,(H-top-4)/IMH),ox=(W-IMW*k)/2,oy=Math.min(Math.max((H-IMH*k)/2,top),H-4-IMH*k);M.k=k;M.ox=ox;M.oy=oy;
+  const M=IM;cx.setTransform(DPR,0,0,DPR,0,0);if((W>H)!==imLand)imSetOrient(W>H);
+  const top=imHudTop(),side=imLand?(imHudTopLC&&imHudTopLC.side||92):0,k=Math.min((W-2*side)/IMW,(H-top-4)/IMH),ox=(W-IMW*k)/2,oy=Math.min(Math.max((H-IMH*k)/2,top),H-4-IMH*k);M.k=k;M.ox=ox;M.oy=oy;
   imTissue(cx,W,H,M.time);
   const sh=shakeOn?M.shake:0;cx.save();cx.translate(ox+(sh?rnd(-sh,sh):0),oy+(sh?rnd(-sh,sh):0));cx.scale(k,k);
   imCells(cx,M.time);imCapillaries(cx,M.time);
