@@ -4403,7 +4403,13 @@ cv.addEventListener('pointermove',e=>{if(joy&&e.pointerId===joy.id){joy.x=e.clie
 const endJoy=e=>{if(joy&&e.pointerId===joy.id)joy=null};
 $('dashBtn').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(S&&S.mode==='play')S.dashReq=true});
 cv.addEventListener('pointerup',endJoy);cv.addEventListener('pointercancel',endJoy);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)return;if(S&&S.mode==='play')pauseGame();else if(IM&&IM.mode==='play')imPause();else if(DP&&DP.mode==='play')dPause();else if(CB&&CB.mode==='play')cbPause();else if(KT&&KT.mode==='play')ktPause();else if(DN&&DN.mode==='play')dnPause();else if(BK&&BK.mode==='play')bkPause()});
+function anyPlay(){return !!((S&&S.mode==='play')||(IM&&IM.mode==='play')||(DP&&DP.mode==='play')||(CB&&CB.mode==='play')||(KT&&KT.mode==='play')||(DN&&DN.mode==='play')||(BK&&BK.mode==='play'))}
+function pauseAny(){if(S&&S.mode==='play')pauseGame();else if(IM&&IM.mode==='play')imPause();else if(DP&&DP.mode==='play')dPause();else if(CB&&CB.mode==='play')cbPause();else if(KT&&KT.mode==='play')ktPause();else if(DN&&DN.mode==='play')dnPause();else if(BK&&BK.mode==='play')bkPause()}
+/* the sound goes quiet while the app is in the background and comes back with it */
+let acHidden=false;function muteAll(on){try{if(!AC)return;if(on){if(AC.state==='running'){AC.suspend();acHidden=true}}else if(acHidden){acHidden=false;AC.resume()}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){muteAll(false);return}pauseAny();muteAll(true)});
+/* hooks for store wrappers (the Yandex Games build): is a run going on, pause it, mute or unmute the sound */
+window.__pw={playing:anyPlay,pause:pauseAny,mute:muteAll};
 
 /* ---------- definitions ---------- */
 const ET={
