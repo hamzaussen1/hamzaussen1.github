@@ -8444,8 +8444,7 @@ function cbUpdate(dt){
   const interval=Math.max(.08,.85*Math.pow(.88,C.level-1));C.drop+=dt;
   if(cbCollide(p,p.x,p.y+1,p.cells)){C.lock+=dt;if(C.lock>=.5)cbLock()}else{C.lock=0;if(C.drop>=interval){C.drop=0;p.y++}}
 }
-/* ---------- events: a gorilla drops in and scatters your crystals, a snake slides in and eats them ---------- */
-// retro pixel-art gorilla: every frame is drawn pixel by pixel on a 44x42 canvas, then outlined and scaled up without smoothing
+/* ---------- events: a stone golem drops in and scatters your crystals, a snake slides in and eats them ---------- */
 const GOR_POSE={
  stand:{arms:[[[12,21],[8,28],[9,35]],[[32,21],[36,28],[35,35]]],legs:[[17,0],[27,0]]},
  fall:{arms:[[[12,20],[6,13],[5,5]],[[32,20],[38,13],[39,5]]],legs:[[16,-2],[28,2]],mouth:1},
@@ -8456,23 +8455,44 @@ const GOR_POSE={
  throwR:{arms:[[[12,21],[8,28],[9,35]],[[32,20],[38,12],[35,3]]],legs:[[17,0],[27,0]],mouth:1},
  jump:{arms:[[[12,20],[5,14],[4,6]],[[32,20],[39,14],[40,6]]],legs:[[14,-3],[30,3]],by:-1}};
 const gorCache={};
-function gorFrame(pose){if(gorCache[pose])return gorCache[pose];const W2=44,H2=42,c=document.createElement('canvas');c.width=W2;c.height=H2;const g=c.getContext('2d'),P=GOR_POSE[pose],by=P.by||0;
- const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)};
- const el=(cx2,cy2,rx,ry,col)=>{g.fillStyle=col;for(let y=Math.floor(cy2-ry);y<=Math.ceil(cy2+ry);y++)for(let x=Math.floor(cx2-rx);x<=Math.ceil(cx2+rx);x++){const dx=(x+.5-cx2)/rx,dy=(y+.5-cy2)/ry;if(dx*dx+dy*dy<=1)g.fillRect(x,y,1,1)}};
- const seg=(a,b,r,col)=>{const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])));for(let i=0;i<=n;i++){const u=i/n;el(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,r,r,col)}};
- const FUR='#5e321a',FUR2='#84492a',FURD='#3a1e0c',SKIN='#e6a874',SKD='#b47448',SKL='#ffd0a0';
- for(const [lx,dx] of P.legs){seg([lx,30+by],[lx+dx,36+by],3.2,FURD);el(lx+dx,38.5+by,3.6,1.8,SKD);rect(lx+dx-2,38+by,3,1,SKIN)}
- el(22,25+by,11.5,9.5,FUR);el(19,21+by,6,4,FUR2);
- el(22,27+by,7,6.5,SKIN);el(22,31+by,5.5,2.6,SKD);rect(18,25+by,9,1,SKD);rect(17,28+by,11,1,SKD);rect(19,23+by,2,1,SKL);
- el(22,12.5+by,9,8.2,FUR);el(19,8+by,4.5,2.5,FUR2);rect(15,9+by,15,2,FURD);
- el(22,15.5+by,7,5.2,SKIN);el(22,18.5+by,5,2.2,SKD);rect(19,13+by,1,1,SKL);
- rect(17,11+by,3,3,'#ffffff');rect(25,11+by,3,3,'#ffffff');rect(19,12+by,1,2,'#120804');rect(25,12+by,1,2,'#120804');
- rect(16,10+by,2,1,'#120804');rect(18,11+by,2,1,'#120804');rect(25,11+by,2,1,'#120804');rect(27,10+by,2,1,'#120804');
- rect(21,15+by,1,1,'#5a2a10');rect(23,15+by,1,1,'#5a2a10');
- if(P.mouth){rect(18,17+by,9,4,'#7a1018');rect(18,17+by,9,1,'#ffffff');rect(19,20+by,7,1,'#ffffff');rect(20,19+by,5,1,'#e8404a')}else{rect(19,18+by,7,1,'#7a3a18');rect(18,17+by,1,1,'#7a3a18');rect(26,17+by,1,1,'#7a3a18')}
- for(const arm of P.arms){seg(arm[0],arm[1],4.2,FURD);seg(arm[1],arm[2],4,FURD);seg(arm[0],arm[1],3.2,FUR);seg(arm[1],arm[2],3,FUR);seg([arm[0][0],arm[0][1]-1],[arm[1][0],arm[1][1]-1],1,FUR2);el(arm[2][0],arm[2][1],3.8,3.5,FURD);el(arm[2][0],arm[2][1]-.5,2.8,2.4,SKD);rect(arm[2][0]-1,arm[2][1]-2,2,1,SKIN)}
- const d=g.getImageData(0,0,W2,H2),a=d.data,o=new Uint8ClampedArray(a);for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const i=(y*W2+x)*4;if(a[i+3])continue;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,yy=y+dy;if(xx>=0&&yy>=0&&xx<W2&&yy<H2&&a[(yy*W2+xx)*4+3]){o[i]=22;o[i+1]=10;o[i+2]=4;o[i+3]=255;break}}}
- d.data.set(o);g.putImageData(d,0,0);return gorCache[pose]=c}
+/* painted crystal-cave golem: the same poses (shoulder, elbow, fist points in a 44x42 frame), drawn as smooth stone with
+   an ink outline, glowing eyes and crystal shards on the shoulders, at 5x so it stays crisp when the board scales it up */
+function gorFrame(pose){if(gorCache[pose])return gorCache[pose];const S=5,W2=44,H2=42,c=document.createElement('canvas');c.width=W2*S;c.height=H2*S;const g=c.getContext('2d'),P=GOR_POSE[pose],by=P.by||0;
+ g.scale(S,S);g.lineJoin='round';g.lineCap='round';const INK='#14232a',ST='#7a979c',STL='#b8d2d0',STD='#4a6268',STX='#243a40';/* teal-grey cave stone, so it stands off the violet board */
+ const stone=(x0,y0,x1,y1)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,STL);q.addColorStop(.45,ST);q.addColorStop(1,STD);return q};
+ const blob=(x,y,rx,ry,rot)=>{g.beginPath();g.ellipse(x,y,rx,ry,rot||0,0,TAU)};
+ const ink=(lw)=>{g.strokeStyle=INK;g.lineWidth=lw||1.3;g.stroke()};
+ const capsule=(a,b,r)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.strokeStyle=INK;g.lineWidth=2*r+2.4;g.stroke();g.strokeStyle=STD;g.lineWidth=2*r;g.stroke();
+   const nx=-(b[1]-a[1]),ny=b[0]-a[0],nl=Math.hypot(nx,ny)||1,o=r*.38;g.strokeStyle=ST;g.lineWidth=r*1.25;g.beginPath();g.moveTo(a[0]-nx/nl*o*.4,a[1]-ny/nl*o*.4);g.lineTo(b[0]-nx/nl*o*.4,b[1]-ny/nl*o*.4);g.stroke();
+   g.strokeStyle='rgba(225,250,245,.55)';g.lineWidth=r*.42;g.beginPath();g.moveTo(a[0]-nx/nl*o*1.3,a[1]-ny/nl*o*1.3-.3);g.lineTo(b[0]-nx/nl*o*1.3,b[1]-ny/nl*o*1.3-.3);g.stroke()};
+ const shard=(x,y,len,w,ang,c1,c2)=>{g.save();g.translate(x,y);g.rotate(ang);g.beginPath();g.moveTo(-w,0);g.lineTo(-w*.8,-len*.72);g.lineTo(0,-len);g.lineTo(w*.8,-len*.72);g.lineTo(w,0);g.closePath();
+   const q=g.createLinearGradient(-w,0,w,0);q.addColorStop(0,c1);q.addColorStop(.5,'#ffffff');q.addColorStop(.56,c1);q.addColorStop(1,c2);g.fillStyle=q;g.fill();ink(1);
+   g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.moveTo(-w*.45,-len*.1);g.lineTo(-w*.35,-len*.66);g.lineTo(-w*.1,-len*.62);g.lineTo(-w*.2,-len*.1);g.closePath();g.fill();g.restore()};
+ // legs: short stone pillars with flat feet
+ for(const [lx,dx] of P.legs){capsule([lx,30+by],[lx+dx,35.6+by],3.1);blob(lx+dx,38.3+by,4.3,2.1);g.fillStyle=stone(lx+dx-4,36+by,lx+dx+3,41+by);g.fill();ink(1.2)}
+ // crystal shards growing from the shoulders and back, behind the body
+ shard(14,17+by,13,3,-.62,'#ff8ac0','#b03a78');shard(17.5,13.5+by,9,2.3,-.22,'#5fe3c8','#1f8f86');
+ shard(30,17+by,13.5,3.1,.6,'#b48cff','#5a3aa8');shard(26.6,13.2+by,8.5,2.2,.2,'#ffd36b','#b07a18');
+ // boulder torso with a glowing crystal heart
+ blob(22,25.5+by,12.2,10.2);g.fillStyle=stone(12,16+by,32,36+by);g.fill();ink(1.5);
+ g.save();blob(22,25.5+by,12.2,10.2);g.clip();g.fillStyle='rgba(255,255,255,.14)';blob(17,20+by,8,5,-.4);g.fill();g.fillStyle='rgba(10,30,40,.24)';blob(26,33+by,11,5,.2);g.fill();
+  g.strokeStyle=STX;g.lineWidth=.8;g.beginPath();g.moveTo(12.5,24+by);g.lineTo(16,26+by);g.lineTo(15,30+by);g.moveTo(31,22+by);g.lineTo(28.5,25.5+by);g.lineTo(30.5,29+by);g.moveTo(20,34.5+by);g.lineTo(22.5,32+by);g.lineTo(25,35+by);g.stroke();g.restore();
+ {const hx=22,hy=27.2+by,gl=g.createRadialGradient(hx,hy,.5,hx,hy,6.5);gl.addColorStop(0,'rgba(140,255,230,.85)');gl.addColorStop(1,'rgba(140,255,230,0)');g.fillStyle=gl;blob(hx,hy,6.5,6.5);g.fill();
+  g.beginPath();for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;g.lineTo(hx+Math.cos(a)*2.9,hy+Math.sin(a)*3.3)}g.closePath();const hq=g.createLinearGradient(hx-3,hy-3,hx+3,hy+3);hq.addColorStop(0,'#e8fff8');hq.addColorStop(.5,'#5fe3c8');hq.addColorStop(1,'#1f8f86');g.fillStyle=hq;g.fill();ink(.9)}
+ // head: a heavy stone block sunk into the shoulders
+ blob(22,13+by,8.8,7.7);g.fillStyle=stone(14,6+by,30,20+by);g.fill();ink(1.5);
+ g.save();blob(22,13+by,8.8,7.7);g.clip();g.fillStyle='rgba(255,255,255,.16)';blob(18.5,8.5+by,5,2.6,-.3);g.fill();g.restore();
+ g.fillStyle=STX;g.beginPath();g.moveTo(14.6,10.6+by);g.quadraticCurveTo(22,7.6+by,29.4,10.6+by);g.lineTo(29,12.4+by);g.quadraticCurveTo(22,10+by,15,12.4+by);g.closePath();g.fill();// brow ridge
+ for(const ex of [18.4,25.6]){const eg=g.createRadialGradient(ex,13.4+by,.2,ex,13.4+by,3.4);eg.addColorStop(0,'rgba(255,214,110,.9)');eg.addColorStop(1,'rgba(255,214,110,0)');g.fillStyle=eg;blob(ex,13.4+by,3.4,3.4);g.fill();
+  g.fillStyle='#fff3c0';blob(ex,13.4+by,1.9,1.35);g.fill();g.fillStyle='#ff9a2a';blob(ex,13.6+by,.9,.9);g.fill()}
+ if(P.mouth){g.beginPath();g.moveTo(17.5,17+by);g.quadraticCurveTo(22,21.6+by,26.5,17+by);g.quadraticCurveTo(22,18.4+by,17.5,17+by);g.fillStyle='#2a0f1e';g.fill();ink(.9);
+   const mg=g.createRadialGradient(22,18.6+by,.3,22,18.6+by,3.2);mg.addColorStop(0,'rgba(255,170,80,.9)');mg.addColorStop(1,'rgba(255,170,80,0)');g.fillStyle=mg;blob(22,18.6+by,3.2,1.6);g.fill()}
+ else{g.strokeStyle=INK;g.lineWidth=1;g.beginPath();g.moveTo(18.5,17.6+by);g.quadraticCurveTo(22,18.8+by,25.5,17.6+by);g.stroke()}
+ // arms in front: stone segments and big round fists with knuckles
+ for(const arm of P.arms){capsule(arm[0],arm[1],3.5);capsule(arm[1],arm[2],3.2);const [fx,fy]=arm[2];
+  blob(fx,fy,4.2,3.9);g.fillStyle=stone(fx-4,fy-4,fx+4,fy+4);g.fill();ink(1.3);g.strokeStyle=STX;g.lineWidth=.7;g.beginPath();g.moveTo(fx-2.2,fy-1.6);g.lineTo(fx-1.6,fy+.6);g.moveTo(fx,fy-2);g.lineTo(fx+.3,fy+.4);g.moveTo(fx+2.2,fy-1.6);g.lineTo(fx+1.8,fy+.6);g.stroke();
+  g.fillStyle='rgba(255,255,255,.3)';blob(fx-1.4,fy-2.2,1.8,.8,-.3);g.fill()}
+ return gorCache[pose]=c}
 function cbTopRow(x){for(let y=0;y<CBH;y++)if(CB.grid[y][x])return y;return CBH}
 function cbFilled(){const out=[];for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++)if(CB.grid[y][x])out.push([x,y]);return out}
 // decide whether an event replaces the next spawn
@@ -8480,8 +8500,8 @@ function cbEventCheck(){const C=CB;if(C.evAt==null)C.evAt=14+Math.floor(Math.ran
  const f=cbFilled();if(f.length<6)return false;let top=CBH;for(let x=0;x<CBW;x++)top=Math.min(top,cbTopRow(x));const high=1-top/CBH;
  if(Math.random()<.32+high*.45)cbSnakeStart();else cbGorStart();return true}
 function cbGorStart(){const C=CB;let bx=1,bt=CBH;for(let x=1;x<CBW-1;x++){const t=Math.min(cbTopRow(x-1),cbTopRow(x),cbTopRow(x+1));if(t<bt||(t===bt&&Math.random()<.4)){bt=t;bx=x}}
- C.ev={k:'gor',st:'warn',t:0,x:bx+.5,y:-4,vy:0,ty:bt,n:3+Math.min(5,C.level),fly:[],tn:0,arm:0,pose:'fall'};C.phase='event';banner('ГОРИЛЛА!');sfx('boss');vibe(30);
- cbTip('cb_gor','Горилла! Она раскидывает твои кристаллы как попало. Иногда из этого хаоса складывается каскад.')}
+ C.ev={k:'gor',st:'warn',t:0,x:bx+.5,y:-4,vy:0,ty:bt,n:3+Math.min(5,C.level),fly:[],tn:0,arm:0,pose:'fall'};C.phase='event';banner(kTr('ГОЛЕМ!','GOLEM!'));sfx('boss');vibe(30);
+ cbTip('cb_gor',kTr('Каменный голем! Он раскидывает твои кристаллы как попало. Иногда из этого хаоса складывается каскад.','A stone golem! It flings your crystals around at random. Sometimes the chaos lines up a cascade.'))}
 function cbSnakeStart(){const C=CB,g=C.grid;let sx=0,st=CBH;for(let x=0;x<CBW;x++){const t=cbTopRow(x);if(t<st){st=t;sx=x}}
  const path=[[sx,st]],seen=new Set([st*CBW+sx]),max=6+Math.min(6,C.level);let cur=[sx,st];
  while(path.length<max){const opts=[[1,0],[-1,0],[0,1],[0,-1]].map(([dx,dy])=>[cur[0]+dx,cur[1]+dy,dy]).filter(([x,y])=>x>=0&&y>=0&&x<CBW&&y<CBH&&g[y][x]&&!seen.has(y*CBW+x));if(!opts.length)break;opts.sort((a,b)=>(b[2]>0)-(a[2]>0)||Math.random()-.5);const n=opts[0];cur=[n[0],n[1]];seen.add(n[1]*CBW+n[0]);path.push(cur)}
@@ -8508,13 +8528,23 @@ function cbEventUpdate(dt){const C=CB,e=C.ev;e.t+=dt;
    e.body.unshift([nx,ny]);e.body.pop();if(e.st==='leave'&&e.body.every(p=>p[1]<-1)){C.ev=null;cbAfterClear();return}}}}
 function cbEventDraw(L){const C=CB,e=C.ev;if(!e)return;const cs=L.cs,t=C.time;
  if(e.st==='warn'){const on=Math.floor(t*8)%2;const x=L.ox+(e.k==='gor'?e.x:e.body[0][0]+.5)*cs;cx.save();cx.globalAlpha=on?1:.35;cx.fillStyle=e.k==='gor'?'#ff4a3a':'#5ae05a';cx.beginPath();cx.moveTo(x,L.oy+4);cx.lineTo(x-cs*.5,L.oy+cs*.9);cx.lineTo(x+cs*.5,L.oy+cs*.9);cx.closePath();cx.fill();cx.fillStyle='#fff';cx.font='900 '+Math.round(cs*.6)+'px Commissioner,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('!',x,L.oy+cs*.6);cx.restore()}
- if(e.k==='gor'){if(e.st!=='warn'){const dw=cs*3.6,dh=dw*42/44,x0=L.ox+e.x*cs-dw/2,y0=L.oy+e.y*cs-dh*40/42;cx.save();cx.imageSmoothingEnabled=false;cx.fillStyle='rgba(0,0,0,.25)';if(e.st!=='fall'&&e.st!=='leave'){cx.beginPath();cx.ellipse(L.ox+e.x*cs,L.oy+e.y*cs,dw*.36,cs*.18,0,0,TAU);cx.fill()}cx.drawImage(gorFrame(e.pose),Math.round(x0),Math.round(y0),Math.round(dw),Math.round(dh));cx.restore()}
+ if(e.k==='gor'){if(e.st!=='warn'){const dw=cs*3.6,dh=dw*42/44,x0=L.ox+e.x*cs-dw/2,y0=L.oy+e.y*cs-dh*40/42;cx.save();cx.fillStyle='rgba(0,0,0,.25)';if(e.st!=='fall'&&e.st!=='leave'){cx.beginPath();cx.ellipse(L.ox+e.x*cs,L.oy+e.y*cs,dw*.36,cs*.18,0,0,TAU);cx.fill()}cx.drawImage(gorFrame(e.pose),Math.round(x0),Math.round(y0),Math.round(dw),Math.round(dh));cx.restore()}
   for(const q of e.fly){if(q.done)continue;const u=Math.min(1,q.t/q.dur),tx=q.tx+.5,ty=Math.max(0,cbTopRow(q.tx)-.5),x=q.x0+(tx-q.x0)*u,y=q.y0+(ty-q.y0)*u-Math.sin(u*Math.PI)*3.5;cx.save();cx.translate(L.ox+x*cs,L.oy+y*cs);cx.rotate(q.rot*u);cx.drawImage(gemSprite(q.cell.c,cs),-cs/2,-cs/2,cs,cs);cx.restore()}}
  else if(e.st!=='warn'){cx.save();cx.beginPath();cx.rect(L.ox-cs,L.oy-cs*.2,L.bw+cs*2,L.bh+cs*.2);cx.clip();const fr=e.step/(e.st==='leave'?.06:.11),B=e.body,pos=i=>{const a=B[i],b=B[i+1]||a;return[b[0]+(a[0]-b[0])*fr,b[1]+(a[1]-b[1])*fr]};const p8=cs/8;
-  for(let i=B.length-1;i>=0;i--){const [x,y]=pos(i),X=L.ox+x*cs,Y=L.oy+y*cs,head=i===0,sz=head?cs:cs*(.86-i/B.length*.25),o=(cs-sz)/2;cx.fillStyle='#14400e';cx.fillRect(Math.round(X+o),Math.round(Y+o),Math.round(sz),Math.round(sz));cx.fillStyle=i%2?'#4ec83a':'#3aa82c';cx.fillRect(Math.round(X+o+p8),Math.round(Y+o+p8),Math.round(sz-2*p8),Math.round(sz-2*p8));cx.fillStyle='#a8f070';cx.fillRect(Math.round(X+o+p8),Math.round(Y+o+p8),Math.round(sz*.35),Math.round(p8));
-   if(!head){cx.fillStyle='#ffd040';cx.fillRect(Math.round(X+cs/2-p8),Math.round(Y+cs/2-p8),Math.round(p8*2),Math.round(p8*2))}
-   else{const d=B[1]?[B[0][0]-B[1][0],B[0][1]-B[1][1]]:[0,1];cx.fillStyle='#fff';const ex=d[1]!==0?[[2,2],[5,2]]:[[d[0]>0?5:2,2],[d[0]>0?5:2,5]];for(const [a,b] of ex){cx.fillStyle='#fff';cx.fillRect(Math.round(X+a*p8),Math.round(Y+b*p8),Math.round(p8*1.6),Math.round(p8*1.6));cx.fillStyle='#120a04';cx.fillRect(Math.round(X+(a+.6)*p8),Math.round(Y+(b+.6)*p8),Math.round(p8),Math.round(p8))}
-    if(Math.floor(t*6)%2){cx.fillStyle='#ff3a4a';const tx=X+cs/2+d[0]*cs*.55,ty=Y+cs/2+d[1]*cs*.55;cx.fillRect(Math.round(tx-p8/2+(d[0]?0:-p8/2)),Math.round(ty-p8/2),Math.round(d[0]?p8*2:p8),Math.round(d[1]?p8*2:p8))}}}cx.restore()}}
+  /* painted snake: a continuous glossy body through the segment centres, golden scale gems, a round head that looks where it goes */
+  const P2=B.map((_,i)=>{const [x,y]=pos(i);return[L.ox+(x+.5)*cs,L.oy+(y+.5)*cs]}),bw=cs*.74;
+  cx.lineJoin='round';cx.lineCap='round';cx.beginPath();P2.forEach(([X,Y],i)=>i?cx.lineTo(X,Y):cx.moveTo(X,Y));
+  cx.strokeStyle='#0e2a12';cx.lineWidth=bw+cs*.16;cx.stroke();cx.strokeStyle='#2f9a3a';cx.lineWidth=bw;cx.stroke();
+  cx.strokeStyle='#5fd35a';cx.lineWidth=bw*.55;cx.stroke();cx.save();cx.translate(-cs*.08,-cs*.12);cx.strokeStyle='rgba(220,255,190,.55)';cx.lineWidth=bw*.16;cx.stroke();cx.restore();
+  for(let i=B.length-1;i>0;i--){const [X,Y]=P2[i],r=cs*(.36-i/B.length*.1);
+   if(i%2){cx.save();cx.translate(X,Y);cx.rotate(Math.PI/4);const q=cx.createLinearGradient(-r*.4,-r*.4,r*.4,r*.4);q.addColorStop(0,'#fff4b0');q.addColorStop(.5,'#ffc83a');q.addColorStop(1,'#b07a10');cx.fillStyle=q;cx.fillRect(-r*.36,-r*.36,r*.72,r*.72);cx.strokeStyle='#5a3a08';cx.lineWidth=Math.max(1,cs*.04);cx.strokeRect(-r*.36,-r*.36,r*.72,r*.72);cx.restore()}}
+  {const [X,Y]=P2[0],d=B[1]?[B[0][0]-B[1][0],B[0][1]-B[1][1]]:[0,1],dl=Math.hypot(d[0],d[1])||1,ux=d[0]/dl,uy=d[1]/dl,R=cs*.5;
+   if(Math.floor(t*6)%2){cx.strokeStyle='#ff3a5a';cx.lineWidth=Math.max(1.2,cs*.07);const tx=X+ux*R*1.05,ty=Y+uy*R*1.05,fx=tx+ux*cs*.3,fy=ty+uy*cs*.3;cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(fx,fy);cx.lineTo(fx+(ux*.5-uy*.6)*cs*.16,fy+(uy*.5+ux*.6)*cs*.16);cx.moveTo(fx,fy);cx.lineTo(fx+(ux*.5+uy*.6)*cs*.16,fy+(uy*.5-ux*.6)*cs*.16);cx.stroke()}
+   const hg=cx.createRadialGradient(X-R*.35,Y-R*.4,R*.1,X,Y,R);hg.addColorStop(0,'#c8ff9a');hg.addColorStop(.55,'#4ec83a');hg.addColorStop(1,'#237a2a');cx.fillStyle=hg;cx.beginPath();cx.ellipse(X,Y,R,R*.92,Math.atan2(uy,ux),0,TAU);cx.fill();cx.strokeStyle='#0e2a12';cx.lineWidth=Math.max(1.2,cs*.08);cx.stroke();
+   for(const sd of [-1,1]){const ex=X+ux*R*.25-uy*R*.42*sd,ey=Y+uy*R*.25+ux*R*.42*sd,er=R*.27;cx.fillStyle='#fff';cx.beginPath();cx.arc(ex,ey,er,0,TAU);cx.fill();cx.strokeStyle='#0e2a12';cx.lineWidth=Math.max(1,cs*.04);cx.stroke();
+    cx.fillStyle='#120a04';cx.beginPath();cx.arc(ex+ux*er*.38,ey+uy*er*.38,er*.55,0,TAU);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(ex+ux*er*.2-er*.25,ey+uy*er*.2-er*.3,er*.22,0,TAU);cx.fill()}
+   cx.fillStyle='rgba(255,255,255,.35)';cx.beginPath();cx.ellipse(X-R*.3,Y-R*.48,R*.32,R*.14,-.4,0,TAU);cx.fill()}
+  cx.restore()}}
 function cbFinish(){
   const C=CB;C.mode='over';C.phase='over';cbHideHud();
   const best=load('echoloop_cascade',{best:0}),rec=C.score>best.best;save('echoloop_cascade',{best:Math.max(best.best,C.score)});
