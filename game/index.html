@@ -1526,6 +1526,19 @@ body #dpHud .dpContracts{position:relative;margin-top:4px;padding:7px 10px 7px 1
  radial-gradient(ellipse 80% 70% at 50% 40%,#f6e4bc,#e6cc94 80%,#c9a868);border:1.5px solid #7a5428;border-left:6px solid #8a3a24;
  box-shadow:inset 0 0 12px rgba(120,70,20,.35),0 3px 0 #3a2208,0 6px 12px rgba(0,0,0,.4);transform:rotate(-.6deg);width:max-content;max-width:min(340px,92vw)}
 body #dpHud .dpContracts:empty{display:none}
+/* contracts fold into a small tag so the parchment does not sit over the canyon all dive; it opens on its own at the start
+   and whenever a contract moves, and a tap pins it open or folds it */
+body #dpHud #dpContracts{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
+body #dpHud #dpContracts:not(.mini) li.sum{display:none}
+body #dpHud #dpContracts.mini{padding:4px 10px 4px 9px}
+body #dpHud #dpContracts.mini li{display:none}
+body #dpHud #dpContracts.mini li.sum{display:flex;align-items:center;gap:7px;text-decoration:none;color:#4a2c10}
+body #dpHud #dpContracts li.sum b{font:800 10px/1 Rubik,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+body #dpHud #dpContracts li.sum .pp{display:flex;gap:3px}
+body #dpHud #dpContracts li.sum .pp s{width:10px;height:10px;border-radius:2px;background:#fff6dc;box-shadow:inset 0 0 0 1.5px #7a5428}
+body #dpHud #dpContracts li.sum .pp s.ok{background:linear-gradient(135deg,#9fffb0,#2fae6a);box-shadow:inset 0 0 0 1.5px #1e5a32,0 0 5px #6fffb0}
+body #dpHud #dpContracts li.bump{animation:dcBump 1s ease-out}
+@keyframes dcBump{0%{background:rgba(255,214,110,.95);transform:translateX(3px)}100%{background:transparent;transform:none}}
 body #dpHud .dpContracts li{color:#4a2c10;text-shadow:none;font-weight:700}
 body #dpHud .dpContracts li i{width:11px;height:11px;border-radius:2px;background:#fff6dc;box-shadow:inset 0 0 0 1.5px #7a5428}
 body #dpHud .dpContracts li.ok{color:#2e6a3a;text-decoration:line-through;text-decoration-color:rgba(46,106,58,.6)}
@@ -7445,7 +7458,7 @@ function dStart(){
   if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DN){DN=null;dnHideHud()}if(BK){BK=null;bkHideHud()}
   const sv=dSave(),st=dStats(sv.up,sv.sub);
   DP={mode:'play',seed:Math.random()*100,st,t:0,loot:{},lootN:0,camX:0,missiles:[],wcd:1,drone:null,pull:[],ledges:[],sub:{kind:sv.sub,x:0,y:40,vx:0,vy:0,r:18,face:1,hull:st.hull,o2:st.o2,inv:0,prop:0,claw:0,clawCd:0,arms:[{st:'idle',t:0,tip:null},{st:'idle',t:0,tip:null}]},
-    cargo:0,maxD:0,chunks:0,rocks:[],res:[],vents:[],mobs:[],decor:[],wrecks:[],caps:[],fish:[],parts:[],texts:[],rings:[],sonarCd:0,reveal:0,ink:0,shake:0,camY:40,zone:ZONES[0],joy:null,asc:0,deadT:0,
+    cargo:0,maxD:0,chunks:0,ctrT:5,ctrPin:false,rocks:[],res:[],vents:[],mobs:[],decor:[],wrecks:[],caps:[],fish:[],parts:[],texts:[],rings:[],sonarCd:0,reveal:0,ink:0,shake:0,camY:40,zone:ZONES[0],joy:null,asc:0,deadT:0,
     contracts:sv.contracts.map(c=>({...c,p:0})),stats:{pearl:0,chest:0,relic:0,hunt:{}},logsFound:[],
     snow:Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:rnd(.5,1.8),v:rnd(.3,1)})),
     far:Array.from({length:14},(_,i)=>({x:rnd(-420,420),y:i*520+rnd(0,300),w:rnd(40,110),h:rnd(160,380),t:Math.random()<.25}))};
@@ -7581,11 +7594,15 @@ function armsUpdate(D,dt){
 function dSurface(){if(!DP||DP.mode!=='play')return;DP.mode='ascend';DP.asc=1.4;sfx('level')}
 function dProgress(){const D=DP;for(const c of D.contracts){if(c.done)continue;let p=0;
     if(c.k==='reach')p=Math.min(D.maxD,c.n);else if(c.k==='pearl')p=D.stats.pearl;else if(c.k==='hunt')p=D.stats.hunt[c.t]||0;else if(c.k==='chest')p=D.stats.chest;else if(c.k==='relic')p=D.stats.relic;
-    if(c.k!=='safe'){c.p=Math.min(p,c.n);if(c.p>=c.n&&!c.ok){c.ok=1;banner('КОНТРАКТ ВЫПОЛНЕН');sfx('level')}}}
+    if(c.k!=='safe'){const np=Math.min(p,c.n);if(np!==c.p&&c.k!=='reach'||np>=c.n&&!c.ok){c.bt=D.t;D.ctrT=Math.max(D.ctrT||0,3.5)}c.p=np;if(c.p>=c.n&&!c.ok){c.ok=1;banner('КОНТРАКТ ВЫПОЛНЕН');sfx('level')}}}
   dContractsHud()}
-function dContractsHud(){const D=DP;if(!D)return;const h=D.contracts.map(c=>{const n=c.k==='reach'||c.k==='safe'?'':` ${c.p}/${c.n}`;return `<li class="${c.ok?'ok':''}"><i></i>${c.txt}${n}</li>`}).join('');if(hudCache.ctr!==h){hudCache.ctr=h;$('dpContracts').innerHTML=h}}
+function dContractsHud(){const D=DP;if(!D)return;const C=D.contracts,el=$('dpContracts');
+  const h=(C.length?`<li class="sum"><b>${L('Контракты','Contracts')} ${C.filter(c=>c.ok).length}/${C.length}</b><span class="pp">${C.map(c=>`<s class="${c.ok?'ok':''}"></s>`).join('')}</span></li>`:'')+
+    C.map(c=>{const n=c.k==='reach'||c.k==='safe'?'':` ${c.p}/${c.n}`;return `<li class="${c.ok?'ok':''}${c.bt!==undefined&&D.t-c.bt<1?' bump':''}"><i></i>${c.txt}${n}</li>`}).join('');
+  if(hudCache.ctr!==h){hudCache.ctr=h;el.innerHTML=h}el.classList.toggle('mini',!(D.ctrT>0||D.ctrPin))}
+$('dpContracts').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!DP||DP.mode!=='play')return;initAudio();DP.ctrPin=!(DP.ctrPin||DP.ctrT>0);DP.ctrT=0;sfx('tick');dContractsHud()});
 function dUpdate(dt){
-  const D=DP,s=D.sub;D.t+=dt;if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
+  const D=DP,s=D.sub;D.t+=dt;if(D.ctrT>0&&D.mode==='play'){D.ctrT-=dt;if(D.ctrT<=0)dContractsHud()}else if(D.ctrT<=0&&hudCache.ctr&&hudCache.ctr.includes(' bump'))dContractsHud();if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
   if(D.shake>0)D.shake=Math.max(0,D.shake-dt*30);if(D.reveal>0)D.reveal-=dt;if(D.ink>0)D.ink-=dt;if(D.sonarCd>0)D.sonarCd-=dt;if(s.inv>0)s.inv-=dt;if(s.claw>0)s.claw-=dt;if(s.clawCd>0)s.clawCd-=dt;
   if(D.mode==='ascend'){D.asc-=dt;s.vy=-420;s.y+=s.vy*dt;D.camY+=(s.y-D.camY)*.2;if(D.asc<=0)dFinish(true);return}
   if(D.mode==='dead'){D.deadT-=dt;for(const q of D.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt}D.parts=D.parts.filter(q=>q.life>0);if(D.deadT<=0)dFinish(false);return}
