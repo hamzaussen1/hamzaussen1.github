@@ -12443,10 +12443,15 @@ function crCookHud(){const D=DN,[lo,hi]=crZone(D.t);const st=(id,p,v)=>{const e=
   if(crCkC.msg!==D.msg){crCkC.msg=D.msg;const M={ok:[L('Отлично! Так держать','Perfect! Keep it up'),'ok'],cold:[L('Огонь слабый — подбрось дров','Fire is low — add wood'),'cold'],hot:[L('Слишком жарко!','Too hot!'),'hot'],stir:[L('Помешивай! Води пальцем по котлу','Stir! Draw circles on the pot'),'stir'],burn:[L('Пригорает! Мешай быстрее!','It\'s burning! Stir faster!'),'burn']}[D.msg];$('ckMsg').textContent=M[0];$('ckMsg').className=M[1]}
   $('crCook').classList.toggle('burning',D.B>.55)}
 function crCamTarget(L2){const D=DN,ph=D.ph;
-  if(ph==='cook')return{z:Math.min(1.75,W/(L2.cs*1.55),H/(L2.cs*2.05)),fx:L2.cx,fy:L2.rimY+L2.cs*.32,ax:W/2,ay:H*.44,k:.5};
+  if(ph==='cook'){const fy=L2.rimY+L2.cs*.32,ay=H*.44;let z=Math.min(1.75,W/(L2.cs*1.55),H/(L2.cs*2.05));
+   // tall screens: the chef leans over the pot (see crSceneLive), so leave room for his face under the top hint
+   if(H>W*1.15){const faceTop=L2.rimY-L2.cs*.27-L2.chefS*.86*.31;z=Math.max(1.2,Math.min(z,(ay-104)/Math.max(1,fy-faceTop)))}
+   return{z,fx:L2.cx,fy,ax:W/2,ay,k:.5}}
   if(ph==='reveal'||ph==='card'){const z=Math.min(1.75,W/(L2.cs*2.1),H/(L2.cs*2.6));const side=W>H*1.25&&H<620;return{z,fx:(L2.cx+L2.px*2)/3,fy:L2.py-L2.cs*.25,ax:side?W*.24:W/2,ay:side?H*.46:H*.3,k:.42}}
   return{z:1,fx:W/2,fy:H/2,ax:W/2,ay:H/2,k:.34}}
-function crCamStep(dt,L2){const D=DN,T=crCamTarget(L2);T.fx=clamp(T.fx,T.ax/T.z,W-(W-T.ax)/T.z);T.fy=clamp(T.fy,T.ay/T.z,H-(H-T.ay)/T.z);if(!D.cam){D.cam=Object.assign({},T);return}const c=D.cam,a=Math.min(1,dt*3.2);for(const k in T)c[k]+=(T[k]-c[k])*a}
+function crCamStep(dt,L2){const D=DN,T=crCamTarget(L2);T.fx=clamp(T.fx,T.ax/T.z,W-(W-T.ax)/T.z);T.fy=clamp(T.fy,T.ay/T.z,H-(H-T.ay)/T.z);/* on tall screens the cooking close-up would cut the chef in half behind the heat gauge, so he steps up behind the cauldron instead */
+  const chT=D.ph==='cook'&&H>W*1.15?1:0;D.chefK=D.chefK===undefined?chT:D.chefK+(chT-D.chefK)*Math.min(1,dt*3.2);
+  if(!D.cam){D.cam=Object.assign({},T);return}const c=D.cam,a=Math.min(1,dt*3.2);for(const k in T)c[k]+=(T[k]-c[k])*a}
 /* ---------- result card ---------- */
 function crShowCard(){{const te=$('tip');if(te&&!te.hidden){te.hidden=true;tipTimer=0}}const D=DN,r=D.res,d=CR_D[r.id],R=CR_R[d.r];const lv0=crLv(D.sv),sl0=crSlots(D.sv);const rec=crRecord(r);D.isNew=rec.isNew;
   if(!d.fail){D.stat.top=Math.max(D.stat.top,d.r);const rk0=crRank(r);if(rk0==='S'||rk0==='S+')D.stat.rankS++}const rk=crRank(r);
@@ -12541,7 +12546,8 @@ function crSceneLive(g,L2,t,D,k){const cs=L2.cs,lv=crLv(D.sv),ph=D.ph,cx0=L2.cx,
   for(const l of D.logs||[]){const a=clamp(l.t/.5,0,1),x=cx0-cs*.95+(cs*.95)*a,y=L2.floorY-cs*.55+cs*.55*a-Math.sin(a*Math.PI)*cs*.4;g.save();g.translate(x,y);g.rotate(a*6);g.fillStyle='#6a3e1e';g.beginPath();g.roundRect(-cs*.12,-cs*.035,cs*.24,cs*.07,cs*.03);g.fill();g.fillStyle='#c89060';g.beginPath();g.ellipse(cs*.12,0,cs*.015,cs*.033,0,0,TAU);g.fill();g.restore()}
   // chef
   const pose={mg:cook?1:0,mgC:cook?(sh===4?crHueHex(t*200):CR_STEAM[sh]):'#bff8ff',ch:(ph==='reveal'&&D.pt>.95||ph==='card')&&D.tier>=2&&!(D.res&&CR_D[D.res.id].fail)?1:0,wow:(cook&&(sh>=3||D.B>.5))||(ph==='card'&&D.tier>=3)?1:0};
-  const hand=crChef(g,L2.chefX,L2.floorY+cs*.04,L2.chefS,t,pose);
+  const chK=D.chefK||0,chE=chK*chK*(3-2*chK),chS=L2.chefS*(1-.14*chE),chX=L2.chefX+(cx0-cs*.3-L2.chefX)*chE,chY=L2.floorY+cs*.04-(L2.floorY+cs*.04-(L2.rimY-cs*.27+chS*.47))*chE;
+  const hand=crChef(g,chX,chY,chS,t,pose);
   // liquid colour: what is in the pot, then the rarity the cauldron is "showing", darker when it burns
   const potList=ph==='idle'?D.sel:D.list;let liq=crBaseLiq(potList),glowA=0,glowC=liq;
   if(cook||ph==='reveal'){const tc=sh===4?crHueHex(t*160):CR_LIQ[sh];const w=clamp(P*.15,0,.15);liq=crMix(liq,tc,ph==='reveal'?.2:w);glowA=sh*.07+.06;glowC=sh?tc:'#ffffff';if(cook&&D.B>0)liq=crMix(liq,'#2a1a10',D.B*.75)}
