@@ -8620,7 +8620,8 @@ function cbPause(){if(!CB||CB.mode!=='play')return;CB.mode='pause';CB.rep=null;d
 function cbResume(){if(!CB||CB.mode!=='pause')return;CB.mode='play';duck(false);showOnly(null)}
 // layout
 function cbBtnB(){const e=document.getElementById('exitX');if(!e)return 52;const r=e.getBoundingClientRect();return r.height?Math.max(52,r.bottom):52}
-function cbLayout(){const land=W>H*1.25;if(land){const top=H<620?62:84,bot=H<620?14:40,side=isTouch&&H<620?230:200;const cs=Math.floor(Math.min((W-2*side)/CBW,(H-top-bot)/CBH,46));const bw=cs*CBW,bh=cs*CBH;return{cs,ox:Math.round((W-bw)/2),oy:Math.round(top+((H-top-bot)-bh)/2),bw,bh,land}}
+/* landscape phones: the top strip holds only the exit and pause buttons in the corners, so the well now starts right under the screen edge: crystals ~16% larger (19 -> 22 px on 844x390) */
+function cbLayout(){const land=W>H*1.25;if(land){const top=H<620?18:84,bot=H<620?12:40,side=isTouch&&H<620?230:200;const cs=Math.floor(Math.min((W-2*side)/CBW,(H-top-bot)/CBH,46));const bw=cs*CBW,bh=cs*CBH;return{cs,ox:Math.round((W-bw)/2),oy:Math.round(top+((H-top-bot)-bh)/2),bw,bh,land}}
   const top=Math.max(118,H*.15,cbBtnB()+96),bot=isTouch?150:70;const cs=Math.floor(Math.min((W-32)/CBW,(H-top-bot)/CBH,46));const bw=cs*CBW,bh=cs*CBH;return{cs,ox:Math.round((W-bw)/2),oy:Math.round(top+((H-top-bot)-bh)/2),bw,bh}}
 // input: gestures on the board
 cv.addEventListener('pointerdown',e=>{if(!CB||CB.mode!=='play')return;initAudio();CB.ptr={id:e.pointerId,x0:e.clientX,y0:e.clientY,ax:e.clientX,ay:e.clientY,t0:performance.now(),moved:false,last:[e.clientY,performance.now()]};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
