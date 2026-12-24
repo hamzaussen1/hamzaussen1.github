@@ -16,6 +16,19 @@
 @font-face{font-family:'Neucha';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/Neucha-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Rubik';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/Rubik-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Rubik';font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/Rubik-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+/* trail task cards fold while riding */
+#bkTasks>div:is(#_#_#_,div) span.s{display:none}
+#bkTasks>div:is(#_#_#_,div){transition:padding .3s,width .3s,opacity .3s,box-shadow .4s,background .4s;width:100%;box-sizing:border-box}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done){padding:3px 7px 4px 10px;width:136px;opacity:.92}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) span.f{display:none}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) span.s{display:block;grid-column:1;grid-row:1;padding-right:2px;font:800 10px/1.15 Rubik,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) b{grid-column:2;grid-row:1;margin-top:0;padding:1px 5px 1px 2px;font-size:9.5px!important}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) b::before{width:9px;height:9px}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) i{grid-column:1/-1;grid-row:2;height:4px;margin-top:2px}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done)::before{display:none}
+#bkTasks>div.peek:is(#_#_#_,div){animation:trPeek .45s ease-out}
+@keyframes trPeek{0%{transform:scale(.96)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
 </style>
 <style>
 /* Layout: "Лес Петли" — forest scene on canvas, UI made only of circles and 1px lines; desktop = lore | dial | arc, phone = stacked; chapters strip at the bottom. Single committed night look. */
@@ -13816,7 +13829,19 @@ const TR_TASKS=[
  {id:'perfect',t:n=>L(`${n} идеальных приземления`,`${n} perfect landings`),n:3,k:'perfect',rw:90},{id:'mud',t:n=>L('Проедь грязь без падения','Ride through mud'),n:1,k:'mud',rw:50}];
 function trNewTask(D){const used=D.tasks.map(t2=>t2.id);const pool=TR_TASKS.filter(t2=>!used.includes(t2.id));const q=pool[Math.floor(Math.random()*pool.length)];const lv=1+Math.floor(D.dist/800)*.25;return{id:q.id,k:q.k,n:q.k==='air'?+(q.n*Math.min(1.6,lv)).toFixed(1):Math.round(q.n*Math.min(2,lv)),p:0,rw:Math.round(q.rw*Math.min(2,lv)/10)*10,txt:'',q}}
 function trTaskProg(D,k,v,abs){for(const t2 of D.tasks){if(t2.k!==k||t2.done)continue;t2.p=abs?Math.max(t2.p,v):t2.p+v;if(t2.p>=t2.n){t2.done=1;D.coins+=t2.rw;D.taskCoins+=t2.rw;sfx('level');trPop(D,L('ЗАДАНИЕ!','TASK DONE!'),'+'+t2.rw+L(' монет',' coins'),'#8ff5a0');setTimeout(()=>{if(BK===D){const i=D.tasks.indexOf(t2);if(i>=0)D.tasks[i]=trNewTask(D);trTasksDraw()}},1400)}}trTasksDraw()}
-function trTasksDraw(){const D=BK;if(!D)return;$('bkTasks').innerHTML=D.tasks.map(t2=>{const pc=clamp(t2.p/t2.n,0,1);return `<div class="${t2.done?'done':''}"><span>${t2.q.t(t2.n)}</span><i><u style="width:${pc*100}%"></u></i><b>+${t2.rw}</b></div>`}).join('')}
+const TR_TASK_SH={back:['Сальто ←','Backflip'],front:['Сальто →','Frontflip'],air:['Полёт','Airtime'],coins:['Монеты','Coins'],clean:['Без падений','No crash'],wheelie:['Вили','Wheelie'],speed:['Скорость','Speed'],combo:['Комбо','Combo'],gaps:['Ущелья','Ravines'],perfect:['Посадки','Landings'],mud:['Грязь','Mud']};
+/* task cards: built once, then only the bits that changed are touched (this used to rebuild all three cards every frame).
+   While riding they fold into slim strips; a card opens for a moment when it moves on, is done, or is new. */
+function trTaskPeek(el,ms){el._peekT=performance.now()+ms;el.classList.add('peek')}
+function trTasksDraw(){const D=BK;if(!D)return;const box=$('bkTasks');
+  for(let i=0;i<D.tasks.length;i++){const t2=D.tasks[i];let el=box.children[i];
+    if(!el){el=document.createElement('div');el.innerHTML='<span class="f"></span><span class="s"></span><i><u></u></i><b></b>';box.appendChild(el)}
+    const key=t2.id+'|'+t2.n;if(el._key!==key){const fresh=el._key!==undefined;el._key=key;el.children[0].textContent=t2.q.t(t2.n);el.children[1].textContent=L(...(TR_TASK_SH[t2.id]||['','']));el.children[3].textContent='+'+t2.rw;el._w=-1;el._pw=0;el.classList.remove('done');if(fresh)trTaskPeek(el,3200)}
+    const w=Math.round(clamp(t2.p/t2.n,0,1)*50)*2;if(el._w!==w){el._w=w;el.children[2].firstChild.style.width=w+'%';if(w-el._pw>=25){el._pw=w;if(w<100)trTaskPeek(el,2200)}}
+    if(!!t2.done!==el.classList.contains('done')){el.classList.toggle('done',!!t2.done);if(t2.done)trTaskPeek(el,2600)}}
+  while(box.children.length>D.tasks.length)box.lastChild.remove()}
+function trTasksTick(D){const box=$('bkTasks');if(!box)return;const mini=D.mode==='play'&&D.t>5;if(box._mini!==mini){box._mini=mini;box.classList.toggle('trFold',mini)}
+  const now=performance.now();for(const el of box.children)if(el._peekT&&now>el._peekT){el._peekT=0;el.classList.remove('peek')}}
 function bkStart(){S=null;IM=null;DP=null;if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DN){dnEnd();DN=null;dnHideHud()}lastMode='bike';hideHud();if(typeof imHideHud==='function')imHideHud();if(typeof dHideHud==='function')dHideHud();
   const sv=trSave0();BK={mode:'play',sv,spec:trSpec(sv),look:trLook(sv),t:0,T:trTerrain(Math.floor(Math.random()*99999)),inp:{gas:0,brake:0,lb:0,lf:0},parts:[],pops:[],lives:3,score:0,coins:0,taskCoins:0,flips:0,bestFlip:0,maxX:0,startX:0,checkX:0,combo:0,comboT:0,shake:0,cam:null,air:0,airRot:0,wheelie:0,dist:0,boost:0,boostT:0,noCrash:0,maxSpd:0,tasks:[],slow:0};
   const D=BK;D.loc=trLocIdx(sv);D.T.wt=TR_LOCS[D.loc].wt;D.T.tr=TR_LOCS[D.loc].tr;D.tasks=[trNewTask(D)];D.tasks.push(trNewTask(D));D.tasks.push(trNewTask(D));trSpawn(D,140);D.startX=D.C.x;D.checkX=140;D.lowY=D.C.y;
@@ -13860,7 +13885,7 @@ function bkUpdate(dt0){const D=BK;if(!D||D.mode!=='play')return;let dt=dt0;if(D.
   D.maxSpd=Math.max(D.maxSpd,kmh);
   for(const cn of D.T.coins){if(cn.got||Math.abs(cn.x-C.x)>120||D.crash)continue;if(Math.hypot(cn.x-C.x,cn.y-(C.y-20))<34||Math.hypot(cn.x-D.Wh[1].x,cn.y-D.Wh[1].y)<24){cn.got=1;D.coins++;D.score+=5;sfx('coin');trTaskProg(D,'coins',1);for(let i=0;i<6;i++)trPart(D,{x:cn.x,y:cn.y,vx:rnd(-90,90),vy:rnd(-90,90),g:0,life:.4,max:.4,sz:rnd(1.5,3),k:'spark'})}}
   if(D.comboT>0)D.comboT-=dt;for(const p of D.parts){p.life-=dt;p.vy+=(p.g||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}D.parts=D.parts.filter(p=>p.life>0);for(const p of D.pops)p.t+=dt0;D.pops=D.pops.filter(p=>p.t<1.8);if(D.shake>0)D.shake=Math.max(0,D.shake-dt*25);
-  if(Math.floor(D.t*8)!==Math.floor((D.t-dt)*8))trHud();trMarks(D);trAudio(D,dt0);trCam(dt0)}
+  if(Math.floor(D.t*8)!==Math.floor((D.t-dt)*8)){trTasksTick(D);}if(Math.floor(D.t*8)!==Math.floor((D.t-dt)*8))trHud();trMarks(D);trAudio(D,dt0);trCam(dt0)}
 function trCam(dt){const D=BK,C=D.C,rp=D.crash&&D.rag?D.rag.p[1]:null,ref=rp&&isFinite(rp.x)&&isFinite(rp.y)&&Math.hypot(rp.x-C.x,rp.y-C.y)<320?rp:C,sp=Math.hypot(C.vx,C.vy);const port=W<H,z0=port?clamp(W/330,1,1.7):clamp(Math.min(W/440,H/280),.95,2.4),z=z0*(1-Math.min(.18,sp/4000))*(D.boostT>0?.94:1);const tx=ref.x+clamp(C.vx*.3,-50,150)*(port?.3:1);let ty=ref.y-18+clamp(C.vy*.18,-30,70),zz=z;
   /* keep the ground ahead in the free band between the top panels and the bottom buttons: on a jump or a long downhill the camera leans
      toward the landing spot and zooms out a little, so the player always sees where the bike will come down */
