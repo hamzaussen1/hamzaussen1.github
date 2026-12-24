@@ -6043,11 +6043,40 @@ const echoPlantC={};function echoPlant(B,bi,kind,v){const key=bi+'_'+kind+'_'+v;
   else{const pc=[['#f4f0ff','#ffd860'],['#ffb8d8','#fff0a0'],['#9ad8ff','#ffffff']][v],n=3+v;for(let i=0;i<n;i++){const ox=(rnd(i)-.5)*16,h=8+rnd(i+3)*9;g.strokeStyle=D;g.lineWidth=1;g.beginPath();g.moveTo(ox*.3,0);g.quadraticCurveTo(ox*.6,-h*.5,ox,-h);g.stroke();
      g.fillStyle=M;g.beginPath();g.ellipse(ox*.5+2,-h*.4,3,1.3,.5,0,TAU);g.fill();for(let p=0;p<5;p++){const a=p/5*TAU;g.fillStyle=pc[0];g.strokeStyle='rgba(60,40,70,.4)';g.lineWidth=.5;g.beginPath();g.ellipse(ox+Math.cos(a)*2,-h+Math.sin(a)*2,1.9,1.2,a,0,TAU);g.fill();g.stroke()}g.fillStyle=pc[1];g.beginPath();g.arc(ox,-h,1.2,0,TAU);g.fill()}}
   return echoPlantC[key]=c}
+/* The forest floor (moss mounds, undergrowth, canopy light, runes, border trees) is hundreds of paths and gradients:
+   drawn every frame it cost a third of a phone's frame. It now lives in two off-screen layers at up to 2x density:
+   - a still layer (ground, moss mounds, dapples, grass tufts, stones) with a wide margin, rebuilt only after the
+     camera has slid a good way, in three slices over three frames into a back buffer;
+   - a live layer (the still layer + swaying undergrowth, drifting canopy light, pulsing runes, the arena edge),
+     rebuilt 20 times a second, also in three slices over three frames.
+   Each frame only blits the finished live layer, so no frame carries the whole floor and the sway stays alive. */
+const floorL={FD:1,s:[null,null],a:[null,null],sb:null,ab:null};
+function floorCan(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;c.g=c.getContext('2d');c.ok=false;return c}
 function drawFloor(vw,vh,time){
-  const vis=(x,y,m)=>Math.abs(x-cam.x)<vw+m&&Math.abs(y-cam.y)<vh+m;
-  const B=biome();cx.fillStyle=echoGround(B);cx.beginPath();cx.arc(0,0,ARENA+60,0,TAU);cx.fill();
-  {const ph=crShade(B.patch,.18),pd=crShade(B.patch,-.25);for(const q of patches){if(!vis(q.x,q.y,q.rx))continue;// moss mounds with a lit top and a shaded rim
-    cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);const blob=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}cx.fill()};const path=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}};const M=Math.max(q.rx,q.ry);
+  const m=cx.getTransform(),L=floorL,FD=Math.min(DPR,2),sc=m.a/DPR*FD,B=biome(),MS=200,MA=120;
+  const camX=(W/2*DPR-m.e)/m.a,camY=(H/2*DPR-m.f)/m.d;
+  const sw=Math.ceil((W+2*MS)*FD),sh=Math.ceil((H+2*MS)*FD),aw=Math.ceil((W+2*MA)*FD),ah=Math.ceil((H+2*MA)*FD);
+  if(!L.s[0]||L.s[0].width!==sw||L.s[0].height!==sh||L.FD!==FD){L.s=[floorCan(sw,sh),floorCan(sw,sh)];L.a=[floorCan(aw,ah),floorCan(aw,ah)];L.sb=L.ab=null;L.FD=FD}
+  const fits=(c,M,f)=>c.ok&&c.b===B&&Math.abs(c.sc-sc)<1e-6&&Math.max(Math.abs(camX-c.x),Math.abs(camY-c.y))*sc<M*FD*f;
+  const begin=(c,M)=>{c.ok=false;c.x=camX;c.y=camY;c.sc=sc;c.b=B;c.t=time;const g=c.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(sc,0,0,sc,(W/2+M)*FD-sc*camX,(H/2+M)*FD-sc*camY)};
+  const vwS=W/ZOOM/2+60+MS/ZOOM,vhS=H/ZOOM/2+60+MS/ZOOM,vwA=W/ZOOM/2+60+MA/ZOOM,vhA=H/ZOOM/2+60+MA/ZOOM;
+  const sPart=(c,k)=>drawFloorLive(vwS,vhS,time,c.g,c,k);
+  const aPart=(c,k)=>{if(k==='A1'){const s0=L.s[0],g=c.g;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(s0,Math.round((W/2+MA)*FD-sc*c.x+sc*s0.x-(W/2+MS)*FD),Math.round((H/2+MA)*FD-sc*c.y+sc*s0.y-(H/2+MS)*FD));g.restore()}drawFloorLive(vwA,vhA,c.t,c.g,c,k)};
+  // still layer: rebuilt at once if unusable, otherwise in slices as soon as the camera has drifted
+  if(!fits(L.s[0],MS,.95)){const c=L.s[0];begin(c,MS);sPart(c,'S');c.ok=true;L.sb=null;L.ab=null;L.a[0].ok=false}
+  else if(L.sb||!fits(L.s[0],MS,.4)){if(!L.sb){L.sb={k:0};begin(L.s[1],MS)}const c=L.s[1];sPart(c,['S0','S1','S2'][L.sb.k++]);if(L.sb.k>2){c.ok=true;L.s=[c,L.s[0]];L.sb=null}}
+  // live layer
+  if(!fits(L.a[0],MA,.95)){const c=L.a[0];begin(c,MA);for(const k of ['A1','A2','A3'])aPart(c,k);c.ok=true;L.ab=null}
+  else if(L.ab||time-L.a[0].t>=.05||time<L.a[0].t){if(!L.ab){L.ab={k:0};begin(L.a[1],MA)}const c=L.a[1];aPart(c,['A1','A2','A3'][L.ab.k++]);if(L.ab.k>2){c.ok=true;L.a=[c,L.a[0]];L.ab=null}}
+  const a0=L.a[0],k=DPR/FD;cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(a0,m.a*a0.x+m.e-(W/2+MA)*DPR,m.d*a0.y+m.f-(H/2+MA)*DPR,a0.width*k,a0.height*k);cx.restore()}
+function drawFloorLive(vw,vh,time,cx,fc,part){const P=k=>!part||part===k||(part==='S'&&k[0]==='S');
+  const vis=(x,y,m)=>Math.abs(x-fc.x)<vw+m&&Math.abs(y-fc.y)<vh+m;
+  const B=biome();if(P('S0')){cx.fillStyle=echoGround(B);cx.beginPath();cx.arc(0,0,ARENA+60,0,TAU);cx.fill();}
+  {const ph=crShade(B.patch,.18),pd=crShade(B.patch,-.25);let qn=0;for(const q of patches){const qh=qn++%2;if(part&&(part==='S1'?qh:part==='S2'?!qh:part!=='S'))continue;if(!vis(q.x,q.y,q.rx)){q.spr=null;continue}// moss mounds with a lit top and a shaded rim
+    /* a mound never changes, so it is painted once into its own sprite (in its local, unrotated frame) and only blitted after that */
+    const sc=Math.min(2.5,Math.round(Math.abs(cx.getTransform().a)*4)/4||1);
+    if(!q.spr||q.spr.b!==B||q.spr.sc!==sc){const ex=q.rx*1.35+12,ey=q.ry*1.35+12,c=document.createElement('canvas');c.width=Math.ceil(ex*2*sc);c.height=Math.ceil(ey*2*sc);c.b=B;c.sc=sc;c.ex=ex;c.ey=ey;q.spr=c;
+    const cx=c.getContext('2d');cx.setTransform(sc,0,0,sc,ex*sc,ey*sc);const blob=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}cx.fill()};const path=(sx,sy,k)=>{cx.beginPath();for(let i=0;i<=32;i++){const a=i/32*TAU,w=1+.1*Math.sin(a*2+q.rx)+.05*Math.sin(a*3+q.ry);cx.lineTo(sx+Math.cos(a)*q.rx*k*w,sy+Math.sin(a)*q.ry*k*w)}};const M=Math.max(q.rx,q.ry);
     // soft contact shadow (gradient, no hard edge)
     {const sg=cx.createRadialGradient(3,6,M*.35,3,6,M*1.1);sg.addColorStop(0,crRGBA(pd,.34));sg.addColorStop(1,crRGBA(pd,0));cx.fillStyle=sg;path(3,6,1.12);cx.fill()}
     // moss body: lit crown fading into a shaded rim
@@ -6056,27 +6085,33 @@ function drawFloor(vw,vh,time){
     if(!q.dots){q.dots=[];const n=Math.round(q.rx*q.ry/170);for(let i=0;i<n;i++){const a=Math.random()*TAU,d=Math.sqrt(Math.random())*.9;q.dots.push([Math.cos(a)*q.rx*d,Math.sin(a)*q.ry*d,1.2+Math.random()*2.4,Math.random()])}}
     for(const [dx,dy,dr,dv] of q.dots){cx.fillStyle=crRGBA(pd,.28);cx.beginPath();cx.arc(dx+.6,dy+1,dr,0,TAU);cx.fill();cx.fillStyle=crRGBA(dv<.5?ph:crShade(ph,.15),.42+(dy<0?.15:0));cx.beginPath();cx.arc(dx,dy,dr*.8,0,TAU);cx.fill();if(dv>.8){cx.fillStyle=crRGBA(crShade(ph,.45),.5);cx.beginPath();cx.arc(dx-dr*.25,dy-dr*.3,dr*.3,0,TAU);cx.fill()}}
     // rim light on the top edge, dark lip at the bottom
-    {const lg=cx.createLinearGradient(0,-q.ry,0,q.ry);lg.addColorStop(0,crRGBA(crShade(ph,.35),.32));lg.addColorStop(.45,crRGBA(ph,0));lg.addColorStop(.6,crRGBA(pd,0));lg.addColorStop(1,crRGBA(pd,.22));cx.lineWidth=1.3;cx.strokeStyle=lg;path(0,0,.99);cx.stroke()}cx.restore()}cx.globalAlpha=1}
+    {const lg=cx.createLinearGradient(0,-q.ry,0,q.ry);lg.addColorStop(0,crRGBA(crShade(ph,.35),.32));lg.addColorStop(.45,crRGBA(ph,0));lg.addColorStop(.6,crRGBA(pd,0));lg.addColorStop(1,crRGBA(pd,.22));cx.lineWidth=1.3;cx.strokeStyle=lg;path(0,0,.99);cx.stroke()}}
+    cx.save();cx.translate(q.x,q.y);cx.rotate(q.r);cx.drawImage(q.spr,-q.spr.ex,-q.spr.ey,q.spr.ex*2,q.spr.ey*2);cx.restore()}cx.globalAlpha=1}
+  if(P('S2')){
   {const lit=B===BIOMES[0]||B===BIOMES[1];// sun dapples and moss
    for(const m of moss){if(!vis(m.x,m.y,m.s))continue;cx.globalAlpha=lit?.07:.05;cx.fillStyle=m.c;cx.beginPath();cx.ellipse(m.x,m.y,m.s,m.s*.62,0,0,TAU);cx.fill()}cx.globalAlpha=1;
-   for(const l of leaves){if(!vis(l.x,l.y,8))continue;cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.fillStyle=B===BIOMES[2]?'rgba(150,140,210,.55)':l.k?'rgba(214,170,74,.55)':'rgba(176,104,60,.5)';cx.beginPath();cx.ellipse(0,0,l.s,l.s*.45,0,0,TAU);cx.fill();cx.strokeStyle='rgba(60,40,20,.35)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-l.s,0);cx.lineTo(l.s,0);cx.stroke();cx.restore()}}
+   for(const l of leaves){if(!vis(l.x,l.y,8))continue;cx.save();cx.translate(l.x,l.y);cx.rotate(l.r);cx.fillStyle=B===BIOMES[2]?'rgba(150,140,210,.55)':l.k?'rgba(214,170,74,.55)':'rgba(176,104,60,.5)';cx.beginPath();cx.ellipse(0,0,l.s,l.s*.45,0,0,TAU);cx.fill();cx.strokeStyle='rgba(60,40,20,.35)';cx.lineWidth=.6;cx.beginPath();cx.moveTo(-l.s,0);cx.lineTo(l.s,0);cx.stroke();cx.restore()}}}
+  if(P('A1')){
   {// undergrowth: ferns, clover, grass tufts and tiny flowers on a world grid so the open floor between moss mounds is not bare
    const G=110,hs=(a,b,k)=>{const v=Math.sin(a*91.3+b*217.9+k*53.1)*43758.5453;return v-Math.floor(v)},bi=BIOMES.indexOf(B);
-   for(let gx=Math.floor((cam.x-vw-G)/G);gx<=Math.floor((cam.x+vw+G)/G);gx++)for(let gy=Math.floor((cam.y-vh-G)/G);gy<=Math.floor((cam.y+vh+G)/G);gy++){
+   for(let gx=Math.floor((fc.x-vw-G)/G);gx<=Math.floor((fc.x+vw+G)/G);gx++)for(let gy=Math.floor((fc.y-vh-G)/G);gy<=Math.floor((fc.y+vh+G)/G);gy++){
      const n=hs(gx,gy,1)<.2?2:hs(gx,gy,1)>.85?0:1;for(let k=0;k<n;k++){const x=(gx+.1+hs(gx,gy,2+k)*.8)*G,y=(gy+.1+hs(gx,gy,4+k)*.8)*G;if(x*x+y*y>(ARENA+30)*(ARENA+30))continue;
        const kind=Math.floor(hs(gx,gy,6+k)*4),v=Math.floor(hs(gx,gy,8+k)*3),sp=echoPlant(B,bi,kind,v),sc=.75+hs(gx,gy,10+k)*.5,w=Math.sin(time*1.3+x*.02+y*.013)*.05;
-       cx.save();cx.translate(x,y);cx.rotate(w);cx.scale(sc*(hs(gx,gy,12+k)<.5?-1:1),sc);cx.drawImage(sp,-sp.width/4,-sp.height/4*1.5,sp.width/2,sp.height/2);cx.restore()}}}
+       cx.save();cx.translate(x,y);cx.rotate(w);cx.scale(sc*(hs(gx,gy,12+k)<.5?-1:1),sc);cx.drawImage(sp,-sp.width/4,-sp.height/4*1.5,sp.width/2,sp.height/2);cx.restore()}}}}
+  if(P('A2')){
   {// canopy: soft tree-crown shadows and sunlit gaps, anchored to a world grid, gently swaying
    const G=280,bi=BIOMES.indexOf(B),sc=['6,34,26','20,40,10','18,14,50','50,10,30'][bi]||'6,34,26',lc=['255,244,180','255,240,160','200,210,255','255,210,230'][bi]||'255,244,180';
    const hs=(a,b,k)=>{const v=Math.sin(a*127.1+b*311.7+k*74.7)*43758.5453;return v-Math.floor(v)};
-   for(let gx=Math.floor((cam.x-vw-G)/G);gx<=Math.floor((cam.x+vw+G)/G);gx++)for(let gy=Math.floor((cam.y-vh-G)/G);gy<=Math.floor((cam.y+vh+G)/G);gy++){
+   for(let gx=Math.floor((fc.x-vw-G)/G);gx<=Math.floor((fc.x+vw+G)/G);gx++)for(let gy=Math.floor((fc.y-vh-G)/G);gy<=Math.floor((fc.y+vh+G)/G);gy++){
      const sw=Math.sin(time*.35+hs(gx,gy,9)*6)*7;
      {const x=(gx+hs(gx,gy,1))*G+sw,y=(gy+hs(gx,gy,2))*G,r=120+hs(gx,gy,3)*110;if(x*x+y*y<(ARENA+r)**2){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${sc},.3)`);g.addColorStop(.6,`rgba(${sc},.17)`);g.addColorStop(1,`rgba(${sc},0)`);cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,r,r*.82,hs(gx,gy,4)*3,0,TAU);cx.fill()}}
      if(hs(gx,gy,5)<.7){const x=(gx+hs(gx,gy,6))*G-sw*.6,y=(gy+hs(gx,gy,7))*G,r=46+hs(gx,gy,8)*60,a=.16+.05*Math.sin(time*.8+gx*3+gy);if(x*x+y*y<ARENA*ARENA){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${lc},${a})`);g.addColorStop(.55,`rgba(${lc},${a*.5})`);g.addColorStop(1,`rgba(${lc},0)`);cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,r,r*.7,-.5,0,TAU);cx.fill()}}
-   }}
+   }}}
+  if(P('S2')){
   cx.strokeStyle=crShade(B.tuft,-.25);cx.lineWidth=2.4;cx.beginPath();for(const t of tufts){if(!vis(t.x,t.y,10))continue;cx.moveTo(t.x-t.s*.5,t.y+1);cx.lineTo(t.x-t.s*.7+t.r*4,t.y-t.s+1);cx.moveTo(t.x,t.y+1);cx.lineTo(t.x+t.r*3,t.y-t.s*1.2+1);cx.moveTo(t.x+t.s*.5,t.y+1);cx.lineTo(t.x+t.s*.7+t.r*4,t.y-t.s+1)}cx.stroke();cx.strokeStyle=B.tuft;cx.lineWidth=1.4;cx.beginPath();
   for(const t of tufts){if(!vis(t.x,t.y,10))continue;cx.moveTo(t.x-t.s*.5,t.y);cx.lineTo(t.x-t.s*.7+t.r*4,t.y-t.s);cx.moveTo(t.x,t.y);cx.lineTo(t.x+t.r*3,t.y-t.s*1.2);cx.moveTo(t.x+t.s*.5,t.y);cx.lineTo(t.x+t.s*.7+t.r*4,t.y-t.s)}
-  cx.stroke();
+  cx.stroke();}
+  if(P('A3')){
   if(B===BIOMES[0]){// forest: faint teal rune circles etched in the moss, ferns and mossy stones
    const hs=(a,b)=>{const v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v)};
    patches.forEach((q,qi)=>{if(!vis(q.x,q.y,q.rx+40))return;const h1=hs(qi,1),h2=hs(qi,2),h3=hs(qi,3);
@@ -6157,16 +6192,19 @@ function drawFloor(vw,vh,time){
   if(B===BIOMES[3]){// infinity: glowing rune rings and floating shards
    for(const q of patches){if(!vis(q.x,q.y,50))continue;const a=.45+.25*Math.sin(time*1.5+q.rx);cx.save();cx.translate(q.x,q.y);cx.scale(1,.55);cx.strokeStyle=`rgba(255,200,230,${a})`;cx.lineWidth=1.6;cx.beginPath();cx.arc(0,0,q.rx*.42,0,TAU);cx.stroke();cx.setLineDash([3,5]);cx.lineDashOffset=-time*8;cx.beginPath();cx.arc(0,0,q.rx*.3,0,TAU);cx.stroke();cx.setLineDash([]);
     for(let j=0;j<6;j++){const an=j/6*TAU+time*.3;cx.fillStyle=`rgba(255,230,245,${a})`;cx.fillRect(Math.cos(an)*q.rx*.42-1.5,Math.sin(an)*q.rx*.42-1.5,3,3)}cx.restore();
-    const fy=q.y-10+Math.sin(time*2+q.ry)*3;cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(q.x,q.y,5,2,0,0,TAU);cx.fill();const sg=cx.createLinearGradient(q.x,fy-9,q.x,fy+5);sg.addColorStop(0,'#fff0fa');sg.addColorStop(1,'#d070a8');cx.fillStyle=sg;cx.beginPath();cx.moveTo(q.x,fy-9);cx.lineTo(q.x+4,fy-1);cx.lineTo(q.x,fy+5);cx.lineTo(q.x-4,fy-1);cx.closePath();cx.fill()}}
+    const fy=q.y-10+Math.sin(time*2+q.ry)*3;cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(q.x,q.y,5,2,0,0,TAU);cx.fill();const sg=cx.createLinearGradient(q.x,fy-9,q.x,fy+5);sg.addColorStop(0,'#fff0fa');sg.addColorStop(1,'#d070a8');cx.fillStyle=sg;cx.beginPath();cx.moveTo(q.x,fy-9);cx.lineTo(q.x+4,fy-1);cx.lineTo(q.x,fy+5);cx.lineTo(q.x-4,fy-1);cx.closePath();cx.fill()}}}
+  if(P('S2')){
   for(const s of stones){if(!vis(s.x,s.y,20))continue;cx.fillStyle='rgba(0,0,0,.2)';cx.beginPath();cx.ellipse(s.x+2,s.y+3,s.r,s.r*.6*s.sh,0,0,TAU);cx.fill();
-    cx.fillStyle=B.stone;cx.beginPath();cx.ellipse(s.x,s.y,s.r,s.r*.65*s.sh,0,0,TAU);cx.fill();cx.fillStyle=B.hi;cx.beginPath();cx.ellipse(s.x-s.r*.2,s.y-s.r*.2,s.r*.5,s.r*.28,0,0,TAU);cx.fill()}
+    cx.fillStyle=B.stone;cx.beginPath();cx.ellipse(s.x,s.y,s.r,s.r*.65*s.sh,0,0,TAU);cx.fill();cx.fillStyle=B.hi;cx.beginPath();cx.ellipse(s.x-s.r*.2,s.y-s.r*.2,s.r*.5,s.r*.28,0,0,TAU);cx.fill()}}
+  if(P('A3')){
   {const FC=B===BIOMES[3]?['#ffd6e6','#ffe9a8','#c8a8ff','#fff']:B===BIOMES[2]?['#d8d0ff','#a8e8ff','#ffe0a0','#fff']:['#fff4c8','#ffb6c8','#b8d8ff','#ffe066'];
    cx.globalAlpha=.8;for(const f of flowers){if(!vis(f.x,f.y,8))continue;const c=FC[f.k];cx.fillStyle='rgba(0,0,0,.18)';cx.beginPath();cx.ellipse(f.x+1,f.y+2,f.s*1.4,f.s*.6,0,0,TAU);cx.fill();cx.fillStyle=c;
     for(let k=0;k<5;k++){const a=f.r+k*TAU/5;cx.beginPath();cx.arc(f.x+Math.cos(a)*f.s*.75,f.y+Math.sin(a)*f.s*.75,f.s*.55,0,TAU);cx.fill()}cx.fillStyle='#f0a020';cx.beginPath();cx.arc(f.x,f.y,f.s*.4,0,TAU);cx.fill()}cx.globalAlpha=1;
    for(const m of shrooms){if(!vis(m.x,m.y,14))continue;const x=m.x,y=m.y,z=m.s,gl=.55+.45*Math.sin(time*2+x*.05);
     cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x+1,y+1,z*1.3,z*.5,0,0,TAU);cx.fill();cx.fillStyle='#e8f4e8';cx.fillRect(x-z*.25,y-z*1.2,z*.5,z*1.2);
     cx.globalAlpha=.25*gl;cx.fillStyle=m.c;cx.beginPath();cx.arc(x,y-z*1.3,z*2.4,0,TAU);cx.fill();cx.globalAlpha=1;
-    cx.fillStyle=m.c;cx.beginPath();cx.ellipse(x,y-z*1.25,z*1.15,z*.75,0,Math.PI,0);cx.fill();cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(x-z*.4,y-z*1.55,z*.18,0,TAU);cx.arc(x+z*.3,y-z*1.7,z*.13,0,TAU);cx.fill()}}
+    cx.fillStyle=m.c;cx.beginPath();cx.ellipse(x,y-z*1.25,z*1.15,z*.75,0,Math.PI,0);cx.fill();cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(x-z*.4,y-z*1.55,z*.18,0,TAU);cx.arc(x+z*.3,y-z*1.7,z*.13,0,TAU);cx.fill()}}}
+  if(P('A3')){
   cx.strokeStyle='rgba(143,245,227,.1)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,110,0,TAU);cx.stroke();
   const g=cx.createRadialGradient(0,0,ARENA-120,0,0,ARENA+40);g.addColorStop(0,'rgba(11,58,110,0)');g.addColorStop(1,'rgba(11,58,110,.85)');
   cx.fillStyle=g;cx.beginPath();cx.arc(0,0,ARENA+40,0,TAU);cx.fill();
@@ -6177,7 +6215,7 @@ function drawFloor(vw,vh,time){
     cx.fillStyle='#24745a';cx.beginPath();cx.arc(t.x-t.r*.15,t.y-t.r*.18,t.r*.62,0,TAU);cx.arc(t.x+t.r*.32,t.y-t.r*.02,t.r*.38,0,TAU);cx.arc(t.x-t.r*.42,t.y+t.r*.12,t.r*.34,0,TAU);cx.fill();
     cx.fillStyle='#3e9a72';cx.beginPath();cx.arc(t.x-t.r*.28,t.y-t.r*.32,t.r*.32,0,TAU);cx.arc(t.x+t.r*.12,t.y-t.r*.38,t.r*.2,0,TAU);cx.fill();
     cx.fillStyle='rgba(190,240,200,.35)';cx.beginPath();cx.arc(t.x-t.r*.36,t.y-t.r*.42,t.r*.12,0,TAU);cx.arc(t.x-t.r*.12,t.y-t.r*.5,t.r*.07,0,TAU);cx.fill();
-    cx.strokeStyle='rgba(6,24,40,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(t.x,t.y,t.r*.98,0,TAU);cx.stroke()}
+    cx.strokeStyle='rgba(6,24,40,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(t.x,t.y,t.r*.98,0,TAU);cx.stroke()}}
 }
 
 /* ---------- ambience particles (screen space) ---------- */
