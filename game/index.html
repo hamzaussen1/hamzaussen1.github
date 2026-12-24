@@ -7164,7 +7164,7 @@ function drawThymus(g,M,t){
   g.strokeStyle=low?'#ff6b6b':'#4ff0a0';g.lineWidth=4.5;g.beginPath();g.arc(x,y,RR,a0,a1);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.arc(x,y,RR-1,a0,a1);g.stroke();
   g.fillStyle='#ffffff';g.beginPath();g.arc(x+Math.cos(a1)*RR,y+Math.sin(a1)*RR,2.6,0,TAU);g.fill();g.lineCap='butt';
   // label pill
-  const lbl='ЯДРО '+Math.ceil(M.coreHp),ly=y+RR+12;g.font='800 8px Commissioner, sans-serif';const tw=g.measureText(lbl).width+14;g.fillStyle='rgba(20,6,16,.75)';g.beginPath();g.roundRect(x-tw/2,ly-6.5,tw,13,6.5);g.fill();g.strokeStyle=low?'rgba(255,120,120,.8)':'rgba(120,255,180,.7)';g.lineWidth=1;g.stroke();
+  /* keep the label at least ~10px on screen, even when the field is shrunk to fit a landscape phone */const ks=Math.abs(g.getTransform().a)/(typeof DPR==='number'&&DPR?DPR:1)||1,fs=Math.max(8,Math.min(18,10/ks)),lbl='ЯДРО '+Math.ceil(M.coreHp),ly=y+RR+fs*1.5;g.font=`800 ${fs}px Commissioner, sans-serif`;const tw=g.measureText(lbl).width+fs*1.75;g.fillStyle='rgba(20,6,16,.75)';g.beginPath();g.roundRect(x-tw/2,ly-fs*.81,tw,fs*1.62,fs*.81);g.fill();g.strokeStyle=low?'rgba(255,120,120,.8)':'rgba(120,255,180,.7)';g.lineWidth=1;g.stroke();
   g.fillStyle=low?'#ffd0d0':'#d8ffe8';g.textAlign='center';g.textBaseline='middle';g.fillText(lbl,x,ly+.5);
 }
 function drawImMenu(t){
