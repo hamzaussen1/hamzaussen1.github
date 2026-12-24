@@ -15016,7 +15016,8 @@ function frame(now){
     if(BK&&BK.C)bkRender();else render();requestAnimationFrame(frame);return}
   if(DN){if(DN.mode==='play'){acc+=dt;let n=0;while(acc>=STEP&&n<6){dnUpdate(STEP);acc-=STEP;n++;if(!DN||DN.mode!=='play'){acc=0;break}}if(n>=6)acc=0}else acc=0;
     if(DN)dnRender();else render();requestAnimationFrame(frame);return}
-  if(KT){if(KT.mode==='play'){acc+=dt;let n=0;while(acc>=STEP&&n<6){ktUpdate(STEP);acc-=STEP;n++;if(!KT||KT.mode!=='play'){acc=0;break}}if(n>=6)acc=0}else acc=0;
+  /* the "turn your phone" card covers the board: hold the kitchen still behind it, so bugs can't reach the cake while the player is reading it */
+  if(KT){if(KT.mode==='play'&&!$('ktRotate').hidden)acc=0;else if(KT.mode==='play'){acc+=dt;let n=0;while(acc>=STEP&&n<6){ktUpdate(STEP);acc-=STEP;n++;if(!KT||KT.mode!=='play'){acc=0;break}}if(n>=6)acc=0}else acc=0;
     if(KT&&KT.mode!=='over')ktRender();else render();requestAnimationFrame(frame);return}
   if(CB){if(CB.mode==='play'){acc+=dt;let n=0;while(acc>=STEP&&n<6){cbUpdate(STEP);acc-=STEP;n++;if(!CB||CB.mode!=='play'){acc=0;break}}if(n>=6)acc=0}else acc=0;
     if(CB&&CB.mode!=='over')cbRender();else render();requestAnimationFrame(frame);return}
