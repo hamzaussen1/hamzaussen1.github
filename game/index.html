@@ -13222,7 +13222,7 @@ function trLocArt(g,w,h,li){if(!(w>4&&h>4))return;const W0=W,H0=H,HY=trHY;trHY=n
   const sv=trSave0(),b=TR_BIKES.find(q=>q.id===sv.bike)||TR_BIKES[0],bx=X-20,y0=trH(T,bx-b.wb/2),y1=trH(T,bx+b.wb/2);if(!isNaN(y0)&&!isNaN(y1)){const [sx,sy,z]=trW(D);g.save();g.translate(sx(bx),sy((y0+y1)/2-b.r-4));g.scale(z,z);g.rotate(Math.atan2(y1-y0,b.wb));trBikeLocal(g,b,trLook(sv),[-b.wb*.5,4],[b.wb*.5,4],0,0,{lean:0,comp:0,crank:.6,stand:1},1);g.restore()}
   trForeground(g,pal,X,2,D.cam.z);trLightFx(g,null,pal);trGlowFlush(g);trWeather(g,pal,3,X)}finally{W=W0;H=H0;trHY=HY}}
 
-function trW(D){const c=D.cam,ax=c.ax||.4;return[x=>(x-c.x)*c.z+W*ax,y=>(y-c.y)*c.z+H*.55,c.z]}
+function trW(D){const c=D.cam,ax=c.ax||.4,ay=c.ay||.55;return[x=>(x-c.x)*c.z+W*ax,y=>(y-c.y)*c.z+H*ay,c.z]}
 function trGroundDraw(g,D,pal,t){const T=D.T,[sx,sy,z]=trW(D),c=D.cam,x0=c.x-W*.4/z-30,x1=c.x+W*.75/z+30,i0=Math.max(0,Math.floor(x0/TR_DX)),i1=Math.min(T.h.length-2,Math.ceil(x1/TR_DX));
   // ravines: rock walls and a river far below
   for(const r of T.rav){if(r.x1<x0||r.x0>x1)continue;const a=sx(r.x0),b=sx(r.x1),y=sy(r.y),yR=(()=>{const h2=trH(T,r.x1+TR_DX*1.5);return isNaN(h2)?y:sy(h2)})(),wy=Math.min(H-16*z,Math.max(y,yR)+150*z),deep=r.deep;
@@ -13752,8 +13752,14 @@ function bkUpdate(dt0){const D=BK;if(!D||D.mode!=='play')return;let dt=dt0;if(D.
   for(const cn of D.T.coins){if(cn.got||Math.abs(cn.x-C.x)>120||D.crash)continue;if(Math.hypot(cn.x-C.x,cn.y-(C.y-20))<34||Math.hypot(cn.x-D.Wh[1].x,cn.y-D.Wh[1].y)<24){cn.got=1;D.coins++;D.score+=5;sfx('coin');trTaskProg(D,'coins',1);for(let i=0;i<6;i++)trPart(D,{x:cn.x,y:cn.y,vx:rnd(-90,90),vy:rnd(-90,90),g:0,life:.4,max:.4,sz:rnd(1.5,3),k:'spark'})}}
   if(D.comboT>0)D.comboT-=dt;for(const p of D.parts){p.life-=dt;p.vy+=(p.g||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}D.parts=D.parts.filter(p=>p.life>0);for(const p of D.pops)p.t+=dt0;D.pops=D.pops.filter(p=>p.t<1.8);if(D.shake>0)D.shake=Math.max(0,D.shake-dt*25);
   if(Math.floor(D.t*8)!==Math.floor((D.t-dt)*8))trHud();trMarks(D);trAudio(D,dt0);trCam(dt0)}
-function trCam(dt){const D=BK,C=D.C,rp=D.crash&&D.rag?D.rag.p[1]:null,ref=rp&&isFinite(rp.x)&&isFinite(rp.y)&&Math.hypot(rp.x-C.x,rp.y-C.y)<320?rp:C,sp=Math.hypot(C.vx,C.vy);const port=W<H,z0=port?clamp(W/330,1,1.7):clamp(Math.min(W/440,H/280),.95,2.4),z=z0*(1-Math.min(.18,sp/4000))*(D.boostT>0?.94:1);const tx=ref.x+clamp(C.vx*.3,-50,150)*(port?.3:1),ty=ref.y-18+clamp(C.vy*.18,-30,70);
-  if(!D.cam)D.cam={x:tx,y:ty,z};const c=D.cam;c.x+=(tx-c.x)*Math.min(1,dt*4.5);c.y+=(ty-c.y)*Math.min(1,dt*3.5);c.z+=(z-c.z)*Math.min(1,dt*1.6);c.ax=port?.34:.4}
+function trCam(dt){const D=BK,C=D.C,rp=D.crash&&D.rag?D.rag.p[1]:null,ref=rp&&isFinite(rp.x)&&isFinite(rp.y)&&Math.hypot(rp.x-C.x,rp.y-C.y)<320?rp:C,sp=Math.hypot(C.vx,C.vy);const port=W<H,z0=port?clamp(W/330,1,1.7):clamp(Math.min(W/440,H/280),.95,2.4),z=z0*(1-Math.min(.18,sp/4000))*(D.boostT>0?.94:1);const tx=ref.x+clamp(C.vx*.3,-50,150)*(port?.3:1);let ty=ref.y-18+clamp(C.vy*.18,-30,70),zz=z;
+  /* keep the ground ahead in the free band between the top panels and the bottom buttons: on a jump or a long downhill the camera leans
+     toward the landing spot and zooms out a little, so the player always sees where the bike will come down */
+  const ah=port?.55:.5,top=port?.26:.2,bot=port?.84:.74;
+  if(!D.crash){const la=clamp(C.vx*.6,0,port?170:320);let lo=-Infinity;for(const f of [0,.35,.7,1]){const g=trH(D.T,C.x+la*f);if(isFinite(g))lo=Math.max(lo,g)}
+   if(isFinite(lo)&&lo-ref.y>30){const need=lo-ref.y+46;zz=Math.max(z0*.6,Math.min(z,H*(bot-top)/need));
+    const tyG=lo+20-H*(bot-ah)/zz,tyR=ref.y-24+H*(ah-top)/zz;ty=Math.max(ty,Math.min(tyG,tyR))}}
+  if(!D.cam)D.cam={x:tx,y:ty,z:zz};const c=D.cam;c.x+=(tx-c.x)*Math.min(1,dt*4.5);c.y+=(ty-c.y)*Math.min(1,dt*3.5);c.z+=(zz-c.z)*Math.min(1,dt*(zz<c.z?2.2:1.2));c.ax=port?.34:.4;c.ay=ah}
 function trBoost(){const D=BK;if(!D||D.mode!=='play'||D.crash||D.boost<1||D.boostT>0)return;D.boost=0;D.boostT=2.5;sfx('nova');trPop(D,L('РЫВОК!','BOOST!'),'','#ffd060');trHud()}
 function bkEnd(){const D=BK;D.mode='over';for(const k in D.inp)D.inp[k]=0;const sv=D.sv,dist=Math.floor(D.dist),nb=dist>sv.best,distC=Math.floor(dist/10),pb=sv.best;sv.best=Math.max(sv.best,dist);const lid=TR_LOCS[D.loc||0].id;sv.locBest=sv.locBest||{};sv.locBest[lid]=Math.max(sv.locBest[lid]||0,dist);const newL=TR_LOCS.filter(l=>l.need>pb&&l.need<=sv.best);sv.bestScore=Math.max(sv.bestScore,D.score);sv.coins+=D.coins+distC;sv.runs++;sv.total+=dist;save('echoloop_trail',sv);bkHideHud();
   const extra=metaEnd({mode:'bike',dist,flips:D.flips,bestFlip:D.bestFlip,score:D.score,time:D.t});
