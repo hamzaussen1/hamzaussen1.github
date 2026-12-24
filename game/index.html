@@ -6026,7 +6026,7 @@ function drawHeroStage(t){
   ghosts.filter(g=>!g.front).sort((a,b)=>a.gy-b.gy).forEach(draw);
   cx.globalCompositeOperation='lighter';cx.globalAlpha=.6;cx.drawImage(glow('rgba(143,245,227,1)'),cxx-R*2.6,cyy-R*2.6,R*5.2,R*5.2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   cx.fillStyle='rgba(0,0,0,.3)';cx.beginPath();cx.ellipse(cxx,cyy+R*1.02,R*.9,R*.22,0,0,TAU);cx.fill();
-  cx.save();cx.translate(cxx,cyy);if(lockedH){cx.globalAlpha=.35;cx.filter='brightness(.25)'}drawHero(cx,R,MH.pal,t*.6,0,MH.id);cx.filter='none';cx.globalAlpha=1;cx.restore();
+  cx.save();cx.translate(cxx,cyy);const sDraw=q=>drawHero(q,R,MH.pal,t*.6,0,MH.id);if(lockedH){cx.globalAlpha=.35;fxDraw(cx,R*2.5,{filter:'brightness(.25)'},sDraw)}else sDraw(cx);cx.globalAlpha=1;cx.restore();
   ghosts.filter(g=>g.front).sort((a,b)=>a.gy-b.gy).forEach(draw);
 }
 /* ---------- arena: a round forest clearing ---------- */
@@ -6420,7 +6420,8 @@ function render(){
       if(S.ghosts){for(const gh of S.ghosts){cx.save();cx.globalAlpha=gh.a;cx.translate(gh.x,gh.y);cx.scale(gh.face*1.06,.94);drawHero(cx,p.r*1.3,echoPal(HEROBY[S.hero].hue+30),gh.walk,1,S.hero);cx.restore();gh.a-=.06}S.ghosts=S.ghosts.filter(gh=>gh.a>0);cx.globalAlpha=blink?.35:1}
       const k=Math.min(.16,p.sv*.022),hurt=S.hurt>0?S.hurt/.35:0,br=p.moving?0:Math.sin(S.time*3.2)*.035;
       let sx=1-k*.55+hurt*.28-br*.5,sy=1+k+br-hurt*.24;const lean=clamp(p.svx*.05,-.22,.22);
-      cx.save();cx.translate(p.x,p.y+p.r*(1-sy)*.9);cx.rotate(lean);cx.scale(p.face*sx,sy);if(hurt>.45)cx.filter='brightness(2.2)';drawHero(cx,p.r*1.3,HEROBY[S.hero].pal,p.walk,p.moving,S.hero);cx.filter='none';cx.restore();cx.globalAlpha=1}
+      cx.save();cx.translate(p.x,p.y+p.r*(1-sy)*.9);cx.rotate(lean);cx.scale(p.face*sx,sy);/* hit flash: one filtered blit of an offscreen copy (a filter on the live canvas costs ~250 ms a frame, the game froze on every hit) */
+      const hDraw=q=>drawHero(q,p.r*1.3,HEROBY[S.hero].pal,p.walk,p.moving,S.hero);if(hurt>.45)fxDraw(cx,p.r*1.3*2.5,{filter:'brightness(2.2)'},hDraw);else hDraw(cx);cx.restore();cx.globalAlpha=1}
   }
   // countdown to the next echo
   const left=S.loopLen-S.t;
