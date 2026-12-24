@@ -3791,6 +3791,44 @@ body.rz *,body.rz *::before,body.rz *::after{transition:none!important}
 
 /* Immune disease map on a short phone: the list shrinks so 'В меню' stays fully on screen */
 @media (orientation:portrait){#imMap:is(#_#_#_#_,#imMap) .imLvList{max-height:max(150px,min(52vh,calc(100dvh - 372px)))!important}}
+/* Immunity results on landscape phones: buttons in two rows on the right and the stars and rewards in a compact one-line list under them, so 'new cell unlocked' is visible without scrolling; on the lowest screens the per-cell build counts give way */
+@media (orientation:landscape) and (max-height:620px){
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over>.panel>.overBtns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;grid-row:2/span 3!important}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{padding-block:8px!important;font-size:12px!important;padding-left:40px!important;margin:0!important}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over>.panel>#buildO{grid-column:2!important;grid-row:5/span 3!important;align-self:stretch;max-height:none!important;height:auto;display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;align-content:start;overflow-y:auto}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem{min-height:0!important;padding:5px 7px!important;gap:6px!important;margin:0!important;align-items:center}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem>.medal{width:26px!important;height:26px!important;flex:0 0 26px!important}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem>.medal svg{width:16px!important;height:16px!important}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem>.medal img{width:30px!important;height:30px!important}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem>span:not(.medal){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0;flex:1}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:11.5px!important;line-height:1.15!important;white-space:normal}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem small{font-size:8.5px!important;margin:0!important;padding:2px 6px!important}
+
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over>.panel>.overBtns>#againBtn{grid-column:1/-1!important;padding-block:10px!important}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{grid-column:auto!important;min-width:0!important;white-space:nowrap}
+body[data-m="immune"]:is(#_#_#_#_#_,body) #over #buildO>.bItem{padding:7px 8px 6px!important}
+}
+@media (orientation:landscape) and (max-height:620px){
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{font-size:11.5px!important;letter-spacing:.02em!important;padding-left:44px!important;padding-right:8px!important;justify-content:center!important;text-align:center!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem{padding:4px 10px 4px 6px!important;align-items:center!important;min-height:0!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>span:not(.medal){flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:6px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem b{line-height:1.2!important;margin:0!important;padding:0!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem small{flex:0 0 auto;white-space:nowrap}
+
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal{width:22px!important;height:22px!important;flex:0 0 22px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal svg{width:13px!important;height:13px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal img{width:26px!important;height:26px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO{gap:5px!important}
+}
+@media (orientation:landscape) and (max-height:380px){
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem:not(.bStar){display:none!important}
+}
+@media (orientation:landscape) and (max-height:620px) and (max-width:720px){
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem small{font-size:7.5px!important;letter-spacing:.02em!important;padding:2px 5px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:10.5px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{font-size:10px!important;padding-left:48px!important;padding-right:4px!important;letter-spacing:0!important}
+}
+
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
