@@ -13340,11 +13340,30 @@ function trPano(bi){if(trPanoC[bi])return trPanoC[bi];const P0=TR_PANO[bi];if(!P
  trPanoMtn(g,PW,PH,P0.far,S,P0.mist,.5);trPanoMtn(g,PW,PH,P0.mid,S+50,P0.mist,.38);P0.rows.forEach((r,i)=>trPanoRow(g,PW,PH,r,S+200+i*31,P0.mist));
  return trPanoC[bi]=c}
 // painted backdrop: the real painting for the meadow, a generated panorama for every other biome; returns its opacity
+/* the meadow painting is an opaque picture that tiles over the whole screen, so the sky, sun, clouds and birds painted under it never
+   show: skipping them is the single biggest saving of the first world (a full-screen gradient plus seven cloud sprites a frame) */
+function trBgCovers(pal){return pal.bi%TR_BIOMES.length===0&&TR_BG.complete&&TR_BG.naturalWidth>0}
+/* Resampling the backdrop painting (a 1600-2100 px picture scaled to the screen, twice, every frame) cost 4-6 ms a frame on its own.
+   On the game screen it is resampled once into a strip one and a half screens wide at device resolution and then only copied 1:1
+   (about half a millisecond); the strip is redrawn when the slow parallax scrolls past its edge, every several seconds. */
+let trBgStrips=new Map();
+function trBgStrip(i,im,w,h,off){const SW=Math.ceil(W*1.5),key=i+'|'+W+'x'+H+'x'+DPR;let e=trBgStrips.get(key);
+  if(!e){if(trBgStrips.size>=3)trBgStrips.delete(trBgStrips.keys().next().value);const c=document.createElement('canvas');c.width=Math.ceil(SW*DPR);c.height=Math.ceil(H*DPR);e={c,s0:NaN,im:null};trBgStrips.set(key,e)}
+  if(!(off>=e.s0&&off+W<=e.s0+SW)||e.im!==im||e.w!==w){const g=e.c.getContext('2d'),s0=off-(SW-W)*.25;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.c.width,e.c.height);g.setTransform(DPR,0,0,DPR,-s0*DPR,0);
+    for(let k=Math.floor(s0/w);k*w<s0+SW;k++){const x=k*w;g.save();if(((k%2)+2)%2){g.translate(x+w,0);g.scale(-1,1);g.drawImage(im,0,-H*.02,w,h)}else g.drawImage(im,x,-H*.02,w,h);g.restore()}
+    e.s0=s0;e.im=im;e.w=w}
+  return e}
 function trBgArt(g,pal,camX){const n=TR_BIOMES.length,ia=pal.bi%n,ib=(pal.bi+1)%n,img=i=>i===0?(TR_BG.complete&&TR_BG.naturalWidth?TR_BG:null):trPano(i);
   const L=pal.loc?[[ia,1]]:[[ia,1-pal.e],[ib,pal.e]];let tot=0;g.save();
   for(const [i,a] of L){if(a<=.01)continue;const im=img(i);if(!im)continue;tot+=a;const ir=(im.naturalWidth||im.width)/(im.naturalHeight||im.height),h=Math.max(H*1.02,W*1.3/ir),w=h*ir,off=((camX*.04)%(w*2)+w*2)%(w*2);g.globalAlpha=i===ia?1:a;
-   for(let x=-off,k=0;x<W;x+=w,k++){if(x+w<0)continue;g.save();if(k%2){g.translate(x+w,0);g.scale(-1,1);g.drawImage(im,0,-H*.02,w,h)}else g.drawImage(im,x,-H*.02,w,h);g.restore()}}
+   if(g===cx){const e=trBgStrip(i,im,w,h,off);g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(e.c,Math.round((e.s0-off)*DPR),0);g.restore();continue}
+    for(let x=-off,k=0;x<W;x+=w,k++){if(x+w<0)continue;g.save();if(k%2){g.translate(x+w,0);g.scale(-1,1);g.drawImage(im,0,-H*.02,w,h)}else g.drawImage(im,x,-H*.02,w,h);g.restore()}}
   g.restore();return Math.min(1,tot)}
+/* the edge darkening is the same picture every frame: painted once per screen size and copied */
+let trVigC=null;
+function trVignette(g){const k=W+'x'+H+'x'+DPR;if(!trVigC||trVigC.k!==k){const c=document.createElement('canvas');c.width=Math.ceil(W*DPR);c.height=Math.ceil(H*DPR);const q=c.getContext('2d');q.setTransform(DPR,0,0,DPR,0,0);
+    const vg=q.createRadialGradient(W/2,H*.5,Math.min(W,H)*.4,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');q.fillStyle=vg;q.fillRect(0,0,W,H);c.k=k;trVigC=c}
+  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(trVigC,0,0);g.restore()}
 function trSky(g,pal,t,camX){const sk=g.createLinearGradient(0,0,0,H*.8);sk.addColorStop(0,pal.sky[0]);sk.addColorStop(.6,pal.sky[1]);sk.addColorStop(1,pal.sky[2]);g.fillStyle=sk;g.fillRect(0,0,W,H);
   const sx=W*.78,sy=pal.sunLow?H*.44:H*.16,sr=Math.min(W,H)*(pal.sunLow?.09:.05);
   if(pal.night){for(let i=0;i<110;i++){const x=trWrap(trRand(i*3)*W*1.2-camX*.004,W*1.2)-W*.1,y=trRand(i*7)*H*.62,tw=.5+.5*Math.sin(t*2+i*1.7),big=trRand(i+3)<.1;g.fillStyle=`rgba(255,255,255,${(.3+trRand(i)*.6)*tw})`;g.fillRect(x,y,big?2:1.2,big?2:1.2)}
@@ -14110,13 +14129,13 @@ $('bkGo').onclick=()=>{initAudio();sfx('click');bkOpenLoc()};$('bkLBack').onclic
 document.querySelectorAll('#tgTabs button').forEach(b=>b.onclick=()=>{trGTab=b.dataset.t;sfx('tick');bkOpenGarage()});
 /* ---------- rendering ---------- */
 function bkRender(){const D=BK;if(!D||!D.C)return;cx.setTransform(DPR,0,0,DPR,0,0);if(!D.cam)trCam(1/60);const c=D.cam,t=D.t,pal=trPal(c.x,D.loc);
-  trSky(cx,pal,t,c.x);{const ba=trBgArt(cx,pal,c.x);if(ba<.99){cx.save();cx.globalAlpha=1-ba;trMountains(cx,pal,c.x,c.y,c.z);cx.restore()}}if(pal.lava)trVolcano(cx,pal,c.x,t);trHills(cx,pal,c.x,c.y,c.z,t);
+  if(!trBgCovers(pal))trSky(cx,pal,t,c.x);{const ba=trBgArt(cx,pal,c.x);if(ba<.99){cx.save();cx.globalAlpha=1-ba;trMountains(cx,pal,c.x,c.y,c.z);cx.restore()}}if(pal.lava)trVolcano(cx,pal,c.x,t);trHills(cx,pal,c.x,c.y,c.z,t);
   cx.save();if(D.shake&&shakeOn)cx.translate(rnd(-D.shake,D.shake),rnd(-D.shake,D.shake)*.6);trProps(cx,D,pal,t);trGroundDraw(cx,D,pal,t);if(!pal.night)trGlowFlush(cx);trMarksDraw(cx,D);const [sx,sy,z]=trW(D);
   for(const p of D.parts){const a=clamp(p.life/p.max,0,1);if(p.k==='spark'){crGlow(cx,'#ffe08a',sx(p.x),sy(p.y),p.sz*4*z,a)}else{const col=p.k==='mud'?'#3a2614':crShade(pal.trail,.1);cx.fillStyle=crRGBA(col,(p.k==='mud'?.9:.45)*a);cx.beginPath();cx.arc(sx(p.x),sy(p.y),p.sz*z*(p.k==='mud'?1:(1.8-a)),0,TAU);cx.fill()}}
   const blink=D.inv>0&&!D.crash&&Math.floor(D.t*10)%2;if(!blink)trBikeDraw(cx,D,D.look);if(D.crash&&D.rag)trRagDraw(cx,D,D.look);cx.restore();
   trForeground(cx,pal,c.x,t,c.z);trLightFx(cx,D,pal);trGlowFlush(cx);trWeather(cx,pal,t,c.x);trSpeedFx(cx,D);
   if(D.boostT>0){cx.save();cx.globalCompositeOperation='lighter';cx.strokeStyle='rgba(255,230,160,.35)';cx.lineWidth=2;for(let i=0;i<14;i++){const y=(trRand(i)*H+t*0)%H,x=((trRand(i+5)*W*1.5-t*1400)%(W*1.5)+W*1.5)%(W*1.5)-W*.25;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+80+trRand(i)*80,y);cx.stroke()}cx.restore()}
-  const vg=cx.createRadialGradient(W/2,H*.5,Math.min(W,H)*.4,W/2,H*.5,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.28)');cx.fillStyle=vg;cx.fillRect(0,0,W,H);
+  trVignette(cx);
   if(D.slow>0){cx.fillStyle=`rgba(255,240,200,${Math.min(.12,D.slow*.2)})`;cx.fillRect(0,0,W,H)}
   if(D.fadeIn>0){cx.fillStyle=`rgba(10,8,6,${Math.min(1,D.fadeIn/.45)*.85})`;cx.fillRect(0,0,W,H)}
   /* award texts: on a wide screen they sit right of centre, clear of the rider (who rides at about a third of the width); they shrink to fit a narrow screen instead of running off both edges, an upright phone shows the two newest so the stack stays above the rider, and slide to their new slot when an older one fades instead of jumping */
@@ -14124,7 +14143,7 @@ function bkRender(){const D=BK;if(!D||!D.C)return;cx.setTransform(DPR,0,0,DPR,0,
 /* ---------- menus ---------- */
 let trDemo=null;
 function drawBikeMenu(t){cx.setTransform(DPR,0,0,DPR,0,0);if(!trDemo)trDemo={T:trTerrain(321),cam:null,parts:[],t:0,checkX:0};const D=trDemo,x=t*150+600;trGen(D.T,x+4000);D.cam={x:x+60,y:(trH(D.T,x)||0)-30,z:clamp(Math.min(W/560,H/380),.78,1.9)};const pal=trPal(x,trLocIdx(trSave0()));
-  trSky(cx,pal,t,x);{const ba=trBgArt(cx,pal,x);if(ba<.99){cx.save();cx.globalAlpha=1-ba;trMountains(cx,pal,x,D.cam.y,D.cam.z);cx.restore()}}if(pal.lava)trVolcano(cx,pal,x,t);trHills(cx,pal,x,D.cam.y,D.cam.z,t);trProps(cx,D,pal,t);trGroundDraw(cx,D,pal,t);
+  if(!trBgCovers(pal))trSky(cx,pal,t,x);{const ba=trBgArt(cx,pal,x);if(ba<.99){cx.save();cx.globalAlpha=1-ba;trMountains(cx,pal,x,D.cam.y,D.cam.z);cx.restore()}}if(pal.lava)trVolcano(cx,pal,x,t);trHills(cx,pal,x,D.cam.y,D.cam.z,t);trProps(cx,D,pal,t);trGroundDraw(cx,D,pal,t);
   const sv=trSave0(),b=TR_BIKES.find(q=>q.id===sv.bike)||TR_BIKES[0],y0=trH(D.T,x-b.wb/2),y1=trH(D.T,x+b.wb/2);if(!isNaN(y0)&&!isNaN(y1)){const [sx,sy,z]=trW(D);cx.save();cx.translate(sx(x),sy((y0+y1)/2-b.r-4));cx.scale(z,z);cx.rotate(Math.atan2(y1-y0,b.wb));trBikeLocal(cx,b,trLook(sv),[-b.wb*.5,4],[b.wb*.5,4],t*14,t*14,{lean:0,comp:0,crank:t*7,stand:1},1);cx.restore()}
   trForeground(cx,pal,x,t,D.cam.z);trLightFx(cx,null,pal);trGlowFlush(cx);trWeather(cx,pal,t,x);const vg=cx.createLinearGradient(0,0,0,H);vg.addColorStop(0,'rgba(0,0,0,.3)');vg.addColorStop(.5,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');cx.fillStyle=vg;cx.fillRect(0,0,W,H)}
 function bkArt(g,w,h,t,bike,o){o=o||{};const pal=trPal(o.x||0);const sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,pal.sky[0]);sk.addColorStop(1,pal.sky[2]);g.fillStyle=sk;g.fillRect(0,0,w,h);
