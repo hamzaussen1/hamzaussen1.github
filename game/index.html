@@ -6122,7 +6122,9 @@ function drawFloor(vw,vh,time){
   const sw=Math.ceil((W+2*MS)*FD),sh=Math.ceil((H+2*MS)*FD),aw=Math.ceil((W+2*MA)*FD),ah=Math.ceil((H+2*MA)*FD);
   if(!L.s[0]||L.s[0].width!==sw||L.s[0].height!==sh||L.FD!==FD){L.s=[floorCan(sw,sh),floorCan(sw,sh)];L.a=[floorCan(aw,ah),floorCan(aw,ah)];L.sb=L.ab=null;L.FD=FD}
   const fits=(c,M,f)=>c.ok&&c.b===B&&Math.abs(c.sc-sc)<1e-6&&Math.max(Math.abs(camX-c.x),Math.abs(camY-c.y))*sc<M*FD*f;
-  const begin=(c,M)=>{c.ok=false;c.x=camX;c.y=camY;c.sc=sc;c.b=B;c.t=time;const g=c.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(sc,0,0,sc,(W/2+M)*FD-sc*camX,(H/2+M)*FD-sc*camY)};
+  /* the live layer is not cleared first: its first slice copies the opaque still layer over all of it, and past the ground disc the
+     arena's outer fill covers what is left, so the clear only cost a full-layer pass (~3 ms) on every rebuild */
+  const begin=(c,M)=>{c.ok=false;c.x=camX;c.y=camY;c.sc=sc;c.b=B;c.t=time;const g=c.g;g.setTransform(1,0,0,1,0,0);if(M!==MA)g.clearRect(0,0,c.width,c.height);g.setTransform(sc,0,0,sc,(W/2+M)*FD-sc*camX,(H/2+M)*FD-sc*camY)};
   const vwS=W/ZOOM/2+60+MS/ZOOM,vhS=H/ZOOM/2+60+MS/ZOOM,vwA=W/ZOOM/2+60+MA/ZOOM,vhA=H/ZOOM/2+60+MA/ZOOM;
   const sPart=(c,k)=>drawFloorLive(vwS,vhS,time,c.g,c,k);
   const aPart=(c,k)=>{if(k==='A1'){const s0=L.s[0],g=c.g;g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(s0,Math.round((W/2+MA)*FD-sc*c.x+sc*s0.x-(W/2+MS)*FD),Math.round((H/2+MA)*FD-sc*c.y+sc*s0.y-(H/2+MS)*FD));g.restore()}drawFloorLive(vwA,vhA,c.t,c.g,c,k)};
@@ -6132,7 +6134,9 @@ function drawFloor(vw,vh,time){
   // live layer
   if(!fits(L.a[0],MA,.95)){const c=L.a[0];begin(c,MA);for(const k of ['A1','A2','A3'])aPart(c,k);c.ok=true;L.ab=null}
   else if(L.ab||time-L.a[0].t>=.05||time<L.a[0].t){if(!L.ab){L.ab={k:0};begin(L.a[1],MA)}const c=L.a[1];aPart(c,['A1','A2','A3'][L.ab.k++]);if(L.ab.k>2){c.ok=true;L.a=[c,L.a[0]];L.ab=null}}
-  const a0=L.a[0],k=DPR/FD;cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(a0,m.a*a0.x+m.e-(W/2+MA)*DPR,m.d*a0.y+m.f-(H/2+MA)*DPR,a0.width*k,a0.height*k);cx.restore()}
+  /* at 1:1 the layer is put on whole device pixels: a fractional offset (every frame while the camera moves) made the browser filter
+     the whole screen-sized layer, ~6 ms a frame; the floor can now be off by under half a device pixel, which nobody can see */
+  const a0=L.a[0],k=DPR/FD,ox=m.a*a0.x+m.e-(W/2+MA)*DPR,oy=m.d*a0.y+m.f-(H/2+MA)*DPR;cx.save();cx.setTransform(1,0,0,1,0,0);if(k===1)cx.drawImage(a0,Math.round(ox),Math.round(oy));else cx.drawImage(a0,ox,oy,a0.width*k,a0.height*k);cx.restore()}
 function drawFloorLive(vw,vh,time,cx,fc,part){const P=k=>!part||part===k||(part==='S'&&k[0]==='S');
   const vis=(x,y,m)=>Math.abs(x-fc.x)<vw+m&&Math.abs(y-fc.y)<vh+m;
   const B=biome();if(P('S0')){cx.fillStyle=echoGround(B);cx.beginPath();cx.arc(0,0,ARENA+60,0,TAU);cx.fill();}
@@ -6271,7 +6275,9 @@ function drawFloorLive(vw,vh,time,cx,fc,part){const P=k=>!part||part===k||(part=
   if(P('A3')){
   cx.strokeStyle='rgba(143,245,227,.1)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,110,0,TAU);cx.stroke();
   const g=cx.createRadialGradient(0,0,ARENA-120,0,0,ARENA+40);g.addColorStop(0,'rgba(11,58,110,0)');g.addColorStop(1,'rgba(11,58,110,.85)');
-  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,ARENA+40,0,TAU);cx.fill();
+  /* the vignette is fully transparent inside ARENA-120, so only its ring is filled: the same pixels, but in the middle of the arena
+     (most of the time) there is nothing to paint, where a fill of the whole disc cost ~6 ms every time the live floor layer was rebuilt */
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,ARENA+40,0,TAU);cx.arc(0,0,ARENA-120,0,TAU,true);cx.fill();
   cx.fillStyle='#0b3a6e';cx.beginPath();cx.arc(0,0,ARENA+3000,0,TAU);cx.arc(0,0,ARENA+40,0,TAU,true);cx.fill();
   cx.strokeStyle=B.edge;cx.lineWidth=2;cx.setLineDash([10,14]);cx.beginPath();cx.arc(0,0,ARENA,0,TAU);cx.stroke();cx.setLineDash([]);
   for(const t of ringTrees){if(!vis(t.x,t.y,t.r))continue;cx.fillStyle='rgba(4,20,40,.45)';cx.beginPath();cx.ellipse(t.x+t.r*.18,t.y+t.r*.25,t.r*1.05,t.r*.95,0,0,TAU);cx.fill();
