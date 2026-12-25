@@ -6682,7 +6682,7 @@ function vitDraw(M){for(const c of M.caps){const born=clamp((M.time-c.born)/.4,0
     cx.globalCompositeOperation='lighter';cx.globalAlpha=.6+.25*Math.sin(M.time*5+c.ph);cx.drawImage(glow('rgba(255,240,180,1)'),x-28,y-28,56,56);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
     cx.strokeStyle=`rgba(255,255,255,${.35+.2*Math.sin(M.time*4+c.ph)})`;cx.lineWidth=1.2;cx.beginPath();cx.arc(x,y,16+Math.sin(M.time*4+c.ph)*2,0,TAU);cx.stroke();
     drawVit(cx,c.k,x,y,11*s,Math.sin(M.time*1.5+c.ph)*.5,M.time)}
-  const act=VKEYS.filter(k=>vOn(k));if(act.length){cx.globalAlpha=.18+.08*Math.sin(M.time*4);for(const [i,k] of act.entries()){cx.strokeStyle=VIT[k].col[0];cx.lineWidth=3;cx.beginPath();cx.arc(ICORE.x,ICORE.y,ICORE.r+10+i*6,0,TAU);cx.stroke()}cx.globalAlpha=1}}
+  const act=VKEYS.filter(k=>vOn(k));if(act.length){cx.globalAlpha=.18+.08*Math.sin(M.time*4);for(const [i,k] of act.entries()){cx.strokeStyle=VIT[k].col[0];cx.lineWidth=3;cx.beginPath();cx.arc(ICORE.x,ICORE.y,CS*.92+8+i*5,0,TAU);cx.stroke()}cx.globalAlpha=1}}
 
 function imHideHud(){$('vitBar').hidden=true;$('imHud').hidden=true;$('feverBtn').hidden=true;$('antiBtn').hidden=true;$('imSheet').hidden=true;$('brushChip').hidden=true;$('tip').hidden=true;tipTimer=0}
 
@@ -7286,19 +7286,22 @@ function imGluSpr(){if(imGluC.s)return imGluC.s;const S2=96,c=document.createEle
   for(const [x,y,r,a] of [[m-18,m+14,4.5,.3],[m+17,m+16,4,-.4],[m+4,m+21,3.2,.8]]){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#fffdf4';g.strokeStyle='#b88a30';g.lineWidth=1;g.fillRect(-r,-r,r*2,r*2);g.strokeRect(-r,-r,r*2,r*2);g.fillStyle='rgba(200,150,60,.4)';g.fillRect(-r,0,r*2,r);g.fillStyle='#fff';g.fillRect(-r+1,-r+1,r*.6,r*.6);g.restore()}
   g.fillStyle='#fff';for(const [x,y,s] of [[m+22,m-14,3],[m-22,m-6,2.2],[m+12,m-26,1.6]]){g.beginPath();g.moveTo(x,y-s*2);g.lineTo(x+s*.5,y-s*.5);g.lineTo(x+s*2,y);g.lineTo(x+s*.5,y+s*.5);g.lineTo(x,y+s*2);g.lineTo(x-s*.5,y+s*.5);g.lineTo(x-s*2,y);g.lineTo(x-s*.5,y-s*.5);g.closePath();g.fill()}
   return imGluC.s=c}
+/* the core is drawn to fit its own 2x2 cells: it used to reach almost a whole cell past them, so the player's cells built
+   right next to it (the natural place to defend it) disappeared under the lobes and the HP ring, and green mitochondria
+   blended into the green lobes. VR is the drawn radius; ICORE.r stays the gameplay radius. */
 function drawThymus(g,M,t){
-  const x=ICORE.x,y=ICORE.y,low=M.coreHp<M.coreMax*.3,pr=1+Math.sin(t*(low?8:3))*.04,col=low?'255,107,107':'92,255,157';
-  g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.drawImage(glow(`rgba(${col},1)`),x-62,y-62,124,124);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+  const x=ICORE.x,y=ICORE.y,VR=CS*.92,low=M.coreHp<M.coreMax*.3,pr=1+Math.sin(t*(low?8:3))*.04,col=low?'255,107,107':'92,255,157';
+  g.globalCompositeOperation='lighter';g.globalAlpha=.5;g.drawImage(glow(`rgba(${col},1)`),x-VR*1.6,y-VR*1.6,VR*3.2,VR*3.2);g.globalAlpha=1;g.globalCompositeOperation='source-over';
   // soft shadow + breathing painted cell
-  g.fillStyle='rgba(20,0,10,.35)';g.beginPath();g.ellipse(x+3,y+6,ICORE.r*1.05,ICORE.r*.95,0,0,TAU);g.fill();
-  const D=ICORE.r*2.95*pr;g.save();g.translate(x,y);g.rotate(Math.sin(t*.4)*.08);g.scale(1+Math.sin(t*2.1)*.02,1-Math.sin(t*2.1)*.02);g.drawImage(imCoreSpr(low),-D/2,-D/2,D,D);g.restore();
+  g.fillStyle='rgba(20,0,10,.35)';g.beginPath();g.ellipse(x+2,y+4,VR*.98,VR*.88,0,0,TAU);g.fill();
+  const D=VR*2.75*pr;g.save();g.translate(x,y);g.rotate(Math.sin(t*.4)*.08);g.scale(1+Math.sin(t*2.1)*.02,1-Math.sin(t*2.1)*.02);g.drawImage(imCoreSpr(low),-D/2,-D/2,D,D);g.restore();
   // hp ring: dark track + glowing fill + end cap
-  const RR=ICORE.r+11,f=clamp(M.coreHp/M.coreMax,0,1),a0=-Math.PI/2,a1=a0+TAU*f;g.lineCap='round';
-  g.strokeStyle='rgba(20,4,14,.7)';g.lineWidth=7;g.beginPath();g.arc(x,y,RR,0,TAU);g.stroke();
-  g.strokeStyle=low?'#ff6b6b':'#4ff0a0';g.lineWidth=4.5;g.beginPath();g.arc(x,y,RR,a0,a1);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.arc(x,y,RR-1,a0,a1);g.stroke();
-  g.fillStyle='#ffffff';g.beginPath();g.arc(x+Math.cos(a1)*RR,y+Math.sin(a1)*RR,2.6,0,TAU);g.fill();g.lineCap='butt';
+  const RR=VR+3,f=clamp(M.coreHp/M.coreMax,0,1),a0=-Math.PI/2,a1=a0+TAU*f;g.lineCap='round';
+  g.strokeStyle='rgba(20,4,14,.7)';g.lineWidth=5.5;g.beginPath();g.arc(x,y,RR,0,TAU);g.stroke();
+  g.strokeStyle=low?'#ff6b6b':'#4ff0a0';g.lineWidth=3.6;g.beginPath();g.arc(x,y,RR,a0,a1);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.2;g.beginPath();g.arc(x,y,RR-1,a0,a1);g.stroke();
+  g.fillStyle='#ffffff';g.beginPath();g.arc(x+Math.cos(a1)*RR,y+Math.sin(a1)*RR,2.2,0,TAU);g.fill();g.lineCap='butt';
   // label pill
-  /* keep the label at least ~10px on screen, even when the field is shrunk to fit a landscape phone */const ks=Math.abs(g.getTransform().a)/(typeof DPR==='number'&&DPR?DPR:1)||1,fs=Math.max(8,Math.min(18,10/ks)),lbl='ЯДРО '+Math.ceil(M.coreHp),ly=y+RR+fs*1.5;g.font=`800 ${fs}px Commissioner, sans-serif`;const tw=g.measureText(lbl).width+fs*1.75;g.fillStyle='rgba(20,6,16,.75)';g.beginPath();g.roundRect(x-tw/2,ly-fs*.81,tw,fs*1.62,fs*.81);g.fill();g.strokeStyle=low?'rgba(255,120,120,.8)':'rgba(120,255,180,.7)';g.lineWidth=1;g.stroke();
+  /* keep the label at least ~10px on screen, even when the field is shrunk to fit a landscape phone */const ks=Math.abs(g.getTransform().a)/(typeof DPR==='number'&&DPR?DPR:1)||1,fs=Math.max(8,Math.min(18,10/ks)),lbl='ЯДРО '+Math.ceil(M.coreHp),ly=y+RR+fs*.35;g.font=`800 ${fs}px Commissioner, sans-serif`;const tw=g.measureText(lbl).width+fs*1.75;g.fillStyle='rgba(20,6,16,.75)';g.beginPath();g.roundRect(x-tw/2,ly-fs*.81,tw,fs*1.62,fs*.81);g.fill();g.strokeStyle=low?'rgba(255,120,120,.8)':'rgba(120,255,180,.7)';g.lineWidth=1;g.stroke();
   g.fillStyle=low?'#ffd0d0':'#d8ffe8';g.textAlign='center';g.textBaseline='middle';g.fillText(lbl,x,ly+.5);
 }
 function drawImMenu(t){
