@@ -8501,7 +8501,7 @@ function cbResolve(){
   CB.chain++;CB.maxChain=Math.max(CB.maxChain||0,CB.chain);const base=(rows?[0,100,300,500,800][Math.min(rows,4)]+Math.max(0,rows-4)*300:0)+groupCells*15;
   const pts=Math.round(base*(1+(CB.chain-1)*.5)*CB.level);CB.score+=pts;CB.lines+=rows;CB.clears+=rows+groups;
   const midY=[...m].reduce((s2,k)=>s2+Math.floor(k/CBW),0)/m.size;
-  CB.texts.push({x:CBW/2-.5,y:midY,txt:(CB.chain>1?`КАСКАД ×${CB.chain}  `:'')+'+'+pts,life:1.1,col:CB.chain>1?'#ffcf5a':'#ffffff'});
+  CB.texts.push({x:CBW/2-.5,y:midY,txt:(CB.chain>1?`×${CB.chain}  `:'')+'+'+pts,life:1.1,col:CB.chain>1?'#ffcf5a':'#ffffff'});
   if(CB.chain>=2){banner(`КАСКАД ×${CB.chain}`);cbTip('cb_chain','Каскад! Кристаллы упали и собрали новый ряд или группу. Каждое звено цепи увеличивает очки.')}
   if(stones)cbTip('cb_stone2','Камни рядом с расколотой группой тоже разбиваются.');
   if(groups&&!rows)cbTip('cb_group','4 одинаковых кристалла рядом раскалываются, даже если ряд не заполнен.');
@@ -8844,7 +8844,14 @@ function cbRender(){
   if(C.rings&&C.rings.length){cx.save();cx.globalCompositeOperation='lighter';for(const r of C.rings){const a=clamp(r.life/r.max,0,1),u=1-a;if(r.row){const Y=L.oy+r.y*cs,hh=cs*(.5+u*1.1);const rg=cx.createLinearGradient(0,Y-hh,0,Y+hh);rg.addColorStop(0,'rgba(255,246,216,0)');rg.addColorStop(.5,crRGBA(r.col,.7*a));rg.addColorStop(1,'rgba(255,246,216,0)');cx.fillStyle=rg;cx.fillRect(L.ox-cs*.3,Y-hh,L.bw+cs*.6,hh*2);continue}
      const rr2=cs*(r.r0+(r.r1-r.r0)*(1-a*a));cx.strokeStyle=crRGBA(r.col,.9*a);cx.lineWidth=Math.max(1.5,cs*.22*a);cx.beginPath();cx.arc(L.ox+r.x*cs,L.oy+r.y*cs,rr2,0,TAU);cx.stroke();cx.globalAlpha=.5*a;cx.drawImage(glow(crRGBA(r.col,1)),L.ox+r.x*cs-rr2,L.oy+r.y*cs-rr2,rr2*2,rr2*2);cx.globalAlpha=1}cx.restore()}
   cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
-  /* score pops: jumps in big, settles, then floats away */for(const t of C.texts){if(t.l0==null)t.l0=t.life;const ag=t.l0-t.life,sc=ag<.12?.4+ag/.12*.85:1.25-Math.min(.25,(ag-.12)*1.4),big=/КАСКАД|CASCADE|ЧИСТАЯ|БУМ|МОЛНИЯ/.test(t.txt)||t.col!=='#ffffff';cx.globalAlpha=clamp(t.life*1.6,0,1);const x=clamp(L.ox+(t.x+.5)*cs,L.ox+cs*2.2,L.ox+L.bw-cs*2.2),y=L.oy+(t.y+.5)*cs;cx.save();cx.translate(x,y);cx.scale(sc,sc);cx.font='900 '+Math.round(cs*(big?.7:.6))+'px Rubik, Commissioner, sans-serif';cx.lineWidth=Math.max(3,cs*.2);cx.strokeStyle='#120a2a';cx.strokeText(t.txt,0,cs*.04);cx.fillStyle=t.col;cx.fillText(t.txt,0,0);cx.fillStyle='rgba(255,255,255,.35)';cx.restore()}cx.globalAlpha=1;
+  /* score pops: jumps in big, settles, then floats away. A cascade, a lightning row and the score of each link all used to pop at
+     the same spot over the cleared rows and pile into one unreadable smear; now the newest pop keeps its place and older ones that
+     would overlap it are lifted just above, sliding there smoothly, so every pop of a chain stays readable. */
+  {cx.font='900 '+Math.round(cs*.7)+'px Rubik, Commissioner, sans-serif';const placed=[];
+   for(let i=C.texts.length-1;i>=0;i--){const t=C.texts[i];if(t.tw==null||t.tcs!==cs){t.tw=cx.measureText(t.txt).width/cs*1.25+.5;t.tcs=cs}
+     const tx=clamp(t.x+.5,2.2,CBW-2.2);let ty=t.y,moved=true,n=0;while(moved&&n++<12){moved=false;for(const p of placed)if(Math.abs(tx-p.x)<(t.tw+p.w)/2&&Math.abs(ty-p.y)<1.05){ty=p.y-1.05;moved=true}}
+     placed.push({x:tx,y:ty,w:t.tw});const dy=ty-t.y;t.sdy=t.sdy==null?dy:t.sdy+(dy-t.sdy)*.25}}
+  for(const t of C.texts){if(t.l0==null)t.l0=t.life;const ag=t.l0-t.life,sc=ag<.12?.4+ag/.12*.85:1.25-Math.min(.25,(ag-.12)*1.4),big=/КАСКАД|CASCADE|ЧИСТАЯ|БУМ|МОЛНИЯ/.test(t.txt)||t.col!=='#ffffff';cx.globalAlpha=clamp(t.life*1.6,0,1);const x=clamp(L.ox+(t.x+.5)*cs,L.ox+cs*2.2,L.ox+L.bw-cs*2.2),y=L.oy+(t.y+(t.sdy||0)+.5)*cs;cx.save();cx.translate(x,y);cx.scale(sc,sc);cx.font='900 '+Math.round(cs*(big?.7:.6))+'px Rubik, Commissioner, sans-serif';cx.lineWidth=Math.max(3,cs*.2);cx.strokeStyle='#120a2a';cx.strokeText(t.txt,0,cs*.04);cx.fillStyle=t.col;cx.fillText(t.txt,0,0);cx.fillStyle='rgba(255,255,255,.35)';cx.restore()}cx.globalAlpha=1;
   cx.restore();
   // top panel: hold, score, next
   if(L.land){cbSidePanels(L,C);cbEventDraw(L);return}
