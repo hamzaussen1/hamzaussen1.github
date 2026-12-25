@@ -6136,7 +6136,9 @@ function drawFloor(vw,vh,time){
   else if(L.sb||!fits(L.s[0],MS,.4)){if(!L.sb){L.sb={k:0};begin(L.s[1],MS)}const c=L.s[1];sPart(c,['S0','S1','S2'][L.sb.k++]);if(L.sb.k>2){c.ok=true;L.s=[c,L.s[0]];L.sb=null}}
   // live layer
   if(!fits(L.a[0],MA,.95)){const c=L.a[0];begin(c,MA);for(const k of ['A1','A2','A3'])aPart(c,k);c.ok=true;L.ab=null}
-  else if(L.ab||time-L.a[0].t>=.05||time<L.a[0].t){if(!L.ab){L.ab={k:0};begin(L.a[1],MA)}const c=L.a[1];aPart(c,['A1','A2','A3'][L.ab.k++]);if(L.ab.k>2){c.ok=true;L.a=[c,L.a[0]];L.ab=null}}
+  /* rebuilt ten times a second, not twenty: everything on it moves under half a pixel in a tenth of a second (grass sways, canopy shade,
+     rune circles), and at twenty the heavy first slice landed on every third frame, so one frame in three overran (17-23 ms) */
+  else if(L.ab||time-L.a[0].t>=.1||time<L.a[0].t){if(!L.ab){L.ab={k:0};begin(L.a[1],MA)}const c=L.a[1];aPart(c,['A1','A2','A3'][L.ab.k++]);if(L.ab.k>2){c.ok=true;L.a=[c,L.a[0]];L.ab=null}}
   /* at 1:1 the layer is put on whole device pixels: a fractional offset (every frame while the camera moves) made the browser filter
      the whole screen-sized layer, ~6 ms a frame; the floor can now be off by under half a device pixel, which nobody can see */
   const a0=L.a[0],k=DPR/FD,ox=m.a*a0.x+m.e-(W/2+MA)*DPR,oy=m.d*a0.y+m.f-(H/2+MA)*DPR;cx.save();cx.setTransform(1,0,0,1,0,0);if(k===1)cx.drawImage(a0,Math.round(ox),Math.round(oy));else cx.drawImage(a0,ox,oy,a0.width*k,a0.height*k);cx.restore()}
@@ -6352,6 +6354,14 @@ function drawBoss(e,t){
   }
   cx.restore();
 }
+/* The red ring under every enemy (a glow and a crawling dashed line) was built from a fresh gradient and a dashed arc for each enemy
+   every frame, about 5 ms with a full wave on screen. It is painted once per size in twelve steps of the dash crawl, at full pulse,
+   and copied; the pulse is the copy's opacity. */
+const ENR=new Map();let ECV=null;/* the forest's edge shading, painted once per screen size */
+function enemyRing(rx,ry,t){const q=Math.max(4,Math.round(rx)),f=ry/rx,ph=Math.floor(((t*.8/.57)%1+1)%1*12),key=q+'|'+Math.round(f*20)+'|'+ph+'|'+Math.round(DPR*ZOOM*4);let c=ENR.get(key);if(c)return c;
+  if(ENR.size>400)ENR.clear();const sc=Math.min(3,DPR*ZOOM),h=q*1.15+2,N=Math.ceil(h*2*sc);c=document.createElement('canvas');c.width=c.height=N;c.h=h;const g=c.getContext('2d');g.setTransform(sc,0,0,sc,N/2,N/2);
+  const rg=g.createRadialGradient(0,0,q*.35,0,0,q*1.15);rg.addColorStop(0,'rgba(255,60,70,0)');rg.addColorStop(.7,'rgba(255,60,70,.65)');rg.addColorStop(1,'rgba(255,60,70,0)');g.fillStyle=rg;g.beginPath();g.arc(0,0,q*1.15,0,TAU);g.fill();
+  g.strokeStyle='rgba(255,150,130,.95)';g.lineWidth=2/f;g.setLineDash([q*.35,q*.22]);g.lineDashOffset=-ph/12*q*.57;g.beginPath();g.arc(0,0,q*.92,0,TAU);g.stroke();ENR.set(key,c);return c}
 function render(){
   cx.setTransform(DPR,0,0,DPR,0,0);
   attract+=1/60;
@@ -6422,7 +6432,7 @@ function render(){
     const img=enemySprite(e,fr),wimg=e.fl>0?whiteOf(e.type+fr,img):null,vs=evs(e);
     const bob=e.type==='eraser'?Math.sin(S.time*3+e.ph)*2:0,sc=Math.min(1,e.born*5)*(e.r/ET[e.type].r)*vs;
     if(e.elite){cx.globalCompositeOperation='lighter';cx.globalAlpha=.7;cx.drawImage(glow('rgba(255,200,80,1)'),e.x-e.r*2,e.y-e.r*2,e.r*4,e.r*4);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.strokeStyle='#ffd77a';cx.lineWidth=2;cx.beginPath();cx.arc(e.x,e.y,e.r*1.25,-Math.PI/2,-Math.PI/2+TAU*e.hp/e.maxHp);cx.stroke()}
-    {const pr=.55+.45*Math.sin(S.time*4+e.ph),gy=e.y+e.r*vs*.95,rx=e.r*vs*1.2,ry=e.r*vs*.42;cx.save();cx.translate(e.x,gy);cx.scale(1,ry/rx);const rg=cx.createRadialGradient(0,0,rx*.35,0,0,rx*1.15);rg.addColorStop(0,'rgba(255,60,70,0)');rg.addColorStop(.7,`rgba(255,60,70,${.4+.25*pr})`);rg.addColorStop(1,'rgba(255,60,70,0)');cx.fillStyle=rg;cx.beginPath();cx.arc(0,0,rx*1.15,0,TAU);cx.fill();cx.strokeStyle=`rgba(255,150,130,${.65+.3*pr})`;cx.lineWidth=2*rx/ry;cx.setLineDash([rx*.35,rx*.22]);cx.lineDashOffset=-S.time*rx*.8;cx.beginPath();cx.arc(0,0,rx*.92,0,TAU);cx.stroke();cx.setLineDash([]);cx.restore()}
+    {const pr=.55+.45*Math.sin(S.time*4+e.ph),gy=e.y+e.r*vs*.95,rx=e.r*vs*1.2,ry=e.r*vs*.42,rs=enemyRing(rx,ry,S.time);cx.save();cx.globalAlpha=(.4+.25*pr)/.65;cx.translate(e.x,gy);cx.scale(1,ry/rx);cx.drawImage(rs,-rs.h,-rs.h,rs.h*2,rs.h*2);cx.restore()}
     const sq=e.fl>0?.8:1+Math.sin(S.time*9+e.ph)*.05;
     cx.save();cx.translate(e.x,e.y+bob+e.r*vs*(1-sq));cx.scale(e.face*sc*(2-sq),sc*sq);cx.drawImage(img,-img.half,-img.half,img.half*2,img.half*2);/* hit flash over the painted sprite, not a flat white blob */if(wimg){cx.globalAlpha=.7;cx.drawImage(wimg,-img.half,-img.half,img.half*2,img.half*2);cx.globalAlpha=1}cx.restore();
     if(e.elite){const y=e.y-e.r*1.35-8;cx.fillStyle='#ffd77a';cx.strokeStyle='#7a4a12';cx.lineWidth=1.2;cx.beginPath();cx.moveTo(e.x-10,y+7);cx.lineTo(e.x-10,y-2);cx.lineTo(e.x-5,y+2);cx.lineTo(e.x,y-6);cx.lineTo(e.x+5,y+2);cx.lineTo(e.x+10,y-2);cx.lineTo(e.x+10,y+7);cx.closePath();cx.fill();cx.stroke()}
@@ -6483,7 +6493,8 @@ function render(){
   // biome ambience: drifting leaves, bubbles, dust or ash (never glowing, so it never looks collectible)
   drawAmbience();
   // atmosphere
-  let g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.8);g.addColorStop(0,'rgba(2,10,14,0)');g.addColorStop(1,'rgba(2,10,14,.35)');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  let g;{const k=W+'x'+H+'x'+DPR;if(!ECV||ECV.k!==k){ECV=document.createElement('canvas');ECV.width=Math.ceil(W*DPR);ECV.height=Math.ceil(H*DPR);ECV.k=k;const q=ECV.getContext('2d');q.setTransform(DPR,0,0,DPR,0,0);const vg=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(2,10,14,0)');vg.addColorStop(1,'rgba(2,10,14,.35)');q.fillStyle=vg;q.fillRect(0,0,W,H)}
+    cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(ECV,0,0);cx.restore()}
   if(S.rewind>0){cx.fillStyle=`rgba(143,245,227,${S.rewind*.3})`;cx.fillRect(0,0,W,H)}
   if(S.hurt>0||S.p.hp/S.p.maxHp<.3){const a=S.hurt>0?S.hurt*1.1:.18+Math.sin(S.time*6)*.08;g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,90,80,0)');g.addColorStop(1,`rgba(255,90,80,${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
   if(joy&&S.mode==='play')drawJoy(joy.ox,joy.oy,joy.x,joy.y,'143,245,227');
