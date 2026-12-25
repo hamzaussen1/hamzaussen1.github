@@ -3832,6 +3832,25 @@ body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:10.
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{font-size:10px!important;padding-left:48px!important;padding-right:4px!important;letter-spacing:0!important}
 }
 
+/* v193 Kitchen «next wave» ticket: an order slip clipped above the field on upright phones, listing the bugs of the coming wave */
+#ktNext{position:fixed;left:50%;z-index:4;transform:translate(-50%,-50%) rotate(-.6deg);pointer-events:none;width:max-content;max-width:calc(100vw - 28px);padding:9px 14px 11px;border-radius:4px 4px 10px 10px;
+ background:linear-gradient(#fffaf0,#f6e8cc);color:#5a3414;box-shadow:0 1px 0 #fff inset,0 -2px 0 #e6d2a8 inset,0 6px 14px #0007,0 2px 0 #8a5a2e;animation:knIn .35s cubic-bezier(.3,1.5,.5,1)}
+#ktNext::before{content:"";position:absolute;left:50%;top:-7px;width:44px;height:12px;margin-left:-22px;border-radius:4px;background:linear-gradient(#e8c060,#a87a28);box-shadow:0 2px 0 #5a3a10,inset 0 1px 0 #fff6c8}
+#ktNext::after{content:"";position:absolute;left:8px;right:8px;bottom:-5px;height:6px;background:radial-gradient(circle at 5px 0,#f6e8cc 4px,transparent 4.5px) 0 0/10px 6px repeat-x}
+#ktNext .kn-h{display:flex;align-items:baseline;justify-content:center;gap:8px;font:900 12px/1 Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a3a14}
+#ktNext .kn-h i{font:700 11px/1 Rubik,sans-serif;font-style:normal;letter-spacing:0;text-transform:none;color:#a0764a}
+#ktNext .kn-row{display:flex;justify-content:center;gap:6px;margin-top:6px;border-top:1.5px dashed #d8bc8a;padding-top:6px}
+#ktNext figure{position:relative;margin:0;width:50px;text-align:center}
+#ktNext figure img{display:block;width:44px;height:44px;margin:0 auto -2px;filter:drop-shadow(0 2px 1px #5a34144d)}
+#ktNext figure b{position:absolute;right:0;top:26px;padding:1px 5px;border-radius:8px;font:900 11px/1.2 Rubik,sans-serif;color:#fff;background:linear-gradient(#e0703a,#b0401a);box-shadow:0 1px 0 #5a1a08}
+#ktNext figure figcaption{font:700 9px/1.1 Rubik,sans-serif;color:#7a5230;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ktNext figure.boss img{filter:drop-shadow(0 0 4px #ff5a3a) drop-shadow(0 2px 1px #5a1414)}
+#ktNext figure.boss figcaption{color:#c02a1a}
+#ktNext figure.more{display:flex;align-items:center;justify-content:center}
+#ktNext figure.more b{position:static;font-size:13px}
+#ktNext.slim{padding:6px 12px 8px}#ktNext.slim .kn-row{margin-top:4px;padding-top:4px}#ktNext.slim figure img{width:32px;height:32px}#ktNext.slim figure b{top:18px}#ktNext.slim figure figcaption{display:none}
+@keyframes knIn{0%{opacity:0;transform:translate(-50%,-80%) rotate(-4deg)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-.6deg)}}
+@media (prefers-reduced-motion:reduce){#ktNext{animation:none}}
 /* v192 Deep result screen: the hold. Parts and treasures brought up were one line of plain text; now a riveted cargo bay of painted slots with counts that fill in one by one */
 body[data-m="deep"]:is(#_#_#_#_#_#_#_,body) #over #buildO{display:block!important;padding:0!important;margin:6px 0 0!important;max-height:none!important;overflow:visible!important;background:none!important;box-shadow:none!important;border:0!important}
 body[data-m="deep"]:is(#_#_#_#_#_#_#_,body) #over #buildO:empty{display:none!important}
@@ -4018,7 +4037,7 @@ body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div>b{font-size:
   <button id="cbDown" aria-label="Вниз"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v12M7 12l5 5 5-5"/></svg></button>
   <button id="cbDrop" class="drop" aria-label="Бросить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></button>
 </div>
-<div id="ktHud" hidden><div class="ktSugar" aria-label="Сахар"><i class="cube"></i><b id="ktSugarN">0</b></div><div class="ktWave"><span id="ktWaveL">ВОЛНА</span><div class="tube"><i id="ktWaveBar"></i></div></div><div id="ktCake" aria-label="Торт"></div><button id="ktSpeed" aria-label="Скорость">×1</button><button id="ktPause" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button></div>
+<div id="ktNext" hidden aria-live="polite"></div><div id="ktHud" hidden><div class="ktSugar" aria-label="Сахар"><i class="cube"></i><b id="ktSugarN">0</b></div><div class="ktWave"><span id="ktWaveL">ВОЛНА</span><div class="tube"><i id="ktWaveBar"></i></div></div><div id="ktCake" aria-label="Торт"></div><button id="ktSpeed" aria-label="Скорость">×1</button><button id="ktPause" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button></div>
 <div id="ktRotate" hidden><div class="rotCard"><span class="rotMed"><svg class="rotArt" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="rotBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7aa8"/><stop offset="1" stop-color="#2a3454"/></linearGradient><linearGradient id="rotScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset=".55" stop-color="#5ab0ec"/><stop offset="1" stop-color="#2a6ac0"/></linearGradient></defs><g class="ph1"><rect x="22" y="9" width="20" height="34" rx="4.5" fill="url(#rotBody)" stroke="#1a1430" stroke-width="2"/><rect x="24.5" y="13" width="15" height="25" rx="1.5" fill="#1a2a4a"/></g><g class="ph2"><rect x="12" y="29" width="38" height="22" rx="4.5" fill="url(#rotBody)" stroke="#1a1430" stroke-width="2"/><rect x="16" y="31.5" width="30" height="17" rx="1.5" fill="url(#rotScr)"/><path d="M19 45l6-6 4 3 6-7 8 10z" fill="#5ad07a"/><circle cx="39" cy="36" r="2.2" fill="#fff6c0"/><path d="M17 33h12" stroke="#fff8" stroke-width="1.5" stroke-linecap="round"/></g><path class="rotArr" d="M48 11a17 17 0 0 1 6 13" fill="none" stroke="#ffd23a" stroke-width="3.2" stroke-linecap="round"/><path class="rotArr" d="M50.5 22l3.8 3.4 2.6-4.6" fill="none" stroke="#ffd23a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Поверни телефон</b><p>Кухня горизонтальная, так предметы и жуки крупнее.</p><button class="ktRotBtn" id="ktRotOk">Играть так</button></div></div>
 <div id="ktBar" hidden><div id="ktCards"></div><button id="ktShovel" aria-label="Лопатка"><svg viewBox="0 0 24 24"><path d="M14 4l6 6-3 1-4-4zM13 7l-8 8a2 2 0 003 3l8-8M4 20l2-2"/></svg></button></div>
 <div id="dnHud" hidden><div class="crPill"><i class="coin"></i><b id="crCoins">0</b></div><div class="crPill luck" id="crLuckW"><svg viewBox="0 0 24 24"><g fill="#6ad07a" stroke="#0a3a1a" stroke-width=".8"><circle cx="8.5" cy="8.5" r="4"/><circle cx="15.5" cy="8.5" r="4"/><circle cx="8.5" cy="15.5" r="4"/><circle cx="15.5" cy="15.5" r="4"/></g><circle cx="12" cy="12" r="2" fill="#bff8c0"/></svg><b id="crLuck">+0%</b></div><div class="crLvl" id="crLvl"></div><button id="dnPause" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button></div>
@@ -9485,7 +9504,7 @@ function ktStart(g){
 function ktOrient(){const land=ktLand();document.body.classList.toggle('ktLand',!!KT&&land);$('ktRotate').hidden=!KT||land||KT.rotOk||KT.mode!=='play'}
 $('ktRotOk').onclick=()=>{if(KT){KT.rotOk=1;ktOrient()}};
 addEventListener('resize',()=>{if(KT)ktOrient()});
-function ktHideHud(){$('ktHud').hidden=true;$('ktBar').hidden=true;$('ktRotate').hidden=true;document.body.classList.remove('ktLand');$('tip').hidden=true;$('tip').classList.remove('kt');tipTimer=0}
+function ktHideHud(){$('ktHud').hidden=true;$('ktNext').hidden=true;ktHudC.next=null;$('ktBar').hidden=true;$('ktRotate').hidden=true;document.body.classList.remove('ktLand');$('tip').hidden=true;$('tip').classList.remove('kt');tipTimer=0}
 function ktTip(key,text,once){if(once){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips)}const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.remove('im','dp','cb');el.classList.add('kt');el.style.visibility='visible';tipTimer=once?7:4}
 // ---- cards
 const kIcon={};
@@ -9515,7 +9534,28 @@ function ktHud(){const K=KT;const set=(id,v)=>{if(ktHudC[id]!==v){ktHudC[id]=v;$
   set('ktSugarN',K.mini?'★':String(Math.floor(K.sugar)));const lv=(K.loc+1)+'-'+(K.cfg.n+1);
   set('ktWaveL',K.phase==='prep'?(K.wave===0?kTr('УР. ','LV ')+lv+kTr(' · ПОДГОТОВКА',' · GET READY'):kTr('ВОЛНА ','WAVE ')+(K.wave+1)+kTr(' · через ',' · in ')+Math.ceil(K.phT)+kTr(' с',' s')):kTr('УР. ','LV ')+lv+' · '+kTr('ВОЛНА ','WAVE ')+K.wave+' / '+K.waves);
   const total=K.waveTotal||1,left=K.queue.length+K.bugs.length;$('ktWaveBar').style.width=(K.phase==='prep'?(1-K.phT/(K.wave===0?(K.g<12?20:15):7))*100:(1-left/total)*100)+'%';
+  ktNextUI(K);
   const ck=String(K.lives);if(ktHudC.cake!==ck){ktHudC.cake=ck;$('ktCake').innerHTML=[0,1,2].map(i=>`<i class="${i<K.lives?'on':''}"></i>`).join('')}}
+/* «next wave» board in the empty wall above the field (upright phones): which bugs and how many, during the countdown; while a wave
+   walks in, the ones still on their way. Bug portraits are the game's own bug drawings, baked once per kind. */
+const ktBugIcoC={};
+function ktBugIco(k){if(ktBugIcoC[k])return ktBugIcoC[k];const c=document.createElement('canvas');c.width=c.height=72;const g=c.getContext('2d');const B=KBUG[k];
+  try{g.translate(36,36);drawKBug(g,{type:k,ph:.6,seed:2,born:-99,flash:0,hp:1,max:1,c:0,x:0,y:0,eat:0},0,B.fly?10:2,B.boss?62:108,0,null)}catch(e){}
+  return ktBugIcoC[k]=c.toDataURL()}
+function ktNextUI(K){const el=$('ktNext');if(!el)return;const L=ktLayout();
+  if(K.phase==='prep'&&K.wave<K.waves&&K.nextQW!==K.wave+1){K.nextQ=ktMakeQ(K.wave+1);K.nextQW=K.wave+1}
+  const src=K.phase==='prep'?(K.wave<K.waves?K.nextQ:null):K.queue;
+  const hb=ktHudC.hb!=null&&ktHudC.hbk===W+'x'+H?ktHudC.hb:(ktHudC.hbk=W+'x'+H,ktHudC.hb=$('ktHud').getBoundingClientRect().bottom||90);
+  const band=L.oy-L.ch*.5-14-hb;const show=!L.land&&!!src&&src.length>0&&band>=50;
+  if(!show){if(!el.hidden)el.hidden=true;return}
+  const cnt={},order=[];for(const k of src){if(!cnt[k]){cnt[k]=0;order.push(k)}cnt[k]++}
+  const title=K.phase==='prep'?(K.wave===0?kTr('Первая волна','First wave'):(K.wave+1===K.waves?kTr('Последняя волна','Final wave'):kTr('Волна ','Wave ')+(K.wave+1))):kTr('Ещё в пути','Still coming');
+  const key=title+'|'+order.map(k=>k+cnt[k]).join(',')+'|'+Math.round(band>96?1:0);
+  if(ktHudC.next!==key){ktHudC.next=key;const max=6,shown=order.slice(0,max),more=order.length-shown.length;
+    el.classList.toggle('slim',band<104);
+    el.innerHTML=`<span class="kn-h">${title}<i>${src.length} ${kTr(src.length%10===1&&src.length%100!==11?'жук':src.length%10>=2&&src.length%10<=4&&(src.length%100<12||src.length%100>14)?'жука':'жуков','bugs')}</i></span><div class="kn-row">`+shown.map(k=>`<figure class="${KBUG[k].boss?'boss':''}${KBUG[k].fly?' fly':''}"><img src="${ktBugIco(k)}" alt=""><b>×${cnt[k]}</b><figcaption>${kTr(KBUG[k].n,KBUG[k].en)}</figcaption></figure>`).join('')+(more>0?`<figure class="more"><b>+${more}</b></figure>`:'')+`</div>`}
+  el.style.top=Math.round(hb+band/2)+'px';if(el.hidden){el.hidden=false;ktHudC.nh=0}
+  if(!ktHudC.nh||ktHudC.nhk!==key){ktHudC.nhk=key;ktHudC.nh=el.offsetHeight}if(ktHudC.nh>band-4)el.hidden=true}
 // ---- grid helpers
 function ktCellAt(px,py){const L=ktLayout();const r=KR-1-Math.floor((px-L.ox)/L.cw),c=Math.floor((py-L.oy)/L.ch);if(c<0||c>=KC||r<0||r>=KR)return null;return{c,r}}
 const KRECIPES=[{id:'hot',a:'toaster',b:'pepper',n:'Острый тост',en:'Hot toast',d:'тосты поджигают жуков'},{id:'sweet',a:'jelly',b:'sugar',n:'Сладкое желе',en:'Sweet jelly',d:'желе само восстанавливается'},{id:'cold',a:'kettle',b:'ice',n:'Холодный чай',en:'Iced tea',d:'пар замедляет жуков'}];
@@ -9565,7 +9605,8 @@ function ktSwat(px,py){const K=KT,L=ktLayout();K.swats.push({x:px,y:py,life:.35}
   for(const b of K.bugs){if(b.under||b.dropT>0)continue;const p=kP(L,b.x,b.y),d=Math.hypot(p.x-px,p.y-py)/L.s;if(d<.55){ktDmg(b,7);ktNum(b,7,'#ffd36b');hit=1}else if(d<.95){ktDmg(b,3);ktNum(b,3)}}
   if(hit)vibe(20)}
 // ---- waves
-function ktNextWave(){const K=KT,cfg=K.cfg,g=cfg.g;K.wave++;const w=K.wave,last=w===K.waves;
+/* a wave's bugs are drawn up when its countdown starts (not when it begins), so the «next wave» board can show them in advance */
+function ktMakeQ(w){const K=KT,cfg=K.cfg,g=cfg.g,last=w===K.waves;
   let budget=w===1?Math.min(5,1.6+g*.1):1.6+g*.1+(w-1)*(2+g*.09);if(last)budget*=1.4;if(cfg.type==='mini')budget*=cfg.mini==='swat'?.8:1;
   const types=Object.keys(KBUG).filter(k=>!KBUG[k].boss&&KBUG[k].from<=g&&(w>1||(KBUG[k].w<=1.5&&KBUG[k].spd<=.5))&&!(cfg.mini==='bowl'&&(KBUG[k].fly||KBUG[k].dig||KBUG[k].drop)));const q=[];
   let guard=0;while(budget>0&&guard++<400){const k=types[Math.floor(Math.random()*types.length)],B=KBUG[k];if(B.w>budget+.5&&k!=='ant')continue;if(k==='flea'){if(w===1)continue;q.push(k,k);budget-=B.w*2}else{q.push(k);budget-=B.w}}
@@ -9573,6 +9614,9 @@ function ktNextWave(){const K=KT,cfg=K.cfg,g=cfg.g;K.wave++;const w=K.wave,last=
   // a freshly introduced bug walks in early so its tip makes sense
   const fresh=cfg.mini==='bowl'?null:Object.keys(KBUG).find(k=>!KBUG[k].boss&&(KBUG[k].from===g||KBUG[k].from===g-1));if(fresh&&w===1&&!q.includes(fresh))q.splice(1,0,fresh);
   if(last&&cfg.boss)q.splice(Math.floor(q.length*.4),0,cfg.boss);
+  return q}
+function ktNextWave(){const K=KT,cfg=K.cfg,g=cfg.g;K.wave++;const w=K.wave,last=w===K.waves;
+  const q=K.nextQW===w&&K.nextQ?K.nextQ:ktMakeQ(w);K.nextQ=null;K.nextQW=0;
   K.queue=q;K.waveTotal=q.length;K.spawnGap=w===1?Math.max(g<12?4:3,(14+w)/q.length):Math.max(.42,(11+w)/q.length);if(last)K.spawnGap*=.85;K.spawnT=1;K.phase='wave';
   banner(last&&cfg.boss?kTr('БОСС!','BOSS!'):last?kTr('ПОСЛЕДНЯЯ ВОЛНА','FINAL WAVE'):kTr('ВОЛНА ','WAVE ')+w,last);sfx(last&&cfg.boss?'boss':'wave');if(last)K.shake=6}
 function ktSpawn(k){const K=KT,B=KBUG[k],g=K.cfg.g;let c=g<1&&K.wave===1?2:g<6&&K.wave===1?1+Math.floor(Math.random()*3):Math.floor(Math.random()*KC);if(B.boss)c=2;
