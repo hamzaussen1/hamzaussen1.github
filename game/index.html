@@ -546,7 +546,10 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .ktWave{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;align-items:center}
 .ktWave span{font:800 10px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#fff3d6;text-shadow:0 1px 0 #3a2418;white-space:nowrap}
 .ktWave .tube{width:100%;max-width:200px;height:7px;border-radius:4px;background:#1a0e08;box-shadow:0 0 0 1.5px #fff3d677}.ktWave .tube i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#ffd36b,#ff6b4a)}
-#ktCake{display:flex;gap:3px}#ktCake i{width:14px;height:14px;border-radius:3px 3px 6px 6px;background:#5a3a2a;box-shadow:inset 0 0 0 2px #3a2418}#ktCake i.on{background:linear-gradient(#ffd6e0 40%,#8a4a2a 40%);box-shadow:inset 0 0 0 2px #3a2418}
+#ktCake{display:flex;gap:3px}
+/* upright phones: the wave label is wider than the gap the top bar leaves it, so it spilled over the sugar counter and the
+   cakes (the two numbers a player needs most). There it gets its own row under the bar, where the board never reaches. */
+@media (max-width:560px){body:not(.ktLand) #ktHud{flex-wrap:wrap;row-gap:7px}body:not(.ktLand) #ktHud .ktWave{order:5;flex:1 0 100%;margin-left:-54px}body:not(.ktLand) #ktCake{margin-left:auto}}#ktCake i{width:14px;height:14px;border-radius:3px 3px 6px 6px;background:#5a3a2a;box-shadow:inset 0 0 0 2px #3a2418}#ktCake i.on{background:linear-gradient(#ffd6e0 40%,#8a4a2a 40%);box-shadow:inset 0 0 0 2px #3a2418}
 #ktSpeed,#ktPause{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff3d6;box-shadow:0 3px 0 #3a2418,inset 0 0 0 2px #3a2418;color:#3a2418;font:900 12px Commissioner,sans-serif;flex:none}
 #ktSpeed.on{background:#ffd36b}#ktPause svg{width:11px;height:11px;fill:#3a2418}
 #ktBar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:8px 8px max(10px,env(safe-area-inset-bottom));display:flex;gap:6px;align-items:stretch;background:linear-gradient(transparent,#2b1d1aee 30%);touch-action:pan-x}
