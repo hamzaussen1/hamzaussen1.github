@@ -7038,17 +7038,18 @@ function imPaintTissue(w,h){const d=Math.min(2,DPR),c=document.createElement('ca
   // out-of-focus blood cells drifting in front
   for(let i=0;i<22;i++){const sz=24+R()*70|0,img=imRbc(sz,1);g.globalAlpha=.22+R()*.2;g.save();g.translate(R()*w,R()*h);g.scale(1,.55+R()*.45);g.rotate(R()*3);g.drawImage(img,-sz/2,-sz/2);g.restore()}g.globalAlpha=1;
   for(let i=0;i<500;i++){g.fillStyle=R()<.5?'rgba(255,220,230,.04)':'rgba(0,0,0,.08)';g.fillRect(R()*w,R()*h,1+R()*2,1+R()*2)}
+  /* soft bokeh haze, painted once: it used to be 20 big additive glows redrawn every frame (3-4 ms) for a drift of a few pixels a second */
+  g.globalCompositeOperation='lighter';for(const b of BOKEH){g.globalAlpha=b.a*.7;g.drawImage(glow('rgba(255,150,170,1)'),b.x*w-b.r,b.y*h-b.r,b.r*2,b.r*2)}g.globalAlpha=1;g.globalCompositeOperation='source-over';
   gr=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(10,0,8,.55)');g.fillStyle=gr;g.fillRect(0,0,w,h);return c}
 function imTissue(g,w,h,t){
   t=t||0;if(!imTisC||imTisC.w!==w||imTisC.h!==h||imTisC.d!==DPR)imTisC={w,h,d:DPR,c:imPaintTissue(w,h)};g.drawImage(imTisC.c,0,0,w,h);
-  g.globalCompositeOperation='lighter';
-  for(const b of BOKEH){const x=b.x*w+Math.sin(t*.15+b.ph)*20,y=b.y*h+Math.cos(t*.12+b.ph)*16;g.globalAlpha=b.a*.7;g.drawImage(glow('rgba(255,150,170,1)'),x-b.r,y-b.r,b.r*2,b.r*2)}
-  g.globalAlpha=1;g.globalCompositeOperation='source-over';
 }
 function imCells(g,t){// blood cells tumbling through the plasma
   const img=imRbc(32,0);for(let i=0;i<PLEX.length;i++){const p=PLEX[i],x=p.x+Math.sin(t*.25+p.ph)*p.a*2,y=p.y+Math.cos(t*.2+p.ph)*p.a*2,sz=9+(i%4)*2;g.save();g.globalAlpha=.42;g.translate(x,y);g.rotate(p.ph+t*.2);g.scale(1,.6+.35*Math.abs(Math.sin(t*.4+p.ph)));g.drawImage(img,-sz,-sz,sz*2,sz*2);g.restore()}g.globalAlpha=1}
-function imCapillaries(g,t){g.lineCap='round';g.lineJoin='round';const img=imRbc(32,0);for(const pts of DECOR.caps){const path=()=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))};
-  path();g.strokeStyle='rgba(30,4,14,.45)';g.lineWidth=11;g.stroke();g.strokeStyle='#6a1a30';g.lineWidth=8;g.stroke();g.strokeStyle='rgba(200,60,80,.55)';g.lineWidth=5;g.stroke();g.save();g.translate(-1.2,-1.6);g.strokeStyle='rgba(255,190,200,.35)';g.lineWidth=1.4;path();g.stroke();g.restore();
+function imCapillaries(g,t){imCapTubes(g);imCapFlow(g,t)}
+function imCapTubes(g){g.lineCap='round';g.lineJoin='round';for(const pts of DECOR.caps){const path=()=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y))};
+  path();g.strokeStyle='rgba(30,4,14,.45)';g.lineWidth=11;g.stroke();g.strokeStyle='#6a1a30';g.lineWidth=8;g.stroke();g.strokeStyle='rgba(200,60,80,.55)';g.lineWidth=5;g.stroke();g.save();g.translate(-1.2,-1.6);g.strokeStyle='rgba(255,190,200,.35)';g.lineWidth=1.4;path();g.stroke();g.restore()}}
+function imCapFlow(g,t){const img=imRbc(32,0);for(const pts of DECOR.caps){
   for(let s=0;s<4;s++){const k=((t*.12)+s*.25)%1,i=Math.floor(k*(pts.length-1)),f=k*(pts.length-1)-i;const [ax,ay]=pts[i],[bx,by]=pts[i+1];const x=ax+(bx-ax)*f,y=ay+(by-ay)*f;g.save();g.translate(x,y);g.rotate(Math.atan2(by-ay,bx-ax));g.scale(.55,1);g.drawImage(img,-4,-4,8,8);g.restore()}}}
 function glassBall(g,x,y,r,tint,edge){
   const gr=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);gr.addColorStop(0,`rgba(${tint},.28)`);gr.addColorStop(.7,`rgba(${tint},.08)`);gr.addColorStop(1,`rgba(${tint},.42)`);
@@ -7085,8 +7086,9 @@ let FATSPR=[];function fatSpr(v){v=v||0;if(FATSPR[v])return FATSPR[v];const S=96
   g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(lx-lr*.42,ly-lr*.48,lr*.2,lr*.1,-.6,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.arc(lx-lr*.1,ly-lr*.62,lr*.05,0,TAU);g.fill();
   g.strokeStyle='rgba(120,30,70,.55)';g.lineWidth=1.6;g.beginPath();g.arc(0,0,r-.8,0,TAU);g.stroke();g.strokeStyle='rgba(255,230,240,.6)';g.lineWidth=1.2;g.beginPath();g.arc(0,0,r-3,3.5,4.9);g.stroke();
   return FATSPR[v]=c}
-function drawFat(g,group){
-  g.lineCap='round';const t=performance.now()/1000;
+function drawFat(g,group){drawFatPad(g,group,performance.now()/1000);drawFatCells(g,group)}
+function drawFatPad(g,group,t){
+  g.lineCap='round';
   // shared connective-tissue pad so a group reads as one lobule of fat
   const P=group.map(q=>cellC(...q)),pad=(rad,lw,col)=>{g.fillStyle=col;g.strokeStyle=col;g.lineWidth=lw;for(const [x,y] of P){g.beginPath();g.arc(x,y,rad,0,TAU);g.fill()}for(let i=0;i<P.length-1;i++){g.beginPath();g.moveTo(...P[i]);g.lineTo(...P[i+1]);g.stroke()}};
   pad(25,44,'rgba(70,10,35,.35)');pad(23,38,'#954a69');pad(20.5,32,'#b46684');
@@ -7094,7 +7096,8 @@ function drawFat(g,group){
    g.strokeStyle='rgba(255,215,230,.35)';g.lineWidth=1;for(let k=0;k<P.length*4;k++){const [x,y]=P[k%P.length],a=k*2.4+P.length;g.beginPath();g.moveTo(x+Math.cos(a)*26,y+Math.sin(a)*26);g.quadraticCurveTo(x+Math.cos(a+1)*8,y+Math.sin(a+1)*8,x+Math.cos(a+2.4)*26,y+Math.sin(a+2.4)*26);g.stroke()}
    g.strokeStyle='rgba(150,20,40,.7)';g.lineWidth=1.6;for(let i=0;i<P.length;i++){const [x,y]=P[i],a=i*1.9+.6,w=Math.sin(t*2+i)*.8;g.beginPath();g.moveTo(x+Math.cos(a)*24,y+Math.sin(a)*24);g.bezierCurveTo(x+Math.cos(a+.6)*19+w,y+Math.sin(a+.6)*19,x+Math.cos(a+1.1)*21,y+Math.sin(a+1.1)*21+w,x+Math.cos(a+1.6)*25,y+Math.sin(a+1.6)*25);g.stroke()}
    g.fillStyle='rgba(255,240,245,.22)';for(const [x,y] of P){g.beginPath();g.ellipse(x-7,y-12,13,6,-.4,0,TAU);g.fill()}
-  g.restore();
+  g.restore()}
+function drawFatCells(g,group){const t=performance.now()/1000;
   for(const [c,r] of group){const fs=fatSpr((c*2+r*5)%3);const [x,y]=cellC(c,r),br=1+Math.sin(t*1.1+c*1.7+r)*.025;g.drawImage(fs,x-19*br,y-19*br,38*br,38*br)}
 }
 function hexPath(g,x,y,r){g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
@@ -7444,17 +7447,24 @@ let imHudTopLC=null;function imHudTopL(){const key=W+'x'+H,now=performance.now()
   let b=0;for(const el of [document.querySelector('#imHud .imTop'),$('imWaveBtn'),$('imPause')]){const r=el&&el.getBoundingClientRect();if(r&&r.height)b=Math.max(b,r.bottom)}
   let sd=0;for(const id of ['antiBtn','feverBtn']){const r=$(id).getBoundingClientRect();if(r.width)sd=Math.max(sd,W-r.left)}{const r=$('vitBar').getBoundingClientRect();if(r.width)sd=Math.max(sd,r.right)}
   if(!b)return c?c.v:0;imHudTopLC={key,at:now,v:Math.ceil(b)+5,side:sd?Math.ceil(sd)+4:92};return imHudTopLC.v}
+/* the still part of the field (capillary walls, fat lobule pads) painted once per layout into a screen-size layer, instead of ~60 wide strokes and clipped paths every frame */
+let IMBL=null;
+function imBoardLayer(k,ox,oy){const d=DPR,key=[W,H,d,k.toFixed(4),ox.toFixed(2),oy.toFixed(2),imLand].join('|');
+  if(IMBL&&IMBL.key===key&&IMBL.fat===FAT&&IMBL.cap===DECOR.caps[0])return IMBL.c;
+  const c=(IMBL&&IMBL.c)||document.createElement('canvas');c.width=Math.ceil(W*d);c.height=Math.ceil(H*d);const g=c.getContext('2d');
+  g.setTransform(d,0,0,d,0,0);g.translate(ox,oy);g.scale(k,k);imCapTubes(g);for(const f of FAT)drawFatPad(g,f,0);
+  IMBL={key,fat:FAT,cap:DECOR.caps[0],c};return c}
 function imRender(){
   const M=IM;cx.setTransform(DPR,0,0,DPR,0,0);if((W>H)!==imLand)imSetOrient(W>H);
   const top=imHudTop(),side=imLand?(imHudTopLC&&imHudTopLC.side||92):0,k=Math.min((W-2*side)/IMW,(H-top-4)/IMH),ox=(W-IMW*k)/2,oy=Math.min(Math.max((H-IMH*k)/2,top),H-4-IMH*k);M.k=k;M.ox=ox;M.oy=oy;
   imTissue(cx,W,H,M.time);
-  const sh=shakeOn?M.shake:0;cx.save();cx.translate(ox+(sh?rnd(-sh,sh):0),oy+(sh?rnd(-sh,sh):0));cx.scale(k,k);
-  imCells(cx,M.time);imCapillaries(cx,M.time);
+  const sh=shakeOn?M.shake:0,shx=sh?rnd(-sh,sh):0,shy=sh?rnd(-sh,sh):0;cx.save();cx.translate(ox+shx,oy+shy);cx.scale(k,k);
+  imCells(cx,M.time);{const bl=imBoardLayer(k,ox,oy);cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(bl,Math.round(shx*DPR),Math.round(shy*DPR));cx.restore()}imCapFlow(cx,M.time);
   cx.strokeStyle='rgba(255,190,210,.22)';cx.lineWidth=1;cx.setLineDash([2,6]);cx.strokeRect(0,0,IMW,IMH);cx.setLineDash([]);
   // glucose pools
   for(const [c,r] of GLU){if(M.grid[c][r].b)continue;const [x,y]=cellC(c,r);cx.globalCompositeOperation='lighter';cx.globalAlpha=.7+Math.sin(M.time*2+x)*.2;cx.drawImage(glow('rgba(255,211,107,1)'),x-22,y-22,44,44);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
     {const bb=Math.sin(M.time*2.2+x*.1)*1;cx.drawImage(imGluSpr(),x-17,y-21+bb,34,34)}}
-  for(const f of FAT)drawFat(cx,f);
+  for(const f of FAT)drawFatCells(cx,f);
   // build grid hints
   const showGrid=M.brush||(M.sel&&M.sel.b===undefined);
   for(let c=0;c<GW;c++)for(let r=0;r<GH;r++){const g=M.grid[c][r];if(g.b||g.block)continue;const [x,y]=cellC(c,r);
