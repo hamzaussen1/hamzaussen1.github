@@ -8136,6 +8136,18 @@ function dWalls(g,top,bot,col,edge){
     g.restore();
     edgeP();g.strokeStyle='rgba(2,8,10,.7)';g.lineWidth=5;g.stroke();g.strokeStyle=edge;g.lineWidth=2;g.stroke()}
 }
+/* the canyon walls never move or animate, yet painting them (two very wide soft strokes, a texture fill and the strata, per
+   wall) took ~6 ms of a landscape frame. They are now painted into a world-anchored layer with a margin, at screen resolution,
+   and only copied 1:1 each frame; the layer is repainted when the view nears its edge, the zoom changes or the zone colour does. */
+const dWallC={c:null},dHazeC=document.createElement('canvas');
+function dWallsCached(top,bot,col,edge,k,ox,oy,camY){
+  const s=k*DPR,C=dWallC,vx0=-ox/k,vx1=(W-ox)/k,MX=140,MY=320;
+  const ok=C.c&&C.s===s&&C.col===col&&C.edge===edge&&vx0>=C.x0&&vx1<=C.x1&&top>=C.y0&&bot<=C.y1;
+  if(!ok){const x0=Math.floor(vx0-MX),x1=Math.ceil(vx1+MX),y0=Math.floor(top-MY),y1=Math.ceil(bot+MY),cw=Math.ceil((x1-x0)*s),ch=Math.ceil((y1-y0)*s);
+    if(!C.c)C.c=document.createElement('canvas');const c=C.c;if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}const q=c.getContext('2d');
+    q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,cw,ch);q.setTransform(s,0,0,s,-x0*s,-y0*s);const yt=Math.max(y0,-5);if(y1>yt)dWalls(q,yt,y1,col,edge);
+    Object.assign(C,{s,col,edge,x0,x1,y0,y1})}
+  cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(C.c,Math.round(DPR*(ox+C.x0*k)),Math.round(DPR*(oy+(C.y0-camY)*k)));cx.restore()}
 // painted deep-water backdrop: zone glows, parallax cliffs, distant life
 function dBack(D,dm,post,zL){let t=D.t,cy=D.camY,dk=post?clamp((dm-25)/260,0,1):1,sm=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
   const wTw=1-sm(80,220,dm),wMid=sm(120,220,dm)*(1-sm(420,560,dm)),wAby=sm(420,560,dm)*(1-sm(800,900,dm)),wTr=sm(780,900,dm);
@@ -8262,7 +8274,7 @@ function dRender(){
     }
     cx.restore();
     cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1;for(const r of [0,1]){const ph=(T*.6+r*.5)%1;cx.globalAlpha=1-ph;cx.beginPath();cx.ellipse(0,3,40+ph*30,3+ph*2,0,0,TAU);cx.stroke()}cx.globalAlpha=1}
-  dWalls(cx,Math.max(top,-5),bot,dm<150?'#1b4a50':dm<450?'#123238':dm<520?'#0b1e24':'#0a161c',dm<150?'rgba(170,230,220,.25)':'rgba(111,214,192,.15)');
+  dWallsCached(Math.max(top,-5),bot,dm<150?'#1b4a50':dm<450?'#123238':dm<520?'#0b1e24':'#0a161c',dm<150?'rgba(170,230,220,.25)':'rgba(111,214,192,.15)',k,ox,oy,D.camY);
   for(const d of D.decor){if(d.y<top-40||d.y>bot+40)continue;drawDecor(cx,d,D.t)}
   cx.fillStyle='rgba(200,240,235,.35)';cx.font='600 10px "JetBrains Mono",ui-monospace,monospace';cx.textAlign='left';cx.textBaseline='middle';
   for(let y=Math.ceil(top/1000)*1000;y<bot;y+=1000){if(y<=0)continue;cx.fillRect(wallL(y),y,14,1.5);cx.fillText(`${y/10} м`,wallL(y)+18,y)}
@@ -8286,7 +8298,12 @@ function dRender(){
   for(const q of D.parts){cx.globalAlpha=clamp(q.life/q.max,0,1);cx.fillStyle=q.col;cx.fillRect(q.x-q.sz/2,q.y-q.sz/2,q.sz,q.sz)}cx.globalAlpha=1;
   cx.restore();
   // haze
-  {const hz=cx.createLinearGradient(0,0,0,H);hz.addColorStop(0,'rgba(120,200,200,.06)');hz.addColorStop(1,'rgba(10,40,50,.18)');cx.fillStyle=hz;cx.fillRect(0,0,W,H)}
+  /* haze and vignette depend only on the screen size: both are painted once into dHazeC and copied 1:1 in one pass, instead of two
+     screen-sized gradient fills a frame (the vignette now sits under the sub's lights and the dark, a difference nobody can see) */
+  {const c=dHazeC;if(c.width!==cv.width||c.height!==cv.height||c.k!==W+'x'+H){c.width=cv.width;c.height=cv.height;c.k=W+'x'+H;const q=c.getContext('2d');q.setTransform(DPR,0,0,DPR,0,0);
+    const hz=q.createLinearGradient(0,0,0,H);hz.addColorStop(0,'rgba(120,200,200,.06)');hz.addColorStop(1,'rgba(10,40,50,.18)');q.fillStyle=hz;q.fillRect(0,0,W,H);
+    const v=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,6,10,.55)');q.fillStyle=v;q.fillRect(0,0,W,H)}
+   cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}
   const P=(x,y)=>[ox+x*k,oy+(y-D.camY)*k];
   const dark=clamp((dm-25)/260,0,1)*.95*(1-clamp(D.reveal/1.8,0,1)*.6);
   if(dark>.01){if(darkC.width!==cv.width||darkC.height!==cv.height){darkC.width=cv.width;darkC.height=cv.height}
@@ -8322,7 +8339,6 @@ function dRender(){
   cx.globalCompositeOperation='source-over';
   cx.fillStyle='rgba(220,250,245,.35)';for(const p of D.snow){p.y-=.0006*p.v+(s.vy/H)*.002;p.x+=Math.sin(D.t+p.y*10)*.0003;if(p.y<0)p.y=1;if(p.y>1)p.y=0;cx.fillRect(p.x*W,p.y*H,p.s,p.s)}
   for(const t of D.texts){const [x,y]=P(t.x,t.y),a=t.a||0,sc=a<.12?.55+a/.12*.65:1.2-Math.min(.2,(a-.12)*.9),num=/^[+\-−]\d/.test(t.txt);cx.save();cx.globalAlpha=clamp(t.life*1.5,0,1);cx.translate(x,y);cx.scale(sc,sc);cx.font='900 '+(num?18:14)+'px Rubik,Commissioner,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=num?5:4.5;cx.strokeStyle='#03162a';cx.strokeText(t.txt,0,1.5);cx.strokeText(t.txt,0,0);cx.fillStyle=t.col;cx.fillText(t.txt,0,0);cx.restore()}cx.globalAlpha=1;
-  {const v=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,6,10,.55)');cx.fillStyle=v;cx.fillRect(0,0,W,H)}
   if(D.mode==='ascend'){cx.fillStyle=`rgba(200,240,240,${clamp(1-D.asc/1.4,0,1)})`;cx.fillRect(0,0,W,H)}
   if(D.joy&&D.mode==='play')drawJoy(D.joy.ox,D.joy.oy,D.joy.x,D.joy.y,'111,214,192');
   dHud();
