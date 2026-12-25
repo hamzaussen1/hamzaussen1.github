@@ -3832,6 +3832,44 @@ body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:10.
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{font-size:10px!important;padding-left:48px!important;padding-right:4px!important;letter-spacing:0!important}
 }
 
+/* v191 Echo game-over: the build was big cards cut off after one and a half rows (sideways) and pushed «В меню» off the screen (upright); now compact chips that show the whole build */
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-content:flex-start!important;padding:2px!important;margin:0!important;max-height:min(30vh,236px)!important;overflow-y:auto!important;scrollbar-width:thin}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem{flex:1 1 auto!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;margin:0!important;padding:4px 12px 4px 4px!important;gap:7px!important;border-radius:999px!important;align-items:center!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem::before,body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem::after{display:none!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal{width:28px!important;height:28px!important;flex:0 0 28px!important;margin:0!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal svg{width:15px!important;height:15px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem>span:not(.medal){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;min-width:0!important;overflow:hidden!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:12.5px!important;line-height:1.1!important;margin:0!important;padding:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;max-width:100%}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem small{font-size:9px!important;line-height:1.1!important;margin:0!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem .diamonds{margin:0!important;transform:scale(.8);transform-origin:left center}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bEmpty{flex:1 1 100%}
+@media (orientation:landscape) and (max-height:620px){
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns{grid-column:2!important;grid-row:2/span 3!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important;align-self:start!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>:first-child{grid-column:1/-1}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>*{min-height:0!important;padding-block:9px!important;margin:0!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>:not(:first-child){font-size:12.5px!important;padding-inline:6px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>#overTip{grid-column:2!important;grid-row:5!important;align-self:center!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO{grid-column:1/-1!important;grid-row:6!important;max-height:calc(100vh - 272px)!important;min-height:34px}}
+@media (orientation:landscape) and (max-height:620px),(orientation:portrait) and (max-height:760px){
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO{gap:5px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem{padding:3px 9px 3px 3px!important;gap:6px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal{width:22px!important;height:22px!important;flex:0 0 22px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal svg{width:12px!important;height:12px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem>span:not(.medal){flex-direction:row!important;align-items:center!important;gap:6px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:11.5px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem .diamonds{transform:none!important;gap:0!important;counter-reset:lv mx;margin:0!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem .diamonds i{width:0!important;height:0!important;border:0!important;margin:0!important;padding:0!important;visibility:hidden;animation:none!important;box-shadow:none!important;counter-increment:mx}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem .diamonds i.on{counter-increment:mx lv}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem .diamonds::after{content:counter(lv) "/" counter(mx);font:900 10px/1 Rubik,sans-serif;color:#ffd77a;background:#00000040;box-shadow:inset 0 0 0 1px #ffd77a40;padding:3px 6px;border-radius:8px;white-space:nowrap}}
+@media (orientation:portrait){body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>:first-child{grid-column:1/-1}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>:not(:first-child){font-size:13px!important;padding-inline:6px!important;margin:0!important}}
+@media (orientation:portrait) and (max-height:760px){body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over #buildO{max-height:24vh!important}}
+@media (orientation:portrait){body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div{padding:7px 8px 6px!important;min-height:0!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div::before,body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div::after{display:none!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div>span{font-size:9px!important;letter-spacing:.02em!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div>b{font-size:20px!important;line-height:1.1!important;margin-top:2px!important}}
 /* v190 immune build/upgrade sheet: the same lab-notebook paper as the results card, cell tiles with a price pill, glossy buttons;
    on landscape screens it docks beside the field, on the side away from the tapped cell, instead of covering the core */
 #imSheet:is(#imSheet,#_){background:linear-gradient(90deg,transparent 0 18px,#e8607a55 18px 19.5px,transparent 19.5px),repeating-linear-gradient(0deg,#7aa6c81f 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,#7aa6c81f 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 0,#fffdf6,#f3ead6 70%,#e6d6b6);
