@@ -14354,10 +14354,16 @@ function trCam(dt){const D=BK,C=D.C,rp=D.crash&&D.rag?D.rag.p[1]:null,ref=rp&&is
   /* keep the ground ahead in the free band between the top panels and the bottom buttons: on a jump or a long downhill the camera leans
      toward the landing spot and zooms out a little, so the player always sees where the bike will come down */
   const ah=port?.55:.5,top=port?.26:.2,bot=port?.84:.74;
+  /* the rider's helmet stands ~90 units above the frame: framing goes by the helmet, not the frame, so a high jump never cuts the rider off
+     at the top of a short (sideways) screen */
+  const hy=ref.y-(D.crash?30:Math.max(30,90*Math.cos(C.a||0)));
   if(!D.crash){const la=clamp(C.vx*.6,0,port?170:320);let lo=-Infinity;for(const f of [0,.35,.7,1]){const g=trH(D.T,C.x+la*f);if(isFinite(g))lo=Math.max(lo,g)}
-   if(isFinite(lo)&&lo-ref.y>30){const need=lo-ref.y+46;zz=Math.max(z0*.6,Math.min(z,H*(bot-top)/need));
-    const tyG=lo+20-H*(bot-ah)/zz,tyR=ref.y-24+H*(ah-top)/zz;ty=Math.max(ty,Math.min(tyG,tyR))}}
-  if(!D.cam)D.cam={x:tx,y:ty,z:zz};const c=D.cam;c.x+=(tx-c.x)*Math.min(1,dt*4.5);c.y+=(ty-c.y)*Math.min(1,dt*3.5);c.z+=(zz-c.z)*Math.min(1,dt*(zz<c.z?2.2:1.2));c.ax=port?.34:.4;c.ay=ah}
+   if(isFinite(lo)&&lo-hy>30+66){const need=lo-hy+46;zz=Math.max(z0*.6,Math.min(z,H*(bot-top)/need));
+    const tyG=lo+20-H*(bot-ah)/zz,tyR=hy+H*(ah-top)/zz;ty=Math.max(ty,Math.min(tyG,tyR))}
+   ty=Math.min(ty,hy+H*(ah-top)/zz)}
+  if(!D.cam)D.cam={x:tx,y:ty,z:zz};const c=D.cam;c.x+=(tx-c.x)*Math.min(1,dt*4.5);c.y+=(ty-c.y)*Math.min(1,dt*3.5);c.z+=(zz-c.z)*Math.min(1,dt*(zz<c.z?2.2:1.2));c.ax=port?.34:.4;c.ay=ah;
+  /* the smoothed camera lags a fast launch: past a hard edge it follows the helmet rigidly instead of letting it leave the screen */
+  {const lim=hy+(H*ah-Math.max(14,H*.05))/c.z;if(c.y>lim)c.y=lim}}
 function trBoost(){const D=BK;if(!D||D.mode!=='play'||D.crash||D.boost<1||D.boostT>0)return;D.boost=0;D.boostT=2.5;sfx('nova');trPop(D,L('РЫВОК!','BOOST!'),'','#ffd060');trHud()}
 function bkEnd(){const D=BK;D.mode='over';for(const k in D.inp)D.inp[k]=0;const sv=D.sv,dist=Math.floor(D.dist),nb=dist>sv.best,distC=Math.floor(dist/10),pb=sv.best;sv.best=Math.max(sv.best,dist);const lid=TR_LOCS[D.loc||0].id;sv.locBest=sv.locBest||{};sv.locBest[lid]=Math.max(sv.locBest[lid]||0,dist);const newL=TR_LOCS.filter(l=>l.need>pb&&l.need<=sv.best);sv.bestScore=Math.max(sv.bestScore,D.score);sv.coins+=D.coins+distC;sv.runs++;sv.total+=dist;save('echoloop_trail',sv);bkHideHud();
   const extra=metaEnd({mode:'bike',dist,flips:D.flips,bestFlip:D.bestFlip,score:D.score,time:D.t});
