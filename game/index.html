@@ -3832,6 +3832,57 @@ body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem b{font-size:10.
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{font-size:10px!important;padding-left:48px!important;padding-right:4px!important;letter-spacing:0!important}
 }
 
+/* v190 immune build/upgrade sheet: the same lab-notebook paper as the results card, cell tiles with a price pill, glossy buttons;
+   on landscape screens it docks beside the field, on the side away from the tapped cell, instead of covering the core */
+#imSheet:is(#imSheet,#_){background:linear-gradient(90deg,transparent 0 18px,#e8607a55 18px 19.5px,transparent 19.5px),repeating-linear-gradient(0deg,#7aa6c81f 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,#7aa6c81f 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 0,#fffdf6,#f3ead6 70%,#e6d6b6);
+ -webkit-backdrop-filter:none;backdrop-filter:none;border-radius:18px;box-shadow:0 0 0 3px #7a1a2a,0 0 0 6px #f0e2c4,0 0 0 8px #4a0c16,0 16px 34px #000a;padding:12px 14px 14px 26px;gap:9px;color:#3a2a24;width:min(calc(100vw - 40px),440px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);overscroll-behavior:contain}
+#imSheet.top:is(#imSheet,#_){top:calc(env(safe-area-inset-top,0px) + 118px)}
+#imSheet .imsHead{gap:9px;min-height:34px}
+#imSheet .imsHead b{font:900 18px/1.05 Rubik,var(--display),sans-serif;color:#7a1424;text-shadow:0 2px 0 #e8d4b0;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#imSheet .imsHead .medal{width:40px;height:40px;flex:none}
+#imSheet .imsCap{margin:0;flex:none;font:800 11px/1 Rubik,sans-serif;color:#7a1424;background:linear-gradient(#fffef8,#f0e2c4);padding:6px 9px;border-radius:999px;box-shadow:0 0 0 1.5px #b89a72,0 2px 0 #a0805a}
+#imSheet .imsCap.full{color:#fff;background:linear-gradient(#ff7084,#c8203a);box-shadow:0 0 0 1.5px #6a0c1c,0 2px 0 #6a0c1c}
+#imSheet .imsX{width:32px;height:32px;flex:none;border-radius:50%;font:900 13px/1 Rubik,sans-serif;color:#fff;background:radial-gradient(circle at 50% 30%,#ff7084,#d8263e 60%,#8a1224);box-shadow:inset 0 2px 0 #ffb0bc,inset 0 -2px 0 #6a0c1c,0 0 0 2px #4a0c16,0 3px 0 #4a0c16;text-shadow:0 1px 0 #6a0c1c}
+#imSheet .imsX:active{transform:translateY(2px);box-shadow:inset 0 2px 0 #ffb0bc,0 0 0 2px #4a0c16,0 1px 0 #4a0c16}
+#imSheet .imsLvl{display:inline-flex;gap:4px;flex:none;padding:4px 6px;border-radius:999px;background:#e6d6b6;box-shadow:inset 0 1px 2px #8a6a4a88}
+#imSheet .imsLvl i{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fffaf0,#cdb894);box-shadow:inset 0 0 0 1px #a0805a}
+#imSheet .imsLvl i.on{background:radial-gradient(circle at 38% 30%,#fff8c8 0 18%,#ffcf3a 45%,#d88a00);box-shadow:inset 0 0 0 1px #8a4a00,0 0 5px #ffcf3a}
+#imSheet .imsGrid{gap:8px}
+#imSheet .imsOpt{grid-template-columns:44px 1fr;column-gap:9px;row-gap:3px;padding:8px 9px 9px 7px;border-radius:13px;background:linear-gradient(180deg,#fffef8,#f2e8d2);box-shadow:0 0 0 1.5px #b89a72,0 3px 0 #a0805a;color:#3a2a24;transition:transform .08s}
+#imSheet .imsOpt:not(:disabled):active{transform:translateY(2px);box-shadow:0 0 0 1.5px #b89a72,0 1px 0 #a0805a}
+#imSheet .imsOpt .medal{width:44px;height:44px}
+#imSheet .imsOpt .t b{font:800 13px/1.1 Rubik,sans-serif;color:#3a1a1a}
+#imSheet .imsOpt .t small{font-size:10.5px;line-height:1.25;color:#7a5a4a;-webkit-line-clamp:2}
+#imSheet .imsZ{width:8px;height:11px;fill:currentColor;flex:none;margin-left:2px;vertical-align:-1px}
+#imSheet .imsOpt .c{justify-self:start;font:900 12px/1 Rubik,sans-serif;color:#5a2a00;background:linear-gradient(#fff0a0,#ffc93a 60%,#f0a818);padding:4px 9px 4px 8px;border-radius:999px;box-shadow:inset 0 1px 0 #fffbe0,0 0 0 1.5px #a86400,0 2px 0 #7a4a00}
+#imSheet .imsOpt:disabled{opacity:1;filter:grayscale(.75) brightness(.97)}
+#imSheet .imsOpt:disabled .c{color:#fff;background:linear-gradient(#ff8a9a,#c8203a);box-shadow:0 0 0 1.5px #6a0c1c,0 2px 0 #6a0c1c}
+#imSheet .imsOpt.isFull:disabled .c{color:#7a5a4a;background:#e6d6b6;box-shadow:0 0 0 1.5px #b89a72}
+#imSheet .imsLine{font:600 12.5px/1.35 Rubik,sans-serif;color:#4a3028}
+#imSheet .imsNext{font:700 12px/1.35 Rubik,sans-serif;color:#6a4400;padding:6px 10px;border-radius:10px;background:repeating-linear-gradient(135deg,#ffe8a8 0 8px,#ffdc8a 8px 16px);box-shadow:inset 0 0 0 1.5px #c89a3a,0 2px 0 #a8803a}
+#imSheet .imsNext b{color:#a8203a}
+#imSheet .imsBtns{gap:10px;flex-wrap:nowrap;margin-top:2px}
+#imSheet .imsBtn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px 12px;border-radius:14px;font:900 13px/1 Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;position:relative;overflow:hidden;transition:transform .08s}
+#imSheet .imsBtn em{font-style:normal;font-size:12px;padding:3px 7px;border-radius:999px;letter-spacing:0}
+#imSheet .imsBtn::after{content:'';position:absolute;left:8%;right:8%;top:3px;height:38%;border-radius:10px 10px 20px 20px;background:linear-gradient(#ffffff66,#ffffff00);pointer-events:none}
+#imSheet .imsBtn.up{color:#5a2a00;background:linear-gradient(#ffe680,#ffc22a 55%,#f0a010);box-shadow:inset 0 -3px 0 #c87a00,0 0 0 2px #7a3a00,0 4px 0 #7a3a00;text-shadow:0 1px 0 #fff3b0}
+#imSheet .imsBtn.up em{background:#7a3a0022;color:#5a2a00;box-shadow:inset 0 0 0 1px #a8640066}
+#imSheet .imsBtn.sell{color:#fff;background:linear-gradient(#ff7084,#d8263e 55%,#a8182e);box-shadow:inset 0 -3px 0 #7a0c1e,0 0 0 2px #4a0c16,0 4px 0 #4a0c16;text-shadow:0 1px 0 #6a0c1c}
+#imSheet .imsBtn.sell em{background:#4a0c1633;color:#fff}
+#imSheet .imsBtn.alt{color:#fff;background:linear-gradient(#6a7484,#3a4252 62%,#262c38);box-shadow:inset 0 -3px 0 #141a24,0 0 0 2px #141a24,0 4px 0 #141a24;text-shadow:0 1px 0 #141a24}
+#imSheet .imsBtn:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 2px #4a0c16,0 1px 0 #4a0c16}
+#imSheet .imsBtn:disabled{filter:grayscale(.8);opacity:.6}
+#imSheet .imsBtn.max{color:#7a5a4a;background:#e6d6b6;box-shadow:0 0 0 1.5px #b89a72;filter:none;opacity:1}
+#imSheet .imsBtn.max::after{display:none}
+#imSheet.side:is(#imSheet,#_){top:50%;bottom:auto;width:min(330px,calc(50vw - 110px));max-height:calc(100vh - 128px);transform:translateY(-38%);animation:imsSide .2s ease-out}
+#imSheet.side.R{left:auto;right:calc(max(16px,env(safe-area-inset-right,0px)) + 88px)}
+#imSheet.side.L{left:calc(max(14px,env(safe-area-inset-left,0px)) + 76px)}
+#imSheet.many .imsOpt .t small{-webkit-line-clamp:1}
+#imSheet.side .imsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#imSheet.side .imsOpt{grid-template-columns:34px 1fr;column-gap:7px;padding:6px 7px 7px 5px}#imSheet.side .imsOpt .medal{width:34px;height:34px}#imSheet.side .imsOpt .t small{display:none}#imSheet.side .imsOpt .t b{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#imSheet.side .imsBtns{flex-wrap:wrap}#imSheet.side .imsBtn{flex:1 1 120px}
+@keyframes imsSide{from{opacity:0;transform:translateY(-38%) scale(.96)}}
+@media (max-width:360px){#imSheet .imsBtn{font-size:12px;letter-spacing:.02em}#imSheet .imsBtn em{font-size:11px;padding:3px 5px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gmB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8fbff"/><stop offset=".5" stop-color="#3ad0ff"/><stop offset="1" stop-color="#1060e0"/></linearGradient></defs></svg>
@@ -6826,13 +6877,16 @@ function imSheet(){
   const el=$('imSheet'),sel=IM.sel;if(!sel){el.hidden=true;return}const a=Math.floor(IM.atp);let h='';
   if(sel.b===undefined){const glu=IM.grid[sel.c][sel.r].glu;
     h=`<div class="imsHead"><b>Построить${glu?' · глюкоза':''}</b><span class="imsCap ${imCount()>=IM.cap?'full':''}">${kTr('клетки','cells')} ${imCount()}/${IM.cap}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div><div class="imsGrid">`+
-    BORDER.filter(k=>k==='wall'||IM.deck.includes(k)).map(k=>{const B=BLD[k],c=B.cost[0],full=k!=='wall'&&imCount()>=IM.cap;return `<button class="imsOpt" data-build="${k}" ${a<c||full?'disabled':''}><span class="medal" style="--ring:${B.col}">${bIc(B===BLD.wall?"wall":Object.keys(BLD).find(q=>BLD[q]===B))}</span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь глюкоза: энергии вдвое больше.':B.desc}</small></span><span class="c">${c} ⚡</span></button>`}).join('')+'</div>'}
+    BORDER.filter(k=>k==='wall'||IM.deck.includes(k)).map(k=>{const B=BLD[k],c=B.cost[0],full=k!=='wall'&&imCount()>=IM.cap;return `<button class="imsOpt${full?' isFull':''}" data-build="${k}" ${a<c||full?'disabled':''}><span class="medal" style="--ring:${B.col}">${bIc(B===BLD.wall?"wall":Object.keys(BLD).find(q=>BLD[q]===B))}</span><span class="t"><b>${B.name}</b><small>${k==='mito'&&glu?'Здесь глюкоза: энергии вдвое больше.':B.desc}</small></span><span class="c">${c}<svg class="imsZ" viewBox="0 0 10 14" aria-hidden="true"><path d="M6.5 0L0 8h4.2L3 14l7-9H5.6z"/></svg></span></button>`}).join('')+'</div>'}
   else{const b=sel.b,B=BLD[b.type],st=B.st(b.lvl),up=b.lvl<3?B.cost[b.lvl]:0,nst=b.lvl<3?B.st(b.lvl+1):null;
-    h=`<div class="imsHead"><span class="medal" style="--ring:${B.col}">${bIc(B===BLD.wall?"wall":Object.keys(BLD).find(q=>BLD[q]===B))}</span><b>${B.name}</b><span class="diamonds">${[1,2,3].map(i=>`<i class="${i<=b.lvl?'on':''}"></i>`).join('')}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div>
-      <p class="imsLine">${B.line(st,b)}${b.type!=='wall'?` · прочность ${Math.ceil(b.hp)}/${b.maxHp}`:''}</p>${b.lvl<3?`<p class="imsNext">Дальше: ${b.type==='wall'?`прочность ${B.hp[b.lvl]}`:B.line(nst,b)}</p>`:''}
-      <div class="imsBtns">${b.lvl<3?`<button class="strip" data-act="up" ${a<up?'disabled':''}>Улучшить · ${up} ⚡</button>`:'<button class="strip" disabled>Максимум</button>'}${b.type==='wall'?'<button class="strip quiet" data-act="brush">Рисовать мембраны</button>':''}<button class="strip quiet" data-act="sell">Продать · ${Math.floor(b.spent*.6*(b.hp/b.maxHp))} ⚡</button></div>`}
-  {const cyy=(sel.b?sel.b.y:cellC(sel.c,sel.r)[1])*IM.k+IM.oy;el.classList.toggle('top',cyy>H*.5)}
+    h=`<div class="imsHead"><span class="medal" style="--ring:${B.col}">${bIc(B===BLD.wall?"wall":Object.keys(BLD).find(q=>BLD[q]===B))}</span><b>${B.name}</b><span class="imsLvl" aria-label="уровень ${b.lvl} из 3">${[1,2,3].map(i=>`<i class="${i<=b.lvl?'on':''}"></i>`).join('')}</span><button class="imsX" data-act="close" aria-label="Закрыть">✕</button></div>
+      <p class="imsLine">${B.line(st,b)}${b.type!=='wall'?` · прочность ${Math.ceil(b.hp)}/${b.maxHp}`:''}</p>${b.lvl<3?`<p class="imsNext"><b>▲</b> ${b.type==='wall'?`прочность ${B.hp[b.lvl]}`:B.line(nst,b)}</p>`:''}
+      <div class="imsBtns">${b.lvl<3?`<button class="imsBtn up" data-act="up" ${a<up?'disabled':''}>${kTr('Улучшить','Upgrade')}<em>${up}<svg class="imsZ" viewBox="0 0 10 14" aria-hidden="true"><path d="M6.5 0L0 8h4.2L3 14l7-9H5.6z"/></svg></em></button>`:`<button class="imsBtn max" disabled>${kTr('Максимум','Max level')}</button>`}${b.type==='wall'?`<button class="imsBtn alt" data-act="brush">${kTr('Рисовать','Draw')}</button>`:''}<button class="imsBtn sell" data-act="sell">${kTr('Продать','Sell')}<em>${Math.floor(b.spent*.6*(b.hp/b.maxHp))}<svg class="imsZ" viewBox="0 0 10 14" aria-hidden="true"><path d="M6.5 0L0 8h4.2L3 14l7-9H5.6z"/></svg></em></button></div>`}
+  const q=sel.b?[sel.b.x,sel.b.y]:cellC(sel.c,sel.r),sp=[q[0]*IM.k+IM.ox,q[1]*IM.k+IM.oy],side=W>H&&W>=600;el.classList.toggle('side',side);el.classList.toggle('L',side&&sp[0]>W/2);el.classList.toggle('R',side&&sp[0]<=W/2);
+  el.classList.toggle('many',sel.b===undefined&&IM.deck.length>3);
   if(el.hidden)IM.sheetAt=performance.now();if(el.dataset.html!==h){el.innerHTML=h;el.dataset.html=h}el.hidden=false;
+  /* upright: bottom or top, whichever leaves the tapped cell in view; if neither does, the side with more room */
+  if(!side&&el.dataset.cy!==String(Math.round(sp[1]))+h.length){el.dataset.cy=String(Math.round(sp[1]))+h.length;const sh=el.offsetHeight,m=CS*IM.k*.7,fb=sp[1]+m<H-18-sh,ft=sp[1]-m>118+sh;el.classList.toggle('top',fb?false:ft?true:sp[1]>H*.5)}else if(side)el.classList.remove('top');
 }
 $('imSheet').addEventListener('pointerdown',()=>{if(IM)IM.sheetPress=performance.now()});
 $('imSheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!IM)return;if(performance.now()-(IM.sheetAt||0)<350||!(IM.sheetPress>IM.sheetAt))return;
