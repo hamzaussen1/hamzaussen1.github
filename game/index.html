@@ -8652,7 +8652,7 @@ function cbGhostY(){const p=CB.cur;let y=p.y;while(!cbCollide(p,p.x,y+1,p.cells)
 function cbLock(){const p=CB.cur;if(!p)return;
   if(p.bomb){const bx=p.x,by=p.y;CB.cur=null;const m=new Set();for(let y=by-1;y<=by+1;y++)for(let x=bx-1;x<=bx+1;x++)if(y>=0&&y<CBH&&x>=0&&x<CBW&&CB.grid[y][x])m.add(y*CBW+x);
     CB.shake=10;sfx('boss');vibe(60);cbBurstCell(bx,by,'#ffb070',30);cbTip('cb_bomb','Кристалл-бомба взрывает всё вокруг себя. Бросай её туда, где завал.');
-    CB.chain=0;if(m.size){CB.marks=m;CB.phase='clear';CB.phT=.28;CB.score+=m.size*20*CB.level;CB.texts.push({x:bx,y:by,txt:'БУМ!',life:1,col:'#ffb070'})}else{CB.phase='fall';CB.phT=0;cbAfterClear()}return}
+    CB.chain=0;if(m.size){CB.marks=m;CB.phase='clear';CB.phT=.28;CB.score+=m.size*20*CB.level;CB.texts.push({x:bx,y:by,txt:L('БУМ!','BOOM!'),life:1,col:'#ffb070',call:1})}else{CB.phase='fall';CB.phT=0;cbAfterClear()}return}
   for(let i=0;i<p.cells.length;i++){const [cx2,cy2]=p.cells[i],gx=p.x+cx2,gy=p.y+cy2;if(gy<0){CB.cur=null;cbFinish();return}CB.grid[gy][gx]={c:p.cols[i],f:0,zap:p.zap===i,lt:CB.time}}
   CB.cur=null;sfx('gem');CB.chain=0;cbResolve();
 }
@@ -8665,7 +8665,9 @@ function cbResolve(){
     while(st.length){const [a,b]=st.pop();grp.push([a,b]);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=a+dx,ny=b+dy;if(nx<0||ny<0||nx>=CBW||ny>=CBH)continue;const k=ny*CBW+nx;if(sn.has(k))continue;const q=g[ny][nx];if(q&&(q.c===col||q.c===9)){sn.add(k);st.push([nx,ny])}}}
     if(grp.length>=4){groups++;groupCells+=grp.length;CB.clrGroups.push({x:grp.reduce((s2,q)=>s2+q[0],0)/grp.length,y:grp.reduce((s2,q)=>s2+q[1],0)/grp.length,c:col,n:grp.length});if(grp.some(([a,b])=>g[b][a].c===9))cbTip('cb_rb','Радужный кристалл подходит к любому цвету и помогает собрать группу.');for(const [a,b] of grp){m.add(b*CBW+a);for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const q=(g[b+dy]||[])[a+dx];if(q&&q.c<0){m.add((b+dy)*CBW+a+dx);stones++}}}}}}
   // lightning crystals burn their whole row when they shatter (and can chain)
-  {let more=true;const done=new Set();while(more){more=false;for(const k of [...m]){if(done.has(k))continue;const y=Math.floor(k/CBW),x=k%CBW,c=g[y][x];if(c&&c.zap){done.add(k);more=true;CB.zapRows=(CB.zapRows||[]).concat([y]);for(let xx=0;xx<CBW;xx++)if(g[y][xx])m.add(y*CBW+xx);CB.texts.push({x:CBW/2-.5,y,txt:'МОЛНИЯ!',life:1,col:'#9fe8ff'});sfx('nova');cbTip('cb_zap','Кристалл-молния сжигает весь свой ряд, когда раскалывается.')}}}}
+  /* every burnt row used to pop its own «МОЛНИЯ!» at the same spot, two or three ghost copies stacked; now one callout counts them */
+  {let more=true;const done=new Set(),zy=[];while(more){more=false;for(const k of [...m]){if(done.has(k))continue;const y=Math.floor(k/CBW),x=k%CBW,c=g[y][x];if(c&&c.zap){done.add(k);more=true;CB.zapRows=(CB.zapRows||[]).concat([y]);if(!zy.includes(y))zy.push(y);for(let xx=0;xx<CBW;xx++)if(g[y][xx])m.add(y*CBW+xx)}}}
+   if(zy.length){CB.texts.push({x:CBW/2-.5,y:zy.reduce((a,b)=>a+b,0)/zy.length-.6,txt:zy.length>1?L(`МОЛНИЯ ×${zy.length}!`,`LIGHTNING ×${zy.length}!`):L('МОЛНИЯ!','LIGHTNING!'),life:1.15,col:'#8fe8ff',call:1});sfx('nova');cbTip('cb_zap','Кристалл-молния сжигает весь свой ряд, когда раскалывается.')}}
   if(!m.size){CB.phase='play';if(CB.cur===null&&CB.started&&cbEventCheck())return;cbSpawn();return}
   CB.chain++;CB.maxChain=Math.max(CB.maxChain||0,CB.chain);const base=(rows?[0,100,300,500,800][Math.min(rows,4)]+Math.max(0,rows-4)*300:0)+groupCells*15;
   const pts=Math.round(base*(1+(CB.chain-1)*.5)*CB.level);CB.score+=pts;CB.lines+=rows;CB.clears+=rows+groups;
@@ -9020,7 +9022,16 @@ function cbRender(){
    for(let i=C.texts.length-1;i>=0;i--){const t=C.texts[i];if(t.tw==null||t.tcs!==cs){t.tw=cx.measureText(t.txt).width/cs*1.25+.5;t.tcs=cs}
      const tx=clamp(t.x+.5,2.2,CBW-2.2);let ty=t.y,moved=true,n=0;while(moved&&n++<12){moved=false;for(const p of placed)if(Math.abs(tx-p.x)<(t.tw+p.w)/2&&Math.abs(ty-p.y)<1.05){ty=p.y-1.05;moved=true}}
      placed.push({x:tx,y:ty,w:t.tw});const dy=ty-t.y;t.sdy=t.sdy==null?dy:t.sdy+(dy-t.sdy)*.25}}
-  for(const t of C.texts){if(t.l0==null)t.l0=t.life;const ag=t.l0-t.life,sc=ag<.12?.4+ag/.12*.85:1.25-Math.min(.25,(ag-.12)*1.4),big=/КАСКАД|CASCADE|ЧИСТАЯ|БУМ|МОЛНИЯ/.test(t.txt)||t.col!=='#ffffff';cx.globalAlpha=clamp(t.life*1.6,0,1);const x=clamp(L.ox+(t.x+.5)*cs,L.ox+cs*2.2,L.ox+L.bw-cs*2.2),y=L.oy+(t.y+(t.sdy||0)+.5)*cs;cx.save();cx.translate(x,y);cx.scale(sc,sc);cx.font='900 '+Math.round(cs*(big?.7:.6))+'px Rubik, Commissioner, sans-serif';cx.lineWidth=Math.max(3,cs*.2);cx.strokeStyle='#120a2a';cx.strokeText(t.txt,0,cs*.04);cx.fillStyle=t.col;cx.fillText(t.txt,0,0);cx.fillStyle='rgba(255,255,255,.35)';cx.restore()}cx.globalAlpha=1;
+  for(const t of C.texts){if(t.l0==null)t.l0=t.life;const ag=t.l0-t.life,sc=ag<.12?.4+ag/.12*.85:1.25-Math.min(.25,(ag-.12)*1.4),big=t.call||/КАСКАД|CASCADE|ЧИСТАЯ|БУМ|МОЛНИЯ/.test(t.txt)||t.col!=='#ffffff';
+   /* pops stay fully opaque and fade only in their last quarter second: a long half-transparent fade turned the white fill and the dark outline into a muddy grey ghost over the gems */
+   cx.globalAlpha=clamp(t.life*4,0,1);const x=clamp(L.ox+(t.x+.5)*cs,L.ox+cs*2.2,L.ox+L.bw-cs*2.2),y=L.oy+(t.y+(t.sdy||0)+.5)*cs;cx.save();cx.translate(x,y);cx.scale(sc,sc);const fs=Math.round(cs*(t.call?.78:big?.7:.6));cx.font='900 '+fs+'px Rubik, Commissioner, sans-serif';
+   if(big){/* a coloured halo, a dark outline and a fill that runs from white to the pop's colour: callouts read as glowing gem text */
+     cx.lineWidth=Math.max(6,cs*.5);cx.strokeStyle=t.col;cx.globalAlpha*=.28;cx.strokeText(t.txt,0,cs*.02);cx.globalAlpha=clamp(t.life*4,0,1);
+     cx.lineWidth=Math.max(3.5,cs*.22);cx.strokeStyle='#120a2a';cx.strokeText(t.txt,0,cs*.05);
+     const gr=cx.createLinearGradient(0,-fs*.45,0,fs*.45);gr.addColorStop(0,'#ffffff');gr.addColorStop(.48,t.col);gr.addColorStop(1,t.call?'#3a9ad8':t.col);cx.fillStyle=gr;cx.fillText(t.txt,0,0);
+     cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(-t.tw*cs*.32,-fs*.36,t.tw*cs*.12,Math.max(1,fs*.06))}
+   else{cx.lineWidth=Math.max(3,cs*.2);cx.strokeStyle='#120a2a';cx.strokeText(t.txt,0,cs*.04);cx.fillStyle=t.col;cx.fillText(t.txt,0,0)}
+   cx.restore()}cx.globalAlpha=1;
   cx.restore();
   // top panel: hold, score, next
   if(L.land){cbSidePanels(L,C);cbEventDraw(L);return}
