@@ -821,6 +821,7 @@ body.inGame #bkHud{padding-left:54px!important}body.inGame #imHud{padding-left:c
 .pcBtn.main,#pickStory:only-of-type,.pcAct #pickContinue[hidden]+#pickStory{flex:1.6;background:linear-gradient(#e6fffa 0,#8ff5e3 45%,#3fd0bc 100%);color:#04303a;box-shadow:inset 0 -5px 0 #1f9a8c,inset 0 3px 0 #ffffff,0 0 0 3px #06303a,0 5px 12px #0008}.pcBtn:active{transform:scale(.96)}
 #lumTalk{position:fixed;left:16px;right:16px;margin:0 auto;max-width:420px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px);z-index:7;display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:16px;background:#04121ae6;box-shadow:0 0 0 1px #ffe08a66;pointer-events:none;opacity:0}
 #lumTalk.show{animation:memIn 5.2s ease both}#lumTalk .lf{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff6c8 0 22%,#ffe08a55 40%,transparent 70%)}
+#lumTalk.top{bottom:auto;max-width:360px;padding:8px 12px}#lumTalk.top::before{content:"";position:absolute;left:26px;top:-6px;width:12px;height:12px;background:#04121ae6;transform:rotate(45deg);box-shadow:-1px -1px 0 #ffe08a66}#lumTalk.top span{font-size:13px}
 #lumTalk b{display:block;font:800 11px Commissioner,sans-serif;color:#ffe08a}#lumTalk span{display:block;font-size:13.5px;color:#e9fbf8;line-height:1.35}
 #dpHud{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;gap:10px;
   padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:14px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
@@ -14720,7 +14721,11 @@ const LUM=[null,null,
   ['Следующая петля последняя. Там нас ждёт Сердце петли.','The next loop is the last one. The Heart of the loop is waiting there.'],
   ['Вот Сердце петли! Разбей его, и лес будет свободен!','There is the Heart of the loop! Break it and the forest will be free!']];
 let lumT=0;
-function lumTalk(n,force){const ln=LUM[n];if(!ln)return;const el=$('lumTalk');el.innerHTML=`<i class="lf"></i><div><b>${L('Люм','Lum')}</b><span>${L(...ln)}</span></div>`;el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(lumT);lumT=setTimeout(()=>{el.hidden=true},5200)}
+/* the top panel grows when a boss bar or an event chip shows up, so Lum's bubble re-measures while it is on screen */
+let lumPI=0;function lumPos(){const el=$('lumTalk'),hd=$('hud'),up=H>W*1.1,hb=up&&hd?[hd,...hd.querySelectorAll('*')].reduce((m,e)=>{const r=e.getBoundingClientRect();return r.height>0&&r.bottom<H*.5?Math.max(m,r.bottom):m},0):0;el.classList.toggle('top',up&&hb>0);const v=up&&hb>0?Math.round(hb+8)+'px':'';if(el.style.top!==v)el.style.top=v}
+function lumTalk(n,force){const ln=LUM[n];if(!ln)return;const el=$('lumTalk');el.innerHTML=`<i class="lf"></i><div><b>${L('Люм','Lum')}</b><span>${L(...ln)}</span></div>`;el.hidden=false;/* upright phones: the bottom of the screen is the thumb's (stick and dash button), so Lum speaks from just under the top panel instead */
+  lumPos();clearInterval(lumPI);lumPI=setInterval(()=>{if(el.hidden){clearInterval(lumPI);return}lumPos()},250);
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');clearTimeout(lumT);lumT=setTimeout(()=>{el.hidden=true},5200)}
 // hooks: autosave + Lum's line at every new loop of the story; the memory shard shows right after
 {const _el=endLoop;endLoop=function(){_el();if(S&&!S.endless&&echoKind==='story'){runSave();if(S.loop!==6&&S.loop!==11)lumTalk(S.loop)}}}
 {const _gf=gainFrag;gainFrag=function(n){if(S&&echoKind==='story'&&LUM[n+1]&&!S.endless)setTimeout(()=>_gf(n),5400);else _gf(n)}}
