@@ -14374,14 +14374,15 @@ function bkUpdate(dt0){const D=BK;if(!D||D.mode!=='play')return;let dt=dt0;if(D.
   for(const cn of D.T.coins){if(cn.got||Math.abs(cn.x-C.x)>120||D.crash)continue;if(Math.hypot(cn.x-C.x,cn.y-(C.y-20))<34||Math.hypot(cn.x-D.Wh[1].x,cn.y-D.Wh[1].y)<24){cn.got=1;D.coins++;D.score+=5;sfx('coin');trTaskProg(D,'coins',1);for(let i=0;i<6;i++)trPart(D,{x:cn.x,y:cn.y,vx:rnd(-90,90),vy:rnd(-90,90),g:0,life:.4,max:.4,sz:rnd(1.5,3),k:'spark'})}}
   if(D.comboT>0)D.comboT-=dt;for(const p of D.parts){p.life-=dt;p.vy+=(p.g||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}D.parts=D.parts.filter(p=>p.life>0);for(const p of D.pops)p.t+=dt0;D.pops=D.pops.filter(p=>p.t<1.8);if(D.shake>0)D.shake=Math.max(0,D.shake-dt*25);
   if(Math.floor(D.t*8)!==Math.floor((D.t-dt)*8)){trTasksTick(D);}if(Math.floor(D.t*8)!==Math.floor((D.t-dt)*8))trHud();trMarks(D);trAudio(D,dt0);trCam(dt0)}
-function trCam(dt){const D=BK,C=D.C,rp=D.crash&&D.rag?D.rag.p[1]:null,ref=rp&&isFinite(rp.x)&&isFinite(rp.y)&&Math.hypot(rp.x-C.x,rp.y-C.y)<320?rp:C,sp=Math.hypot(C.vx,C.vy);const port=W<H,z0=port?clamp(W/330,1,1.7):clamp(Math.min(W/440,H/280),.95,2.4),z=z0*(1-Math.min(.18,sp/4000))*(D.boostT>0?.94:1);const tx=ref.x+clamp(C.vx*.3,-50,150)*(port?.3:1);let ty=ref.y-18+clamp(C.vy*.18,-30,70),zz=z;
+function trCam(dt){const D=BK,C=D.C,rp=D.crash&&D.rag?D.rag.p[1]:null,ref=rp&&isFinite(rp.x)&&isFinite(rp.y)&&Math.hypot(rp.x-C.x,rp.y-C.y)<320?rp:C,sp=Math.hypot(C.vx,C.vy);const port=W<H,z0=port?clamp(W/330,1,1.7):clamp(Math.min(W/440,H/280),.95,2.4),z=z0*(1-Math.min(.18,sp/4000))*(D.boostT>0?.94:1);/* upright phones: the smoothed camera trailed a fast bike by ~vx/4.5, which pushed the rider toward the middle of the screen exactly when speed made the ground ahead matter most (at 40 km/h only ~200 px of trail was in view). Cancel that lag and add a small speed lead, so the rider sits at about a third of the width and slides further left as he speeds up */
+  const tx=ref.x+(port?(D.crash?0:clamp(C.vx,-150,650)/4.5)+clamp(C.vx*.06,-10,32):clamp(C.vx*.3,-50,150));let ty=ref.y-18+clamp(C.vy*.18,-30,70),zz=z;
   /* keep the ground ahead in the free band between the top panels and the bottom buttons: on a jump or a long downhill the camera leans
      toward the landing spot and zooms out a little, so the player always sees where the bike will come down */
   const ah=port?.55:.5,top=port?.26:.2,bot=port?.84:.74;
   /* the rider's helmet stands ~90 units above the frame: framing goes by the helmet, not the frame, so a high jump never cuts the rider off
      at the top of a short (sideways) screen */
   const hy=ref.y-(D.crash?30:Math.max(30,90*Math.cos(C.a||0)));
-  if(!D.crash){const la=clamp(C.vx*.6,0,port?170:320);let lo=-Infinity;for(const f of [0,.35,.7,1]){const g=trH(D.T,C.x+la*f);if(isFinite(g))lo=Math.max(lo,g)}
+  if(!D.crash){const la=clamp(C.vx*.6,0,port?230:320);let lo=-Infinity;for(const f of [0,.35,.7,1]){const g=trH(D.T,C.x+la*f);if(isFinite(g))lo=Math.max(lo,g)}
    if(isFinite(lo)&&lo-hy>30+66){const need=lo-hy+46;zz=Math.max(z0*.6,Math.min(z,H*(bot-top)/need));
     const tyG=lo+20-H*(bot-ah)/zz,tyR=hy+H*(ah-top)/zz;ty=Math.max(ty,Math.min(tyG,tyR))}
    ty=Math.min(ty,hy+H*(ah-top)/zz)}
