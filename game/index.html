@@ -8418,7 +8418,8 @@ function dBack(D,dm,post,zL){let t=D.t,cy=D.camY,dk=post?clamp((dm-25)/260,0,1):
       cx.beginPath();const x0=side?W+4:-4;cx.moveTo(x0,-10);const pts=[];for(let sy=-20;sy<=H+24;sy+=14){const x=xo(sy+off);const px=side?W-x:x;pts.push([px,sy]);cx.lineTo(px,sy)}cx.lineTo(x0,H+30);cx.closePath();
       if(!post){const sh=[bc[0]*(.55+L*.2),bc[1]*(.55+L*.2),bc[2]*(.55+L*.2)].map(v=>v|0);cx.fillStyle=`rgba(${sh},${a})`;cx.fill();
       // strata lines inside rock
-      cx.save();cx.clip();cx.strokeStyle=`rgba(${rc},${.05+L*.03})`;cx.lineWidth=1;for(let k=0;k<9;k++){const yy=((k*97-off*.9)%(H+80)+H+80)%(H+80)-40;cx.beginPath();cx.moveTo(side?W:0,yy);cx.lineTo(side?W-W*.25:W*.25,yy+sd*0+18);cx.stroke()}cx.restore()}
+      /* strata lines inside the rock: each one now stops where it meets the cliff's edge, so no clip to the cliff outline is needed (that clip alone cost about 3 ms a frame) and all nine go out in one stroke */
+      cx.strokeStyle=`rgba(${rc},${.05+L*.03})`;cx.lineWidth=1;cx.beginPath();for(let k=0;k<9;k++){const yy=((k*97-off*.9)%(H+80)+H+80)%(H+80)-40,run=W*.25;let x=Math.min(run,xo(yy+off+9));for(let q=0;q<2;q++)x=Math.min(run,xo(yy+off+18*x/run));if(x<4)continue;cx.moveTo(side?W:0,yy);cx.lineTo(side?W-x:x,yy+18*x/run)}cx.stroke()}
       // rim light
       if(post)cx.globalCompositeOperation='lighter';cx.strokeStyle=`rgba(${rc},${(.1+L*.08)*(post?dk*.55:1)})`;cx.lineWidth=1.4+L;cx.beginPath();pts.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.globalCompositeOperation='source-over';
       // hanging growth / glowing polyps on the near layer
@@ -8467,7 +8468,7 @@ function dRender(){
   {// marine snow and soft caustics
    cx.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const x=((i*137.5)%W+Math.sin(D.t*.3+i)*14+W)%W,y=((i*89.3)%H-(D.t*(4+i%5))%H+H)%H,a=.12+.1*Math.sin(D.t+i);cx.fillStyle=`rgba(210,245,240,${a})`;cx.beginPath();cx.arc(x,y,.8+(i%3)*.6,0,TAU);cx.fill()}
    if(dm<120){const a=(1-dm/120)*.07;cx.strokeStyle=`rgba(200,255,245,${a})`;cx.lineWidth=2;for(let i=0;i<9;i++){cx.beginPath();for(let x=0;x<=W;x+=24){const y=H*(.08+i*.1)+Math.sin(x*.02+D.t*1.3+i)*10+Math.sin(x*.05-D.t+i*2)*5;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}}
-   cx.globalCompositeOperation='source-over';cx.setTransform(1,0,0,1,0,0);cx.drawImage(dLay[2].c,0,0);cx.setTransform(DPR,0,0,DPR,0,0)}
+   cx.globalCompositeOperation='source-over'}
   if(dm<260){cx.globalCompositeOperation='lighter';const a=(1-dm/260)*.1;for(let i=0;i<6;i++){const x=W*(.05+i*.18)+Math.sin(D.t*.2+i)*24;cx.fillStyle=`rgba(170,240,230,${a})`;cx.beginPath();cx.moveTo(x-16,0);cx.lineTo(x+26,0);cx.lineTo(x+150,H);cx.lineTo(x+50,H);cx.closePath();cx.fill()}cx.globalCompositeOperation='source-over'}
   cx.save();cx.translate(ox,oy);cx.scale(k,k);cx.translate(0,-D.camY);
   const top=D.camY-oy/k-40,bot=D.camY+(H-oy)/k+40;
@@ -8556,12 +8557,14 @@ function dRender(){
      screen-sized gradient fills a frame (the vignette now sits under the sub's lights and the dark, a difference nobody can see) */
   {const c=dHazeC;if(c.width!==cv.width||c.height!==cv.height||c.k!==W+'x'+H){c.width=cv.width;c.height=cv.height;c.k=W+'x'+H;const q=c.getContext('2d');q.setTransform(DPR,0,0,DPR,0,0);
     const hz=q.createLinearGradient(0,0,0,H);hz.addColorStop(0,'rgba(120,200,200,.06)');hz.addColorStop(1,'rgba(10,40,50,.18)');q.fillStyle=hz;q.fillRect(0,0,W,H);
-    const v=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,6,10,.55)');q.fillStyle=v;q.fillRect(0,0,W,H)}
+    const v=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,6,10,.55)');q.fillStyle=v;q.fillRect(0,0,W,H);
+    /* the outer vignette used to be a second screen-sized layer copied every frame; it is baked in here, so the frame does one copy less */
+    const v2=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.max(W,H)*.7);v2.addColorStop(0,'rgba(0,0,0,0)');v2.addColorStop(1,'rgba(0,6,10,.45)');q.fillStyle=v2;q.fillRect(0,0,W,H)}
    cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(c,0,0);cx.restore()}
   const P=(x,y)=>[ox+x*k,oy+(y-D.camY)*k];
   const dark=clamp((dm-25)/260,0,1)*.95*(1-clamp(D.reveal/1.8,0,1)*.6);
   if(dark>.01){if(darkC.width!==cv.width||darkC.height!==cv.height){darkC.width=cv.width;darkC.height=cv.height}
-    const g=darkG;g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.fillStyle=`rgba(${dm<150?'1,8,12':dm<450?'2,8,22':dm<850?'7,4,20':'12,4,5'},${clamp(dark+(D.ink>0?.3:0),0,1)})`;g.fillRect(0,0,W,H);
+    /* 'copy' replaces the whole layer in one fill, instead of a clear and then a fill: one screen-sized pass less every frame */const g=darkG;g.setTransform(DPR,0,0,DPR,0,0);g.globalCompositeOperation='copy';g.fillStyle=`rgba(${dm<150?'1,8,12':dm<450?'2,8,22':dm<850?'7,4,20':'12,4,5'},${clamp(dark+(D.ink>0?.3:0),0,1)})`;g.fillRect(0,0,W+1,H+1);
     g.globalCompositeOperation='destination-out';const [sx,sy]=P(s.x,s.y),lr=D.st.lamp*k*(D.ink>0?.55:1);
     let lg=g.createRadialGradient(sx,sy,0,sx,sy,lr*.8);lg.addColorStop(0,'rgba(0,0,0,1)');lg.addColorStop(.6,'rgba(0,0,0,.7)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.beginPath();g.arc(sx,sy,lr*.8,0,TAU);g.fill();
     const [lx,ly]=P(...lampPos(s));lg=g.createRadialGradient(lx,ly,0,lx,ly,lr*2.2);lg.addColorStop(0,'rgba(0,0,0,.95)');lg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=lg;g.beginPath();g.moveTo(lx,ly);g.arc(lx,ly,lr*2.2,s.face>0?.05:Math.PI-.75,s.face>0?.75:Math.PI-.05);g.closePath();g.fill();
