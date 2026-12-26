@@ -8444,7 +8444,13 @@ function dRender(){
   cx.save();cx.translate(ox,oy);cx.scale(k,k);const py=D.camY*.5;
   for(const f of D.far){const yy=f.y-py;if(yy<-oy/k-400||yy>(H-oy)/k+40)continue;cx.fillStyle='rgba(4,20,26,.35)';
     if(f.t){cx.strokeStyle='rgba(10,40,46,.45)';cx.lineWidth=10;cx.lineCap='round';cx.beginPath();for(let i=0;i<10;i++)cx.lineTo(f.x+Math.sin(D.t*.4+i*.6)*16+i*4,yy+f.h-i*f.h/10);cx.stroke()}
-    else{const fg=cx.createLinearGradient(0,yy,0,yy+f.h);fg.addColorStop(0,'rgba(30,70,80,.35)');fg.addColorStop(1,'rgba(2,12,16,.45)');cx.fillStyle=fg;cx.beginPath();cx.moveTo(f.x-f.w/2,yy+f.h);cx.quadraticCurveTo(f.x-f.w*.42,yy+f.h*.3,f.x-f.w*.3,yy);cx.quadraticCurveTo(f.x,yy-10,f.x+f.w*.25,yy+20);cx.quadraticCurveTo(f.x+f.w*.45,yy+f.h*.4,f.x+f.w/2,yy+f.h);cx.fill();cx.strokeStyle='rgba(150,220,220,.08)';cx.lineWidth=3;cx.stroke()}}
+    else{/* far rock spires: a jagged silhouette that melts into the haze below instead of ending in a hard flat edge, which read as a dark box floating in open water */
+      const hh=f.h*1.35,fg=cx.createLinearGradient(0,yy,0,yy+hh);fg.addColorStop(0,'rgba(30,70,80,.42)');fg.addColorStop(.45,'rgba(10,36,44,.46)');fg.addColorStop(.8,'rgba(4,20,26,.2)');fg.addColorStop(1,'rgba(4,20,26,0)');cx.fillStyle=fg;
+      const sd=f.x*.37+f.y*.011,j=u=>Math.sin(u*9.1+sd)*.5+Math.sin(u*23.7+sd*2)*.25,b=yy+hh;cx.beginPath();cx.moveTo(f.x-f.w*.62,b);
+      for(let u=0;u<=1.0001;u+=.125){const e=u*u;cx.lineTo(f.x-f.w*(.62-.36*e)+j(u)*f.w*.06,b-hh*u*.92)}
+      cx.quadraticCurveTo(f.x-f.w*.18,yy-6,f.x-f.w*.02,yy+4);cx.quadraticCurveTo(f.x+f.w*.12,yy-4,f.x+f.w*.26,yy+18);
+      for(let u=1;u>=-.0001;u-=.125){const e=u*u;cx.lineTo(f.x+f.w*(.6-.32*e)+j(u+.5)*f.w*.06,b-hh*u*.88)}cx.closePath();cx.fill();
+      const rg=cx.createLinearGradient(0,yy,0,yy+hh*.7);rg.addColorStop(0,'rgba(150,220,220,.1)');rg.addColorStop(1,'rgba(150,220,220,0)');cx.strokeStyle=rg;cx.lineWidth=2.5;cx.stroke()}}
   cx.restore();
   {// marine snow and soft caustics
    cx.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const x=((i*137.5)%W+Math.sin(D.t*.3+i)*14+W)%W,y=((i*89.3)%H-(D.t*(4+i%5))%H+H)%H,a=.12+.1*Math.sin(D.t+i);cx.fillStyle=`rgba(210,245,240,${a})`;cx.beginPath();cx.arc(x,y,.8+(i%3)*.6,0,TAU);cx.fill()}
