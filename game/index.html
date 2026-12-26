@@ -591,6 +591,9 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .kmTwist{margin:0;font-size:13px;line-height:1.45;color:#e8d4b8;text-align:center}
 .kmTube{height:6px;border-radius:3px;background:#3a2418}.kmTube i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff6b4a,#ffd36b);transition:width .6s}
 .kmNodes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:6px 4px;position:relative}
+.kmNodes>svg.kmPath{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}.kmNodes>.kmNode{z-index:1}
+.kmPath path{fill:none;stroke-linecap:round;stroke-linejoin:round}.kmPath .g{stroke:#1e0f06;stroke-opacity:.55;stroke-width:9}.kmPath .e{stroke:#6a4224;stroke-width:5}.kmPath .s{stroke:#f3dcae;stroke-opacity:.8;stroke-width:3.2;stroke-dasharray:.1 7.5}.kmPath .d{stroke:#ffcf4a;stroke-width:4.2;stroke-dasharray:.1 7.5;filter:drop-shadow(0 0 2px #ffb21e)}
+@media (orientation:portrait){#ktMap:is(#_#_#_#_#_#_,#ktMap) .kmNodes{column-gap:14px!important;row-gap:12px!important;padding-inline:14px!important}#ktMap:is(#_#_#_#_#_#_,#ktMap) .kmNode{max-width:66px!important;justify-self:center}}
 .kmNode{position:relative;aspect-ratio:1;border-radius:50%;background:#5a3a2a;color:#e8d4b8;display:grid;place-items:center;box-shadow:0 4px 0 #1f1411,inset 0 0 0 2px #3a2418;font:900 18px Commissioner,sans-serif;transition:transform .2s;max-width:72px;justify-self:center;width:100%}
 .kmNode b{display:grid;place-items:center;color:inherit!important;text-shadow:none!important}.kmNode b svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .kmNode img{position:absolute;right:-8px;bottom:-6px;width:30px;height:30px;filter:drop-shadow(0 2px 0 #1f1411)}
@@ -9931,8 +9934,19 @@ function kmRender(){const sv=ktSave(),Lc=LOCS[kmLoc],box=$('kmNodes');$('kmName'
     box.appendChild(b)}
   const doneN=sv.done.slice(kmLoc*12,kmLoc*12+12).filter(Boolean).length;$('kmProg').style.width=(doneN/12*100)+'%';$('kmProgN').textContent=doneN+' / 12';$('kmProg').parentNode.classList.toggle('full',doneN>=12);
   let cur=kmLoc*12;for(let i=0;i<12;i++)if(kmOpen(kmLoc*12+i)&&!sv.done[kmLoc*12+i]){cur=kmLoc*12+i;break}kmInfo(kmOpen(cur)?cur:null);
+  requestAnimationFrame(kmPath);setTimeout(kmPath,350);
   /* on short screens the sticky level card can cover the lower rows: scroll the sheet so the current level sits above it */
   requestAnimationFrame(()=>{const sh=$('ktMap'),c=$('kmNodes').querySelector('.cur'),inf=$('kmInfo');if(!sh||sh.hidden||!c||!inf)return;const cr=c.getBoundingClientRect(),ir=inf.getBoundingClientRect();if(cr.bottom>ir.top-6)sh.scrollTop+=cr.bottom-ir.top+14})}
+/* the level path: a stitched trail on the wood that walks the nodes in level order (left to right, back right to left, then left to right again) with U-turns past the row ends, gold where it is already walked */
+function kmPath(){const box=$('kmNodes');if(!box||$('ktMap').hidden)return;let sv=box.querySelector('svg.kmPath');if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','kmPath');sv.setAttribute('aria-hidden','true')}if(box.firstChild!==sv)box.prepend(sv);
+  const br=box.getBoundingClientRect(),nodes=[...box.querySelectorAll('.kmNode')];if(nodes.length!==12||!br.width)return;
+  const pt=nodes.map(b=>{const r=(b.querySelector('.ring')||b).getBoundingClientRect();return{x:r.left+r.width/2-br.left,y:r.top+r.height/2-br.top,R:Math.min(r.width,r.height)/2,done:b.classList.contains('done'),open:!b.classList.contains('lock')}});
+  const P=[];[0,1,2,3,7,6,5,4,8,9,10,11].forEach((n,i)=>P[n]=pt[i]);let all='',walk='';const f=v=>v.toFixed(1);
+  for(let n=0;n<11;n++){const a=P[n],b=P[n+1];let seg;if(Math.abs(a.y-b.y)<a.R*.5)seg=`M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`;
+    else{const sd=a.x>br.width/2?1:-1,ex=a.x+sd*Math.max(a.R*1.15,Math.abs(a.y-b.y)*.42);seg=`M${f(a.x)} ${f(a.y)}C${f(ex)} ${f(a.y)} ${f(ex)} ${f(b.y)} ${f(b.x)} ${f(b.y)}`}
+    all+=seg;if(a.done&&b.open)walk+=seg}
+  sv.setAttribute('viewBox',`0 0 ${f(br.width)} ${f(br.height)}`);sv.innerHTML=`<path class="g" d="${all}"/><path class="e" d="${all}"/><path class="s" d="${all}"/>`+(walk?`<path class="d" d="${walk}"/>`:'')}
+addEventListener('resize',()=>{if(!$('ktMap').hidden)requestAnimationFrame(kmPath)});
 function kmInfo(g){const box=$('kmInfo');if(g===null){box.innerHTML=`<p>${kTr('Пройди прошлую локацию, чтобы открыть эту.','Clear the previous location to open this one.')}</p>`;return}
   const cfg=ktCfg(g),sv=ktSave(),rew=g%2===1?KUNL[(g-1)/2]:null,bugs=Object.keys(KBUG).filter(k=>!KBUG[k].boss&&KBUG[k].from<=g).slice(-4);
   for(const n of $('kmNodes').children)n.classList.toggle('cur',n.getAttribute('aria-label').endsWith((cfg.loc+1)+'-'+(cfg.n+1)));
