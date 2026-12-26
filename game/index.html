@@ -2774,6 +2774,16 @@ body:is(#_#_#_,body) #dpSurface::after{content:"";position:absolute;left:10px;to
 @keyframes dpSurfB{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
 body:is(#_#_#_,body) #dpSurface:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #6a4210,inset 0 -6px 10px #0006,0 2px 0 #2a1806,0 4px 8px #000a!important}
 body:is(#_#_#_,body) #dpSurface[hidden]{display:none!important}
+/* the surface button tells what surfacing means right now: empty, how much you'd bank, hold full, oxygen running out */
+body:is(#_#_#_,body) #dpSurface .sv{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 8px 3px 5px;border-radius:12px;font:900 13px/1 Rubik,system-ui,sans-serif;letter-spacing:0;color:#2a1a06;text-shadow:none;background:linear-gradient(#ffe7a0,#e8b048);box-shadow:inset 0 -2px 0 #a8701c,0 0 0 1.5px #5a3a10}
+body:is(#_#_#_,body) #dpSurface .sv::before{content:"";width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8d8,#f4c040 45%,#a86a10);box-shadow:0 0 0 1px #6a4210}
+body:is(#_#_#_,body) #dpSurface.st-empty{color:#a8d8cc!important;filter:saturate(.75)}
+body:is(#_#_#_,body) #dpSurface.st-full{border-color:#f0c050!important;color:#fff3c8!important;animation:dpSurfFull 1.6s ease-in-out infinite}
+body:is(#_#_#_,body) #dpSurface.st-full::before{border-color:#f0c050}
+@keyframes dpSurfFull{50%{box-shadow:inset 0 0 0 2px #6a4210,inset 0 -6px 10px #0006,0 4px 0 #2a1806,0 8px 16px #000a,0 0 0 4px #f0c05066,0 0 22px #f0c050aa}}
+body:is(#_#_#_,body) #dpSurface.st-o2{border-color:#ff6a50!important;color:#fff0ea!important;text-shadow:0 1px 0 #000,0 0 8px #ff6a5088;background:radial-gradient(ellipse 46% 30% at 40% 22%,rgba(255,255,255,.25),transparent 70%),linear-gradient(#a8402e,#5a1a14 58%,#2a0806)!important;animation:dpSurfO2 .7s ease-in-out infinite}
+body:is(#_#_#_,body) #dpSurface.st-o2::before{border-color:#ff6a50;filter:drop-shadow(0 0 6px #ff6a50)}
+@keyframes dpSurfO2{50%{transform:scale(1.045);box-shadow:inset 0 0 0 2px #6a1a10,inset 0 -6px 10px #0006,0 4px 0 #2a0806,0 8px 16px #000a,0 0 0 5px #ff6a5055,0 0 24px #ff6a50bb}}
 
 /* Quests: mode-coloured icon tiles with status badge, chunky striped progress bars, gem reward chips */
 #quests:is(#_#_#_,#quests) .quest.qz{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:11px;padding:10px 10px 10px 10px!important;overflow:visible}
@@ -8607,6 +8617,7 @@ function dHud(){const D=DP,s=D.sub;const set=(id,t)=>{if(hudCache[id]!==t){hudCa
   const needle=clamp(dm/1000,0,1)*270-135;if(hudCache.ndl!==Math.round(needle)){hudCache.ndl=Math.round(needle);$('dpNeedle').setAttribute('transform',`rotate(${needle.toFixed(0)} 30 30)`)}
   for(const [id,v,mx] of [['dpSonar',D.sonarCd,D.st.sonarCd],['dpClaw',s.clawCd,.5]]){const cd=Math.round(360*(1-clamp(v/mx,0,1)));if(hudCache[id]!==cd){hudCache[id]=cd;const b=$(id);b.style.setProperty('--cd',cd+'deg');b.classList.toggle('cool',cd<360)}}
   $('dpHud').classList.toggle('lowo2',s.o2<D.st.o2*.25);
+  {const low=s.o2<D.st.o2*.25,full=D.lootN>=D.st.hold,st=low?'o2':full?'full':D.cargo>0?'cargo':'empty',key=st+D.cargo+L('r','e');if(hudCache.sf!==key){hudCache.sf=key;const bt=$('dpSurface');for(const c of ['st-o2','st-full','st-cargo','st-empty'])bt.classList.toggle(c,c==='st-'+st);bt.innerHTML=st==='o2'?L('Всплывай! Мало O₂','Surface! Low O₂'):st==='full'?L('Трюм полон!','Hold full!')+` <b class="sv">${D.cargo}</b>`:st==='cargo'?L('Всплыть','Surface')+` <b class="sv">${D.cargo}</b>`:L('Всплыть','Surface')}}
 }
 function drawDeepMenu(t){
   cx.setTransform(DPR,0,0,DPR,0,0);const gr=cx.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a7a80');gr.addColorStop(.45,'#0e3f4a');gr.addColorStop(1,'#03141a');cx.fillStyle=gr;cx.fillRect(0,0,W,H);
