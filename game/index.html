@@ -3818,6 +3818,14 @@ body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem{padding:4px 10p
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>span:not(.medal){flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:6px!important}
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem b{line-height:1.2!important;margin:0!important;padding:0!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem small{flex:0 0 auto;white-space:nowrap}
+}
+/* v195 a cell name longer than the chip (Митохондрия) shrinks to one line instead of breaking mid-word */
+body[data-m="immune"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem.lng b{font-size:12px!important;overflow-wrap:normal!important;letter-spacing:-.015em}
+@media (orientation:landscape) and (max-height:620px){
+/* v195 the capsule's red cap and icon shrink with the tighter padding, so the label no longer starts on top of the cap */
+body[data-m="immune"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet{padding-left:46px!important;padding-right:6px!important;letter-spacing:0!important;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,0) 46%) 0 0/100% 100% no-repeat,linear-gradient(#6a0e1e,#6a0e1e) 38px 0/2.5px 100% no-repeat,linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0)) 40.5px 0/8px 100% no-repeat,linear-gradient(180deg,#ff7a8c,#e03650 38%,#b01c34 78%,#8a1028) 0 0/39px 100% no-repeat,linear-gradient(180deg,#fffdf7,#f7ecd6 55%,#e6d1ac)!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_#_,body) #over>.panel>.overBtns>.quiet::before{left:10px!important;width:20px!important;height:20px!important;margin-top:-10px!important}
+body[data-m="immune"]:is(#_#_#_#_#_#_#_,body) #over #buildO>.bItem.lng b{font-size:10.5px!important;letter-spacing:-.01em}
 
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal{width:22px!important;height:22px!important;flex:0 0 22px!important}
 body[data-m="immune"]:is(#_#_#_#_#_#_,body) #over #buildO>.bItem>.medal svg{width:13px!important;height:13px!important}
@@ -7043,7 +7051,7 @@ function imFinish(win){
   setStatLabels(['Волн отбито','Уничтожено','Построено','Время']);
   $('sLoop').textContent=reached;$('sKills').textContent=M.kills;$('sLvl').textContent=M.built;$('sTime').textContent=fmtTime(M.time);
   const cnt={};for(const b of M.bld)cnt[b.type]=(cnt[b.type]||0)+1;
-  $('buildO').innerHTML=starsHtml+BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem"><span class="medal" style="--ring:${BLD[k].col}">${bIc(k)}</span><span><b>${BLD[k].name}</b><small>×${cnt[k]}</small></span></div>`).join('');
+  $('buildO').innerHTML=starsHtml+BORDER.filter(k=>cnt[k]).map(k=>`<div class="bItem${BLD[k].name.length>9?' lng':''}"><span class="medal" style="--ring:${BLD[k].col}">${bIc(k)}</span><span><b>${BLD[k].name}</b><small>×${cnt[k]}</small></span></div>`).join('');
   const earn=reached*3+(win?50:0);save('echoloop_shards',load('echoloop_shards',0)+earn);$('shardLine').innerHTML=`+<b>${earn}</b> монет`;
   $('shardLine').innerHTML+=metaEnd({mode:'immune',wave:reached,kills:M.kills,win:!!win&&!!C.classic,time:M.time});
   showOnly('over');refreshBest();sfx(win?'level':'boss');
