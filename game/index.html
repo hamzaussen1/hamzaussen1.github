@@ -12903,10 +12903,16 @@ function crCookHud(){const D=DN,[lo,hi]=crZone(D.t);const st=(id,p,v)=>{const e=
   $('ckRowS').style.setProperty('--sp',(sv>.05?Math.max(.5,2.6-sv*2.2):0).toFixed(2)+'s');
   if(crCkC.msg!==D.msg){crCkC.msg=D.msg;const M={ok:[L('Отлично! Так держать','Perfect! Keep it up'),'ok'],cold:[L('Огонь слабый — подбрось дров','Fire is low — add wood'),'cold'],hot:[L('Слишком жарко!','Too hot!'),'hot'],stir:[L('Помешивай! Води пальцем по котлу','Stir! Draw circles on the pot'),'stir'],burn:[L('Пригорает! Мешай быстрее!','It\'s burning! Stir faster!'),'burn']}[D.msg];$('ckMsg').textContent=M[0];$('ckMsg').className=M[1]}
   $('crCook').classList.toggle('burning',D.B>.55)}
+let crCBand=null;function crCookBand(){const k=W+'x'+H,now=performance.now();if(crCBand&&crCBand.k===k&&now-crCBand.at<600)return crCBand.v;
+  const t=document.querySelector('#crCook .ckTop'),b=document.querySelector('#crCook .ckBot');let y0=110,y1=H-200;
+  if(t){const r=t.getBoundingClientRect();if(r.height)y0=r.bottom+6}if(b){const r=b.getBoundingClientRect();if(r.height)y1=r.top-4}
+  crCBand={k,at:now,v:[y0,Math.max(y0+200,y1)]};return crCBand.v}
 function crCamTarget(L2){const D=DN,ph=D.ph;
   if(ph==='cook'){const fy=L2.rimY+L2.cs*.32,ay=H*.44;let z=Math.min(1.75,W/(L2.cs*1.55),H/(L2.cs*2.05));
    // tall screens: the chef leans over the pot (see crSceneLive), so leave room for his face under the top hint
-   if(H>W*1.15){const faceTop=L2.rimY-L2.cs*.27-L2.chefS*.86*.31;z=Math.max(1.2,Math.min(z,(ay-104)/Math.max(1,fy-faceTop)))}
+   if(H>W*1.15){/* tall screens: fit the whole scene, chef's hat to cauldron feet, into the band between the hint/progress bar and the cook meters, centred in it; the old fixed anchor tucked the hat under the progress bar and left a strip of empty rug above the meters */
+    const B=crCookBand(),topW=L2.rimY-L2.cs*.27-L2.chefS*.86*.31-L2.chefS*.2,botW=L2.floorY+L2.cs*.04;
+    z=Math.max(1.1,Math.min(z,(B[1]-B[0]-16)/Math.max(1,botW-topW)));return{z,fx:L2.cx,fy,ax:W/2,ay:(B[0]+B[1])/2-((topW+botW)/2-fy)*z,k:.5}}
    return{z,fx:L2.cx,fy,ax:W/2,ay,k:.5}}
   if(ph==='reveal'||ph==='card'){const z=Math.min(1.75,W/(L2.cs*2.1),H/(L2.cs*2.6));const side=W>H*1.25&&H<620;return{z,fx:(L2.cx+L2.px*2)/3,fy:L2.py-L2.cs*.25,ax:side?W*.24:W/2,ay:side?H*.46:H*.3,k:.42}}
   return{z:1,fx:W/2,fy:H/2,ax:W/2,ay:H/2,k:.34}}
