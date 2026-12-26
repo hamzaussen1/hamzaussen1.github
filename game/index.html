@@ -22,6 +22,14 @@
 #bkTasks>div:is(#_#_#_,div){transition:padding .3s,width .3s,opacity .3s,box-shadow .4s,background .4s;width:100%;box-sizing:border-box}
 #bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done){padding:3px 7px 4px 10px;width:136px;opacity:.92}
 #bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) span.f{display:none}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done){width:160px;grid-template-columns:1fr auto auto!important;column-gap:4px!important}#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done)>b:is(#_#_#_,b){grid-column:3!important;grid-row:2!important;justify-self:end;margin-top:2px!important}#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done)>span.s:is(#_#_#_,span){grid-column:1/-1!important}#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done)>i:is(#_#_#_,i){grid-column:1/3!important;grid-row:2!important;align-self:center}#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) span.s{gap:3px}
+#bkTasks>div:is(#_#_#_,div) span.s:is(#_#_#_,span){display:none;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) span.s:is(#_#_#_,span){display:flex!important}
+#bkTasks span.s svg.ti{flex:0 0 auto;width:14px;height:14px;color:#5a3412;filter:drop-shadow(0 1px 0 #fff8)}
+#bkTasks span.s q{quotes:none;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}#bkTasks span.s q::before,#bkTasks span.s q::after{content:none}
+#bkTasks>div:is(#_#_#_,div)>em.c{display:none}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done)>em.c:not(:empty){display:block;grid-column:2;grid-row:2;justify-self:end;margin-top:2px;padding:0 5px;border-radius:5px;background:#5a34121c;font:900 9.5px/1.3 Rubik,sans-serif;font-style:normal;color:#2f6a1e;font-variant-numeric:tabular-nums;white-space:nowrap}
+#bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done):has(>em.c:not(:empty))>i:is(#_#_#_,i){grid-column:1!important}
 #bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) span.s{display:block;grid-column:1;grid-row:1;padding-right:2px;font:800 10px/1.15 Rubik,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) b{grid-column:2;grid-row:1;margin-top:0;padding:1px 5px 1px 2px;font-size:9.5px!important}
 #bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done) b::before{width:9px;height:9px}
@@ -676,7 +684,7 @@ body.ktLand #tip{left:calc(50% + 46px)}
 .tsR{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.tsCoin,.tsScore{display:flex;align-items:center;gap:6px;padding:4px 12px 4px 7px;border-radius:999px;background:rgba(10,16,24,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#fff;font:900 15px Commissioner,sans-serif}.tsCoin b{color:#ffd040}.tsScore small{font:800 9px "JetBrains Mono",monospace;color:#8aa0b8;letter-spacing:.12em}
 #bkPauseB{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(10,16,24,.62);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);flex:none}#bkPauseB svg{width:12px;height:12px;fill:#fff}
 body.inGame #bkHud{padding-left:54px!important}body.inGame #imHud{padding-left:calc(max(12px,env(safe-area-inset-left,0px)) + 52px)!important;padding-right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px)!important}
-#bkTasks{position:fixed;left:8px;top:calc(max(8px,env(safe-area-inset-top)) + 100px);z-index:5;display:flex;flex-direction:column;gap:3px;pointer-events:none;width:min(34vw,150px);opacity:.88}
+#bkTasks{position:fixed;left:8px;top:calc(max(8px,env(safe-area-inset-top)) + 100px);z-index:5;display:flex;flex-direction:column;gap:3px;pointer-events:none;width:min(42vw,162px);opacity:.88}
 #bkTasks>div{display:grid;grid-template-columns:1fr auto;gap:2px 6px;align-items:center;padding:3px 8px 4px;border-radius:8px;background:rgba(10,16,24,.5);box-shadow:inset 3px 0 0 #6ab0ff;font:700 9.5px Commissioner,sans-serif;color:#e8f0f8;transition:all .4s}
 #bkTasks>div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bkTasks>div b{color:#ffd040;font-size:10px}#bkTasks>div i{grid-column:1/3;height:3px;border-radius:2px;background:rgba(255,255,255,.15)}#bkTasks>div u{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#6ab0ff,#8ff5e3);transition:width .3s}
 #bkTasks>div.done{box-shadow:inset 3px 0 0 #8ff5a0,0 0 14px rgba(140,245,160,.4);background:rgba(20,60,30,.7)}
@@ -14399,15 +14407,25 @@ const TR_TASKS=[
  {id:'perfect',t:n=>L(`${n} идеальных приземления`,`${n} perfect landings`),n:3,k:'perfect',rw:90},{id:'mud',t:n=>L('Проедь грязь без падения','Ride through mud'),n:1,k:'mud',rw:50}];
 function trNewTask(D){const used=D.tasks.map(t2=>t2.id);const pool=TR_TASKS.filter(t2=>!used.includes(t2.id));const q=pool[Math.floor(Math.random()*pool.length)];const lv=1+Math.floor(D.dist/800)*.25;return{id:q.id,k:q.k,n:q.k==='air'?+(q.n*Math.min(1.6,lv)).toFixed(1):Math.round(q.n*Math.min(2,lv)),p:0,rw:Math.round(q.rw*Math.min(2,lv)/10)*10,txt:'',q}}
 function trTaskProg(D,k,v,abs){for(const t2 of D.tasks){if(t2.k!==k||t2.done)continue;t2.p=abs?Math.max(t2.p,v):t2.p+v;if(t2.p>=t2.n){t2.done=1;D.coins+=t2.rw;D.taskCoins+=t2.rw;sfx('level');trPop(D,L('ЗАДАНИЕ!','TASK DONE!'),'+'+t2.rw+L(' монет',' coins'),'#8ff5a0');setTimeout(()=>{if(BK===D){const i=D.tasks.indexOf(t2);if(i>=0)D.tasks[i]=trNewTask(D);trTasksDraw()}},1400)}}trTasksDraw()}
-const TR_TASK_SH={back:['Сальто ←','Backflip'],front:['Сальто →','Frontflip'],air:['Полёт','Airtime'],coins:['Монеты','Coins'],clean:['Без падений','No crash'],wheelie:['Вили','Wheelie'],speed:['Скорость','Speed'],combo:['Комбо','Combo'],gaps:['Ущелья','Ravines'],perfect:['Посадки','Landings'],mud:['Грязь','Mud']};
+const TR_TASK_SH={back:['Сальто назад','Backflip'],front:['Сальто вперёд','Frontflip'],air:['Полёт','Airtime'],coins:['Монеты','Coins'],clean:['Без падений','No crash'],wheelie:['Вили','Wheelie'],speed:['Скорость','Speed'],combo:['Комбо','Combo'],gaps:['Ущелья','Ravines'],perfect:['Посадки','Landings'],mud:['Грязь','Mud']};
+/* folded task strips: a small painted glyph per task and a live count, so a slim strip still says what to do and how far you are */
+const TR_TASK_IC=(()=>{const w=(d,ex='')=>`<svg class="ti" viewBox="0 0 20 20" aria-hidden="true">${ex}<path d="${d}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ return{back:w('M5.5 6.2A6 6 0 1 1 4 11M5.2 2.6l.3 3.9 3.9-.4'),front:w('M14.5 6.2A6 6 0 1 0 16 11M14.8 2.6l-.3 3.9-3.9-.4'),air:w('M3 13c3-1 5-4 7-8 1 3 3 5 7 6M7 16h6','<circle cx="10" cy="5" r="1.6" fill="currentColor"/>'),
+ coins:w('M10 6.5v7M8 8.2c0-1 1-1.6 2-1.6s2 .5 2 1.4c0 2-4 1.1-4 3.2 0 .9 1 1.5 2 1.5s2-.6 2-1.6','<circle cx="10" cy="10" r="7.2" fill="#ffd23a" stroke="currentColor" stroke-width="1.6"/>'),
+ clean:w('M10 2.8l6 2.4v4.4c0 3.6-2.6 6.2-6 7.6-3.4-1.4-6-4-6-7.6V5.2zM7 10l2 2 4-4'),wheelie:w('M5 15.5a3 3 0 1 0 .1 0M15 6a3 3 0 1 0 .1 0M5.5 12.5 13 7'),
+ speed:w('M3.5 14a6.5 6.5 0 1 1 13 0M10 14l3.6-4.4M6 14h0M14 14h0'),combo:w('M11.5 2.5 5 11h4.5l-1 6.5L15 9h-4.5z'),
+ gaps:w('M2 7h5v9M18 7h-5v9M7.5 5.5c1.5-2 3.5-2 5 0'),perfect:w('M10 2.8l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8l5-.7z'),mud:w('M10 3c2.5 3.5 4.5 6 4.5 8.5a4.5 4.5 0 0 1-9 0C5.5 9 7.5 6.5 10 3z')}})();
+function trTaskCount(t2){if(t2.n<=1&&t2.k!=='air')return '';const p=Math.min(t2.p,t2.n);
+ if(t2.k==='air'||t2.k==='wheelie')return (Math.floor(p*10)/10).toFixed(1)+'/'+t2.n+L(' с',' s');
+ if(t2.k==='clean')return Math.floor(p)+'/'+t2.n+L(' м',' m');if(t2.k==='speed')return Math.floor(p)+'/'+t2.n;return Math.floor(p)+'/'+t2.n}
 /* task cards: built once, then only the bits that changed are touched (this used to rebuild all three cards every frame).
    While riding they fold into slim strips; a card opens for a moment when it moves on, is done, or is new. */
 function trTaskPeek(el,ms){el._peekT=performance.now()+ms;el.classList.add('peek')}
 function trTasksDraw(){const D=BK;if(!D)return;const box=$('bkTasks');
   for(let i=0;i<D.tasks.length;i++){const t2=D.tasks[i];let el=box.children[i];
-    if(!el){el=document.createElement('div');el.innerHTML='<span class="f"></span><span class="s"></span><i><u></u></i><b></b>';box.appendChild(el)}
-    const key=t2.id+'|'+t2.n;if(el._key!==key){const fresh=el._key!==undefined;el._key=key;el.children[0].textContent=t2.q.t(t2.n);el.children[1].textContent=L(...(TR_TASK_SH[t2.id]||['','']));el.children[3].textContent='+'+t2.rw;el._w=-1;el._pw=0;el.classList.remove('done');if(fresh)trTaskPeek(el,3200)}
-    const w=Math.round(clamp(t2.p/t2.n,0,1)*50)*2;if(el._w!==w){el._w=w;el.children[2].firstChild.style.width=w+'%';if(w-el._pw>=25){el._pw=w;if(w<100)trTaskPeek(el,2200)}}
+    if(!el){el=document.createElement('div');el.innerHTML='<span class="f"></span><span class="s"></span><i><u></u></i><b></b><em class="c"></em>';box.appendChild(el)}
+    const key=t2.id+'|'+t2.n;if(el._key!==key){const fresh=el._key!==undefined;el._key=key;el.children[0].textContent=t2.q.t(t2.n);el.children[1].innerHTML=(TR_TASK_IC[t2.id]||'')+'<q></q>';el.children[1].children[1].textContent=L(...(TR_TASK_SH[t2.id]||['','']));el._c=null;el.children[3].textContent='+'+t2.rw;el._w=-1;el._pw=0;el.classList.remove('done');if(fresh)trTaskPeek(el,3200)}
+    {const c=t2.done?'✓':trTaskCount(t2);if(el._c!==c){el._c=c;const sm=el.children[4];if(sm)sm.textContent=c}}const w=Math.round(clamp(t2.p/t2.n,0,1)*50)*2;if(el._w!==w){el._w=w;el.children[2].firstChild.style.width=w+'%';if(w-el._pw>=25){el._pw=w;if(w<100)trTaskPeek(el,2200)}}
     if(!!t2.done!==el.classList.contains('done')){el.classList.toggle('done',!!t2.done);if(t2.done)trTaskPeek(el,2600)}}
   while(box.children.length>D.tasks.length)box.lastChild.remove()}
 function trTasksTick(D){const box=$('bkTasks');if(!box)return;const mini=D.mode==='play'&&D.t>5;if(box._mini!==mini){box._mini=mini;box.classList.toggle('trFold',mini)}
