@@ -1,0 +1,2206 @@
+0|Perairan dangkal
+1|Di permukaan
+2|m
+3|d
+4|LV
+5|dari
+6|kr
+7|Semua
+8|Dermaga
+9|Roh
+10|DEMAM
+11|Demam
+12|Kawanan
+13|GEMA
+14|Gema
+15|aktif
+16|hutan
+17|45 d
+18|Sebaran
+19|MUATAN
+20|Amuk
+21|Muatan
+22|MAKS
+23|Ukuran
+24|Gosong
+25|XP
+26|Gerombolan
+27|Kekuatan
+28|Rawa
+29|INTI
+30|mati
+31|muatan
+32|belut
+33|Bos:
+34|Zirah
+35|Ke dermaga
+36|GELOMBANG
+37|Virus
+38|Gelombang
+39|Waktu
+40|PAHLAWAN
+41|BAB
+42|BAB
+43|Bab
+44|Badai
+45|Palung
+46|Rentetan
+47|Suara:
+48|Babi hutan
+49|Kombo
+50|Kembali
+51|Perburuan
+52|PUTARAN
+53|Jeda
+54|Putaran
+55|Putaran
+56|LESAT
+57|Mode
+58|Reruntuhan
+59|Lesat
+60|SONAR
+61|Sonar
+62|Membran
+63|Penjaga
+64|Kill
+65|Belut
+66|Hoki
+67|GEMA ke-
+68|kombo
+69|koin
+70|baru
+71|untuk
+72|· LUKA:
+73|· damage
+74|ALTAR
+75|Jurang
+76|Menu
+77|OK
+78|Jamur
+79|Lanjut
+80|Main
+81|CAPIT
+82|KOMBO:
+83|LAMBUNG
+84|Capit
+85|Akar
+86|Lambung
+87|KOIN
+88|Magnet
+89|Ubur-ubur
+90|Petir
+91|Senjata
+92|MENANG
+93|SPASI
+94|Ingatan
+95|Langka
+96|DIHAPUS
+97|PETI
+98|Proyektil
+99|Gegas
+100|Sporling
+101|INTI ·
+102|Kalap
+103|kecelakaan
+104|ubur-ubur
+105|ubur-ubur
+106|putaran
+107|langka
+108|I · HUTAN
+109|· glukosa
+110|Tabung
+111|Gelombang 1
+112|KEDALAMAN
+113|Kedalaman
+114|Lagi
+115|Tutup
+116|Tenang
+117|Emas
+118|KREDIT
+119|Kelenjar getah bening
+120|Cumi-cumi
+121|Kombo «
+122|Kombo ·
+123|Hutan Gema
+124|Pulih
+125|PERTAHANAN
+126|Kunang-kunang
+127|Pemburu
+128|PUTARAN 1
+129|ATURAN
+130|Parasit
+131|Ambil
+132|Mengerti
+133|Rekor:
+134|Rekor
+135|Tersimpan
+136|Sel B
+137|Guncangan layar:
+138|LEVEL
+139|Level
+140|ENERGI
+141|kedalaman
+142|»: butuh
+143|ALTAR ×
+144|Bakteri
+145|MUNCUL
+146|Gerak
+147|Suara aktif
+148|Darah
+149|Kelincahan
+150|Maksimum
+151|Damage
+152|Pemburu
+153|Penyebab:
+154|Selesai
+155|Peningkatan
+156|Peti +
+157|Ikan pemancing
+158|cumi-cumi
+159|kredit
+160|selesai
+161|d · damage
+162|-mu.
+163|II · RAWA
+164|· kredit
+165|Sel T sampai
+166|Bertahan
+167|Mitokondria
+168|Jangkauan
+169|Mesin
+170|Ketangguhan
+171|Hujan bintang
+172|Suara mati
+173|Suara: aktif
+174|IMUNITAS
+175|Imunitas
+176|Putaran 1–5
+177|Dibangun
+178|Bangun
+179|Jual ·
+180|Lampu sorot
+181|Ketahanan
+182|REKOR, M
+183|Rekor, m
+184|JALURMU
+185|LEVEL 2
+186|Putaran Gema
+187|INTI HANCUR
+188|mutiara
+189|ketahanan
+190|ikan pemancing
+191|(glukosa ×2)
+192|· oksigen
+193|· selesai
+194|ANTIBIOTIK
+195|Antibiotik
+196|Mata Spora
+197|Kedalaman, m
+198|Cara bermain
+199|Kontrak:
+200|Roh hutan
+201|Terkunci
+202|MENYELAM
+203|KUTUKAN:
+204|Golem tunggul
+205|Didapat
+206|Makrofag
+207|Tarikan
+208|Tembus
+209|Hadiah langka
+210|PENJAGA HUTAN
+211|Jaring sinar
+212|Kekuatan salinan
+213|Kepala spora
+214|Supervirus
+215|Dihancurkan
+216|mulai
+217|dibangun:
+218|% dalam
+219|, hilang:
+220|III · RERUNTUHAN
+221|Ledakan salinan
+222|Gelombang bertahan
+223|Penghambat
+224|Sinar ikatan
+225|Selam sampai
+226|Acak ulang
+227|Menyelam
+228|JANTUNG HUTAN
+229|Jantung hutan
+230|KOLEKSIMU
+231|Guncangan layar: aktif
+232|· SUPERVIRUS
+233|ARTEFAK · +
+234|Lebih banyak salinan
+235|Badai pedang
+236|Memperlambat
+237|Arena
+238|Jalur duri
+239|Salinan ekstra
+240|Putaran terbaik
+241|REKOR BARU
+242|Putar balik
+243|Gelombang bertahan:
+244|Burung hantu waktu
+245|Dikalahkan oleh:
+246|Menabrak batu
+247|Jejak duri
+248|XP ganda
+249|belum dimainkan
+250|belum menyelam
+251|d · sebelum +
+252|+12% kecepatan
+253|· pukulan capit
+254|Tanpa akhir
+255|KEDALAMAN · DERMAGA
+256|Sampai gema
+257|Rusa purba
+258|PERMAINAN SELESAI
+259|Putaran emas
+260|Salinan tangguh
+261|Gelombang beku
+262|Acak ulang ·
+263|Rekor: gelombang
+264|Rekor: putaran
+265|Peristiwa putaran
+266|Memperkuat gema
+267|Petir berantai
+268|APA YANG DIAMBIL
+269|d · lampu sorot
+270|· baru tiap
+271|» sekarang juga
+272|Tanpa akhir:
+273|Gelombang kejut
+274|Tangkap dengan capit
+275|Putaran singkat
+276|Pulih penuh
+277|Zona tengah malam
+278|Gambar membran
+279|PENJAGA MENGAMUK
+280|PENJAGA KALAH
+281|Kamu bertahan
+282|koin · di dermaga
+283|+15 d oksigen
+284|+30 ketahanan
+285|· tembakan tiap
+286|· pahlawan terbuka:
+287|ALTAR: LEDAKAN
+288|ALTAR: PULIH
+289|Tembakan pecah
+290|JURNAL AURORA
+291|Terkunci · putaran
+292|Pedang orbit
+293|Membuka kombo «
+294|Bintang jatuh
+295|Gelombang terakhir
+296|Mode Kedalaman
+297|JANTUNG MENGAMUK
+298|Pahlawan berikutnya
+299|Zona senja
+300|Putaran terakhir
+301|di level maks
+302|ALTAR: PERISAI GEMA
+303|BATISKAF HILANG
+304|GELOMBANG LOLOS · +
+305|Naik dengan muatan
+306|Pilih peningkatan
+307|Pertahanan runtuh
+308|Tetap di putaran
+309|lebih banyak Pemburu
+310|Putaran pecah
+311|Pahlawan sebelumnya
+312|Peningkatan langka
+313|Laju tembak
+314|darah · tiap
+315|berjalan · mikroba:
+316|PUTARAN TANPA AKHIR
+317|WAKTU BERHENTI
+318|Keluar dan selesai
+319|Jurnal Aurora ·
+320|KONTRAK SELESAI
+321|Oksigen habis
+322|Sinar membakar lebih kuat
+323|Pertahanan tubuh
+324|Lewati · +3 ◆
+325|Mode Imunitas
+326|Cahaya 25 lebih jauh
+327|Merekam gema…
+328|energi per detik
+329|+10% kecepatan lari
+330|»: level maks +
+331|Kill terbanyak
+332|Infeksi dikalahkan
+333|Lewati · +20 ♥
+334|Altar: berdiri di dalam
+335|Menelan mikroba hingga
+336|Belum ada peningkatan.
+337|Tarik semua XP
+338|Jantung hutan hancur
+339|Denyut lebih lebar dan sering
+340|musuh 30% lebih tangguh
+341|+8% damage per level
+342|Batiskaf «Selam»
+343|Lebih banyak target dan damage
+344|Jurnal Aurora · 0/
+345|Kedalaman maks
+346|Gema baru dalam 20 d
+347|JANTUNG PECAH LAGI
+348|SUPERVIRUS HANCUR
+349|Detik menuju gema berikutnya
+350|Kamu lolos dari putaran
+351|Lebih sering, lebar dan kuat
+352|bos mulai dalam keadaan marah
+353|musuh 15% lebih cepat
+354|30% musuh lebih banyak
+355|ALTAR: LEVEL BARU
+356|+1 acak ulang per level
+357|. Kutukan menumpuk:
+358|DEMAM: MIKROBA MELAMBAT
+359|Temukan artefak kuno
+360|bertahan · menyelam
+361|pertahanan markas · 25 gelombang
+362|+5% kecepatan per level
+363|Kontrak selam
+364|Gema memukul 20% lebih keras
+365|+1 pedang dan damage lebih besar
+366|+1 proyektil per rentetan
+367|Kamu menembak 14% lebih cepat
+368|jangan berdiri di lingkaran merah
+369|+15 darah per level
+370|Jurnal Aurora ditemukan:
+371|Belum ada yang dibangun.
+372|PETI: PULIH DAN LEVEL
+373|+1 pukulan dan jangkauan lebih jauh
+374|Tanpa akhir · kutukan:
+375|Api Mata Spora menyebar
+376|Terbuka saat mencapai
+377|Permainan pertama. Semoga beruntung di hutan.
+378|Mode membran · gambar dengan jari ·
+379|KUNANG-KUNANG: XP TERBANG KE KAMU
+380|+15% radius ambil per level
+381|SEMUA MAKS: PULIH PENUH
+382|gelombang lolos. Tubuh sehat.
+383|sedikit musuh, altar muncul
+384|+25 darah dan pulih 40
+385|Memperlambat mikroba di sekitar.
+386|Di level maks membuka kombo «
+387|Duri bertahan lebih lama dan membakar lebih kuat
+388|Buka peti dari bangkai kapal
+389|Pertahanan pertama. Semoga beruntung, imunitas.
+390|Proyektil menembus satu musuh lagi
+391|Gema memukul 8% lebih keras per level
+392|gema berjalan mundur dan menembak lebih cepat
+393|Ada glukosa di sini: energi ganda.
+394|Satu gema lagi bisa ada bersamaan
+395|musuh dua kali lipat, tapi lebih lemah
+396|bunuh musuh emas, ambil petinya
+397|ANTIBIOTIK: TIDAK MEMPAN PADA VIRUS
+398|Naik dengan lambung di atas 70%
+399|+25% damage per tembakan dan +3% kritis
+400|Menghasilkan energi. Dua kali lipat di glukosa.
+401|Selam pertama. Jaga cahaya di depan.
+402|Jantung hutan hancur. Salinan yang membantu:
+403|+50 darah maks dan pulih penuh
+404|Setiap tembakan memantul ke 2 musuh lagi
+405|XP ditarik 40% lebih jauh
+406|Mitokondria di glukosa menghasilkan energi dua kali lipat.
+407|Pedang berputar di sekitarmu dan setiap gema
+408|Putaran 2 d lebih singkat, gema lebih sering
+409|Gema punya 5 perisai, bukan 3, semua dipulihkan
+410|kamu menembak dua kali lebih cepat, tapi musuh juga lebih cepat
+411|WASD atau panah untuk lari. Menembak otomatis.
+412|Melepas sel T. Mereka menahan mikroba dan menyerangnya.
+413|Setiap proyektil pecah dua saat mengenai
+414|3 pedang lagi, damage penuh juga untuk gema
+415|Kamu dan gemamu memancarkan gelombang kejut
+416|Menelan mikroba utuh. Melukai yang kuat dan bos.
+417|Sinar menghubungkanmu ke gema dan membakar musuh di garisnya
+418|Seimbang. Gema memberi 60% damage, sampai 4 salinan.
+419|Jantung sudah pecah. Di putaran tanpa akhir kamu dikalahkan oleh:
+420|Dinding membran sel. Mikroba memutarinya atau menggerogotinya. Gambar dengan jari.
+421|Peti! Ambil untuk memilih peningkatan langka.
+422|Oksigen tipis! Cari kolom gelembung atau naik.
+423|Petir menyambar tiap 0,6 d dan melompat lebih jauh
+424|Duri bertahan 3× lebih lama, lesat meninggalkan cincin duri
+425|WASD berenang, F capit, Spasi sonar, E naik.
+426|Di akhir tiap putaran gema meledak dan memukul sekitarnya
+427|Tiap 2 d bintang jatuh ke musuh terkuat
+428|Menembakkan antibodi. Mikroba bertanda kena +25% damage.
+429|Musuh emas membawa peti berisi peningkatan langka. Bunuh dia!
+430|Tiap 2 d petir menyambar musuh dan melompat ke tetangganya
+431|160 darah, tapi lebih lambat. Gema punya 5 perisai. Mulai dengan Gelombang kejut.
+432|Sinar menghubungkan semua gema satu sama lain dan membakar 1,6× lebih kuat
+433|Hantu ungu memburu gemamu. Tiap salinan punya 3 perisai.
+434|Jejakmu dan jejak gema menumbuhkan duri yang melukai musuh
+435|. Mati menghabiskan 60% muatan, dan kontrak tidak dihitung.
+436|Geser jari untuk lari. Menembak otomatis.
+437|Garis merah adalah lesatan. Menyingkir atau lesat sendiri.
+438|Sonar mendengar napas. Besar dan lambat. Tidur di bawah kita.
+439|Di suatu tempat di ngarai ada kapsul berisi jurnal ekspedisi yang hilang.
+440|Lengan mekanis membuka paksa peti. Tetap dekat sampai tutupnya terbuka.
+441|Kutukan mempersulit putaran dan menumpuk. Daftarnya ada di menu jeda.
+442|Gelombang kejut lebih lebar, kuat, dan memperlambat musuh setengahnya selama 2 d
+443|Tiap putaran mengubah aturan: hujan bintang, kawanan, putaran emas, dan lainnya.
+444|Gema baru langsung muncul, dan satu lagi bisa ada bersamaan
+445|Belut menabrak lambung. Insinyur Marko yakin mereka menjaga sesuatu di dasar.
+446|Ini gemamu. Ia mengulangi jalurmu sebelumnya dan menembak di sampingmu.
+447|Kami menemukan gerbang. Batu, berukir. Dibangun jauh sebelum manusia.
+448|Lindungi inti di tengah: bangun membran dan sel pertahanan. Mikroba datang dari segala arah.
+449|Kolom gelembung mengisi oksigen. Tetap di dalam sampai batangnya penuh.
+450|Jika kamu membaca ini, jangan bangunkan dia. Naiklah dan jangan pernah kembali. — L. O.
+451|Putaran 16 d: gema muncul lebih sering tapi memukul lebih lemah. Sampai 5 salinan. Mulai dengan Petir.
+452|Selami ngarai gelap mencari harta. Naik tepat waktu agar muatan aman.
+453|Lampu sorot seakan tenggelam. Ubur-ubur berenang di samping, seolah menunjukkan jalan ke bawah.
+454|Tips: bergeraklah berputar. Gema mengulangi jalur dan melindungimu dari segala sisi.
+455|putaran. Tips: ambil «Sinar ikatan» dan sinar antara kamu dan salinanmu jadi dinding.
+456|Jamur menggerogoti dinding lebih cepat. Ketuk membran untuk meningkatkannya.
+457|Pemburu ungu mengejar salinanmu. Bunuh sebelum ia melepas perisai mereka.
+458|Tombol atas memanggil gelombang lebih awal. Tiap detik yang dihemat memberi energi.
+459|Parasit melompati dinding. Butuh sel B dan T, bukan hanya membran.
+460|Jurang: di sini hidup ikan pemancing. Umpannya mirip jarahan. Jangan berenang ke cahaya yang sendirian.
+461|Lesat membuatmu kebal sesaat. Selinap di antara musuh.
+462|Makhluk yang pingsan oleh sonar kena damage dua kali dari capit. Mereka menjatuhkan sampel berharga.
+463|Mode membran: geser jari di arena untuk menggambar membran. Ketuk batang bawah untuk keluar.
+464|. Tips: kelilingi inti dengan membran, sisakan celah dan taruh sel B dan penghambat di sana.
+465|Geser jari atau WASD. Menembak otomatis. Lesat: tombol kanan atau Spasi.
+466|Mata bercahaya di dinding: belut akan melintasi ngarai. Naik atau turun!
+467|Tiap 20 detik jalurmu menjadi salinan yang mengulanginya dan menembak bersamamu.
+468|Bos! Jaga jarak dan hindari tembakan merah muda. Panah di tepi menunjukkan letaknya.
+469|Bakteri membelah jika dibiarkan hidup. Antibiotik mengenainya, tapi tidak mempan pada virus.
+470|Altar: berdiri di lingkaran untuk mengisinya. Gema juga mengisi jika jalurmu lewat sana!
+471|Mikroba akan merayap ke inti dari segala arah. Ketuk petak: bangun membran dan sel pertahanan di belakangnya.
+472|Hari 1. Aurora turun ke ngarai. Sambungan ke permukaan jernih, kru bersemangat. — Kapten Lida Orlova
+473|Tingkatkan senjata ke maks dan ambil peningkatan pasangannya. Ia jadi versi super. Kartu menunjukkan pasangannya.
+474|Setiap permainan memberi koin. Belanjakan di sini untuk peningkatan yang berlaku di semua permainan berikutnya.
+475|Geser untuk berenang. Dekati jarahan dan lengan mekanis menangkapnya. «Capit» memukul makhluk. «Naik» menyelamatkan muatan, mati menghabiskan 60%.
+476|Kemenangan tersimpan. Tinggalkan hutan atau tetap di putaran tanpa akhir: musuh makin kuat, tiap 5 putaran ada kutukan, dan rekor putaranmu berlanjut.
+477|Inti ada di tengah, mikroba keluar dari luka di tepi. Ketuk petak: membran (gambar dengan jari) membelokkan dan menahan mikroba, sel B menembak antibodi, kelenjar getah bening melepas sel T, makrofag menelan, penghambat memperlambat, mitokondria menghasilkan energi (dua kali di glukosa). Bertahan 25 gelombang.
+478|Kemudikan batiskaf ke dasar ngarai, kumpulkan kristal, mutiara, dan artefak, buka peti dari bangkai kapal. Capit memukul makhluk (dua kali jika sonar membuatnya pingsan). Kolom gelembung mengisi oksigen. Selesaikan kontrak dermaga dan cari jurnal ekspedisi Aurora yang hilang. «Naik» menyelamatkan muatan, mati menghabiskan 60%.
+479|Pengaturan
+480|PENGATURAN
+481|Bahasa
+482|Musik
+483|Suara
+484|Getar
+485|Guncangan layar
+486|Grafis
+487|Indah
+488|Hemat baterai
+489|Petunjuk
+490|Tampilkan lagi
+491|Hapus semua progres
+492|Hapus rekor, koin, peningkatan, dan pahlawan? Tidak bisa dibatalkan.
+493|Batal
+494|Hapus
+495|Kebijakan privasi
+496|Game ini tidak mengumpulkan atau mengirim data pribadi apa pun. Semua progres hanya ada di perangkatmu. Tanpa iklan, analitik, atau pembelian.
+497|Versi 1.0
+498|Bagikan
+499|Petunjuk akan tampil lagi
+500|Hasil disalin
+501|Gagal membagikan
+502|lv.
+503|Lewati
+504|Tingkatkan ·
+505|Peti
+506|ARTEFAK
+507|Berikutnya:
+508|Permukaan
+509|Senja
+510|Tengah malam
+511|Hutan
+512|Bintang
+513|Tanpa akhir ·
+514|Buka peti
+515|Kumpulkan 2 mutiara
+516|Kumpulkan 3 mutiara
+517|Kumpulkan 4 mutiara
+518|Tangkap 3 ubur-ubur dengan capit
+519|Gema baru dalam
+520|Kalahkan bos
+521|Kaskade
+522|KASKADE
+523|KASKADE ×
+524|Kaskade! Kristal yang jatuh membentuk baris atau kelompok baru. Tiap mata rantai menaikkan skor.
+525|TEKA-TEKI
+526|Kaskade kristal
+527|teka-teki · tanpa akhir
+528|Hapus baris dan kelompok 4 kristal sewarna. Permata dari atas memicu kaskade berantai.
+529|Kaskade pertamamu. Kumpulkan warnanya.
+530|poin
+531|SIMPAN
+532|BERIKUTNYA
+533|BARIS
+534|REKOR
+535|BUM!
+536|PERMAINAN SELESAI
+537|Kristal menyentuh langit-langit
+538|Skor
+539|skor
+540|Baris
+541|Simpan
+542|Kiri
+543|Kanan
+544|Turun
+545|Jatuhkan
+546|Putar
+547|Mulai level 4, baris batu naik dari bawah. Batu pecah di samping kelompok yang hancur, di baris penuh, atau oleh bom.
+548|Level 5: muncul warna kristal kelima. Kelompok lebih sulit dibentuk.
+549|Kristal bom meledakkan semua di sekitarnya. Jatuhkan di tumpukan terburuk.
+550|Batu di samping kelompok yang hancur juga pecah.
+551|4 kristal sama yang berdampingan pecah, meski barisnya belum penuh.
+552|Geser kiri dan kanan, ketuk untuk memutar, geser ke bawah untuk menjatuhkan. Hapus baris dan kelompok 4 kristal sama.
+553|← → gerak, ↑ putar, ↓ turun, Spasi jatuhkan, C simpan. Hapus baris dan kelompok 4 kristal sama.
+554|Tips: sisakan sumur di tepi untuk balok panjang dan tumpuk warna sama untuk kaskade.
+555|Mode Kaskade
+556|Balok kristal berjatuhan. Baris penuh menghilang. 4 kristal sama atau lebih yang berdampingan juga pecah, yang di atas jatuh dan bisa memicu kaskade berantai.
+557|Misi
+558|Misi harian
+559|HARI INI
+560|STATISTIK
+561|PENCAPAIAN
+562|ARENA KOSONG
+563|Dapur
+564|DAPUR
+565|MAKANAN LAWAN SERANGGA
+566|Dapur kacau
+567|pertahanan · 20 gelombang
+568|Serangga mengincar kue. Pasang pemanggang, jeli, dan ketel, simpan gula, dan temukan resep.
+569|Giliran pertama di dapur. Lindungi kuenya.
+570|Tempat gula
+571|Pemanggang roti
+572|Jeli
+573|Perangkap keju
+574|Botol merica
+575|Es krim
+576|Ketel
+577|Popcorn
+578|memberi gula tiap 9 detik
+579|menembakkan roti panggang sepanjang jalur
+580|dinding kokoh, serangga tersangkut
+581|siap dalam 8 detik, lalu meledak di bawah serangga
+582|awan panas 3 petak di depan, membakar serangga
+583|bola es krim yang memperlambat serangga
+584|uap mengenai seluruh jalur, bahkan yang terbang
+585|meledak dan mengenai semua di area 3×3
+586|Semut
+587|Kecoak
+588|Nyamuk
+589|Kumbang
+590|Tawon
+591|Ratu belalang
+592|Roti pedas
+593|Jeli manis
+594|Es teh
+595|roti membakar serangga
+596|jeli menyembuhkan diri
+597|uap memperlambat serangga
+598|Resep
+599|RESEP
+600|Letakkan barang-barang ini berdampingan.
+601|Pilih barang di bawah, lalu ketuk petak.
+602|Petak ini terisi. Pilih yang kosong.
+603|Gula kurang: butuh
+604|Barang ini masih mengisi ulang.
+605|Spatula: ketuk barang untuk mengangkatnya dan dapat setengah gulanya.
+606|Serangga turun ke kue. Yang pertama lewat jalur tengah: taruh pemanggang di sana. Taruh tempat gula dekat kue dan ketuk gula yang jatuh untuk mengambilnya.
+607|Kecoak cepat. Pasang pemanggang lebih awal.
+608|Nyamuk terbang di atas barang langsung ke kue. Tembak dengan pemanggang dan ketel.
+609|Kumbang sangat tangguh. Tahan dengan jeli dan pukul dari beberapa sisi.
+610|Keju butuh 8 detik untuk siap. Sampai saat itu serangga memakannya.
+611|Serangga memakan barangmu. Lindungi dengan jeli di depan.
+612|BERSIAP
+613|gelombang lolos
+614|RATU BELALANG!
+615|RATU KALAH
+616|SERANGGA MENCAPAI KUE
+617|KUE DIMAKAN
+618|KUE BARU MATANG
+619|potong
+620|BARANG BARU
+621|Dapur selamat!
+622|Serangga mendapatkan kue
+623|20 gelombang lolos, kue utuh.
+624|Tips: di detik awal taruh 2–3 tempat gula dekat kue dan jeli di depan pemanggang agar tidak dimakan.
+625|Serangga
+626|resep
+627|gula
+628|gelombang
+629|Mode Dapur
+630|Serangga turun ke kue. Habiskan gula untuk memasang barang: tempat gula memberi gula, pemanggang dan ketel menyerang, jeli menahan. Beberapa barang berdampingan memberi bonus resep.
+631|Gula
+632|Kue
+633|Kecepatan
+634|Spatula
+635|Terbuka setelah gelombang
+636|Geser di meja atau ketuk petak.
+637|Putar ponselmu
+638|Dapur dalam mode lanskap, barang dan serangga tampak lebih besar.
+639|Main begini
+640|memberi gula tiap 10 detik
+641|menembakkan rentetan roti sepanjang jalur
+642|siap dalam 8 detik, lalu menjepit serangga
+643|penyembur api 3 petak di depan, membakar serangga
+644|bola salju yang memperlambat serangga
+645|semburan uap mengenai seluruh jalur, bahkan yang terbang
+646|Siput
+647|Kumbang pengebom
+648|GELOMBANG BESAR
+649|JEPRET!
+650|Serangga datang dari kanan menuju kue. Yang pertama memilih jalur tengah: taruh pemanggang di sana. Taruh tempat gula dekat kue dan ketuk gula yang jatuh untuk mengambilnya.
+651|Nyamuk terbang di atas barang ke kue, dan roti hampir tidak menggores cangkang siput. Pakai ketel dan merica melawan mereka.
+652|Kumbang pengebom menggigit keras dan menyemprot asam saat mati. Jauhkan dari pemanggangmu.
+653|Pilih kartu barang, lalu ketuk petak.
+654|Petunjuk dalam game
+655|Tutorial
+656|Inti ada di tengah, mikroba keluar dari luka di tepi. Jika inti jatuh, kamu kalah. Bertahan 25 gelombang.
+657|Membran
+658|Ketuk petak untuk membangun membran. Kamu juga bisa menggambarnya dengan jari. Membran membelokkan dan menahan mikroba.
+659|Pembela
+660|Sel B menembak antibodi, kelenjar getah bening melepas sel T, makrofag menelan, penghambat memperlambat.
+661|Energi
+662|Mitokondria menghasilkan energi, dua kali di glukosa. Tombol gelombang di atas memanggil gelombang lebih awal untuk bonus.
+663|Musuh
+664|Bakteri membelah, jamur menggerogoti dinding, parasit melompatinya. Antibiotik mengenai bakteri, bukan virus.
+665|Kemudikan batiskaf ke dasar ngarai dan kumpulkan kristal, mutiara, dan artefak.
+666|Oksigen dan lambung
+667|Kolom gelembung mengisi oksigen. Jangan menabrak batu. Naik menyelamatkan muatan, mati menghabiskan 60%.
+668|Capit menangkap temuan dan memukul makhluk sendiri. Peti bangkai kapal terbuka jika kamu tetap dekat.
+669|Sonar membuat makhluk pingsan. Capit memukul yang pingsan dua kali lebih keras.
+670|Belanjakan kredit untuk peningkatan, ambil kontrak, dan baca jurnal ekspedisi Aurora yang hilang.
+671|Baris penuh menghilang.
+672|Kelompok warna
+673|4 kristal sama atau lebih yang berdampingan pecah, meski barisnya belum penuh.
+674|Kaskade
+675|Setelah pecah, yang di atas jatuh dan bisa membentuk baris atau kelompok baru. Tiap mata rantai melipatgandakan skor.
+676|Bom dan batu
+677|Bom meledakkan kotak 3×3. Mulai level 4, baris batu naik.
+678|Kontrol
+679|Geser kiri dan kanan, ketuk untuk memutar, geser ke bawah untuk menjatuhkan. Di PC: panah, Spasi, dan C untuk simpan.
+680|Serangga datang dari kanan menuju kue. Tiap yang sampai memakan satu potong. 6 lokasi masing-masing 12 level, mini game di ke-6 dan bos di ke-12.
+681|Tempat gula memberi gula, dan potongan juga jatuh dari atas. Ketuk untuk mengambil.
+682|Barang
+683|Seret kartu ke petak. Pemanggang menembak, jeli menahan, ketel dan merica mengenai seluruh jalur, popcorn meledak.
+684|Resep
+685|Seret barang ke barang yang sama untuk menggabungkan: pemanggang + pemanggang = pemanggang ganda. Resep tetangga selalu berlaku: pemanggang dekat merica, jeli dekat gula.
+686|Nyamuk dan tawon terbang di atas barang. Roti hampir tidak melukai siput. Kumbang pengebom menyemprot asam.
+687|Kuali
+688|KEDAI
+689|CEPAT SAJI DAN BINTANG
+690|Kedaimu sendiri
+691|memasak · karier
+692|Buka
+693|Beli bahan, buat burger, pizza, dan kebab, kumpulkan ulasan dan uang. Bintang Michelin membuka bahan premium.
+694|Giliran pertamamu di depan kompor.
+695|Bintang Michelin
+696|uang
+697|Hari
+698|HARI
+699|KEDAI · PAGI
+700|Burger
+701|Pizza
+702|Kebab
+703|Pencuci mulut
+704|Minuman
+705|Peralatan
+706|Buka kedai
+707|AKHIR HARI
+708|Hari selesai
+709|tutup
+710|Bintang Michelin baru!
+711|Bahan premium baru ada di toko
+712|ULASAN
+713|Ke toko
+714|Pendapatan
+715|Dilayani
+716|Pergi lapar
+717|Nilai rata-rata
+718|Tiga bintang Michelin! Kamu di puncak.
+719|Seorang inspektur Michelin akan datang di salah satu giliranmu.
+720|Kenali dari baret dan monokelnya. Layani dia untuk 4,5 bintang atau lebih.
+721|Reputasi
+722|menuju kunjungan inspektur Michelin
+723|Hari ini tidak ada yang datang.
+724|Beli bahan dan buka kedai. Bahan mahal menaikkan nilai dan harga.
+725|Bahan terbaik dipakai lebih dulu. Premium terbuka dengan bintang Michelin.
+726|Beli dulu
+727|di tab
+728|di stok
+729|butuh
+730|biasa
+731|kualitas
+732|kamu punya
+733|Kamu punya
+734|Buang
+735|Ke oven
+736|Keluarkan
+737|SIAPKAN PESANAN
+738|SIAP
+739|uang
+740|Burger
+741|Pencuci mulut
+742|Minuman
+743|Roti
+744|Patty
+745|Keju
+746|Selada
+747|Tomat
+748|Saus
+749|Adonan
+750|Tomat
+751|Mozzarella
+752|Pepperoni
+753|Jamur
+754|Roti pipih
+755|Daging
+756|Saus putih
+757|Cone
+758|Cokelat
+759|Donat
+760|Gelas
+761|Kola
+762|Limun
+763|Kopi
+764|Roti burger
+765|Brioche mentega
+766|Sapi peternakan
+767|Sapi marmer
+768|Wagyu
+769|Cheddar
+770|Cheddar tua
+771|Selada segar
+772|Daun muda
+773|Tomat peternakan
+774|Tomat ceri
+775|Saus rumahan
+776|Saus truffle
+777|Ragi alami
+778|Adonan 72 jam
+779|Saus tomat
+780|Saus tomat matang
+781|Saus San Marzano
+782|Fior di latte
+783|Mozzarella kerbau
+784|Salami pedas
+785|Prosciutto
+786|Champignon
+787|Jamur tiram
+788|Porcini
+789|Roti pipih tipis
+790|Roti tandoor
+791|Domba
+792|Sapi muda marmer
+793|Domba bakar arang
+794|Saus bawang putih
+795|Saus yoghurt
+796|Saus jintan-mint
+797|Cone wafel
+798|Cone buatan tangan
+799|Es krim susu
+800|Gelato
+801|Vanili Madagaskar
+802|Es krim saffron
+803|Cokelat Belgia
+804|Dark 70%
+805|Donat krim
+806|Donat crème brûlée
+807|Kola artisan
+808|Kola gula tebu
+809|Limun rumahan
+810|Limun yuzu
+811|Arabika
+812|Geisha
+813|Jamaica Blue Mountain
+814|Oven pizza
+815|Membuka pizza
+816|Pemanggang kebab
+817|Membuka kebab
+818|Freezer
+819|Membuka es krim dan donat
+820|Mesin kopi
+821|Membuka kopi
+822|Panggangan kedua
+823|Dua patty sekaligus
+824|Jukebox
+825|Pelanggan menunggu lebih lama
+826|BINTANG MICHELIN!
+827|INSPEKTUR KECEWA
+828|INSPEKTUR PERGI
+829|Inspektur Michelin
+830|Tiap pelanggan menunjukkan pesanan di gelembung. Susun hidangan dengan mengetuk bahan di bawah, lalu ketuk pelanggan untuk menyajikan.
+831|Pizza sedang dipanggang. Keluarkan saat pinggirnya keemasan: ketuk oven.
+832|Taruh roti dulu, lalu pindahkan patty dari panggangan ke burger.
+833|Siapkan pesanan di meja dulu, lalu ketuk pelanggan.
+834|Aku pesan yang lain!
+835|Ini bukan pesananku.
+836|Pesanannya tertukar.
+837|Gosong dan pahit.
+838|Arang, bukan makan malam.
+839|Bau gosong.
+840|Patty-nya mentah di dalam!
+841|Kurang matang, ngeri.
+842|Pizza pucat dan mentah.
+843|Adonannya belum matang.
+844|Sebagian pesanan hilang.
+845|Mana yang kuminta?
+846|Ada yang kurang.
+847|Aku menunggu lama sekali.
+848|Lambat, tapi enak.
+849|Pelayanan sangat lambat.
+850|Ada tambahan yang tidak kuminta.
+851|Ada yang lebih, tapi kumakan.
+852|Kelas restoran!
+853|Terasa bahan premiumnya.
+854|Makanan terbaik tahun ini!
+855|Koki, kamu jenius!
+856|Lezat, aku akan kembali!
+857|Sempurna!
+858|Cepat dan enak.
+859|Kedai terbaik di daerah ini!
+860|Lumayan.
+861|Enak, tapi bisa lebih baik.
+862|Camilan yang lumayan.
+863|Biasa saja.
+864|Aku tidak suka.
+865|Aku tidak akan kembali.
+866|Pesananku tak pernah datang.
+867|Pesanan
+868|Tiap pelanggan menunjukkan pesanan di gelembung. Ia menunggu sampai batang di atasnya habis.
+869|Memasak
+870|Ketuk bahan di bawah. Panggang patty dan pizza, dan keluarkan selagi batangnya di zona hijau.
+871|Menyajikan
+872|Ketuk pelanggan. Ia menilai hidangan, menulis ulasan, membayar, dan memberi tip jika luar biasa.
+873|Bahan
+874|Pagi hari beli bahan dan peralatan. Bahan mahal menaikkan nilai dan harga.
+875|Ulasan bagus menarik inspektur rahasia berbaret. Layani dia untuk 4,5+ dan dapatkan bintang yang membuka bahan premium.
+876|Bintang Michelin
+877|Dapatkan bintang Michelin pertamamu
+878|Tiga bintang
+879|Dapatkan tiga bintang Michelin
+880|Lima bintang
+881|Selesaikan giliran dengan rata-rata 4,8+
+882|Mainkan keenam mode
+883|=
+884|=
+885|=
+886|=
+887|=
+888|=
+889|=
+890|=
+891|=
+892|=
+893|=
+894|=
+895|=
+896|=
+897|=
+898|=
+899|=
+900|=
+901|=
+902|=
+903|INSPEKTUR INGIN BAHAN LEBIH BAIK
+904|Enak, tapi untuk bintang perlu bahan kelas atas.
+905|=
+906|KOMBO
+907|GILIRAN
+908|Giliran
+909|Giliran selesai
+910|Target tidak tercapai
+911|Coba lagi
+912|Didapat
+913|Target
+914|didapat
+915|KEDAI · SEBELUM GILIRAN
+916|Mulai giliran
+917|Isi sampai 20
+918|+ roti
+919|+ roti pipih
+920|+ cone
+921|ketuk: patty ke panggangan
+922|Tidak ada yang memesan ini
+923|Panggangan
+924|2 patty sekaligus
+925|3 patty sekaligus
+926|4 patty, lebih cepat
+927|Piring
+928|3 piring
+929|4 piring
+930|Mesin minuman
+931|Menuang kola
+932|Menuang lebih cepat
+933|Menuang sangat cepat
+934|Kulkas limun
+935|Membuka limun
+936|Mesin es krim
+937|Membuka cone
+938|2 cone sekaligus
+939|Memanggang lebih cepat
+940|Ruang nyaman
+941|Kesabaran +15%
+942|Kesabaran +30%
+943|Kesabaran +45%
+944|Kasir
+945|Koin terkumpul sendiri
+946|Stok penuh untuk giliran pertama. Ketuk bahan untuk membeli 5 dengan kualitas itu, dan «Isi» membeli ulang semua yang kurang.
+947|Bahan terbaik dipakai lebih dulu dan menaikkan harga dan nilai. Premium terbuka dengan bintang Michelin.
+948|untuk
+949|Bahan ini habis. Isi ulang di toko sebelum giliran.
+950|Taruh roti di piring dulu: patty diletakkan di atasnya.
+951|Taruh saus tomat dan mozzarella di atas adonan, lalu ketuk oven.
+952|Pelanggan berbaret dan bermonokel itu inspektur Michelin! Layani cepat dengan bahan terbaikmu.
+953|Ketuk peti bahan untuk menyusun hidangan di piring. Patty terpanggang sendiri. Ketuk hidangan siap dan ia terbang ke pemesannya.
+954|Tiap pelanggan punya gelembung pesanan dan hati kesabaran. Tiap hidangan yang disajikan mengembalikan satu hati.
+955|Ketuk peti: roti ke piring, patty ke panggangan, topping ke hidangan. Panggangan, oven, dan mesin bekerja sendiri.
+956|Ketuk hidangan siap dan ia terbang ke pelanggan. Seri cepat memberi kombo. Ambil koin dari meja, atau tempatnya tetap terisi.
+957|Sebelum tiap giliran, isi stok dan tingkatkan dapur. Dapatkan cukup untuk 1–3 bintang giliran dan buka yang berikutnya.
+958|Kurang tepat…
+959|Bahannya salah.
+960|Aku mau topping lain.
+961|Topping-nya tertukar.
+962|Blender
+963|memutar pisaunya dan mencincang serangga di petak sebelah
+964|Memutar pisaunya dan mencincang serangga di petak sebelah
+965|PETIR!
+966|Kristal pelangi cocok dengan warna apa pun dan membantu membentuk kelompok.
+967|Kristal petir membakar seluruh barisnya saat pecah.
+968|Kentang goreng
+969|Kentang
+970|Kentang
+971|Kentang peternakan
+972|Kentang truffle
+973|Penggorengan
+974|Membuka kentang goreng
+975|Menggoreng dua porsi sekaligus
+976|+ kentang
+977|Kronik
+978|PUTARAN GEMA
+979|SERPIHAN INGATAN
+980|kisah Putaran Gema dan serpihan ingatan
+981|Pilih permainan
+982|📖 Cerita
+983|15 putaran, tiga bab dengan adegan dan akhir. Kumpulkan serpihan ingatan.
+984|♾ Tanpa akhir
+985|Tanpa cerita dan akhir. Putaran tak berhenti, musuh makin kuat, dan tiap 5 putaran datang kutukan.
+986|MODE TANPA AKHIR
+987|Lanjutkan
+988|Mulai
+989|Simpan dan keluar
+990|Progres tersimpan
+991|DILANJUTKAN
+992|15 putaran, tiga bab dengan adegan dan akhir. Progres tersimpan di awal tiap putaran.
+993|Geser untuk berenang. Dekati jarahan dan batiskaf mengambilnya. Tombol merah menyerang makhluk.
+994|Makhluk yang pingsan oleh sonar kena damage dua kali dan menjatuhkan sampel berharga.
+995|SEL
+996|IMUNITAS · BRIEFING
+997|IMUNITAS · LAB
+998|Lab
+999|Ke penyakit
+1000|Bintang penyakit membuka peningkatan permanen. Gratis:
+1001|Keluar dari permainan?
+1002|Permainan ini tidak akan disimpan. Bintang dan progres yang didapat tetap ada.
+1003|Tetap
+1004|Keluar
+1005|SAKU
+1006|DUNIA
+1007|6 permainan · satu kunang-kunang
+1008|Mode
+1009|Lanjutkan ·
+1010|Pilih permainan. Lum akan menyambutmu dan menunjukkan semuanya.
+1011|Semua aturan
+1012|=
+1013|IMUNITAS · PENYAKIT
+1014|Penyakit
+1015|Dari pilek sampai pandemi. Tiap penyakit lebih sulit dari sebelumnya.
+1016|Penyakit dikalahkan:
+1017|Penyakit pertama: pilek. Semoga beruntung, imunitas.
+1018|pertahanan · 15 penyakit
+1019|Lindungi inti dari penyakit, dari pilek sampai pandemi. Bangun membran dan sel pertahanan, minum vitamin.
+1020|Vitamin
+1021|Selama gelombang, kapsul melayang di arena. Ketuk untuk menyimpannya di kotak obat, dan minum saat genting. C mempercepat serangan, D menambah damage, B memberi lebih banyak sel T, A memperbaiki membran, E mengurangi damage, seng memulihkan inti, dan zat besi memberi energi tapi memberi makan bakteri.
+1022|Level selesai:
+1023|level
+1024|Buka semua (seperti game sudah tamat)
+1025|DAPUR · PETA
+1026|Bertempur!
+1027|Ke peta
+1028|pertahanan · 6 lokasi · 72 level
+1029|Serangga mengincar kue. Pasang makanan, gabungkan barang sama jadi lebih kuat, lewati lokasi dan kalahkan bos.
+1030|Bengkel
+1031|Galangan
+1032|Pasar
+1033|+3 slot suku cadang
+1034|Palka kosong. Suku cadang ada di dasar, di bangkai kapal dan peti.
+1035|Mati menghabiskan 60% muatan dan beberapa suku cadang.
+1036|putaran
+1037|· lampu sorot
+1038|Neutrofil
+1039|Sel NK
+1040|Sel T pembantu
+1041|Eosinofil
+1042|Sel dendritik
+1043|Sel plasma
+1044|Sel memori
+1045|Sel T
+1046|Sel T
+1047|Melempar jaring NET: menjerat semua mikroba di sekitar, memperlambat dan melukai mereka.
+1048|Pembunuh alami. Memukul keras dari jauh, damage ganda ke virus.
+1049|Komandan: sel di dekatnya menyerang 30% lebih cepat dan 20% lebih keras.
+1050|Menebar granul beracun di sekitarnya. Damage tiga kali ke parasit.
+1051|Pengintai: menandai semua mikroba dekat (+25% damage) dan memberi energi untuk kill di dekatnya.
+1052|Pabrik antibodi: rentetan ke beberapa target sekaligus.
+1053|Mengingat penyakit lama: semua sel memukul 12% lebih keras (sampai 3 sel).
+1054|Radius jaring
+1055|Memperkuat sel dalam radius
+1056|Radius ledakan
+1057|Radius tanda
+1058|per kill dekat
+1059|antibodi per rentetan
+1060|Semua sel
+1061|damage
+1062|tiap
+1063|TERSEMBUNYI
+1064|Sembuh
+1065|Dunia Saku
+1066|Saku
+1067|Dunia
+1068|Beranda
+1069|Toko
+1070|Pergi
+1071|Pencapaian
+1072|Kuali ajaib
+1073|memasak · 120 resep
+1074|Masukkan bahan ke kuali, jaga api, dan aduk. Temukan resep dari seluruh dunia dan dapatkan hidangan langka.
+1075|Ke kuali
+1076|Kuali menunggu bahan pertamanya.
+1077|Turun gunung
+1078|sepeda · turunan tanpa akhir
+1079|Meluncur turun gunung: lompatan, jurang, jembatan, dan lumpur. Tingkatkan sepeda, salto, dan selesaikan tugas.
+1080|Gowes
+1081|Ayo!
+1082|Jalur menunggu turunan pertamamu.
+1083|Rekor
+1084|rekor
+1085|percikan
+1086|GARASI
+1087|Sepeda
+1088|Cat
+1089|Pengendara
+1090|KE MANA
+1091|Kembali ke garasi
+1092|Kerikil sungai
+1093|zen · gabung · 12 batu
+1094|Gabungkan kerikil sama menjadi permata langka. Mereka mengumpulkan embun meski game ditutup. Dengarkan sungai dan tangkap ikan bercahaya.
+1095|Ke sungai
+1096|Buku
+1097|Tas
+1098|Masak
+1099|Geser untuk berenang. Dekati jarahan dan batiskaf mengambilnya. Tombol merah menyerang makhluk. «Naik» menyelamatkan muatan, mati menghabiskan 60%.
+1100|Jalur
+1101|Sungai
+1102|Hadiah
+1103|level
+1104|terbuka di putaran
+1105|Pakaian untuk Lum dan pahlawanmu. Permata didapat dari misi, hadiah, dan pencapaian.
+1106|Level selesai
+1107|Jurnal Aurora
+1108|+15 darah per tingkat
+1109|+8% damage per tingkat
+1110|Ringan
+1111|+5% kecepatan per tingkat
+1112|+1 acak ulang per tingkat
+1113|Gema memukul 8% lebih keras per tingkat
+1114|Tarikan
+1115|+15% radius ambil per tingkat
+1116|Kamu
+1117|Penjaga
+1118|Halo! Aku Lum, kunang-kunang. Kamu roh hutan dan baru saja bangun.
+1119|Di mana aku? Apa yang terjadi?
+1120|Hutan kita terjebak dalam perangkap waktu. Tiap 20 detik waktu mundur. Kami menyebutnya putaran.
+1121|Tapi kamu tidak mulai dari nol! Jalurmu sebelumnya menjadi gema, salinan dirimu. Ia lari dan menembak bersamamu.
+1122|Pemburu ungu menghancurkan gema. Lindungi salinanmu dan serang Pemburu lebih dulu.
+1123|Lalu bagaimana keluar dari sini?
+1124|Lewati 15 putaran dan hancurkan Jantung putaran. Penjaga menjaganya. Lalu waktu akan mengalir lagi.
+1125|Kita di Rawa. Ini bagian kedua hutan, dan musuh di sini lebih kuat.
+1126|Aneh… Rasanya aku pernah ke sini.
+1127|Pernah. Kami adalah dirimu dari percobaan lama. Kamu sudah lewat sini berkali-kali.
+1128|Lalu kenapa aku tak ingat apa-apa?
+1129|Putaran menghapus ingatan. Tapi tiap putaran baru mengembalikan sepotong. Itu serpihan ingatan.
+1130|Kumpulkan! Mereka bercerita siapa yang menjebak hutan dan kenapa. Kamu bisa membacanya di Kronik.
+1131|Ini Reruntuhan, jantung hutan. Penjaga ada di depan.
+1132|Berhenti, roh. Akulah yang mengurung hutan dalam putaran.
+1133|Busuk sedang datang, penyakit gelap yang memakan pohon. Selama waktu berhenti, ia tak bisa mendekat.
+1134|Tapi di dalam putaran hutan tidak hidup. Pagi tak datang, bunga tak tumbuh.
+1135|Jika kamu menghancurkan Jantung putaran, waktu akan berjalan lagi. Kamu yakin sudah siap?
+1136|Aku siap. Hutan akan mengalahkan Busuk jika kita bersama.
+1137|Jantung hancur. Putaran berakhir.
+1138|Lihat, matahari! Fajar pertama setelah berabad-abad!
+1139|Dan Busuk?
+1140|Gemamu masuk ke tanah dan tumbuh jadi pohon baru. Cahaya mereka akan mengusir Busuk.
+1141|Terima kasih, roh. Terlalu lama aku takut pada hari esok.
+1142|PERTAHANANMU
+1143|SELAM INI
+1144|PERMAINAN INI
+1145|GILIRAN INI
+1146|DAPURMU
+1147|TURUNAN INI
+1148|SUNGAIMU
+1149|Tanpa peningkatan
+1150|Kumpulkan kristal XP: tiap level kamu memilih kemampuan baru.
+1151|Tanpa akhir: putaran {0}
+1152|putaran {0}
+1153|gelombang terbaik
+1154|gelombang {0}
+1155|rekor kedalaman
+1156|skor terbaik
+1157|level selesai
+1158|turunan terbaik
+1159|buku resep
+1160|batu terbaik
+1161|Batu terbaik: level
+1162|embun
+1163|· hadiah sungai
+1164|Sungai menunggu kerikil pertamanya.
+1165|musuh
+1166|waktu
+1167|Kemenangan tersimpan. Tinggalkan hutan atau tetap di putaran tanpa akhir: rekor putaranmu berlanjut.
+1168|Musuh makin kuat, kutukan tiap 5 putaran
+1169|PERMANEN
+1170|Permata didapat dari permainan, misi, dan hadiah. Peningkatan yang dibeli di sini berlaku di semua permainan berikutnya.
+1171|permata
+1172|Ditingkatkan
+1173|butuh
+1174|Main!
+1175|Pemain
+1176|Dunia baru:
+1177|Dunia hari ini:
+1178|Ambil!
+1179|gelombang
+1180|maks. sel
+1181|jenis sel
+1182|Tugas bintang:
+1183|Bawa {0} jenis pembela. Membran selalu tersedia.
+1184|Terbuka setelah
+1185|Kapsul vitamin melayang! Ketuk sebelum larut: masuk ke kotak obat di kiri bawah.
+1186|KOTAK OBAT PENUH
+1187|Ini vitamin. Masuk ke kotak obat di kiri bawah. Ketuk saat genting: memperkuat pertahanan beberapa detik.
+1188|BATAS SEL:
+1189|sel
+1190|Tingkatkan
+1191|Level maks
+1192|Gambar
+1193|Jual
+1194|Belum ada
+1195|Pasang membran dan sel pertahanan: mereka akan muncul di sini.
+1196|Kemenangan
+1197|Inti di atas 70%
+1198|bintang didapat
+1199|tidak tercapai
+1200|sel baru terbuka
+1201|selesai
+1202|Pertahanan runtuh
+1203|Level {0}: {1}. Tips: kelilingi inti dengan membran, sisakan celah dan taruh sel B dan penghambat di sana.
+1204|Tanpa antibiotik
+1205|Tanpa demam
+1206|Minum {0} vitamin
+1207|Paling banyak {0} sel (dinding tidak dihitung)
+1208|Panggil gelombang lebih awal {0} kali
+1209|Lv
+1210|Relik
+1211|Mutiara
+1212|Kristal
+1213|semua diselamatkan
+1214|sebagian hilang
+1215|tenggelam
+1216|Bangun peningkatan dari suku cadang. Modul cocok untuk semua batiskaf.
+1217|Batiskaf siap pakai. Beli sekali dan pilih mana yang dipakai menyelam.
+1218|Jual suku cadang lebih untuk kredit.
+1219|lambung
+1220|kecepatan
+1221|palka
+1222|DI GELADAK
+1223|Pilih
+1224|Beli
+1225|Lapak kosong
+1226|Suku cadang ada di dasar, di bangkai kapal dan peti. Bawa naik dan jual yang lebih.
+1227|Pedagang membayar
+1228|Di palka
+1229|bh
+1230|Total nilai
+1231|kr per buah
+1232|cahaya
+1233|PUKUL
+1234|GIGIT
+1235|ROKET
+1236|RENTETAN
+1237|Batiskaf menembakkan roket sendiri ke makhluk terdekat. Tombol merah menembakkan rentetan tambahan.
+1238|Suku cadang! Naik untuk menyimpannya. Di dermaga suku cadang menjadi peningkatan.
+1239|Palka penuh
+1240|Palka penuh. Naik untuk menurunkan suku cadang, atau beli batiskaf dengan palka lebih besar.
+1241|Drone pembantu terbang di ngarai, mencari suku cadang dan membawanya.
+1242|Kontrak
+1243|Aurora
+1244|Naik! O₂ menipis
+1245|Palka penuh!
+1246|SEMUA TERBUKA
+1247|PETIR ×{0}!
+1248|GOLEM!
+1249|Golem batu! Ia melempar kristalmu secara acak. Kadang kekacauan memicu kaskade.
+1250|Permainan terbaikmu!
+1251|LEVEL {0} · BARIS {1}
+1252|kosong
+1253|POIN
+1254|BARIS
+1255|Capai putaran {0} di Gema
+1256|Kalahkan {0} musuh di Gema
+1257|Bertahan {0} gelombang di Imunitas
+1258|Hancurkan {0} mikroba
+1259|Selam sampai {0} m di Kedalaman
+1260|Bawa muatan senilai {0} kredit
+1261|Dapat {0} poin di Kaskade
+1262|Hapus {0} baris di Kaskade
+1263|Buat kaskade ×{0}
+1264|Bertahan {0} gelombang serangga di Dapur
+1265|Usir {0} serangga
+1266|Masak {0} hidangan di Kuali
+1267|Tempuh {0} m di Jalur
+1268|Lakukan {0} salto dalam satu turunan
+1269|Dapat {0} koin dari menjual hidangan
+1270|Mainkan {0} mode berbeda
+1271|Main {0} menit
+1272|misi selesai
+1273|Misi selesai
+1274|Semua misi harian!
+1275|Bonus +{0} ◆ · runtun {1}
+1276|pencapaian
+1277|untuk misi dan pencapaian
+1278|Hadiah harian
+1279|Ambil
+1280|Kembali besok
+1281|mode apa saja
+1282|selesai
+1283|Ketiganya: tambah <b>+{0} ◆</b>. Runtun hari: <b>{1}</b>. Misi baru dalam {2} jam.
+1284|Penyakit dikalahkan
+1285|Gelombang terbaik
+1286|Rekor kedalaman
+1287|Kredit
+1288|Skor terbaik
+1289|Resep ditemukan
+1290|Turunan terbaik
+1291|Batu terbaik
+1292|Permainan di sini
+1293|mnt
+1294|Permainan dimainkan
+1295|Waktu bermain
+1296|j
+1297|Runtun harian
+1298|Terakhir:
+1299|Belum ada: semua masih di depan
+1300|Biasa
+1301|Legenda
+1302|Penampilanmu
+1303|Tanpa topi
+1304|Koleksi
+1305|Dipakai
+1306|Pakai
+1307|Dasar
+1308|Lepas
+1309|Permata kurang
+1310|Selesaikan misi dan buka hadiah
+1311|Dibeli!
+1312|Level baru
+1313|Hadiah level
+1314|Level berikutnya
+1315|main, selesaikan misi, raih pencapaian
+1316|Kembali tiap hari: hadiah besar di hari ke-7
+1317|Kembali besok
+1318|Peti Lum
+1319|Lum mengumpulkan permata di hutan. Buka peti tiap 4 jam
+1320|Hadiah level
+1321|Mainkan {0} permainan
+1322|Main di {0} dunia berbeda
+1323|Selesaikan semua misi harian {0} kali
+1324|Misi mingguan
+1325|reset dalam
+1326|h
+1327|minggu
+1328|diambil
+1329|Misi mingguan
+1330|Grafis sederhana
+1331|Agar game berjalan lancar. Bisa diubah di Pengaturan.
+1332|BOS:
+1333|Serangga datang dari kanan menuju kue. Yang pertama memilih jalur tengah: taruh pemanggang di sana. Taruh tempat gula dekat kue dan ketuk gula yang jatuh.
+1334|· BERSIAP
+1335|· dalam
+1336|Gelombang pertama
+1337|Berikutnya datang
+1338|RESEP:
+1339|PANCI TERPASANG
+1340|GABUNGAN:
+1341|BOS!
+1342|GELOMBANG TERAKHIR
+1343|+25 · gelombang lolos
+1344|Hii!
+1345|Serangga memakan barang. Lindungi dengan jeli di depan.
+1346|KUE TELAH DIMAKAN
+1347|DIKALAHKAN
+1348|JEPRET!
+1349|SERBU!
+1350|SANG RATU MENGAMUK
+1351|Zirah!
+1352|LEVEL SELESAI
+1353|Serangga mencapai kue
+1354|gabungan baru
+1355|barang baru
+1356|Coba lagi
+1357|serangga dikalahkan
+1358|kue diselamatkan
+1359|Selesaikan lokasi sebelumnya untuk membuka ini.
+1360|Gelombang:
+1361|, bos datang di gelombang terakhir.
+1362|MUSUH
+1363|Hadiah:
+1364|Main lagi
+1365|Bawa sampai 8 barang:
+1366|Gabung: seret barang ke barang yang sama
+1367|Masukkan bahan ke panci. Gabungkan seperti resep sungguhan: bit + kubis + kentang = borscht.
+1368|resep di buku
+1369|Tidak ada bahan
+1370|Beli di pasar atau ambil keranjang gratis.
+1371|Keranjang dalam
+1372|Ambil keranjang
+1373|tambah bahan
+1374|ini belum resep
+1375|resep baru?
+1376|Keranjang petani
+1377|Jaga api di zona hijau: ketuk Kayu. Dan aduk: gambar lingkaran di panci dengan jari. Tanpa diaduk akan gosong!
+1378|Memasak
+1379|Kualitas
+1380|Teraduk
+1381|Gosong
+1382|Aduk!
+1383|Lambat
+1384|Baik
+1385|Tidak
+1386|Sedikit
+1387|Bau gosong
+1388|Terbakar!
+1389|Sempurna! Lanjut
+1390|Api lemah: tambah kayu
+1391|Terlalu panas!
+1392|Aduk! Gambar lingkaran di panci
+1393|Terbakar! Aduk lebih cepat!
+1394|GAGAL
+1395|Panci terlalu panas tanpa diaduk. Jaga api di zona dan aduk.
+1396|Tidak ada resep seperti itu. Coba gabungan hidangan sungguhan.
+1397|RESEP BARU · +1% HOKI
+1398|REKOR
+1399|SEMPURNA
+1400|Api di zona
+1401|teraduk
+1402|berlebih
+1403|hoki
+1404|hidangan dimasak
+1405|Kuali baru!
+1406|· menahan panas lebih baik, +hoki
+1407|Slot baru!
+1408|Inspirasi!
+1409|hoki untuk
+1410|Hidangan emas!
+1411|· harga ×3, efek ×2
+1412|Kuali besi cor
+1413|slot ke-5
+1414|Kuali perak
+1415|slot ke-6
+1416|Kuali emas
+1417|Kuali bintang
+1418|hidangan ditemukan
+1419|Hoki koki
+1420|efek
+1421|Tiap hidangan baru: +1% hoki. Versi emas: tambah +2%.
+1422|Ketuk hidangan untuk melihat rekornya.
+1423|Petunjuk:
+1424|dan
+1425|lainnya
+1426|dimasak
+1427|Gabung 3 ×
+1428|→ Hidangan emas: statistik +10, harga ×3
+1429|Makan
+1430|Tas kosong. Simpan hidangan di sini untuk dijual nanti, atau gabung 3 yang sama jadi versi emas.
+1431|Siap dalam
+1432|Gratis: 5–6 bahan
+1433|terbuka di
+1434|hidangan
+1435|Masukkan bahan dulu: ketuk di bawah.
+1436|Salto belakang
+1437|Salto depan
+1438|{0} d di udara dalam satu lompatan
+1439|Kumpulkan {0} koin
+1440|{0} m tanpa jatuh
+1441|Wheelie {0} d
+1442|Capai {0} km/j
+1443|Kombo ×{0}
+1444|Lompati {0} lubang
+1445|{0} pendaratan sempurna
+1446|Lewati lumpur
+1447|TUGAS SELESAI!
+1448|Gas dan rem di kanan, condong di kiri. Kamu jatuh hanya jika badan atau kepala pengendara menyentuh tanah.
+1449|Putar ponsel agar jalur terlihat lebih luas.
+1450|ditempuh
+1451|SALTO BELAKANG
+1452|SALTO DEPAN
+1453|· kombo ×
+1454|MELAYANG
+1455|ADUH!
+1456|WHEELIE
+1457|TITIK CEK
+1458|SEKALI LAGI
+1459|nyawa:
+1460|TURBO!
+1461|Rekor baru!
+1462|Turunan selesai
+1463|Jarak
+1464|Salto
+1465|Kecepatan maks
+1466|=
+1467|jalur
+1468|tugas
+1469|jarak
+1470|Total
+1471|Jalur baru terbuka
+1472|Suspensi magnetik depan dan belakang
+1473|Peredam depan dan belakang
+1474|Garpu depan saja
+1475|Tanpa peredam
+1476|Kamu naik
+1477|Naiki
+1478|Beli seharga
+1479|Kamu masih kurang
+1480|koin: kumpulkan di jalur
+1481|▲ lebih baik, ▼ lebih buruk dari sepedamu
+1482|Terbuka: turunan terbaik
+1483|Rekor di sini:
+1484|Belum ditempuh: ayo berangkat!
+1485|Dipilih
+1486|Peningkatan untuk
+1487|Siluet
+1488|Kaus
+1489|Helm
+1490|Mencoba:
+1491|Sepedamu
+1492|di «
+1493|Serpihan ingatan
+1494|Lihat
+1495|belum terbuka
+1496|Ulang dari awal
+1497|Lanjutkan · putaran
+1498|Serpihan {0}/15 · rekor: putaran {1}{2}
+1499|Rekor: putaran {0}
+1500|Belum dimainkan
+1501|Lanjut dari putaran
+1502|{0} j {1} mnt
+1503|{0} mnt
+1504|Seret batu ke batu yang sama untuk membuat permata baru. Batu mengumpulkan embun meski game ditutup.
+1505|hadiah sungai
+1506|Tak ada tempat: gabungkan beberapa batu
+1507|Embun kurang
+1508|HADIAH SUNGAI
+1509|BATU BARU ·
+1510|Peningkatan mempercepat sungai dan menambah kilau. Kadang ikan bercahaya lewat: ketuk!
+1511|Gabung batu: {0} dari {1}
+1512|Buat {0}
+1513|Buat kombo ×{0}
+1514|Pecahkan gelembung: {0} dari {1}
+1515|Tangkap tamu: {0} dari {1}
+1516|KOMBO ×
+1517|Gelembung naik dari dasar. Ketuk untuk memecahkan dan dapat embun!
+1518|Seekor katak duduk di batu kosong. Ketuk untuk hadiah!
+1519|Capung! Ketuk sebelum terbang: embun dan kecepatan.
+1520|HUJAN · LEBIH BANYAK KERIKIL
+1521|CAPUNG · ×2 SELAMA 20 D
+1522|HADIAH KATAK ·
+1523|Target tercapai
+1524|TARGET
+1525|Ikan bercahaya! Ketuk: hadiah embun besar dan ×2 selama setengah menit.
+1526|=
+1527|EMBUN
+1528|LEMPAR KERIKIL
+1529|sungai membawa satu · {0}d
+1530|tak ada tempat: gabung batu
+1531|KOLEKSI
+1532|Belum ditemukan
+1533|SELAMA KAMU PERGI
+1534|sungai bergemericik selama {0} dan mengumpulkan embun
+1535|AMBIL
+1536|IKAN BERCAHAYA · ×2
+1537|Roguelite · putaran waktu
+1538|Halo! Aku Lum, kunang-kunang. Akan kutunjukkan semuanya. Ini Putaran Gema.
+1539|Geser jari untuk lari. Kamu menembak otomatis, cukup jauhi musuh.
+1540|Tiap 20 detik waktu mundur. Jalurmu sebelumnya menjadi gema: salinan yang lari dan menembak di sampingmu.
+1541|Pemburu ungu menghancurkan gema. Serang mereka dulu agar sekutumu selamat.
+1542|Kumpulkan kristal pengalaman. Tiap level kamu memilih peningkatan.
+1543|Cerita punya 15 putaran dan akhir, Tanpa akhir tak pernah selesai. Semoga beruntung!
+1544|Ini Imunitas. Kamu melindungi inti di tengah dari mikroba. Kita mulai dari pilek.
+1545|Ketuk petak kosong dan menu muncul. Pilih yang dibangun: sel B menembak antibodi.
+1546|Mitokondria memberi energi. Taruh di glukosa kuning untuk dua kali lipat.
+1547|Membran adalah dinding. Mikroba memutarinya atau menggerogotinya. Arahkan mereka lewat jalan panjang di depan pembela.
+1548|Selama gelombang kapsul vitamin melayang. Ketuk untuk mengambil, dan minum satu saat genting.
+1549|Tiap penyakit membuka sel dan bintang baru. Sebelum level, pilih siapa yang dibawa.
+1550|Ini Kedalaman. Kamu turun dengan batiskaf ke ngarai gelap mencari harta.
+1551|Geser untuk berenang. Dekati jarahan dan batiskaf mengambilnya.
+1552|Jaga oksigen. Kolom gelembung mengisinya. Usahakan tidak menabrak batu.
+1553|Sonar membuat makhluk dekat pingsan, dan tombol merah menyerang.
+1554|Naik tepat waktu agar muatan dan suku cadang aman. Di dermaga bangun peningkatan dan beli batiskaf baru.
+1555|Ini Kaskade. Balok kristal jatuh dari atas.
+1556|Geser kiri dan kanan, ketuk untuk memutar, geser ke bawah untuk menjatuhkan.
+1557|Baris penuh terhapus. Dan 4 kristal sama yang berdampingan pecah meski tanpa baris.
+1558|Setelah pecah, yang di atas jatuh. Rantai kaskade melipatgandakan skor.
+1559|Bom meledakkan kotak 3×3, dan mulai level 4 batu tumbuh dari bawah. Jangan biarkan sampai ke atas!
+1560|Ini Dapur. Serangga datang dari kanan menuju kue, dan kamu membelanya dengan makanan.
+1561|Tempat gula memberi gula, dan potongan jatuh dari atas. Ketuk untuk mengambil: semuanya butuh gula.
+1562|Seret kartu ke petak. Pemanggang menembak, jeli menahan, merica membakar.
+1563|Seret barang ke barang yang sama untuk menggabungkan: dua pemanggang jadi pemanggang ganda.
+1564|Peta punya 6 lokasi masing-masing 12 level. Mini game di ke-6, bos di ke-12. Maju, koki!
+1565|Ini Jalur, turunan gunung melewati padang, hutan, ngarai, dan salju.
+1566|Gas dan rem di kanan, condong di kiri. Jaga keseimbangan di medan tak rata.
+1567|Mendaratlah di lereng dengan dua roda. Mendarat di tanah datar dari ketinggian berarti jatuh!
+1568|Koin dan tugas memberi uang. Di garasi beli sepeda, peningkatan, dan cat.
+1569|Gerbang adalah titik cek. Kamu punya tiga nyawa per turunan.
+1570|Ini Sungai. Tak perlu terburu-buru di sini: dengarkan air dan kumpulkan batu.
+1571|Seret batu ke batu yang sama untuk menggabungkannya jadi yang lebih langka dan indah.
+1572|Ada 12 batu, dari kerikil sampai Jantung sungai. Yang lebih langka mengumpulkan lebih banyak embun.
+1573|Kadang ikan bercahaya lewat. Ketuk untuk menggandakan embun sebentar.
+1574|Embun terkumpul meski game ditutup. Belanjakan untuk kerikil dan peningkatan.
+1575|Ini Kuali. Memasak sungguhan: gabungkan bahan seperti di dunia nyata.
+1576|Masukkan bahan. Bit, kubis, dan kentang jadi borscht. Telur dan susu jadi omelet. Temukan resepnya sendiri!
+1577|Saat memasak jaga api: ketuk Kayu agar panas tetap di zona hijau.
+1578|Dan aduk! Gambar lingkaran di panci. Tanpa diaduk semua akan gosong.
+1579|Makin baik memasak, makin tinggi peringkat. Temukan resep di Buku untuk hoki dan kuali baru.
+1580|Roguelite: gemamu bertarung di sampingmu
+1581|Pertahanan: 15 penyakit, dari pilek sampai pandemi
+1582|Menyelam cari harta, bangun batiskaf
+1583|Teka-teki rantai kristal
+1584|Lindungi kue dari serangga: 72 level
+1585|Masak hidangan ajaib, kumpulkan yang langka
+1586|Turun gunung: trik dan peningkatan
+1587|Zen: gabung kerikil jadi permata
+1588|Halo! Main apa hari ini?
+1589|Selamat datang kembali! Aku kangen.
+1590|Ketuk Mode dan pilih permainan. Akan kutunjukkan semuanya!
+1591|Hari yang bagus untuk rekor baru!
+1592|Bintang baru
+1593|Capai level pemain 5
+1594|Legenda dunia
+1595|Capai level pemain 10
+1596|Pakaian pertama
+1597|Beli sesuatu di toko
+1598|Gaya
+1599|Beli 6 barang di toko
+1600|Pemburu harta
+1601|Buka 10 peti Lum
+1602|Minggu pahlawan
+1603|Selesaikan semua misi mingguan
+1604|Penjelajah
+1605|Mainkan kedelapan dunia
+1606|Langkah pertama
+1607|Mainkan permainan pertama
+1608|Serba bisa
+1609|Mainkan 4 mode berbeda
+1610|Pelanggan setia
+1611|Mainkan 50 permainan
+1612|Satu jam penuh
+1613|Main 60 menit
+1614|Disiplin
+1615|Selesaikan semua misi harian 3 kali
+1616|Bab I
+1617|Capai putaran 5
+1618|Lebih dalam
+1619|Capai putaran 10
+1620|Putaran pecah
+1621|Tamatkan Putaran Gema
+1622|Kalahkan 2000 musuh di Gema
+1623|Imunitas kuat
+1624|Bertahan 10 gelombang
+1625|Sehat!
+1626|Tamatkan level Imunitas penuh 25 gelombang
+1627|Pembersih
+1628|Hancurkan 1500 mikroba
+1629|Selam sampai 300 m
+1630|Jurang
+1631|Selam sampai 700 m
+1632|Pilot berpengalaman
+1633|Lakukan 15 selam
+1634|Pengasah permata
+1635|Dapat 10.000 poin di Kaskade
+1636|Reaksi berantai
+1637|Buat kaskade ×4
+1638|Kecepatan cahaya
+1639|Capai level 8 di Kaskade
+1640|Arena kosong
+1641|Bersihkan arena Kaskade sepenuhnya
+1642|Kepala koki
+1643|Selesaikan 10 level Dapur
+1644|Kue selamat
+1645|Selesaikan 72 level Dapur
+1646|Juru masak
+1647|Temukan 3 resep dalam satu permainan
+1648|Hidangan epik
+1649|Masak hidangan epik di Kuali
+1650|Koki mitos
+1651|Masak hidangan mitos
+1652|Peringkat S
+1653|Dapatkan hidangan peringkat S
+1654|Satu kilometer
+1655|Tempuh 1000 m dalam satu turunan
+1656|Salto tiga kali
+1657|Lakukan salto tiga kali dalam satu lompatan
+1658|Mahkota
+1659|Topi penyihir
+1660|Topi tinggi
+1661|Mahkota bunga
+1662|Topi biji ek
+1663|Pita
+1664|Pirus
+1665|Merah tua
+1666|Ungu
+1667|Merah muda
+1668|Emas
+1669|Malam
+1670|Jingga
+1671|Langit
+1672|Rumput
+1673|Polos
+1674|Daun
+1675|Api
+1676|Pelangi
+1677|Topi Lum
+1678|Syal Lum
+1679|Syal pahlawan
+1680|Bingkai
+1681|Boling bakso
+1682|Ban berjalan
+1683|Pemukul lalat
+1684|Epik
+1685|Legendaris
+1686|Mitos
+1687|Wortel
+1688|Bawang bombai
+1689|Bawang putih
+1690|Kubis
+1691|Bit
+1692|Mentimun
+1693|Paprika
+1694|Terong
+1695|Dill
+1696|Peterseli
+1697|Daun bawang
+1698|Kemangi
+1699|Mint
+1700|Jamur
+1701|Jamur chanterelle
+1702|Truffle
+1703|Cabai
+1704|Cabai naga
+1705|Tepung
+1706|Nasi
+1707|Pasta
+1708|Mi
+1709|Telur
+1710|Susu
+1711|Mentega
+1712|Krim
+1713|Ayam
+1714|Daging sapi
+1715|Bacon
+1716|Ikan
+1717|Salmon
+1718|Udang
+1719|Apel
+1720|Lemon
+1721|Blueberry
+1722|Stroberi
+1723|Madu
+1724|Vanili
+1725|Saffron
+1726|Buah bulan
+1727|Garam bintang
+1728|Telur phoenix
+1729|Kristal prisma
+1730|Sayuran
+1731|Herba
+1732|Rempah
+1733|Biji-bijian
+1734|Olahan susu
+1735|Buah
+1736|Manis
+1737|Sihir
+1738|Ramuan aneh
+1739|Bubur gosong
+1740|Kuali tembaga
+1741|Rasa
+1742|Kenyang
+1743|Aroma
+1744|Penyajian
+1745|Zukini
+1746|Labu
+1747|Jagung
+1748|Kacang polong
+1749|Brokoli
+1750|Bayam
+1751|Lobak
+1752|Ubi
+1753|Ketumbar
+1754|Jahe
+1755|Jamur tiram
+1756|Shiitake
+1757|Pisang
+1758|Mangga
+1759|Ceri
+1760|Kelapa
+1761|Nanas
+1762|Krim asam
+1763|Keju cottage
+1764|Daging babi
+1765|Sosis
+1766|Kepiting
+1767|Soba
+1768|Oat
+1769|Roti
+1770|Kacang
+1771|Kayu manis
+1772|Kecap
+1773|Bubuk kari
+1774|Padang alpen
+1775|Hutan pinus
+1776|Ngarai merah
+1777|Hutan musim gugur
+1778|Lereng salju
+1779|Punggung senja
+1780|Hutan malam
+1781|Gunung api
+1782|Bukit landai dan lompatan. Semua mulai dari sini
+1783|Pinus lebat: batang tumbang, akar, dan genangan
+1784|Tebing merah, jurang, dan jembatan di atas sungai
+1785|Hutan keemasan: lubang dan daun berguguran
+1786|turunan curam
+1787|Lereng ski: turunan curam dan gerbang slalom
+1788|lompatan besar
+1789|Punggung bukit saat senja: lompatan terpanjang
+1790|Hutan malam: kunang-kunang, jamur bercahaya, dan lentera
+1791|Lereng gunung api: lava di lubang dan abu di udara
+1792|Kota
+1793|Hanya untuk senang-senang
+1794|Gratis, mudah dikendalikan
+1795|Tanpa peredam: terasa tiap guncangan
+1796|Hardtail
+1797|Untuk pemula
+1798|Garpu dan ban yang mencengkeram
+1799|Belakang kaku, salto lambat
+1800|=
+1801|Untuk kecepatan
+1802|Tercepat di jalur mulus
+1803|Licin di batu dan lumpur, kaku
+1804|=
+1805|Pendaki ringan
+1806|Cepat berakselerasi, empuk depan dan belakang
+1807|Travel kecil: lompatan besar terasa sakit
+1808|Serba bisa
+1809|Bagus di mana saja, salto terbaik
+1810|Tanpa kelemahan, tapi tanpa rekor
+1811|=
+1812|Untuk batu
+1813|Travel panjang menelan batu dan akar
+1814|Lebih berat saat menanjak
+1815|=
+1816|Untuk drop besar
+1817|Memaafkan pendaratan terburuk
+1818|Berat: lambat menanjak, salto lebih sulit
+1819|Magnetik
+1820|Sepeda super
+1821|Suspensi menyesuaikan diri, sangat cepat
+1822|Sangat mahal
+1823|Sepeda lipat kota
+1824|Tanpa suspensi: tiap guncangan terasa di setang. Roda kecil, setang tinggi, rak bagasi
+1825|Garpu depan, belakang kaku. Ban kenop dan rem cakram
+1826|Sepeda gravel
+1827|Cross-country
+1828|Full suspension ringan: cepat menanjak, travel kecil
+1829|Serba bisa: lompatan, akar, dan salto
+1830|Travel panjang dan ban lengket: melibas batu
+1831|Mahkota ganda, travel besar: memaafkan segalanya, berat saat menanjak
+1832|Prototipe magnetik
+1833|Suspensi magnetik menyesuaikan tiap benturan dan tak pernah mentok
+1834|Gigi
+1835|kecepatan maks
+1836|Pedal
+1837|Ban
+1838|Peredam
+1839|pendaratan empuk
+1840|Pabrik
+1841|Merah
+1842|Biru
+1843|Limau
+1844|Hitam doff
+1845|Putih
+1846|Ungu
+1847|Krom
+1848|Kuning
+1849|Hijau
+1850|Kamuflase
+1851|Hitam
+1852|Neon
+1853|Atlet
+1854|Pemula
+1855|Kurir
+1856|Veteran
+1857|Pesepeda kota
+1858|Downhiller
+1859|Pengendara malam
+1860|Juara
+1861|Freerider
+1862|Waktu di udara
+1863|Koin
+1864|Tanpa jatuh
+1865|Wheelie
+1866|Lubang
+1867|Pendaratan
+1868|Lumpur
+1869|Bab I · Hutan
+1870|Bab II · Rawa
+1871|Bab III · Reruntuhan
+1872|Akhir · Fajar
+1873|Hutan hidup seperti biasa: siang ada matahari, malam ada bulan.
+1874|Suatu hari Busuk datang, penyakit gelap yang memakan pohon.
+1875|Pemburu melayani putaran. Mereka menghapus semua yang berlebih, bahkan gemamu.
+1876|Kunang-kunang Lum selalu di sisiku, bersinar dalam gelap.
+1877|Penjaga adalah pelindung kuno hutan. Ia tidak jahat, hanya sangat ketakutan.
+1878|Rawa muncul di tempat Busuk mencapai air.
+1879|Untuk menghentikan Busuk, Penjaga mengurung seluruh hutan dalam satu hari.
+1880|Dalam putaran Busuk tak mendekat, tapi hutan juga tak tumbuh.
+1881|Lum dulu roh seperti aku. Ia mencoba menghentikan Busuk.
+1882|Gema adalah langkah-langkah lamaku. Hutan mengingat tiap langkah.
+1883|Jantung putaran tersembunyi di Reruntuhan. Selama utuh, waktu berhenti.
+1884|Busuk takut cahaya. Makin banyak cahaya di hutan, makin lemah ia.
+1885|Jika Jantung pecah, gema masuk ke tanah dan jadi pohon baru.
+1886|Musuhnya adalah putaran, bukan Penjaga. Yang harus dihancurkan hanya Jantung.
+1887|Pagi akan datang dan hutan akan hidup terus. Meski itu sedikit menakutkan.
+1888|Itu gema pertamamu! Ia mengulangi larimu dari putaran terakhir.
+1889|Lihat yang ungu? Itu Pemburu. Mereka menghancurkan gema: serang mereka dulu!
+1890|Putaran berikutnya melawan Penjaga. Ambil peningkatan!
+1891|Ini Penjaga! Kalahkan dia dan kita masuk lebih dalam ke hutan.
+1892|Kita di Rawa. Musuh lebih kuat, tetap dekat gemamu.
+1893|Tiap putaran baru mengembalikan serpihan ingatan. Baca di Kronik.
+1894|Setengah jalan! 7 putaran lagi.
+1895|Penjaga segera kembali. Cek peningkatanmu.
+1896|Penjaga kembali lebih kuat. Jangan berhenti!
+1897|Reruntuhan! Bagian terakhir hutan.
+1898|3 putaran lagi menuju Jantung. Kamu hebat!
+1899|Aku ingat: dulu aku roh sepertimu. Busuk mengubahku jadi kunang-kunang.
+1900|Putaran berikutnya yang terakhir. Jantung putaran menunggu di sana.
+1901|Ini Jantung putaran! Hancurkan dan hutan akan bebas!
+1902|Kerikil
+1903|Batu kecil
+1904|Jasper
+1905|Akik
+1906|Giok
+1907|Pirus
+1908|Lapis lazuli
+1909|Kecubung
+1910|Batu bulan
+1911|Opal
+1912|Safir bintang
+1913|Jantung sungai
+1914|Arus
+1915|Sungai lebih sering membawa kerikil
+1916|Kilau
+1917|Tiap batu memberi lebih banyak embun
+1918|Satu batu pijakan lagi
+1919|Kedalaman
+1920|Batu datang satu level lebih tinggi
+1921|Jam tenang
+1922|Mengumpulkan lebih banyak waktu saat kamu pergi
+1923|Imunitas penuh
+1924|Uji klasik 25 gelombang. Tiap gelombang makin sulit.
+1925|Imunitas belajar seumur hidup: tiap kemenangan meninggalkan sel memori.
+1926|=
+1927|Vitamin C
+1928|Pembela menyerang 40% lebih cepat
+1929|Vitamin C menumpuk di neutrofil dan membantu mereka lebih cepat menemukan dan menelan mikroba.
+1930|=
+1931|Vitamin D
+1932|+40% damage ke mikroba
+1933|Vitamin D mengaktifkan katelisidin di makrofag, antibiotik alami melawan bakteri dan virus.
+1934|=
+1935|Vitamin B6 dan B12
+1936|Kelenjar getah bening membuat sel T dua kali lebih sering dan lebih banyak
+1937|B6 dan B12 dibutuhkan untuk pembelahan sel, jadi tanpanya limfosit lebih sedikit.
+1938|=
+1939|Vitamin A
+1940|Membran pulih dan lebih sedikit mikroba keluar dari luka
+1941|Vitamin A menjaga selaput lendir dan kulit tetap sehat, dinding pertama yang ditemui mikroba.
+1942|=
+1943|Vitamin E
+1944|Sel menerima setengah damage
+1945|Vitamin E adalah antioksidan yang melindungi membran sel dari kerusakan.
+1946|=
+1947|Seng
+1948|Inti pulih dan sel T jadi lebih tangguh
+1949|Timus butuh seng untuk membuat sel T. Tanpanya imunitas melemah.
+1950|=
+1951|Zat besi
+1952|+60 energi, tapi bakteri membelah dua kali lebih cepat
+1953|Sel kita butuh zat besi, tapi bakteri juga memakannya. Karena itu tubuh menyembunyikan zat besi saat infeksi.
+1954|Cadangan energi
+1955|+30 energi di awal
+1956|Inti kuat
+1957|+30 darah inti
+1958|Antibodi kuat
+1959|Semua sel +8% damage
+1960|Metabolisme cepat
+1961|Mitokondria +15% energi
+1962|Persediaan vitamin
+1963|Vitamin muncul 20% lebih sering
+1964|Apotek
+1965|Antibiotik dan demam mengisi 15% lebih cepat
+1966|Rongsokan
+1967|Pelat zirah
+1968|Katup
+1969|Servo
+1970|Lensa
+1971|Roda gigi
+1972|Chip
+1973|Inti reaktor
+1974|Memberi 25 gula tiap 10 d
+1975|Menembakkan roti, tiap ke-4 emas dan memukul 3×
+1976|Dinding kokoh tempat serangga tersangkut
+1977|Langsung siap, menjepit serangga pertama
+1978|Serangga yang menggigitnya pindah jalur
+1979|Sumpit
+1980|Sumpit menancap di serangga dan terus melukai
+1981|Gilingan merica
+1982|Penyembur api 4 petak di depan
+1983|Wajan
+1984|Memukul serangga dekat, mendorong dan membuatnya pingsan
+1985|Roket soda
+1986|Berbuih dan melesat di jalur, mendorong serangga dan meninggalkan busa
+1987|Toples madu
+1988|Memberi 25 gula tiap 12 d, yang menggigitnya lengket
+1989|Bola memperlambat serangga dan meninggalkan genangan es
+1990|Pemukul lalat
+1991|Memukul yang terbang sampai 3 petak di depan
+1992|Selotip
+1993|Tergeletak di tanah: serangga merayap pelan di atasnya
+1994|Botol garam
+1995|Meninggalkan noda garam: siput meleleh
+1996|Semburan uap membakar seluruh jalur, bahkan yang terbang
+1997|Parutan
+1998|Tergeletak di tanah dan memarut yang merayap
+1999|Ketapel sendok
+2000|Melempar bakso yang memantul ke serangga kedua
+2001|Moka pot
+2002|Barang di sebelah bekerja 1,4× lebih cepat
+2003|Mencincang serangga di petak sebelah
+2004|Donat umpan
+2005|Serangga dari jalur sebelah mendatanginya
+2006|Panci
+2007|Dipasang di barang apa saja sebagai zirah
+2008|Meledak dan mengenai area 3×3
+2009|Pembuat wafel
+2010|Memanggang wafel panas dan menjatuhkannya di bawah serangga: tersangkut di kisinya
+2011|Microwave
+2012|Mengisi daya dan menyetrum area 3×3
+2013|Pemanggang ganda
+2014|Pemanggang + pemanggang: menembak dua kali lebih cepat
+2015|Toples gula
+2016|Tempat gula + tempat gula: gula dua kali lipat
+2017|Kue jeli
+2018|Jeli + jeli: 3× lebih tangguh, menyembuhkan diri
+2019|Gilingan api
+2020|Api menjangkau 6 petak dan membakar lebih kuat
+2021|Perangkap tikus
+2022|Tak bisa dimakan dan siap lagi
+2023|Cone es
+2024|Serpihan es membekukan serangga
+2025|Untaian bawang putih
+2026|Sangat tangguh, menolak serangga
+2027|Samovar
+2028|Uap mengenai 3 jalur sekaligus
+2029|Jus berbuih menembus semuanya, gelembung melompat ke jalur sebelah
+2030|Botol garam besar
+2031|Melempar 3 jumput garam
+2032|Sate
+2033|Menembak ke 3 jalur sekaligus
+2034|Food processor
+2035|Pisau dua kali lebih kuat dan jangkauan lebih jauh
+2036|Pembuat wafel es
+2037|Wafel es jatuh di 3 jalur dan membekukan serangga
+2038|Es batu
+2039|Bakso
+2040|Bom daging
+2041|Kecoak
+2042|Ulat
+2043|Jangkrik
+2044|Kumbang pengebom
+2045|Kepik
+2046|Siput telanjang
+2047|Rayap
+2048|Laba-laba kecil
+2049|Kutu
+2050|Ratu semut
+2051|Kumbang badak
+2052|Belalang sembah
+2053|Tarantula
+2054|Ngengat besar
+2055|Maharatu belalang
+2056|Talenan
+2057|Dapur biasa. Gula jatuh dari atas.
+2058|Kompor
+2059|Tungku menyala dan membakar serangga. Tak bisa menaruh apa pun di atasnya.
+2060|Wastafel
+2061|Keran kadang mendorong serangga mundur di jalurnya.
+2062|Kulkas
+2063|Dingin: serangga dan barang lebih lambat. Es batu di meja.
+2064|Gudang makanan
+2065|Gelap: gula tidak jatuh, bagian belakang tertutup kabut.
+2066|Meja pesta
+2067|Final: tungku, keran, dan semua serangga sekaligus.
+2068|Roti panas
+2069|Bakso datang lewat ban berjalan. Lempar ke 3 kolom kiri: menggelinding dan memantul ke serangga.
+2070|Tanpa gula. Barang datang gratis lewat ban berjalan, pasang segera.
+2071|Tanpa barang. Ketuk serangga untuk memencetnya.
+2072|kekuatan efek dan harga
+2073|durasi efek
+2074|bonus harga
+2075|Panci sekarang memuat
+2076|Tercepat di jalur mulus, setang balap. Kaku; ban tipis licin di batu dan lumpur
+2077|Akhiri putaran
+2078|Kentang dengan dill
+2079|Kentang tumbuk
+2080|Omelet
+2081|Telur mata sapi
+2082|Telur dengan tomat
+2083|Bubur nasi susu
+2084|Kolak buah
+2085|Sup sayur
+2086|Jamur tumis bawang
+2087|Salad musim panas
+2088|Makaroni keju
+2089|Borscht
+2090|Sup kubis
+2091|Ukha, sup ikan
+2092|Sup krim jamur
+2093|Gulai daging
+2094|Panekuk
+2095|Shakshuka
+2096|Chili con carne
+2097|Fondue keju
+2098|Selai stroberi
+2099|Sup mi ayam
+2100|Ratatouille
+2101|Risotto porcini
+2102|Carbonara
+2103|Paella
+2104|Tom yum
+2105|Plov
+2106|Salmon saus krim
+2107|Fondue cokelat
+2108|Kue cokelat
+2109|Pasta truffle
+2110|Bouillabaisse
+2111|Steak naga
+2112|Puding bulan
+2113|Ramen cahaya bintang
+2114|Pesta phoenix
+2115|Kue pelangi
+2116|Nektar dewa
+2117|Sup kosmos
+2118|Sayur kukus
+2119|Sayur rebus
+2120|Daging panggang
+2121|Ikan goreng
+2122|Salad buah
+2123|Apel panggang
+2124|Telur rebus
+2125|Lauk biji-bijian
+2126|Karamel
+2127|Susu hangat madu
+2128|Kentang goreng rumahan
+2129|Soba mentega
+2130|Soba jamur
+2131|Bubur oat
+2132|Telur di atas roti
+2133|Roti lapis keju
+2134|Jagung rebus
+2135|Cokelat panas
+2136|Sosis dengan kentang tumbuk
+2137|Syrniki
+2138|Jus jeruk
+2139|Saus herba hijau
+2140|Saus krim
+2141|Manisan
+2142|Kaldu jamur
+2143|Mousse buah
+2144|Ramuan ajaib
+2145|Daging dengan sayur
+2146|Ikan dengan sayur
+2147|Biji-bijian dengan sayur
+2148|Daging dengan lauk
+2149|Yoghurt buah
+2150|Buah dalam sirup
+2151|Sup labu
+2152|Pai apel
+2153|Salad vinegret
+2154|Okroshka
+2155|Pelmeni
+2156|Vareniki
+2157|Vareniki ceri
+2158|Kol gulung
+2159|Beef stroganoff
+2160|Kari ayam
+2161|Sup bawang
+2162|Salad Caesar ayam
+2163|Salad Yunani
+2164|Minestrone
+2165|Gyoza
+2166|Nasi goreng telur
+2167|Ayam teriyaki
+2168|Smoothie bowl
+2169|Sup krim brokoli
+2170|Ubi madu
+2171|Julienne jamur
+2172|Omelet bayam
+2173|Solyanka
+2174|Bibimbap
+2175|Tonkatsu
+2176|Kari Jepang
+2177|Udang tempura
+2178|Lumpia
+2179|Phở bò
+2180|Pad thai
+2181|Lasagna
+2182|Cumi goreng
+2183|Ayam nanas
+2184|Kue keju
+2185|Ketan mangga
+2186|Ramen shiitake
+2187|Risotto truffle
+2188|Kepiting raja
+2189|Cabai api naga
+2190|Mochi bulan
+2191|Kari emas
+2192|Bisque kepiting
+2193|Ramen api phoenix
+2194|Mochi pelangi
+2195|Kepiting bintang
+2196|Otomatis
+2197|bahasa ponsel
+2198|Aku bertahan {0} gelombang di Imunitas!
+2199|Aku meluncur di jalur hutan dan bersalto!
+2200|Kualiku memasak hidangan legendaris! Mampir dan cicipi.
+2201|Aku bertahan {0} gelombang serangga di Dapur!
+2202|Aku dapat {0} poin di Kaskade!
+2203|Aku menyelam sampai {0} m di Kedalaman!
+2204|Aku mencapai putaran {0} di Putaran Gema!
+2205|Dunia|Saku
