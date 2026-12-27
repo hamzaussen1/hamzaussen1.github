@@ -1,0 +1,2206 @@
+0|Sığlık
+1|Yüzeyde
+2|m
+3|sn
+4|SV
+5|/
+6|kr
+7|Tümü
+8|İskele
+9|Ruh
+10|ATEŞ
+11|Ateş
+12|Sürü
+13|YANKI
+14|Yankı
+15|açık
+16|orman
+17|45 sn
+18|Saçılma
+19|YÜK
+20|Öfke
+21|Yük
+22|MAKS
+23|Ölçü
+24|Sığlık
+25|TP
+26|Ordu
+27|Güç
+28|Bataklık
+29|ÇEKİRDEK
+30|kapalı
+31|yük
+32|yılan balığı
+33|Boss:
+34|Zırh
+35|İskeleye
+36|DALGA
+37|Virüs
+38|Dalga
+39|Süre
+40|KAHRAMANLAR
+41|BÖLÜM
+42|BÖLÜMLER
+43|Bölümler
+44|Fırtına
+45|Çukur
+46|Yaylımlar
+47|Ses:
+48|Yaban domuzu
+49|Kombo
+50|Geri
+51|Av
+52|DÖNGÜ
+53|Duraklat
+54|Döngüler
+55|Döngü
+56|ATILMA
+57|Mod
+58|Harabeler
+59|Atılma
+60|SONAR
+61|Sonar
+62|Zar
+63|Muhafız
+64|Öldürme
+65|Yılan balığı
+66|Şans
+67|YANKI no.
+68|kombo
+69|altın
+70|yeni
+71|için
+72|· YARALAR:
+73|· hasar
+74|SUNAK
+75|Uçurum
+76|Menü
+77|Tamam
+78|Mantar
+79|İleri
+80|Oyna
+81|KISKAÇLAR
+82|KOMBO:
+83|GÖVDE
+84|Kıskaçlar
+85|Kök
+86|Gövde
+87|ALTIN
+88|Mıknatıs
+89|Denizanası
+90|Şimşek
+91|Silahlar
+92|ZAFER
+93|BOŞLUK
+94|Hafıza
+95|Nadir
+96|SİLİNDİ
+97|SANDIK
+98|Mermi
+99|Acele
+100|Sporcuk
+101|ÇEKİRDEK ·
+102|Çılgınlık
+103|kaza
+104|denizanası
+105|denizanası
+106|döngü
+107|nadir
+108|I · ORMAN
+109|· glikoz
+110|Tüpler
+111|Dalga 1
+112|DERİNLİK
+113|Derinlik
+114|Tekrar
+115|Kapat
+116|Sakinlik
+117|Altın
+118|KREDİ
+119|Lenf düğümü
+120|Kalamar
+121|Kombo «
+122|Kombo ·
+123|Yankı Ormanı
+124|İyileştirme
+125|SAVUNMA
+126|Ateşböceği
+127|Avcı
+128|DÖNGÜ 1
+129|KURALLAR
+130|Parazit
+131|Topla
+132|Anladım
+133|Rekor:
+134|Rekorlar
+135|Kaydedildi
+136|B hücresi
+137|Ekran sarsıntısı:
+138|SEVİYE
+139|Seviye
+140|ENERJİ
+141|derinlik
+142|»: gerekir
+143|SUNAK ×
+144|Bakteri
+145|YÜZEYE ÇIKTI
+146|Hareket
+147|Ses açık
+148|Can
+149|Çeviklik
+150|Maksimum
+151|Hasar
+152|Avcılar
+153|Neden:
+154|Geçildi
+155|Geliştirmeler
+156|Sandık +
+157|Fener balığı
+158|kalamar
+159|kredi
+160|geçildi
+161|sn · hasar
+162|. döngü.
+163|II · BATAKLIK
+164|· kredi
+165|T hücreleri en fazla
+166|Hayatta kalma
+167|Mitokondri
+168|Menzil
+169|Motor
+170|Dayanıklılık
+171|Yıldız yağmuru
+172|Ses kapalı
+173|Ses: açık
+174|BAĞIŞIKLIK
+175|Bağışıklık
+176|Döngü 1–5
+177|İnşa edildi
+178|İnşa et
+179|Sat ·
+180|Projektör
+181|Sağlamlık
+182|REKOR, M
+183|Rekor, m
+184|YOLUN
+185|SEVİYE 2
+186|Yankı Döngüsü
+187|ÇEKİRDEK YOK OLDU
+188|inci
+189|sağlamlık
+190|fener balığı
+191|(glikoz ×2)
+192|· oksijen
+193|· geçildi
+194|ANTİBİYOTİK
+195|Antibiyotik
+196|Spor Gözü
+197|Derinlik, m
+198|Nasıl oynanır
+199|Sözleşmeler:
+200|Orman ruhu
+201|Kilitli
+202|DALIŞ
+203|LANET:
+204|Kütük golem
+205|Kurtarıldı
+206|Makrofaj
+207|Çekim
+208|Delme
+209|Nadir hediye
+210|ORMANIN MUHAFIZI
+211|Işın ağı
+212|Kopya gücü
+213|Spor kafa
+214|Süpervirüs
+215|Yok edildi
+216|başlıyor
+217|inşa edilen:
+218|% içinde
+219|, kaybedilen:
+220|III · HARABELER
+221|Kopya patlaması
+222|Dayanılan dalga
+223|Yavaşlatıcı
+224|Bağ ışınları
+225|Şuraya dal:
+226|Yenile
+227|Dalış
+228|ORMANIN KALBİ
+229|Ormanın kalbi
+230|KOLEKSİYONUN
+231|Ekran sarsıntısı: açık
+232|· SÜPERVİRÜS
+233|ESER · +
+234|Daha çok kopya
+235|Bıçak fırtınası
+236|Yavaşlatma:
+237|Oyun alanı
+238|Diken izi
+239|Ek kopya
+240|En iyi döngü
+241|YENİ REKOR
+242|Geri sar
+243|Dayanılan dalga:
+244|Zaman baykuşu
+245|Yenen:
+246|Kayaya çarpma
+247|Diken izi
+248|Çift TP
+249|henüz oynanmadı
+250|dalış yok
+251|sn · önce +
+252|+%12 hız
+253|· kıskaç darbesi
+254|Sonsuz
+255|DERİNLİK · İSKELE
+256|Yankıya kadar
+257|Kadim geyik
+258|OYUN BİTTİ
+259|Altın döngü
+260|Sağlam kopyalar
+261|Buz dalgası
+262|Yenile ·
+263|Rekor: dalga
+264|Rekor: döngü
+265|Döngü olayları
+266|Yankıları güçlendirir
+267|Zincirleme şimşek
+268|NE TOPLANIR
+269|sn · projektör
+270|· her
+271|» hemen şimdi
+272|Sonsuz:
+273|Şok dalgası
+274|Kıskaçla yakala
+275|Kısa döngü
+276|Tam iyileşme
+277|Gece yarısı bölgesi
+278|Zar çiz
+279|MUHAFIZ ÖFKELENDİ
+280|MUHAFIZ YENİLDİ
+281|Hayatta kaldın
+282|altın · iskelede
+283|+15 sn oksijen
+284|+30 sağlamlık
+285|· her şu kadar bir atış:
+286|· kahraman açıldı:
+287|SUNAK: PATLAMA
+288|SUNAK: İYİLEŞTİRME
+289|Bölünen atışlar
+290|AURORA GÜNLÜĞÜ
+291|Kilitli · döngü
+292|Yörünge bıçakları
+293|Kombo açar «
+294|Kayan yıldızlar
+295|Son dalga
+296|Derinlik modu
+297|KALP ÖFKELENDİ
+298|Sonraki kahraman
+299|Alacakaranlık bölgesi
+300|Son döngü
+301|maks seviyede
+302|SUNAK: YANKI KALKANLARI
+303|BATİSKAF KAYBOLDU
+304|DALGA ATLATILDI · +
+305|Yükle birlikte yüzeye çık
+306|Geliştirme seç
+307|Savunma çöktü
+308|Döngüde kal
+309|daha çok Avcı
+310|Döngü kırıldı
+311|Önceki kahraman
+312|Nadir geliştirme
+313|Atış hızı
+314|can · her
+315|sürüyor · mikrop:
+316|SONSUZ DÖNGÜ
+317|ZAMAN DURDU
+318|Çık ve bitir
+319|Aurora günlüğü ·
+320|SÖZLEŞME TAMAM
+321|Oksijen bitti
+322|Işınlar daha güçlü yakar
+323|Vücudun savunması
+324|Geç · +3 ◆
+325|Bağışıklık modu
+326|Işık 25 daha uzağa ulaşır
+327|Yankı kaydediliyor…
+328|saniyede enerji
+329|+%10 koşu hızı
+330|»: maks seviye +
+331|En çok öldürme
+332|Enfeksiyon yenildi
+333|Geç · +20 ♥
+334|Sunak: içinde dur
+335|Mikrop yutar, en fazla
+336|Henüz geliştirme yok.
+337|Tüm TP'yi çek
+338|Ormanın kalbi yok oldu
+339|Darbe daha geniş ve sık
+340|düşmanlar %30 daha dayanıklı
+341|Seviye başına +%8 hasar
+342|«Dalış» batiskafı
+343|Daha çok hedef ve hasar
+344|Aurora günlüğü · 0/
+345|Maks derinlik
+346|20 sn sonra yeni yankı
+347|KALP YİNE KIRILDI
+348|SÜPERVİRÜS YOK EDİLDİ
+349|Sonraki yankıya saniye
+350|Döngüden kurtuldun
+351|Daha sık, geniş ve güçlü
+352|boss'lar öfkeli başlar
+353|düşmanlar %15 daha hızlı
+354|%30 daha çok düşman
+355|SUNAK: YENİ SEVİYE
+356|Seviye başına +1 yenileme
+357|. Biriken lanetler:
+358|ATEŞ: MİKROPLAR YAVAŞLADI
+359|Kadim bir eser bul
+360|hayatta kalma · dalış
+361|üs savunması · 25 dalga
+362|Seviye başına +%5 hız
+363|Dalış sözleşmeleri
+364|Yankılar %20 daha sert vurur
+365|+1 bıçak ve daha çok hasar
+366|Yaylım başına +1 mermi
+367|%14 daha hızlı ateş edersin
+368|kırmızı çemberlerde durma
+369|Seviye başına +15 can
+370|Bulunan Aurora günlükleri:
+371|Henüz bir şey inşa edilmedi.
+372|SANDIK: İYİLEŞTİRME VE SEVİYE
+373|+1 vuruş ve daha çok menzil
+374|Sonsuz · lanetler:
+375|Spor Gözü'nün ateşi yayılıyor
+376|Açılır:
+377|İlk oyun. Ormanda bol şans.
+378|Zar modu · parmağınla çiz ·
+379|ATEŞBÖCEĞİ: TP SANA UÇAR
+380|Seviye başına +%15 toplama yarıçapı
+381|HEPSİ MAKS: TAM İYİLEŞME
+382|dalga atlatıldı. Vücut sağlıklı.
+383|az düşman, sunaklar belirdi
+384|+25 can ve 40 iyileşme
+385|Çevredeki mikropları yavaşlatır.
+386|Maks seviyede kombo açar «
+387|Dikenler daha uzun sürer ve daha çok yakar
+388|Bir enkazdan sandık aç
+389|İlk savunma. Bol şans, bağışıklık.
+390|Mermiler bir düşmanı daha deler
+391|Yankılar seviye başına %8 daha sert vurur
+392|yankılar geri geri yürür ve daha hızlı ateş eder
+393|Burada glikoz var: enerji iki kat.
+394|Aynı anda bir yankı daha olabilir
+395|iki kat düşman, ama daha zayıf
+396|altın düşmanı öldür, sandığı al
+397|ANTİBİYOTİK: VİRÜSLERE İŞLEMEZ
+398|Gövde %70'in üstündeyken yüzeye çık
+399|Atış başına +%25 hasar ve +%3 kritik
+400|Enerji üretir. Glikoz üstünde iki kat.
+401|İlk dalış. Işığı önde tut.
+402|Ormanın kalbi yok oldu. Yardım eden kopyalar:
+403|+50 maks can ve tam iyileşme
+404|Her atış 2 düşmana daha seker
+405|TP %40 daha uzaktan çekilir
+406|Glikoz üstündeki mitokondri iki kat enerji üretir.
+407|Senin ve her yankının etrafında bıçaklar döner
+408|Döngü 2 sn kısalır, yankılar daha sık gelir
+409|Yankıların 3 yerine 5 kalkanı olur, hepsi yenilenir
+410|iki kat hızlı ateş edersin, ama düşmanlar da hızlanır
+411|Koşmak için WASD veya oklar. Ateş otomatik.
+412|T hücreleri salar. Mikropları tutar ve saldırır.
+413|Her mermi çarpınca ikiye bölünür
+414|3 bıçak daha, yankılar için de tam hasar
+415|Sen ve yankıların şok dalgası yayarsınız
+416|Bütün bir mikrobu yutar. Güçlüleri ve boss'ları yaralar.
+417|Işınlar seni yankılara bağlar ve hattaki düşmanları yakar
+418|Dengeli. Yankılar %60 hasar verir, en fazla 4 kopya.
+419|Kalp zaten kırıldı. Sonsuz döngüde seni yenen:
+420|Hücre zarından bir duvar. Mikroplar etrafından dolaşır ya da kemirir. Parmağınla çiz.
+421|Bir sandık! Nadir bir geliştirme seçmek için topla.
+422|Oksijen az! Bir kabarcık sütunu bul ya da yüzeye çık.
+423|Her 0,6 sn bir şimşek çakar ve daha uzağa sıçrar
+424|Dikenler 3 kat uzun sürer, atılma diken halkası bırakır
+425|Yüzmek için WASD, F kıskaç, Boşluk sonar, E yüzeye çık.
+426|Her döngünün sonunda yankılar patlar ve çevrelerine vurur
+427|Her 2 sn en güçlü düşmana bir yıldız düşer
+428|Antikor atar. İşaretli mikroplar +%25 hasar alır.
+429|Altın bir düşman nadir geliştirmeli sandık taşıyor. Öldür onu!
+430|Her 2 sn bir şimşek düşmana çarpar ve komşularına sıçrar
+431|160 can ama daha yavaş. Yankıların 5 kalkanı var. Şok dalgasıyla başlar.
+432|Işınlar tüm yankıları birbirine bağlar ve 1,6 kat güçlü yakar
+433|Mor hayaletler yankılarını avlar. Her kopyanın 3 kalkanı var.
+434|Senin ve yankıların izinde düşmanları yaralayan dikenler biter
+435|. Ölmek yükün %60'ına mal olur ve sözleşmeler sayılmaz.
+436|Koşmak için parmağını sürükle. Ateş otomatik.
+437|Kırmızı çizgi bir atılma. Kenara çekil ya da sen atıl.
+438|Sonar bir nefes duyuyor. Dev ve yavaş. Altımızda uyuyor.
+439|Kanyonun bir yerinde kayıp bir keşif ekibinin günlükleriyle kapsüller var.
+440|Mekanik kollar bir sandığı zorluyor. Kapak açılana kadar yakında kal.
+441|Lanetler döngüyü zorlaştırır ve birikir. Liste duraklatma menüsünde.
+442|Şok dalgası daha geniş, daha güçlü ve düşmanları 2 sn yarı hıza düşürür
+443|Her döngü kuralları değiştirir: yıldız yağmuru, sürü, altın döngü ve dahası.
+444|Hemen yeni bir yankı belirir, ve aynı anda bir tane daha olabilir
+445|Yılan balıkları gövdeye çarpıyor. Mühendis Mert dipte bir şeyi koruduklarından emin.
+446|Bu senin yankın. Önceki yolunu tekrarlar ve yanında ateş eder.
+447|Bir kapı bulduk. Taştan, oymalı. İnsanlardan çok önce yapılmış.
+448|Ortadaki çekirdeği koru: zar ve savunma hücreleri inşa et. Mikroplar her yönden gelir.
+449|Kabarcık sütunu oksijeni doldurur. Çubuk dolana kadar içinde kal.
+450|Bunu okuyorsan, onu uyandırma. Yukarı çık ve asla geri dönme. — L. O.
+451|16 sn döngü: yankılar daha sık gelir ama daha zayıf vurur. En fazla 5 kopya. Şimşekle başlar.
+452|Hazine aramak için karanlık bir kanyona dal. Yükünü korumak için zamanında yüzeye çık.
+453|Projektör sanki batıyor. Denizanaları yanında yüzüyor, aşağı yolu gösterir gibi.
+454|İpucu: daireler çizerek hareket et. Yankı yolu tekrarlar ve seni her yönden korur.
+455|döngü. İpucu: «Bağ ışınları»nı al, seninle kopyaların arasındaki ışınlar duvara döner.
+456|Mantarlar duvarları daha hızlı kemirir. Zarı geliştirmek için ona dokun.
+457|Mor bir Avcı kopyalarını kovalıyor. Kalkanlarını almadan onu öldür.
+458|Üstteki düğme dalgayı erken çağırır. Kazanılan her saniye enerji verir.
+459|Parazitler duvarların üstünden atlar. Sadece zar değil, B ve T hücreleri gerekir.
+460|Uçurum: burada fener balıkları yaşar. Yemleri ganimete benzer. Tek başına parlayan ışıklara yüzme.
+461|Atılma seni bir anlığına ölümsüz yapar. Düşmanların arasından geç.
+462|Sonarla sersemleyen yaratıklar kıskaçtan iki kat hasar alır. Değerli örnekler düşürürler.
+463|Zar modu: zar çizmek için parmağını alanda sürükle. Çıkmak için alttaki çubuğa dokun.
+464|. İpucu: çekirdeği zarlarla çevir, bir geçit bırak ve oraya B hücreleri ve yavaşlatıcılar koy.
+465|Parmağını sürükle ya da WASD. Ateş otomatik. Atılma: sağdaki düğme ya da Boşluk.
+466|Duvarda parlayan gözler: bir yılan balığı kanyondan geçecek. Yukarı ya da aşağı!
+467|Her 20 saniyede yolun onu tekrarlayan ve seninle ateş eden bir kopyaya dönüşür.
+468|Boss! Mesafeni koru ve pembe atışlardan kaç. Kenardaki ok yerini gösterir.
+469|Bakteriler yaşarsa bölünür. Antibiyotikler onlara vurur ama virüslere işlemez.
+470|Sunak: doldurmak için çemberde dur. Yolun oradan geçtiyse yankılar da doldurur!
+471|Mikroplar çekirdeğe her yönden sürünecek. Bir kareye dokun: zar ve arkasına savunma hücreleri kur.
+472|Gün 1. Aurora kanyona iniyor. Yüzeyle bağlantı temiz, mürettebatın keyfi yerinde. — Kaptan Lida Orlova
+473|Bir silahı maksa çıkar ve eşi olan geliştirmeyi al. Süper sürüme dönüşür. Kartlar eşleri gösterir.
+474|Her oyun altın kazandırır. Burada sonraki tüm oyunlarda geçerli geliştirmelere harca.
+475|Yüzmek için sürükle. Ganimete yaklaş, mekanik kollar yakalasın. «Kıskaçlar» yaratıklara vurur. «Yüzeye çık» yükü kurtarır, ölmek %60'ına mal olur.
+476|Zafer kaydedildi. Ormandan ayrıl ya da sonsuz döngüde kal: düşmanlar güçlenir, her 5 döngüde bir lanet eklenir ve döngü rekorun sürer.
+477|Çekirdek ortada, mikroplar kenarlardaki yaralardan çıkar. Bir kareye dokun: zarlar (parmakla çiz) mikropları saptırır ve tutar, B hücreleri antikor atar, lenf düğümleri T hücreleri salar, makrofajlar yutar, yavaşlatıcılar frenler, mitokondriler enerji üretir (glikozda iki kat). 25 dalga dayan.
+478|Batiskafı kanyonun dibine sür, kristal, inci ve eser topla, enkazlardaki sandıkları aç. Kıskaçlar yaratıklara vurur (sonar sersemlettiyse iki kat). Kabarcık sütunları oksijeni doldurur. İskele sözleşmelerini tamamla ve kayıp Aurora keşif ekibinin günlüklerini ara. «Yüzeye çık» yükü kurtarır, ölmek %60'ına mal olur.
+479|Ayarlar
+480|AYARLAR
+481|Dil
+482|Müzik
+483|Sesler
+484|Titreşim
+485|Ekran sarsıntısı
+486|Grafik
+487|Güzel
+488|Pil tasarrufu
+489|İpuçları
+490|Yeniden göster
+491|Tüm ilerlemeyi sil
+492|Rekorlar, altın, geliştirmeler ve kahramanlar silinsin mi? Geri alınamaz.
+493|İptal
+494|Sil
+495|Gizlilik politikası
+496|Oyun hiçbir kişisel veri toplamaz veya göndermez. Tüm ilerleme sadece cihazında kalır. Reklam, analiz ve satın alma yok.
+497|Sürüm 1.0
+498|Paylaş
+499|İpuçları yeniden gösterilecek
+500|Sonuç kopyalandı
+501|Paylaşılamadı
+502|sv.
+503|Geç
+504|Geliştir ·
+505|Sandık
+506|ESER
+507|Sonraki:
+508|Yüzey
+509|Alacakaranlık
+510|Gece yarısı
+511|Orman
+512|Yıldız
+513|Sonsuz ·
+514|Bir sandık aç
+515|2 inci topla
+516|3 inci topla
+517|4 inci topla
+518|Kıskaçla 3 denizanası yakala
+519|Yeni yankıya
+520|Boss'u yen
+521|Şelale
+522|ŞELALE
+523|ŞELALE ×
+524|Şelale! Düşen kristaller yeni bir sıra ya da grup oluşturdu. Zincirin her halkası puanı artırır.
+525|BULMACA
+526|Kristal şelale
+527|bulmaca · sonsuz
+528|Aynı renkte 4 kristalden sıraları ve grupları temizle. Yukarıdaki taşlar zincirleme şelaleler başlatır.
+529|İlk şelalen. Renkleri topla.
+530|puan
+531|YEDEK
+532|SONRAKİ
+533|SIRA
+534|REKOR
+535|BUM!
+536|OYUN BİTTİ
+537|Kristaller tavana ulaştı
+538|Puan
+539|puan
+540|Sıralar
+541|Yedek
+542|Sol
+543|Sağ
+544|Aşağı
+545|Bırak
+546|Döndür
+547|Seviye 4'ten itibaren alttan taş sıraları yükselir. Taşlar yok edilen bir grubun yanında, dolu bir sırada ya da bombayla kırılır.
+548|Seviye 5: beşinci kristal rengi gelir. Grup kurmak zorlaşır.
+549|Bomba kristal çevresindeki her şeyi patlatır. Yığının en kötü olduğu yere bırak.
+550|Yok edilen grubun yanındaki taşlar da kırılır.
+551|Yan yana 4 aynı kristal, sıra dolmasa bile kırılır.
+552|Sola ve sağa kaydır, döndürmek için dokun, bırakmak için aşağı kaydır. Sıraları ve 4 aynı kristalden grupları temizle.
+553|← → hareket, ↑ döndür, ↓ indir, Boşluk bırak, C yedek. Sıraları ve 4 aynı kristalden grupları temizle.
+554|İpucu: uzun parçalar için kenarda bir kuyu bırak ve şelale için aynı renkleri üst üste koy.
+555|Şelale modu
+556|Kristal parçalar düşer. Dolu bir sıra kaybolur. Yan yana 4 ya da daha fazla aynı kristal de kırılır, üsttekiler düşer ve zincirleme şelale başlatabilir.
+557|Görevler
+558|Günlük görevler
+559|BUGÜN
+560|İSTATİSTİK
+561|BAŞARIMLAR
+562|ALAN BOŞ
+563|Mutfak
+564|MUTFAK
+565|YEMEK BÖCEKLERE KARŞI
+566|Mutfak kaosu
+567|savunma · 20 dalga
+568|Böcekler pastayı istiyor. Tost makinesi, jöle ve çaydanlık koy, şekeri biriktir ve tarifler keşfet.
+569|Mutfakta ilk vardiya. Pastayı koru.
+570|Şekerlik
+571|Tost makinesi
+572|Jöle
+573|Peynirli kapan
+574|Biberlik
+575|Dondurma
+576|Çaydanlık
+577|Patlamış mısır
+578|her 9 saniyede şeker verir
+579|şerit boyunca tost atar
+580|sağlam bir duvar, böcekler takılır
+581|8 saniyede kurulur, sonra böceğin altında patlar
+582|önündeki 3 kareye yakıcı bulut, böcekleri yakar
+583|böcekleri yavaşlatan dondurma topları
+584|buhar bütün şeride vurur, uçanlara bile
+585|patlar ve 3×3 alandaki her şeye vurur
+586|Karınca
+587|Hamamböceği
+588|Sivrisinek
+589|Böcek
+590|Eşek arısı
+591|Çekirge kraliçe
+592|Acı tost
+593|Tatlı jöle
+594|Buzlu çay
+595|tost böcekleri tutuşturur
+596|jöle kendini iyileştirir
+597|buhar böcekleri yavaşlatır
+598|Tarif
+599|TARİF
+600|Bu eşyaları yan yana koy.
+601|Aşağıdan bir eşya seç, sonra bir kareye dokun.
+602|Bu kare dolu. Boş birini seç.
+603|Şeker yetmiyor: gerekli
+604|Bu eşya hâlâ doluyor.
+605|Spatula: eşyayı kaldırıp şekerin yarısını geri almak için dokun.
+606|Böcekler pastaya iniyor. İlki orta şeritten gelir: oraya tost makinesi koy. Pastanın yanına şekerlik koy ve düşen şekere dokunarak topla.
+607|Hamamböcekleri hızlıdır. Tost makinelerini önceden kur.
+608|Sivrisinekler eşyaların üstünden doğrudan pastaya uçar. Tost makinesi ve çaydanlıkla vur.
+609|Böcekler çok dayanıklıdır. Jöleyle tut ve birkaç yandan vur.
+610|Peynirin kurulması 8 saniye sürer. O zamana kadar böcekler onu yer.
+611|Böcekler eşyalarını yer. Önlerine jöle koyarak koru.
+612|HAZIRLAN
+613|dalga atlatıldı
+614|ÇEKİRGE KRALİÇE!
+615|KRALİÇE YENİLDİ
+616|BİR BÖCEK PASTAYA ULAŞTI
+617|PASTA YENDİ
+618|YENİ PASTA PİŞTİ
+619|dilim
+620|YENİ EŞYA
+621|Mutfak kurtuldu!
+622|Böcekler pastayı kaptı
+623|20 dalganın hepsi atlatıldı, pasta sağlam.
+624|İpucu: ilk saniyelerde pastanın yanına 2–3 şekerlik ve tost makinelerinin önüne jöle koy ki yenmesinler.
+625|Böcekler
+626|tarif
+627|şeker
+628|dalga
+629|Mutfak modu
+630|Böcekler pastaya iniyor. Eşya koymak için şeker harca: şekerlikler şeker verir, tost makinesi ve çaydanlık vurur, jöle tutar. Bazı eşyalar yan yana tarif bonusu verir.
+631|Şeker
+632|Pasta
+633|Hız
+634|Spatula
+635|Şu dalgadan sonra açılır
+636|Tezgâhta kaydır ya da bir kareye dokun.
+637|Telefonu çevir
+638|Mutfak yatay modda, eşyalar ve böcekler daha büyük görünür.
+639|Böyle oyna
+640|her 10 saniyede şeker verir
+641|şerit boyunca tost yaylımı atar
+642|8 saniyede kurulur, sonra böceğe kapanır
+643|önündeki 3 kareye alev püskürtür, böcekleri yakar
+644|böcekleri yavaşlatan kartoplar
+645|buhar jeti bütün şeride vurur, uçanlara bile
+646|Salyangoz
+647|Bombardıman böceği
+648|BÜYÜK DALGA
+649|ÇAT!
+650|Böcekler sağdan pastaya doğru gelir. İlki orta şeridi seçer: oraya tost makinesi koy. Pastanın yanına şekerlik koy ve düşen şekere dokunarak topla.
+651|Sivrisinekler eşyaların üstünden pastaya uçar, tost da salyangozun kabuğunu zar zor çizer. Onlara karşı çaydanlık ve biber kullan.
+652|Bombardıman böcekleri sert ısırır ve ölürken asit püskürtür. Tost makinelerinden uzak tut.
+653|Bir eşya kartı seç, sonra bir kareye dokun.
+654|Oyun içi ipuçları
+655|Öğretici
+656|Çekirdek ortada, mikroplar kenarlardaki yaralardan çıkar. Çekirdek düşerse kaybedersin. 25 dalga dayan.
+657|Zarlar
+658|Zar kurmak için bir kareye dokun. Parmakla da çizebilirsin. Zarlar mikropları saptırır ve tutar.
+659|Savunucular
+660|B hücreleri antikor atar, lenf düğümleri T hücreleri salar, makrofajlar yutar, yavaşlatıcılar frenler.
+661|Enerji
+662|Mitokondriler enerji üretir, glikozda iki kat. Üstteki dalga düğmesi dalgayı erken çağırıp bonus verir.
+663|Düşmanlar
+664|Bakteriler bölünür, mantarlar duvarları kemirir, parazitler üstünden atlar. Antibiyotikler bakterilere vurur, virüslere değil.
+665|Batiskafı kanyonun dibine sür ve kristal, inci ve eser topla.
+666|Oksijen ve gövde
+667|Kabarcık sütunları oksijeni doldurur. Kayalara çarpma. Yüzeye çıkmak yükü kurtarır, ölmek %60'ına mal olur.
+668|Kıskaçlar buluntuları kapar ve yaratıklara kendiliğinden vurur. Enkaz sandıkları yakında kalırsan açılır.
+669|Sonar yaratıkları sersemletir. Kıskaçlar sersemleyenlere iki kat sert vurur.
+670|Kredileri geliştirmelere harca, sözleşme al ve kayıp Aurora keşif ekibinin günlüklerini oku.
+671|Dolu bir sıra kaybolur.
+672|Renk grupları
+673|Yan yana 4 ya da daha fazla aynı kristal, sıra dolmasa bile kırılır.
+674|Şelaleler
+675|Bir kırılmadan sonra üsttekiler düşer ve yeni bir sıra ya da grup oluşturabilir. Her halka puanı katlar.
+676|Bombalar ve taşlar
+677|Bomba 3×3 kareyi patlatır. Seviye 4'ten itibaren taş sıraları yükselir.
+678|Kontroller
+679|Sola ve sağa kaydır, döndürmek için dokun, bırakmak için aşağı kaydır. PC'de: oklar, Boşluk ve yedek için C.
+680|Böcekler sağdan pastaya gelir. Ulaşan her biri bir dilim yer. 12 seviyeli 6 mekân, 6.'da mini oyun ve 12.'de boss.
+681|Şekerlikler şeker verir, yukarıdan da parçalar düşer. Toplamak için dokun.
+682|Eşyalar
+683|Bir kartı kareye sürükle. Tost makineleri ateş eder, jöle tutar, çaydanlık ve biber bütün şeride vurur, patlamış mısır patlar.
+684|Tarifler
+685|Birleştirmek için bir eşyayı aynısının üstüne sürükle: tost makinesi + tost makinesi = çift tost makinesi. Komşu tarifleri her zaman çalışır: biberin yanında tost makinesi, şekerin yanında jöle.
+686|Sivrisinekler ve eşek arıları eşyaların üstünden uçar. Tost salyangozları zar zor yaralar. Bombardıman böcekleri asit püskürtür.
+687|Kazan
+688|BÜFE
+689|FAST FOOD VE YILDIZLAR
+690|Kendi büfen
+691|yemek · kariyer
+692|Aç
+693|Malzeme al, burger, pizza ve dürüm yap, yorum ve para topla. Michelin yıldızları premium malzemeleri açar.
+694|Ocak başında ilk vardiyan.
+695|Michelin yıldızları
+696|para
+697|Gün
+698|GÜN
+699|BÜFE · SABAH
+700|Burgerler
+701|Pizza
+702|Dürüm
+703|Tatlılar
+704|İçecekler
+705|Ekipman
+706|Büfeyi aç
+707|GÜN SONU
+708|Gün bitti
+709|kapalı
+710|Yeni Michelin yıldızı!
+711|Mağazada yeni premium malzemeler var
+712|YORUMLAR
+713|Mağazaya
+714|Hasılat
+715|Servis edilen
+716|Aç gitti
+717|Ortalama puan
+718|Üç Michelin yıldızı! Zirvedesin.
+719|Vardiyalarından birinde bir Michelin müfettişi gelecek.
+720|Onu beresi ve monoklundan tanırsın. 4,5 yıldız veya üstü için ona servis yap.
+721|İtibar
+722|Michelin müfettişinin ziyaretine kadar
+723|Bugün kimse gelmedi.
+724|Malzeme al ve büfeyi aç. Pahalı malzemeler puanı ve fiyatı yükseltir.
+725|En iyi malzemeler önce kullanılır. Premium olanlar Michelin yıldızlarıyla açılır.
+726|Önce al
+727|şu sekmede
+728|stokta
+729|gerekli
+730|normal
+731|kalite
+732|sende
+733|Sende
+734|At
+735|Fırına
+736|Çıkar
+737|SİPARİŞİ HAZIRLA
+738|HAZIR
+739|para
+740|Burger
+741|Tatlı
+742|İçecek
+743|Ekmek
+744|Köfte
+745|Peynir
+746|Marul
+747|Domates
+748|Sos
+749|Hamur
+750|Domatesler
+751|Mozzarella
+752|Sucuk
+753|Mantar
+754|Lavaş
+755|Et
+756|Beyaz sos
+757|Külah
+758|Çikolata
+759|Donut
+760|Bardak
+761|Kola
+762|Limonata
+763|Kahve
+764|Burger ekmeği
+765|Tereyağlı brioche
+766|Çiftlik dana eti
+767|Mermerli dana
+768|Wagyu
+769|Çedar
+770|Olgun çedar
+771|Taze aysberg
+772|Taze yeşillik
+773|Çiftlik domatesi
+774|Çeri domates
+775|Ev sosu
+776|Trüflü sos
+777|Ekşi maya
+778|72 saatlik hamur
+779|Domates sosu
+780|Olgun domates sosu
+781|San Marzano sosu
+782|Fior di latte
+783|Manda mozzarellası
+784|Acı sucuk
+785|Prosciutto
+786|Kültür mantarı
+787|İstiridye mantarı
+788|Porçini
+789|İnce lavaş
+790|Tandır ekmeği
+791|Kuzu
+792|Mermerli dana
+793|Közde kuzu
+794|Sarımsaklı sos
+795|Yoğurtlu sos
+796|Kimyon-nane sosu
+797|Gofret külah
+798|El yapımı külah
+799|Kaymaklı dondurma
+800|Gelato
+801|Madagaskar vanilyası
+802|Safranlı dondurma
+803|Belçika çikolatası
+804|%70 bitter
+805|Kremalı donut
+806|Krem brüle donut
+807|Butik kola
+808|Kamış şekerli kola
+809|Ev limonatası
+810|Yuzu limonatası
+811|Arabika
+812|Geisha
+813|Jamaica Blue Mountain
+814|Pizza fırını
+815|Pizzayı açar
+816|Döner ocağı
+817|Dürümü açar
+818|Dondurucu
+819|Dondurma ve donutu açar
+820|Kahve makinesi
+821|Kahveyi açar
+822|İkinci ızgara
+823|Aynı anda iki köfte
+824|Müzik kutusu
+825|Müşteriler daha uzun bekler
+826|MICHELIN YILDIZI!
+827|MÜFETTİŞ MEMNUN DEĞİL
+828|MÜFETTİŞ GİTTİ
+829|Michelin müfettişi
+830|Her müşteri siparişini bir balonda gösterir. Aşağıdaki malzemelere dokunarak yemeği yap, sonra servis için müşteriye dokun.
+831|Pizza pişiyor. Kenarı kızarınca çıkar: fırına dokun.
+832|Önce ekmeği koy, sonra ızgaradaki köfteyi burgerin üstüne al.
+833|Önce siparişi tezgâhta hazırla, sonra müşteriye dokun.
+834|Ben başka bir şey sipariş etmiştim!
+835|Bu benim siparişim değil.
+836|Sipariş karışmış.
+837|Yanık ve acı.
+838|Akşam yemeği yerine kömür.
+839|Yanık kokuyor.
+840|Köftenin içi çiğ!
+841|Az pişmiş, korkunç.
+842|Soluk, çiğ pizza.
+843|Hamur pişmemiş.
+844|Siparişin bir kısmı eksik.
+845|İstediğim nerede?
+846|Bir şey eksik.
+847|Bir ömür bekledim.
+848|Yavaş ama lezzetli.
+849|Çok yavaş servis.
+850|İstemediğim şeyler eklemişler.
+851|Fazlalık vardı ama yedim.
+852|Restoran kalitesinde!
+853|Premium malzemeler hissediliyor.
+854|Yılın en iyi yemeği!
+855|Şef, sen bir dahisin!
+856|Çok lezzetli, yine gelirim!
+857|Mükemmel!
+858|Hızlı ve lezzetli.
+859|Mahallenin en iyi büfesi!
+860|Fena değil.
+861|İyi ama daha iyi olabilir.
+862|Fena olmayan bir atıştırmalık.
+863|Eh işte.
+864|Beğenmedim.
+865|Bir daha gelmem.
+866|Siparişim hiç gelmedi.
+867|Siparişler
+868|Her müşteri siparişini bir balonda gösterir. Üstteki çubuk bitene kadar bekler.
+869|Pişirme
+870|Aşağıdaki malzemelere dokun. Köfteleri ızgara yap, pizzayı pişir, çubuk yeşil bölgedeyken çıkar.
+871|Servis
+872|Müşteriye dokun. Yemeği puanlar, yorum yazar, öder ve harikaysa bahşiş bırakır.
+873|Malzemeler
+874|Sabah malzeme ve ekipman al. Pahalı malzemeler puanı ve fiyatı yükseltir.
+875|İyi yorumlar bereli gizli bir müfettişi çeker. 4,5+ için ona servis yap ve premium malzemeleri açan bir yıldız kazan.
+876|Michelin yıldızı
+877|İlk Michelin yıldızını kazan
+878|Üç yıldız
+879|Üç Michelin yıldızı kazan
+880|Beş yıldız
+881|Bir vardiyayı 4,8+ ortalamayla bitir
+882|6 modun hepsini oyna
+883|=
+884|=
+885|=
+886|=
+887|=
+888|=
+889|=
+890|=
+891|=
+892|=
+893|=
+894|=
+895|=
+896|=
+897|=
+898|=
+899|=
+900|=
+901|=
+902|=
+903|MÜFETTİŞ DAHA İYİ MALZEME İSTİYOR
+904|Lezzetli, ama bir yıldız için birinci sınıf malzeme gerekir.
+905|=
+906|KOMBO
+907|VARDİYA
+908|Vardiya
+909|Vardiya bitti
+910|Hedefe ulaşılamadı
+911|Tekrar dene
+912|Kazanıldı
+913|Hedef
+914|kazanıldı
+915|BÜFE · VARDİYA ÖNCESİ
+916|Vardiyayı başlat
+917|20'ye tamamla
+918|+ ekmek
+919|+ lavaş
+920|+ külah
+921|dokun: köfte ızgaraya
+922|Bunu kimse sipariş etmedi
+923|Izgara
+924|Aynı anda 2 köfte
+925|Aynı anda 3 köfte
+926|4 köfte, daha hızlı
+927|Tabaklar
+928|3 tabak
+929|4 tabak
+930|İçecek makinesi
+931|Kola doldurur
+932|Daha hızlı doldurur
+933|Çok hızlı doldurur
+934|Limonata dolabı
+935|Limonatayı açar
+936|Dondurma makinesi
+937|Külahları açar
+938|Aynı anda 2 külah
+939|Daha hızlı pişirir
+940|Rahat salon
+941|Sabır +%15
+942|Sabır +%30
+943|Sabır +%45
+944|Kasa
+945|Paralar kendiliğinden toplanır
+946|İlk vardiya için stok dolu. Bir malzemeye dokunarak o kaliteden 5 tane al, «Tamamla» da eksik her şeyi alır.
+947|En iyi malzemeler önce kullanılır, fiyatı ve puanı yükseltir. Premium olanlar Michelin yıldızlarıyla açılır.
+948|için
+949|Bu malzeme bitti. Vardiyadan önce mağazadan tamamla.
+950|Önce tabağa ekmek koy: köfte üstüne gider.
+951|Hamurun üstüne domates sosu ve mozzarella koy, sonra fırına dokun.
+952|Bereli ve monokllu müşteri bir Michelin müfettişi! En iyi malzemelerinle hızla servis yap.
+953|Tabakta yemek yapmak için malzeme kasalarına dokun. Köfteler kendiliğinden kızarır. Hazır yemeğe dokun, sipariş edene uçar.
+954|Her müşterinin bir sipariş balonu ve sabır kalpleri var. Servis edilen her yemek bir kalp geri verir.
+955|Kasalara dokun: ekmekler tabağa, köfteler ızgaraya, malzemeler yemeğe gider. Izgara, fırın ve makine kendiliğinden çalışır.
+956|Hazır yemeğe dokun, müşteriye uçar. Hızlı seriler kombo verir. Tezgâhtaki paraları topla, yoksa yer dolu kalır.
+957|Her vardiyadan önce stok yenile ve mutfağı geliştir. Vardiyanın 1–3 yıldızı için yeterince kazan ve sonrakini aç.
+958|Tam değil…
+959|Yanlış malzemeler.
+960|Başka malzeme istemiştim.
+961|Malzemeleri karıştırmışlar.
+962|Blender
+963|bıçaklarını döndürür ve yandaki karelerdeki böcekleri doğrar
+964|Bıçaklarını döndürür ve yandaki karelerdeki böcekleri doğrar
+965|ŞİMŞEK!
+966|Gökkuşağı kristali her renge uyar ve grup kurmaya yardım eder.
+967|Şimşek kristali kırılırken bütün sırasını yakar.
+968|Patates kızartması
+969|Patates
+970|Patatesler
+971|Çiftlik patatesi
+972|Trüflü patates
+973|Fritöz
+974|Kızartmayı açar
+975|Aynı anda iki porsiyon kızartır
+976|+ patates
+977|Kronik
+978|YANKI DÖNGÜSÜ
+979|HAFIZA PARÇALARI
+980|Yankı Döngüsü'nün hikâyesi ve hafıza parçaları
+981|Bir oyun seç
+982|📖 Hikâye
+983|15 döngü, sahneli üç bölüm ve bir son. Hafıza parçaları topla.
+984|♾ Sonsuz
+985|Hikâye ve son yok. Döngüler durmaz, düşmanlar güçlenir ve her 5 döngüde bir lanet gelir.
+986|SONSUZ MOD
+987|Devam et
+988|Başla
+989|Kaydet ve çık
+990|İlerleme kaydedildi
+991|DEVAM EDİLDİ
+992|15 döngü, sahneli üç bölüm ve bir son. İlerleme her döngünün başında kaydedilir.
+993|Yüzmek için sürükle. Ganimete yaklaş, batiskaf toplar. Kırmızı düğme yaratıklara saldırır.
+994|Sonarla sersemleyen yaratıklar iki kat hasar alır ve değerli örnekler düşürür.
+995|HÜCRELER
+996|BAĞIŞIKLIK · BRİFİNG
+997|BAĞIŞIKLIK · LAB
+998|Laboratuvar
+999|Hastalıklara
+1000|Hastalık yıldızları kalıcı geliştirmeleri açar. Ücretsiz:
+1001|Oyundan çıkılsın mı?
+1002|Bu oyun kaydedilmeyecek. Kazanılan yıldızlar ve ilerleme kalır.
+1003|Kal
+1004|Çık
+1005|CEP
+1006|DÜNYALAR
+1007|6 oyun · bir ateşböceği
+1008|Modlar
+1009|Devam ·
+1010|Bir oyun seç. Lum seni karşılayıp her şeyi gösterecek.
+1011|Tüm kurallar
+1012|=
+1013|BAĞIŞIKLIK · HASTALIKLAR
+1014|Hastalıklar
+1015|Soğuk algınlığından pandemiye. Her hastalık bir öncekinden zor.
+1016|Yenilen hastalıklar:
+1017|İlk hastalık: soğuk algınlığı. Bol şans, bağışıklık.
+1018|savunma · 15 hastalık
+1019|Çekirdeği soğuk algınlığından pandemiye hastalıklardan koru. Zar ve savunma hücreleri kur, vitamin al.
+1020|Vitaminler
+1021|Dalgalar sırasında alanda kapsüller yüzer. Çantaya koymak için dokun, işler kızışınca al. C saldırıları hızlandırır, D hasarı artırır, B daha çok T hücresi verir, A zarları onarır, E hasarı azaltır, çinko çekirdeği iyileştirir, demir enerji verir ama bakterileri besler.
+1022|Geçilen seviyeler:
+1023|seviye
+1024|Her şeyi aç (oyun bitmiş gibi)
+1025|MUTFAK · HARİTA
+1026|Savaşa!
+1027|Haritaya
+1028|savunma · 6 mekân · 72 seviye
+1029|Böcekler pastayı istiyor. Yemek koy, aynı eşyaları güçlülerle birleştir, mekânları geç ve boss'ları yen.
+1030|Atölye
+1031|Tersane
+1032|Pazar
+1033|+3 parça yuvası
+1034|Ambar boş. Parçalar dipte, enkazlarda ve sandıklarda.
+1035|Ölmek yükün %60'ına ve birkaç parçaya mal olur.
+1036|döngü
+1037|· projektör
+1038|Nötrofil
+1039|NK hücresi
+1040|Yardımcı T hücresi
+1041|Eozinofil
+1042|Dendritik hücre
+1043|Plazma hücresi
+1044|Hafıza hücresi
+1045|T hücresi
+1046|T hücreleri
+1047|NET ağı atar: çevredeki tüm mikropları yakalar, yavaşlatır ve yaralar.
+1048|Doğal öldürücü. Uzaktan sert vurur, virüslere iki kat hasar.
+1049|Komutan: yakındaki hücreler %30 daha hızlı ve %20 daha sert saldırır.
+1050|Çevresine zehirli granüller saçar. Parazitlere üç kat hasar.
+1051|Gözcü: yakındaki tüm mikropları işaretler (+%25 hasar) ve yakın öldürmeler için enerji verir.
+1052|Antikor fabrikası: aynı anda birkaç hedefe yaylım.
+1053|Geçmiş hastalıkları hatırlar: tüm hücreler %12 daha sert vurur (en fazla 3 hücre).
+1054|Ağ yarıçapı
+1055|Şu yarıçaptaki hücreleri güçlendirir:
+1056|Patlama yarıçapı
+1057|İşaret yarıçapı
+1058|yakın öldürme başına
+1059|yaylım başına antikor
+1060|Tüm hücreler
+1061|hasar
+1062|her
+1063|GİZLİ
+1064|İyileşti
+1065|Cep Dünyaları
+1066|Cep
+1067|Dünyalar
+1068|Ana sayfa
+1069|Mağaza
+1070|Git
+1071|Başarımlar
+1072|Sihirli kazan
+1073|yemek · 120 tarif
+1074|Kazana malzeme at, ateşi izle ve karıştır. Dünyanın dört bir yanından tarifler keşfet ve nadir yemekler kap.
+1075|Kazana
+1076|Kazan ilk malzemelerini bekliyor.
+1077|Dağdan iniş
+1078|bisiklet · sonsuz iniş
+1079|Dağlardan in: rampalar, geçitler, köprüler ve çamur. Bisikletleri geliştir, takla at ve görevleri yap.
+1080|Sür
+1081|Hadi!
+1082|Patika ilk inişini bekliyor.
+1083|Rekor
+1084|rekor
+1085|kıvılcım
+1086|GARAJ
+1087|Bisikletler
+1088|Boya
+1089|Sürücü
+1090|NEREYE
+1091|Garaja dön
+1092|Dere çakılları
+1093|zen · birleştirme · 12 taş
+1094|Aynı çakılları nadir taşlarla birleştir. Oyun kapalıyken bile çiy toplarlar. Dereyi dinle ve parlak balıkları yakala.
+1095|Dereye
+1096|Kitap
+1097|Çanta
+1098|Pişir
+1099|Yüzmek için sürükle. Ganimete yaklaş, batiskaf toplar. Kırmızı düğme yaratıklara saldırır. «Yüzeye çık» yükü kurtarır, ölmek %60'ına mal olur.
+1100|Patika
+1101|Dere
+1102|Hediyeler
+1103|seviye
+1104|şu döngüde açılır:
+1105|Lum ve kahramanın için kıyafetler. Elmaslar görev, hediye ve başarımlardan gelir.
+1106|Geçilen seviyeler
+1107|Aurora günlüğü
+1108|Derece başına +15 can
+1109|Derece başına +%8 hasar
+1110|Hafiflik
+1111|Derece başına +%5 hız
+1112|Derece başına +1 yenileme
+1113|Yankılar derece başına %8 daha sert vurur
+1114|Çekim
+1115|Derece başına +%15 toplama yarıçapı
+1116|Sen
+1117|Muhafız
+1118|Merhaba! Ben Lum, bir ateşböceğiyim. Sen bir orman ruhusun ve az önce uyandın.
+1119|Neredeyim? Neler oluyor?
+1120|Ormanımız bir zaman tuzağında. Her 20 saniyede zaman geri sarılıyor. Buna döngü diyoruz.
+1121|Ama sıfırdan başlamıyorsun! Önceki yolun bir yankıya, senin bir kopyana dönüşür. Seninle koşar ve ateş eder.
+1122|Mor Avcılar yankıları kırar. Kopyalarını koru ve önce Avcılara vur.
+1123|Peki buradan nasıl çıkarım?
+1124|15 döngü geç ve Döngünün Kalbi'ni kır. Muhafız onu koruyor. O zaman zaman yeniden akar.
+1125|Bataklıktayız. Ormanın ikinci kısmı, burada düşmanlar daha güçlü.
+1126|Garip… Sanki buraya daha önce gelmişim.
+1127|Geldin. Biz senin geçmiş denemelerinden kalanlarız. Buradan defalarca geçtin.
+1128|Peki neden hiçbir şey hatırlamıyorum?
+1129|Döngü hafızayı siler. Ama her yeni döngü bir parçasını geri verir. Bunlar hafıza parçaları.
+1130|Topla onları! Ormanı kimin, neden tuzağa düşürdüğünü anlatıyorlar. Kronik'te okuyabilirsin.
+1131|İşte Harabeler, ormanın tam kalbi. Muhafız ileride.
+1132|Dur, ruh. Ormanı döngüye kapatan bendim.
+1133|Çürüklük yaklaşıyordu, ağaçları yiyen karanlık bir hastalık. Zaman durdukça yaklaşamaz.
+1134|Ama döngüde orman yaşamıyor. Sabah hiç gelmiyor, çiçekler hiç büyümüyor.
+1135|Döngünün Kalbi'ni kırarsan zaman yeniden akar. Gerçekten hazır mısın?
+1136|Hazırım. Birlikte olursak orman Çürüklüğü yenebilir.
+1137|Kalp kırıldı. Döngü bitti.
+1138|Bak, güneş! Yüzyıllardır ilk kez gün doğuyor!
+1139|Peki ya Çürüklük?
+1140|Yankıların toprağa girip yeni ağaçlar oldu. Işıkları Çürüklüğü kovacak.
+1141|Teşekkürler, ruh. Yarından çok uzun süre korktum.
+1142|SAVUNMAN
+1143|BU DALIŞ
+1144|BU OYUN
+1145|BU VARDİYA
+1146|MUTFAĞIN
+1147|BU İNİŞ
+1148|DEREN
+1149|Henüz geliştirme yok
+1150|TP kristalleri topla: her seviyede yeni bir yetenek seçersin.
+1151|Sonsuz: döngü {0}
+1152|döngü {0}
+1153|en iyi dalga
+1154|dalga {0}
+1155|derinlik rekoru
+1156|en iyi puan
+1157|geçilen seviye
+1158|en iyi iniş
+1159|tarif kitabı
+1160|en iyi taş
+1161|En iyi taş: seviye
+1162|çiy
+1163|· dere hediyeleri
+1164|Dere ilk çakıllarını bekliyor.
+1165|düşman
+1166|süre
+1167|Zafer kaydedildi. Ormandan ayrıl ya da sonsuz döngüde kal: döngü rekorun sürer.
+1168|Düşmanlar güçlenir, her 5 döngüde bir lanet
+1169|KALICI
+1170|Taşlar oyunlardan, görevlerden ve hediyelerden gelir. Burada alınan geliştirmeler sonraki tüm oyunlarda geçerli.
+1171|taş
+1172|Geliştirildi
+1173|gerekli
+1174|Oyna!
+1175|Oyuncu
+1176|Yeni dünya:
+1177|Günün dünyası:
+1178|Al!
+1179|dalga
+1180|maks hücre
+1181|hücre türü
+1182|Yıldız görevi:
+1183|{0} tür savunucu götür. Zarlar her zaman var.
+1184|Şundan sonra açılır:
+1185|Bir vitamin kapsülü geçiyor! Erimeden dokun: sol alttaki çantaya gider.
+1186|ÇANTA DOLU
+1187|Bu bir vitamin. Sol alttaki çantaya gitti. İşler kızışınca dokun: savunmayı birkaç saniye güçlendirir.
+1188|HÜCRE SINIRI:
+1189|hücre
+1190|Geliştir
+1191|Maks seviye
+1192|Çiz
+1193|Sat
+1194|Henüz bir şey yok
+1195|Zar ve savunma hücreleri koy: burada görünecekler.
+1196|Zafer
+1197|Çekirdek %70'in üstünde
+1198|yıldız kazanıldı
+1199|tamamlanmadı
+1200|yeni hücre açıldı
+1201|geçildi
+1202|Savunma çöktü
+1203|Seviye {0}: {1}. İpucu: çekirdeği zarlarla çevir, bir geçit bırak ve oraya B hücreleri ve yavaşlatıcılar koy.
+1204|Antibiyotiksiz
+1205|Ateşsiz
+1206|{0} vitamin al
+1207|En fazla {0} hücre (duvarlar sayılmaz)
+1208|Dalgayı {0} kez erken çağır
+1209|Sv
+1210|Kalıntı
+1211|İnci
+1212|Kristal
+1213|hepsi kurtarıldı
+1214|bir kısmı kayboldu
+1215|battı
+1216|Parçalarla geliştirme kur. Modüller her batiskafa uyar.
+1217|Hazır batiskaflar. Bir kez al ve hangisiyle dalacağını seç.
+1218|Fazla parçaları krediye sat.
+1219|gövde
+1220|hız
+1221|ambar
+1222|GEMİDE
+1223|Seç
+1224|Satın al
+1225|Tezgâh boş
+1226|Parçalar dipte, enkazlarda ve sandıklarda. Yukarı getir ve fazlasını sat.
+1227|Tüccar öder
+1228|Ambarda
+1229|adet
+1230|Toplam değer
+1231|kr tanesi
+1232|ışık
+1233|DARBE
+1234|ISIRIK
+1235|ROKETLER
+1236|YAYLIM
+1237|Batiskaf yakındaki yaratıklara kendiliğinden roket atar. Kırmızı düğme ek bir yaylım atar.
+1238|Bir parça! Saklamak için yüzeye çık. İskelede parçalar geliştirmeye dönüşür.
+1239|Ambar dolu
+1240|Ambar dolu. Parçaları boşaltmak için yüzeye çık ya da daha büyük ambarlı bir batiskaf al.
+1241|Yardımcı drone kanyonda parça arar ve getirir.
+1242|Sözleşmeler
+1243|Aurora
+1244|Yüzeye çık! O₂ az
+1245|Ambar dolu!
+1246|HER ŞEY AÇIK
+1247|ŞİMŞEK ×{0}!
+1248|GOLEM!
+1249|Bir taş golem! Kristallerini rastgele fırlatır. Bazen kaos bir şelale oluşturur.
+1250|En iyi oyunun!
+1251|SEVİYE {0} · SIRA {1}
+1252|boş
+1253|PUAN
+1254|SIRA
+1255|Yankı'da {0}. döngüye ulaş
+1256|Yankı'da {0} düşman yen
+1257|Bağışıklık'ta {0} dalga dayan
+1258|{0} mikrop yok et
+1259|Derinlik'te {0} m'ye dal
+1260|{0} kredilik yük getir
+1261|Şelale'de {0} puan yap
+1262|Şelale'de {0} sıra temizle
+1263|×{0} şelale yap
+1264|Mutfak'ta {0} böcek dalgasına dayan
+1265|{0} böcek kov
+1266|Kazan'da {0} yemek pişir
+1267|Patika'da {0} m git
+1268|Bir inişte {0} takla at
+1269|Yemek satarak {0} altın kazan
+1270|{0} farklı mod oyna
+1271|{0} dakika oyna
+1272|görev tamam
+1273|Görev tamam
+1274|Günün tüm görevleri!
+1275|Bonus +{0} ◆ · seri {1}
+1276|başarım
+1277|görev ve başarımlar için
+1278|Günün hediyesi
+1279|Al
+1280|Yarın gel
+1281|herhangi bir mod
+1282|yapıldı
+1283|Üçü birden: <b>+{0} ◆</b> daha. Gün serisi: <b>{1}</b>. Yeni görevler {2} sa sonra.
+1284|Yenilen hastalıklar
+1285|En iyi dalga
+1286|Derinlik rekoru
+1287|Kredi
+1288|En iyi puan
+1289|Bulunan tarifler
+1290|En iyi iniş
+1291|En iyi taş
+1292|Burada oynanan
+1293|dk
+1294|Oynanan oyun
+1295|Oyun süresi
+1296|sa
+1297|Günlük seriler
+1298|Son:
+1299|Henüz bir şey yok: her şey önünde
+1300|Sıradan
+1301|Efsane
+1302|Görünümün
+1303|Şapkasız
+1304|Koleksiyon
+1305|Giyildi
+1306|Giy
+1307|Temel
+1308|Çıkar
+1309|Taş yetmiyor
+1310|Görev yap ve hediye aç
+1311|Alındı!
+1312|Yeni seviye
+1313|Seviye ödülü
+1314|Sonraki seviye
+1315|oyna, görev yap, başarım kazan
+1316|Her gün gel: 7. gün büyük hediye
+1317|Yarın gel
+1318|Lum'un sandığı
+1319|Lum ormanda taş topluyor. Sandığı her 4 saatte bir aç
+1320|Seviye ödülleri
+1321|{0} oyun oyna
+1322|{0} farklı dünyada oyna
+1323|Günün tüm görevlerini {0} kez tamamla
+1324|Haftalık görevler
+1325|sıfırlanma:
+1326|g
+1327|hafta
+1328|alındı
+1329|Haftalık görev
+1330|Basit grafik
+1331|Oyun akıcı kalsın diye. Ayarlardan değiştirilebilir.
+1332|BOSS:
+1333|Böcekler sağdan pastaya gelir. İlki orta şeridi seçer: oraya tost makinesi koy. Pastanın yanına şekerlik koy ve düşen şekere dokun.
+1334|· HAZIRLAN
+1335|· içinde
+1336|İlk dalga
+1337|Daha da geliyor
+1338|TARİF:
+1339|TENCERE GİYİLDİ
+1340|BİRLEŞTİRME:
+1341|BOSS!
+1342|SON DALGA
+1343|+25 · dalga atlatıldı
+1344|Iyy!
+1345|Böcekler eşyaları yer. Önlerine jöle koyarak koru.
+1346|PASTA YENDİ
+1347|YENİLDİ
+1348|ÇATIR!
+1349|HÜCUM!
+1350|İMPARATORİÇE ÖFKELENDİ
+1351|Kabuk!
+1352|SEVİYE GEÇİLDİ
+1353|Böcekler pastaya ulaştı
+1354|yeni birleştirme
+1355|yeni eşya
+1356|Tekrar dene
+1357|yenilen böcek
+1358|kurtarılan pasta
+1359|Bunu açmak için önceki mekânı geç.
+1360|Dalgalar:
+1361|, boss son dalgada gelir.
+1362|DÜŞMANLAR
+1363|Ödül:
+1364|Tekrar oyna
+1365|En fazla 8 eşya götür:
+1366|Birleştirme: bir eşyayı aynısının üstüne sürükle
+1367|Malzemeleri tencereye at. Gerçek bir tarif gibi birleştir: pancar + lahana + patates = borş.
+1368|kitaptaki tarifler
+1369|Malzeme yok
+1370|Pazardan al ya da ücretsiz sepet al.
+1371|Sepete
+1372|Sepeti al
+1373|malzeme ekle
+1374|henüz bir tarif değil
+1375|yeni tarif mi?
+1376|Çiftçi sepeti
+1377|Ateşi yeşil bölgede tut: Odun'a dokun. Ve karıştır: parmağınla tencerede daireler çiz. Karıştırmazsan yanar!
+1378|Pişirme
+1379|Kalite
+1380|Karıştırıldı
+1381|Yandı
+1382|Karıştır!
+1383|Yavaş
+1384|İyi
+1385|Hayır
+1386|Biraz
+1387|Yanık kokuyor
+1388|Yanıyor!
+1389|Mükemmel! Devam
+1390|Ateş zayıf: odun ekle
+1391|Çok sıcak!
+1392|Karıştır! Tencerede daireler çiz
+1393|Yanıyor! Daha hızlı karıştır!
+1394|BAŞARISIZ
+1395|Tencere karıştırılmadan aşırı ısındı. Ateşi bölgede tut ve karıştır.
+1396|Böyle bir tarif yok. Gerçek yemeklerin bileşimlerini dene.
+1397|YENİ TARİF · +%1 ŞANS
+1398|REKOR
+1399|MÜKEMMEL
+1400|Ateş bölgede
+1401|karıştırıldı
+1402|gereksiz
+1403|şans
+1404|pişen yemek
+1405|Yeni kazan!
+1406|· ısıyı daha iyi tutar, +şans
+1407|Yeni yuva!
+1408|İlham!
+1409|şans:
+1410|Altın yemek!
+1411|· fiyat ×3, etki ×2
+1412|Döküm kazan
+1413|5. yuva
+1414|Gümüş kazan
+1415|6. yuva
+1416|Altın kazan
+1417|Yıldızlı kazan
+1418|bulunan yemek
+1419|Şefin şansı
+1420|etki
+1421|Her yeni yemek: +%1 şans. Altın sürümü: +%2 daha.
+1422|Rekorunu görmek için bir yemeğe dokun.
+1423|İpucu:
+1424|ve
+1425|daha
+1426|pişti
+1427|3 × birleştir
+1428|→ Altın yemek: istatistik +10, fiyat ×3
+1429|Ye
+1430|Çanta boş. Yemekleri sonra satmak için buraya koy ya da altın sürüm için 3 aynısını birleştir.
+1431|Hazır olmasına
+1432|Ücretsiz: 5–6 malzeme
+1433|açılır:
+1434|yemek
+1435|Önce malzeme at: aşağıda onlara dokun.
+1436|Geri takla
+1437|Ön takla
+1438|Bir atlayışta {0} sn havada
+1439|{0} altın topla
+1440|Düşmeden {0} m
+1441|{0} sn tek teker
+1442|{0} km/s'ye ulaş
+1443|Kombo ×{0}
+1444|{0} çukur atla
+1445|{0} kusursuz iniş
+1446|Çamurdan geç
+1447|GÖREV TAMAM!
+1448|Gaz ve fren sağda, eğim solda. Sadece sürücü yere gövdesi ya da başıyla değerse düşersin.
+1449|Patikanın daha çoğunu görmek için telefonu çevir.
+1450|gidildi
+1451|GERİ TAKLA
+1452|ÖN TAKLA
+1453|· kombo ×
+1454|HAVA
+1455|AH!
+1456|TEK TEKER
+1457|KONTROL NOKTASI
+1458|TEKRAR DENE
+1459|can:
+1460|TURBO!
+1461|Yeni rekor!
+1462|İniş bitti
+1463|Mesafe
+1464|Taklalar
+1465|Maks hız
+1466|=
+1467|patika
+1468|görevler
+1469|mesafe
+1470|Toplam
+1471|Yeni patika açıldı
+1472|Önde ve arkada manyetik süspansiyon
+1473|Önde ve arkada amortisör
+1474|Sadece ön çatal
+1475|Amortisörsüz
+1476|Şununla sürüyorsun:
+1477|Şununla sür:
+1478|Satın al:
+1479|Daha gerekli:
+1480|altın: patikada topla
+1481|▲ daha iyi, ▼ daha kötü (bisikletine göre)
+1482|Açılış: en iyi iniş
+1483|Buradaki rekor:
+1484|Henüz gidilmedi: hadi!
+1485|Seçildi
+1486|Geliştirmeler:
+1487|Yapı
+1488|Forma
+1489|Kask
+1490|Deneme:
+1491|Bisikletin
+1492|«
+1493|Hafıza parçası
+1494|Gör
+1495|henüz açılmadı
+1496|Baştan başla
+1497|Devam · döngü
+1498|Parça {0}/15 · rekor: döngü {1}{2}
+1499|Rekor: döngü {0}
+1500|Henüz oynanmadı
+1501|Döngüden devam et
+1502|{0} sa {1} dk
+1503|{0} dk
+1504|Yeni bir taş yapmak için bir taşı aynısının üstüne sürükle. Taşlar oyun kapalıyken bile çiy toplar.
+1505|dere hediyeleri
+1506|Yer yok: birkaç taşı birleştir
+1507|Çiy yetmiyor
+1508|DERENİN HEDİYESİ
+1509|YENİ TAŞ ·
+1510|Geliştirmeler dereyi hızlandırır ve parlaklık katar. Bazen parlak bir balık geçer: ona dokun!
+1511|Taş birleştir: {0} / {1}
+1512|Bir {0} yap
+1513|×{0} kombo yap
+1514|Baloncuk patlat: {0} / {1}
+1515|Ziyaretçi yakala: {0} / {1}
+1516|KOMBO ×
+1517|Dipten baloncuklar yükseliyor. Patlatıp çiy kazanmak için dokun!
+1518|Boş bir taşa kurbağa oturdu. Hediye için dokun!
+1519|Bir yusufçuk! Uçmadan dokun: çiy ve hız.
+1520|YAĞMUR · DAHA ÇOK ÇAKIL
+1521|YUSUFÇUK · 20 SN ×2
+1522|KURBAĞANIN HEDİYESİ ·
+1523|Hedefe ulaşıldı
+1524|HEDEF
+1525|Parlak bir balık! Dokun: büyük bir çiy hediyesi ve yarım dakika ×2.
+1526|=
+1527|ÇİY
+1528|ÇAKIL BIRAK
+1529|dere bir tane getirir · {0}sn
+1530|yer yok: taşları birleştir
+1531|KOLEKSİYON
+1532|Henüz bulunmadı
+1533|SEN YOKKEN
+1534|dere {0} boyunca şırıldadı ve çiy topladı
+1535|AL
+1536|PARLAK BALIK · ×2
+1537|Roguelite · zaman döngüleri
+1538|Merhaba! Ben Lum, ateşböceği. Sana her şeyi göstereceğim. Burası Yankı Döngüsü.
+1539|Koşmak için parmağını sürükle. Kendiliğinden ateş edersin, sadece düşmanlardan uzak dur.
+1540|Her 20 saniyede zaman geri sarılır. Önceki yolun bir yankıya dönüşür: yanında koşan ve ateş eden bir kopya.
+1541|Mor Avcılar yankıları kırar. Müttefiklerini korumak için önce onlara vur.
+1542|Deneyim kristalleri topla. Her seviyede bir geliştirme seçersin.
+1543|Hikâyede 15 döngü ve bir son var, Sonsuz hiç bitmez. Bol şans!
+1544|Burası Bağışıklık. Ortadaki çekirdeği mikroplardan korursun. Soğuk algınlığıyla başlıyoruz.
+1545|Boş bir kareye dokun, bir menü çıkar. Ne kuracağını seç: B hücresi antikor atar.
+1546|Mitokondri enerji üretir. İki kat almak için sarı glikozun üstüne koy.
+1547|Zarlar duvardır. Mikroplar etrafından dolaşır ya da kemirir. Savunucularının önünde uzun bir yol yürüt.
+1548|Dalgalar sırasında vitamin kapsülleri geçer. Toplamak için dokun, işler kızışınca birini al.
+1549|Her hastalık yeni hücreler ve yıldızlar açar. Seviyeden önce kimi götüreceğini seç.
+1550|Burası Derinlik. Hazine için batiskafla karanlık bir kanyona inersin.
+1551|Yüzmek için sürükle. Ganimete yaklaş, batiskaf toplar.
+1552|Oksijene dikkat et. Kabarcık sütunları onu doldurur. Kayalara çarpmamaya çalış.
+1553|Sonar yakındaki yaratıkları sersemletir, kırmızı düğme saldırır.
+1554|Yükü ve parçaları korumak için zamanında yüzeye çık. İskelede parçalarla geliştirme kur ve yeni batiskaflar al.
+1555|Burası Şelale. Yukarıdan kristal parçalar düşer.
+1556|Sola ve sağa kaydır, döndürmek için dokun, bırakmak için aşağı kaydır.
+1557|Dolu bir sıra silinir. Yan yana 4 aynı kristal de sırasız kırılır.
+1558|Kırılmadan sonra üsttekiler düşer. Şelale zincirleri puanı katlar.
+1559|Bomba 3×3 kareyi patlatır, seviye 4'ten itibaren alttan taşlar büyür. Tepeye ulaşmalarına izin verme!
+1560|Burası Mutfak. Böcekler sağdan pastaya gelir, sen de onu yemekle savunursun.
+1561|Şekerlikler şeker verir, yukarıdan da parçalar düşer. Toplamak için dokun: her şey şeker ister.
+1562|Bir kartı kareye sürükle. Tost makinesi ateş eder, jöle tutar, biber yakar.
+1563|Birleştirmek için bir eşyayı aynısının üstüne sürükle: iki tost makinesi çift tost makinesi olur.
+1564|Haritada 12 seviyeli 6 mekân var. 6.'da mini oyun, 12.'de boss. İleri, şef!
+1565|Burası Patika, çayırlar, ormanlar, kanyonlar ve kar arasında bir dağ inişi.
+1566|Gaz ve fren sağda, eğim solda. Engebeli arazide dengeni koru.
+1567|Bir yokuşa iki tekerle in. Çok yüksekten düz yere inmek düşmektir!
+1568|Altın ve görevler para kazandırır. Garajda bisiklet, geliştirme ve boya al.
+1569|Kemerler kontrol noktalarıdır. İniş başına üç canın var.
+1570|Burası Dere. Burada acele yok: suyu dinle ve taş topla.
+1571|Bir taşı aynısının üstüne sürükleyip daha nadir ve güzel birine dönüştür.
+1572|Çakıldan Derenin Kalbi'ne 12 taş var. Nadir olanlar daha çok çiy toplar.
+1573|Bazen parlak bir balık geçer. Bir süre çiyi ikiye katlamak için dokun.
+1574|Çiy oyun kapalıyken bile birikir. Çakıl ve geliştirmelere harca.
+1575|Burası Kazan. Gerçek yemek: malzemeleri hayattaki gibi birleştir.
+1576|Malzeme at. Pancar, lahana ve patates borş yapar. Yumurta ve süt omlet. Tarifleri kendin keşfet!
+1577|Pişerken ateşi izle: ısıyı yeşil bölgede tutmak için Odun'a dokun.
+1578|Ve karıştır! Tencerede daireler çiz. Karıştırmazsan her şey yanar.
+1579|Ne kadar iyi pişirirsen derecen o kadar yükselir. Şans ve yeni kazanlar için Kitap'ta tarifler keşfet.
+1580|Roguelite: yankın yanında savaşır
+1581|Savunma: soğuk algınlığından pandemiye 15 hastalık
+1582|Hazine için dal, batiskaf kur
+1583|Kristal zinciri bulmacası
+1584|Pastayı böceklerden koru: 72 seviye
+1585|Sihirli yemekler pişir, nadirleri topla
+1586|Dağdan iniş: hareketler ve geliştirmeler
+1587|Zen: çakılları taşlarla birleştir
+1588|Merhaba! Bugün ne oynuyoruz?
+1589|Tekrar hoş geldin! Seni özledim.
+1590|Modlar'a dokun ve bir oyun seç. Sana her şeyi göstereceğim!
+1591|Yeni bir rekor için harika bir gün!
+1592|Yükselen yıldız
+1593|5. oyuncu seviyesine ulaş
+1594|Dünyaların efsanesi
+1595|10. oyuncu seviyesine ulaş
+1596|İlk kıyafet
+1597|Mağazadan bir şey al
+1598|Moda tutkunu
+1599|Mağazadan 6 ürün al
+1600|Hazine avcısı
+1601|Lum'un sandığını 10 kez aç
+1602|Kahraman haftası
+1603|Haftanın tüm görevlerini tamamla
+1604|Gezgin
+1605|8 dünyanın hepsini oyna
+1606|İlk adım
+1607|İlk oyununu oyna
+1608|Her işin ustası
+1609|4 farklı mod oyna
+1610|Müdavim
+1611|50 oyun oyna
+1612|Koca bir saat
+1613|60 dakika oyna
+1614|Disiplin
+1615|Günün tüm görevlerini 3 kez tamamla
+1616|Bölüm I
+1617|5. döngüye ulaş
+1618|Daha derine
+1619|10. döngüye ulaş
+1620|Kırık döngü
+1621|Yankı Döngüsü'nü bitir
+1622|Yankı'da 2000 düşman yen
+1623|Güçlü bağışıklık
+1624|10 dalga dayan
+1625|Sağlıklı!
+1626|25 dalgalık Tam bağışıklık seviyesini geç
+1627|Temizlikçi
+1628|1500 mikrop yok et
+1629|300 m'ye dal
+1630|Derinlikler
+1631|700 m'ye dal
+1632|Usta pilot
+1633|15 dalış yap
+1634|Taş kesici
+1635|Şelale'de 10.000 puan yap
+1636|Zincirleme tepkime
+1637|×4 şelale yap
+1638|Işık hızı
+1639|Şelale'de 8. seviyeye ulaş
+1640|Boş alan
+1641|Şelale alanını tamamen temizle
+1642|Şef
+1643|Mutfak'ta 10 seviye geç
+1644|Pasta kurtuldu
+1645|Mutfak'ın 72 seviyesini de geç
+1646|Aşçı
+1647|Bir oyunda 3 tarifi de bul
+1648|Epik yemek
+1649|Kazan'da epik bir yemek pişir
+1650|Efsanevi şef
+1651|Mitik bir yemek pişir
+1652|S derecesi
+1653|S dereceli bir yemek al
+1654|Bir kilometre
+1655|Bir inişte 1000 m git
+1656|Üçlü takla
+1657|Bir atlayışta üçlü takla at
+1658|Taç
+1659|Büyücü şapkası
+1660|Silindir şapka
+1661|Çiçek tacı
+1662|Palamut bere
+1663|Fiyonk
+1664|Turkuaz
+1665|Al
+1666|Mor
+1667|Pembe
+1668|Altın
+1669|Gece
+1670|Turuncu
+1671|Gök
+1672|Çimen
+1673|Düz
+1674|Yapraklar
+1675|Ateş
+1676|Gökkuşağı
+1677|Lum'un şapkaları
+1678|Lum'un atkısı
+1679|Kahramanın atkısı
+1680|Çerçeveler
+1681|Köfte bowlingi
+1682|Taşıma bandı
+1683|Sinek raketi
+1684|Epik
+1685|Efsanevi
+1686|Mitik
+1687|Havuç
+1688|Soğan
+1689|Sarımsak
+1690|Lahana
+1691|Pancar
+1692|Salatalık
+1693|Biber
+1694|Patlıcan
+1695|Dereotu
+1696|Maydanoz
+1697|Taze soğan
+1698|Fesleğen
+1699|Nane
+1700|Mantar
+1701|Horoz mantarı
+1702|Trüf
+1703|Acı biber
+1704|Ejder biberi
+1705|Un
+1706|Pirinç
+1707|Makarna
+1708|Erişte
+1709|Yumurta
+1710|Süt
+1711|Tereyağı
+1712|Krema
+1713|Tavuk
+1714|Dana eti
+1715|Pastırma
+1716|Balık
+1717|Somon
+1718|Karides
+1719|Elma
+1720|Limon
+1721|Yaban mersini
+1722|Çilek
+1723|Bal
+1724|Vanilya
+1725|Safran
+1726|Ay meyvesi
+1727|Yıldız tuzu
+1728|Anka yumurtası
+1729|Prizma kristali
+1730|Sebzeler
+1731|Otlar
+1732|Baharatlar
+1733|Tahıllar
+1734|Süt ürünleri
+1735|Meyveler
+1736|Tatlı
+1737|Büyü
+1738|Tuhaf iksir
+1739|Yanık lapa
+1740|Bakır kazan
+1741|Tat
+1742|Doyuruculuk
+1743|Aroma
+1744|Sunum
+1745|Kabak
+1746|Bal kabağı
+1747|Mısır
+1748|Bezelye
+1749|Brokoli
+1750|Ispanak
+1751|Turp
+1752|Tatlı patates
+1753|Kişniş
+1754|Zencefil
+1755|İstiridye mantarı
+1756|Şiitake
+1757|Muz
+1758|Mango
+1759|Kiraz
+1760|Hindistan cevizi
+1761|Ananas
+1762|Ekşi krema
+1763|Lor
+1764|Domuz eti
+1765|Sosis
+1766|Yengeç
+1767|Karabuğday
+1768|Yulaf ezmesi
+1769|Ekmek
+1770|Ceviz
+1771|Tarçın
+1772|Soya sosu
+1773|Köri tozu
+1774|Alp çayırı
+1775|Çam ormanı
+1776|Kızıl kanyon
+1777|Sonbahar korusu
+1778|Karlı yamaç
+1779|Gün batımı sırtı
+1780|Gece ormanı
+1781|Yanardağ
+1782|Yumuşak tepeler ve rampalar. Herkes buradan başlar
+1783|Sık çamlar: devrik kütükler, kökler ve su birikintileri
+1784|Kızıl kayalar, dereler ve nehir üstünde köprüler
+1785|Altın koru: çukurlar ve düşen yapraklar
+1786|dik inişler
+1787|Kayak pisti: dik inişler ve slalom kapıları
+1788|büyük atlayışlar
+1789|Gün batımında sırt: en uzun atlayışlar
+1790|Gece ormanı: ateşböcekleri, parlayan mantarlar ve bir fener
+1791|Yanardağ yamacı: çukurlarda lav, havada kül
+1792|Şehir
+1793|Sadece eğlence için
+1794|Ücretsiz, sürmesi kolay
+1795|Amortisörsüz: her tümseği hissedersin
+1796|Hardtail
+1797|Yeni başlayanlar için
+1798|Çatal ve tutunan lastikler
+1799|Sert arka, yavaş taklalar
+1800|=
+1801|Hız için
+1802|Düz patikada en hızlısı
+1803|Kaya ve çamurda kayar, sert
+1804|=
+1805|Hafif tırmanıcı
+1806|Hızlı ivmelenir, önde ve arkada yumuşak
+1807|Az süspansiyon: büyük atlayışlar acıtır
+1808|Her işe yarar
+1809|Her yerde iyi, en iyi taklalar
+1810|Zayıf yanı yok, ama rekoru da yok
+1811|=
+1812|Taşlık için
+1813|Büyük süspansiyon taş ve kökleri yutar
+1814|Yokuşta daha ağır
+1815|=
+1816|Büyük düşüşler için
+1817|En kötü inişleri affeder
+1818|Ağır: yokuşta yavaş, taklalar zor
+1819|Manyetik
+1820|Süper bisiklet
+1821|Kendini ayarlayan süspansiyon, çok hızlı
+1822|Çok pahalı
+1823|Katlanır şehir bisikleti
+1824|Süspansiyonsuz: her tümsek gidona vurur. Küçük tekerler, yüksek gidon, bagaj
+1825|Ön çatal, sert arka. Dişli lastikler ve disk frenler
+1826|Gravel bisiklet
+1827|Kros
+1828|Hafif çift süspansiyon: yokuşta hızlı, az süspansiyon
+1829|Her işe yarayan: atlayış, kök ve takla
+1830|Büyük süspansiyon ve yapışkan lastikler: taşlıkta uçar
+1831|Çift taçlı çatal, dev süspansiyon: her şeyi affeder, yokuşta ağır
+1832|Manyetik prototip
+1833|Manyetik süspansiyon her darbeye uyum sağlar ve hiç dibe vurmaz
+1834|Vites
+1835|maks hız
+1836|Pedallar
+1837|Lastikler
+1838|Amortisörler
+1839|yumuşak inişler
+1840|Fabrika
+1841|Kırmızı
+1842|Mavi
+1843|Misket limonu
+1844|Mat siyah
+1845|Beyaz
+1846|Mor
+1847|Krom
+1848|Sarı
+1849|Yeşil
+1850|Kamuflaj
+1851|Siyah
+1852|Neon
+1853|Sporcu
+1854|Acemi
+1855|Kurye
+1856|Kıdemli
+1857|Şehir sürücüsü
+1858|İniş ustası
+1859|Gece sürücüsü
+1860|Şampiyon
+1861|Freerider
+1862|Havada süre
+1863|Altın
+1864|Düşmeden
+1865|Tek teker
+1866|Çukurlar
+1867|İnişler
+1868|Çamur
+1869|Bölüm I · Orman
+1870|Bölüm II · Bataklık
+1871|Bölüm III · Harabeler
+1872|Final · Şafak
+1873|Orman sıradan bir hayat yaşıyordu: gündüz güneş, gece ay.
+1874|Bir gün Çürüklük geldi, ağaçları yiyen karanlık bir hastalık.
+1875|Avcılar döngüye hizmet eder. Fazla olan her şeyi siler, yankılarını bile.
+1876|Ateşböceği Lum her zaman yanımdaydı, karanlıkta parlıyordu.
+1877|Muhafız ormanın kadim koruyucusu. Kötü değil, sadece çok korkmuş.
+1878|Bataklık, Çürüklüğün suya ulaştığı yerde belirdi.
+1879|Çürüklüğü durdurmak için Muhafız bütün ormanı tek bir güne kapattı.
+1880|Döngüde Çürüklük yaklaşamaz, ama orman da büyümez.
+1881|Lum bir zamanlar benim gibi bir ruhtu. Çürüklüğü durdurmaya çalıştı.
+1882|Yankılar benim geçmiş adımlarım. Orman her birini hatırlar.
+1883|Döngünün Kalbi Harabelerde gizli. Bütün kaldıkça zaman kıpırdamaz.
+1884|Çürüklük ışıktan korkar. Ormanda ışık arttıkça zayıflar.
+1885|Kalp kırılırsa yankılar toprağa girip yeni ağaçlar olacak.
+1886|Düşman döngü, Muhafız değil. Kırılması gereken yalnızca Kalp.
+1887|Sabah gelecek ve orman yaşamaya devam edecek. Biraz korkutucu olsa da.
+1888|Bu senin ilk yankın! Son döngüdeki koşunu tekrarlıyor.
+1889|Morları görüyor musun? Onlar Avcı. Yankıları kırarlar: önce onlara vur!
+1890|Sonraki döngü Muhafız savaşı. Geliştirme al!
+1891|İşte Muhafız! Onu yen, ormanın derinlerine gidelim.
+1892|Bataklıktayız. Düşmanlar daha güçlü, yankılarına yakın dur.
+1893|Her yeni döngü bir hafıza parçası verir. Kronik'te oku.
+1894|Yolun yarısı! 7 döngü kaldı.
+1895|Muhafız yakında dönüyor. Geliştirmelerine bak.
+1896|Muhafız daha güçlü döndü. Durma!
+1897|Harabeler! Ormanın son kısmı.
+1898|Kalbe 3 döngü kaldı. Harika gidiyorsun!
+1899|Hatırladım: ben de senin gibi bir ruhtum. Çürüklük beni ateşböceğine çevirdi.
+1900|Sonraki döngü son döngü. Döngünün Kalbi orada bekliyor.
+1901|İşte Döngünün Kalbi! Kır onu, orman özgür olsun!
+1902|Çakıl
+1903|Taşçık
+1904|Jasper
+1905|Akik
+1906|Yeşim
+1907|Turkuaz
+1908|Lacivert taşı
+1909|Ametist
+1910|Ay taşı
+1911|Opal
+1912|Yıldız safir
+1913|Derenin Kalbi
+1914|Akıntı
+1915|Dere daha sık çakıl getirir
+1916|Parıltı
+1917|Her taş daha çok çiy verir
+1918|Bir basamak taşı daha
+1919|Derinlik
+1920|Taşlar bir seviye yukarıda gelir
+1921|Sakin saat
+1922|Sen yokken daha çok süre biriktirir
+1923|Tam bağışıklık
+1924|Klasik 25 dalgalık sınav. Her dalgada daha zor.
+1925|Bağışıklık ömür boyu öğrenir: her zafer hafıza hücreleri bırakır.
+1926|=
+1927|C vitamini
+1928|Savunucular %40 daha hızlı saldırır
+1929|C vitamini nötrofillerde birikir ve mikropları daha hızlı bulup yutmalarına yardım eder.
+1930|=
+1931|D vitamini
+1932|Mikroplara +%40 hasar
+1933|D vitamini makrofajlarda katelisidini açar, bakteri ve virüslere karşı doğal bir antibiyotik.
+1934|=
+1935|B6 ve B12 vitaminleri
+1936|Lenf düğümleri iki kat sık ve daha çok T hücresi üretir
+1937|B6 ve B12 hücre bölünmesi için gereklidir, onlarsız lenfosit azalır.
+1938|=
+1939|A vitamini
+1940|Zarlar iyileşir ve yaralardan daha az mikrop çıkar
+1941|A vitamini mukoza ve cildi sağlıklı tutar, mikropların karşılaştığı ilk duvarı.
+1942|=
+1943|E vitamini
+1944|Hücreler yarı hasar alır
+1945|E vitamini hücre zarlarını hasardan koruyan bir antioksidandır.
+1946|=
+1947|Çinko
+1948|Çekirdek iyileşir ve T hücreleri dayanıklılaşır
+1949|Timus T hücresi üretmek için çinkoya ihtiyaç duyar. O olmadan bağışıklık zayıflar.
+1950|=
+1951|Demir
+1952|+60 enerji, ama bakteriler iki kat hızlı bölünür
+1953|Hücrelerimizin demire ihtiyacı var, ama bakteriler de onunla beslenir. Bu yüzden vücut enfeksiyonda demiri saklar.
+1954|Enerji rezervi
+1955|+30 başlangıç enerjisi
+1956|Sağlam çekirdek
+1957|+30 çekirdek canı
+1958|Güçlü antikorlar
+1959|Tüm hücreler +%8 hasar
+1960|Hızlı metabolizma
+1961|Mitokondri +%15 enerji
+1962|Vitamin stoku
+1963|Vitaminler %20 daha sık çıkar
+1964|Eczane
+1965|Antibiyotik ve ateş %15 daha hızlı dolar
+1966|Hurda
+1967|Zırh plakası
+1968|Valf
+1969|Servo
+1970|Mercek
+1971|Dişli
+1972|Çip
+1973|Reaktör çekirdeği
+1974|Her 10 sn 25 şeker verir
+1975|Tost atar, her 4. altındır ve 3 kat vurur
+1976|Böceklerin takıldığı sağlam bir duvar
+1977|Hemen hazır, ilk böceği yakalar
+1978|Onu ısıran böcek şerit değiştirir
+1979|Çubuklar
+1980|Çubuklar böceklere saplanır ve yaralamaya devam eder
+1981|Biber değirmeni
+1982|Önündeki 4 kareye alev
+1983|Tava
+1984|Yakındaki böceğe vurur, geri iter ve sersemletir
+1985|Gazoz roketi
+1986|Köpürür ve şeritte fırlar, böcekleri iter ve köpük bırakır
+1987|Bal kavanozu
+1988|Her 12 sn 25 şeker verir, ısıran yapışır
+1989|Toplar böcekleri yavaşlatır ve buz birikintisi bırakır
+1990|Sinek raketi
+1991|Önündeki 3 kareye kadar uçanları ezer
+1992|Bant
+1993|Yere konur: böcekler üstünde yavaş sürünür
+1994|Tuzluk
+1995|Tuz lekesi bırakır: salyangoz ve sümüklüböcekler erir
+1996|Buhar jeti bütün şeridi haşlar, uçanları bile
+1997|Rende
+1998|Yere konur, sürünenleri rendeler
+1999|Kaşık mancınık
+2000|İkinci bir böceğe seken köfte atar
+2001|Cezve
+2002|Yandaki eşyalar 1,4 kat hızlı çalışır
+2003|Yandaki karelerdeki böcekleri doğrar
+2004|Yem donut
+2005|Komşu şeritlerdeki böcekler ona gider
+2006|Tencere
+2007|Herhangi bir eşyanın üstüne zırh olarak konur
+2008|Patlar ve 3×3 alana vurur
+2009|Waffle makinesi
+2010|Sıcak waffle pişirip böceğin altına bırakır: ızgaraya takılır
+2011|Mikrodalga
+2012|Dolar ve 3×3 alanı çarpar
+2013|Çift tost makinesi
+2014|Tost makinesi + tost makinesi: iki kat hızlı ateş
+2015|Şeker kavanozu
+2016|Şekerlik + şekerlik: iki kat şeker
+2017|Jöle pastası
+2018|Jöle + jöle: 3 kat dayanıklı, kendini iyileştirir
+2019|Ateş değirmeni
+2020|Alev 6 kareye ulaşır ve daha çok yakar
+2021|Fare kapanı
+2022|Yenmez ve yeniden kurulur
+2023|Buzlu külah
+2024|Buz kırıkları böcekleri dondurur
+2025|Sarımsak örgüsü
+2026|Çok dayanıklı, böcekleri iter
+2027|Semaver
+2028|Buhar aynı anda 3 şeride vurur
+2029|Köpüklü meyve suyu her şeyi deler, kabarcıklar komşu şeritlere sıçrar
+2030|Dev tuzluk
+2031|3 tutam tuz atar
+2032|Şişler
+2033|Aynı anda 3 şeride ateş eder
+2034|Mutfak robotu
+2035|Bıçaklar iki kat güçlü ve daha uzun menzilli
+2036|Buzlu waffle makinesi
+2037|Buzlu waffle'lar 3 şeride düşer ve böcekleri dondurur
+2038|Buz küpü
+2039|Köfte
+2040|Et bombası
+2041|Hamamböceği
+2042|Tırtıl
+2043|Cırcır böceği
+2044|Bombardıman böceği
+2045|Uğur böceği
+2046|Sümüklüböcek
+2047|Termit
+2048|Küçük örümcek
+2049|Pire
+2050|Karınca kraliçe
+2051|Gergedan böceği
+2052|Peygamberdevesi
+2053|Tarantula
+2054|Dev güve
+2055|Çekirge imparatoriçe
+2056|Kesme tahtası
+2057|Sıradan bir mutfak. Şeker yukarıdan düşer.
+2058|Ocak
+2059|Ocak gözleri yanar ve böcekleri yakar. Üstüne bir şey konmaz.
+2060|Lavabo
+2061|Musluk bazen böcekleri şeritte geri iter.
+2062|Buzdolabı
+2063|Soğuk: böcekler ve eşyalar daha yavaş. Tezgâhta buz küpleri.
+2064|Kiler
+2065|Karanlık: şeker düşmez, arka sisli.
+2066|Ziyafet sofrası
+2067|Final: ocak, musluk ve tüm böcekler bir arada.
+2068|Sıcak tost
+2069|Bantla köfteler gelir. Soldaki 3 sütuna bırak: yuvarlanıp böceklere seker.
+2070|Şeker yok. Eşyalar bantla ücretsiz gelir, hemen yerleştir.
+2071|Eşya yok. Ezmek için böceklere dokun.
+2072|etkinin gücü ve fiyatı
+2073|etkinin süresi
+2074|fiyat bonusu
+2075|Tencere artık şunu alabilir:
+2076|Düz patikada en hızlısı, yol gidonu. Sert; ince lastikler kaya ve çamurda kayar
+2077|Döngüyü bitir
+2078|Dereotlu patates
+2079|Patates püresi
+2080|Omlet
+2081|Sahanda yumurta
+2082|Domatesli yumurta
+2083|Sütlaç
+2084|Meyve kompostosu
+2085|Sebze çorbası
+2086|Soğanlı mantar sote
+2087|Yaz salatası
+2088|Peynirli makarna
+2089|Borş
+2090|Şçi
+2091|Uha, balık çorbası
+2092|Kremalı mantar çorbası
+2093|Gulaş
+2094|Krep
+2095|Şakşuka
+2096|Chili con carne
+2097|Peynir fondüsü
+2098|Çilek reçeli
+2099|Erişteli tavuk çorbası
+2100|Ratatuy
+2101|Porçinili risotto
+2102|Karbonara
+2103|Paella
+2104|Tom yum
+2105|Pilav
+2106|Kremalı somon
+2107|Çikolata fondüsü
+2108|Çikolatalı kek
+2109|Trüflü makarna
+2110|Bouillabaisse
+2111|Ejder bifteği
+2112|Ay pudingi
+2113|Yıldız ışığı rameni
+2114|Anka ziyafeti
+2115|Gökkuşağı pastası
+2116|Tanrıların nektarı
+2117|Kozmik çorba
+2118|Buharda sebze
+2119|Sebze yahnisi
+2120|Izgara et
+2121|Kızarmış balık
+2122|Meyve salatası
+2123|Fırın elma
+2124|Haşlanmış yumurta
+2125|Tahıl garnitürü
+2126|Karamel
+2127|Ballı sıcak süt
+2128|Patates kavurma
+2129|Tereyağlı karabuğday
+2130|Mantarlı karabuğday
+2131|Yulaf lapası
+2132|Tost üstü yumurta
+2133|Peynirli sandviç
+2134|Mısır koçanı
+2135|Sıcak çikolata
+2136|Sosis ve püre
+2137|Sırniki
+2138|Portakal suyu
+2139|Yeşil ot sosu
+2140|Krema sosu
+2141|Tatlılık
+2142|Mantar suyu
+2143|Meyve püresi
+2144|Sihirli iksir
+2145|Sebzeli et
+2146|Sebzeli balık
+2147|Sebzeli tahıl
+2148|Et ve garnitür
+2149|Meyveli yoğurt
+2150|Şuruplu meyve
+2151|Balkabağı çorbası
+2152|Elmalı şarlotka
+2153|Vinegret salatası
+2154|Okroşka
+2155|Pelmeni
+2156|Vareniki
+2157|Vişneli vareniki
+2158|Lahana sarması
+2159|Beef Stroganoff
+2160|Köri tavuk
+2161|Soğan çorbası
+2162|Tavuklu Sezar salata
+2163|Yunan salatası
+2164|Minestrone
+2165|Gyoza
+2166|Yumurtalı pilav
+2167|Teriyaki tavuk
+2168|Smoothie kâse
+2169|Brokoli çorbası
+2170|Ballı tatlı patates
+2171|Mantar jülyen
+2172|Ispanaklı omlet
+2173|Solyanka
+2174|Bibimbap
+2175|Tonkatsu
+2176|Japon körisi
+2177|Karides tempura
+2178|Bahar ruloları
+2179|Phở bò
+2180|Pad thai
+2181|Lazanya
+2182|Kalamar tava
+2183|Ananaslı tavuk
+2184|Cheesecake
+2185|Mangolu yapışkan pirinç
+2186|Şiitakeli ramen
+2187|Trüflü risotto
+2188|Kral yengeç
+2189|Ejder ateşi chili
+2190|Ay moçisi
+2191|Altın köri
+2192|Yengeç bisk
+2193|Anka alevi rameni
+2194|Gökkuşağı moçisi
+2195|Yıldız yengeç
+2196|Otomatik
+2197|telefon dili
+2198|Bağışıklık'ta {0} dalga dayandım!
+2199|Orman patikasından indim ve takla attım!
+2200|Kazanım efsanevi yemekler pişiriyor! Gel tat.
+2201|Mutfak'ta {0} böcek dalgasına dayandım!
+2202|Şelale'de {0} puan yaptım!
+2203|Derinlik'te {0} m'ye indim!
+2204|Yankı Döngüsü'nde {0}. döngüye ulaştım!
+2205|Cep|Dünyaları
