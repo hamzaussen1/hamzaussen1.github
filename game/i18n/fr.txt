@@ -1003,8 +1003,8 @@
 1002|Cette partie ne sera pas sauvegardée. Les étoiles et la progression gagnées restent.
 1003|Rester
 1004|Quitter
-1005|MONDES
-1006|DE POCHE
+1005|DE POCHE
+1006|MONDES
 1007|6 jeux · une luciole
 1008|Modes
 1009|Continuer ·
@@ -1064,8 +1064,8 @@
 1063|CACHÉ
 1064|Guéri
 1065|Mondes de poche
-1066|Mondes
-1067|de poche
+1066|De poche
+1067|Mondes
 1068|Accueil
 1069|Boutique
 1070|Aller
@@ -1176,7 +1176,7 @@
 1175|Joueur
 1176|Nouveau monde :
 1177|Monde du jour :
-1178|Récupérer !
+1178|Récupérer
 1179|vagues
 1180|cellules max
 1181|types de cellules

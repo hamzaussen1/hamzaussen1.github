@@ -1003,8 +1003,8 @@
 1002|Esta partida não será salva. As estrelas e o progresso ganhos ficam.
 1003|Ficar
 1004|Sair
-1005|MUNDOS DE
-1006|BOLSO
+1005|BOLSO
+1006|MUNDOS
 1007|6 jogos · um vaga-lume
 1008|Modos
 1009|Continuar ·
@@ -1064,8 +1064,8 @@
 1063|OCULTO
 1064|Curado
 1065|Mundos de Bolso
-1066|Mundos de
-1067|Bolso
+1066|Bolso
+1067|Mundos
 1068|Início
 1069|Loja
 1070|Ir
