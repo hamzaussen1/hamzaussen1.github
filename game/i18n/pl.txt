@@ -1,0 +1,2206 @@
+0|Płycizna
+1|Na powierzchni
+2|m
+3|s
+4|POZ
+5|z
+6|kr
+7|Wszystko
+8|Przystań
+9|Duch
+10|GORĄCZKA
+11|Gorączka
+12|Rój
+13|ECHO
+14|Echo
+15|wł.
+16|las
+17|45 s
+18|Rozrzut
+19|ŁADUNEK
+20|Szał
+21|Ładunek
+22|MAKS
+23|Miara
+24|Mielizna
+25|PD
+26|Horda
+27|Siła
+28|Bagno
+29|RDZEŃ
+30|wył.
+31|ładunek
+32|węgorz
+33|Boss:
+34|Pancerz
+35|Do przystani
+36|FALA
+37|Wirus
+38|Fala
+39|Czas
+40|BOHATEROWIE
+41|ROZDZIAŁ
+42|ROZDZIAŁY
+43|Rozdziały
+44|Burza
+45|Rów
+46|Salwy
+47|Dźwięk:
+48|Dzik
+49|Kombo
+50|Wstecz
+51|Polowanie
+52|PĘTLA
+53|Pauza
+54|Pętle
+55|Pętla
+56|ZRYW
+57|Tryb
+58|Ruiny
+59|Zryw
+60|SONAR
+61|Sonar
+62|Błona
+63|Strażnik
+64|Zabójstwa
+65|Węgorz
+66|Szczęście
+67|ECHO nr
+68|kombo
+69|monety
+70|nowe
+71|za
+72|· RANY:
+73|· obrażenia
+74|OŁTARZ
+75|Otchłań
+76|Menu
+77|OK
+78|Grzyb
+79|Dalej
+80|Graj
+81|CHWYTAKI
+82|KOMBO:
+83|KADŁUB
+84|Chwytaki
+85|Korzeń
+86|Kadłub
+87|MONETY
+88|Magnes
+89|Meduza
+90|Błyskawica
+91|Broń
+92|ZWYCIĘSTWO
+93|SPACJA
+94|Pamięć
+95|Rzadkie
+96|USUNIĘTO
+97|SKRZYNIA
+98|Pocisk
+99|Pośpiech
+100|Zarodnik
+101|RDZEŃ ·
+102|Szaleństwo
+103|wypadek
+104|meduza
+105|meduz
+106|pętle
+107|rzadkie
+108|I · LAS
+109|· glukoza
+110|Butle
+111|Fala 1
+112|GŁĘBIA
+113|Głębia
+114|Jeszcze raz
+115|Zamknij
+116|Cisza
+117|Złoty
+118|KREDYTY
+119|Węzeł chłonny
+120|Kałamarnica
+121|Kombo «
+122|Kombo ·
+123|Las Echa
+124|Leczenie
+125|OBRONA
+126|Świetlik
+127|Łowca
+128|PĘTLA 1
+129|ZASADY
+130|Pasożyt
+131|Zbierz
+132|Jasne
+133|Rekord:
+134|Rekordy
+135|Zapisano
+136|Komórka B
+137|Wstrząsy ekranu:
+138|POZIOM
+139|Poziom
+140|ENERGIA
+141|głębokość
+142|»: wymaga
+143|OŁTARZ ×
+144|Bakteria
+145|WYNURZONO
+146|Ruch
+147|Dźwięk wł.
+148|Zdrowie
+149|Zwinność
+150|Maksimum
+151|Obrażenia
+152|Łowcy
+153|Przyczyna:
+154|Ukończono
+155|Ulepszenia
+156|Skrzynia +
+157|Żabnica
+158|kałamarnica
+159|kredyty
+160|ukończono
+161|s · obrażenia
+162|. pętla.
+163|II · BAGNO
+164|· kredyty
+165|Komórki T do
+166|Przetrwanie
+167|Mitochondrium
+168|Zasięg
+169|Silnik
+170|Wytrzymałość
+171|Deszcz gwiazd
+172|Dźwięk wył.
+173|Dźwięk: wł.
+174|ODPORNOŚĆ
+175|Odporność
+176|Pętle 1–5
+177|Zbudowano
+178|Zbuduj
+179|Sprzedaj ·
+180|Reflektor
+181|Wytrzymałość
+182|REKORD, M
+183|Rekord, m
+184|TWOJA DROGA
+185|POZIOM 2
+186|Pętla Echa
+187|RDZEŃ ZNISZCZONY
+188|perły
+189|wytrzymałość
+190|żabnica
+191|(glukoza ×2)
+192|· tlen
+193|· ukończono
+194|ANTYBIOTYK
+195|Antybiotyk
+196|Oko zarodników
+197|Głębokość, m
+198|Jak grać
+199|Kontrakty:
+200|Duch lasu
+201|Zablokowane
+202|NURKOWANIE
+203|KLĄTWA:
+204|Pniakowy golem
+205|Odzyskano
+206|Makrofag
+207|Przyciąganie
+208|Przebicie
+209|Rzadki dar
+210|STRAŻNIK LASU
+211|Sieć promieni
+212|Siła kopii
+213|Zarodnikogłów
+214|Superwirus
+215|Zniszczono
+216|zaczyna
+217|zbudowano:
+218|% w ciągu
+219|, stracono:
+220|III · RUINY
+221|Wybuch kopii
+222|Odparte fale
+223|Spowalniacz
+224|Promienie więzi
+225|Zanurz się do
+226|Losuj ponownie
+227|Nurkowanie
+228|SERCE LASU
+229|Serce lasu
+230|TWOJA KOLEKCJA
+231|Wstrząsy ekranu: wł.
+232|· SUPERWIRUS
+233|ARTEFAKT · +
+234|Więcej kopii
+235|Burza ostrzy
+236|Spowalnia o
+237|Pole gry
+238|Ścieżka cierni
+239|Dodatkowa kopia
+240|Najlepsza pętla
+241|NOWY REKORD
+242|Przewiń
+243|Odparte fale:
+244|Sowa czasu
+245|Pokonał cię:
+246|Uderzenie w skałę
+247|Ślad cierni
+248|Podwójne PD
+249|jeszcze nie grano
+250|brak nurkowań
+251|s · przed +
+252|+12% szybkości
+253|· cios chwytakiem
+254|Bez końca
+255|GŁĘBIA · PRZYSTAŃ
+256|Do echa
+257|Pradawny jeleń
+258|KONIEC GRY
+259|Złota pętla
+260|Wytrzymałe kopie
+261|Fala mrozu
+262|Losuj ·
+263|Rekord: fala
+264|Rekord: pętla
+265|Zdarzenia pętli
+266|Wzmacnia echa
+267|Łańcuch błyskawic
+268|CO ZBIERAĆ
+269|s · reflektor
+270|· nowe co
+271|» już teraz
+272|Bez końca:
+273|Fala uderzeniowa
+274|Złap chwytakami
+275|Krótka pętla
+276|Pełne leczenie
+277|Strefa północy
+278|Rysuj błony
+279|STRAŻNIK WPADA W SZAŁ
+280|STRAŻNIK POKONANY
+281|Przetrwałeś
+282|monet · w przystani
+283|+15 s tlenu
+284|+30 wytrzymałości
+285|· strzał co
+286|· odblokowany bohater:
+287|OŁTARZ: WYBUCH
+288|OŁTARZ: LECZENIE
+289|Dzielone strzały
+290|DZIENNIK ZORZY
+291|Zablokowane · pętla
+292|Krążące ostrza
+293|Odblokowuje kombo «
+294|Spadające gwiazdy
+295|Ostatnia fala
+296|Tryb Głębia
+297|SERCE WPADA W SZAŁ
+298|Następny bohater
+299|Strefa zmierzchu
+300|Ostatnia pętla
+301|na maks. poziomie
+302|OŁTARZ: TARCZE ECHA
+303|BATYSKAF STRACONY
+304|FALA ODPARTA · +
+305|Wynurz się z ładunkiem
+306|Wybierz ulepszenie
+307|Obrona upadła
+308|Zostań w pętli
+309|więcej Łowców
+310|Pętla pękła
+311|Poprzedni bohater
+312|Rzadkie ulepszenie
+313|Szybkostrzelność
+314|zdrowia · co
+315|trwa · mikroby:
+316|NIESKOŃCZONA PĘTLA
+317|CZAS STANĄŁ
+318|Wyjdź i zakończ
+319|Dziennik Zorzy ·
+320|KONTRAKT WYKONANY
+321|Brak tlenu
+322|Promienie palą mocniej
+323|Obrona organizmu
+324|Pomiń · +3 ◆
+325|Tryb Odporność
+326|Światło sięga o 25 dalej
+327|Nagrywanie echa…
+328|energii na sekundę
+329|+10% szybkości biegu
+330|»: maks. poziom +
+331|Najwięcej zabójstw
+332|Infekcja pokonana
+333|Pomiń · +20 ♥
+334|Ołtarz: stań w środku
+335|Połyka mikroby do
+336|Brak ulepszeń.
+337|Przyciągnij całe PD
+338|Serce lasu zniszczone
+339|Szerszy i częstszy impuls
+340|wrogowie o 30% wytrzymalsi
+341|+8% obrażeń na poziom
+342|Batyskaf «Nurek»
+343|Więcej celów i obrażeń
+344|Dziennik Zorzy · 0/
+345|Maks. głęb.
+346|Nowe echo za 20 s
+347|SERCE ZNÓW ROZBITE
+348|SUPERWIRUS ZNISZCZONY
+349|Sekund do następnego echa
+350|Uciekłeś z pętli
+351|Częściej, szerzej i mocniej
+352|bossowie startują w szale
+353|wrogowie o 15% szybsi
+354|30% więcej wrogów
+355|OŁTARZ: NOWY POZIOM
+356|+1 losowanie na poziom
+357|. Zebrane klątwy:
+358|GORĄCZKA: MIKROBY SPOWOLNIONE
+359|Znajdź pradawny artefakt
+360|przetrwanie · nurkowanie
+361|obrona bazy · 25 fal
+362|+5% szybkości na poziom
+363|Kontrakty nurkowe
+364|Echa biją o 20% mocniej
+365|+1 ostrze i więcej obrażeń
+366|+1 pocisk na salwę
+367|Strzelasz o 14% szybciej
+368|nie stój w czerwonych kręgach
+369|+15 zdrowia na poziom
+370|Znalezione dzienniki Zorzy:
+371|Jeszcze nic nie zbudowano.
+372|SKRZYNIA: LECZENIE I POZIOM
+373|+1 trafienie i większy zasięg
+374|Bez końca · klątwy:
+375|Ogień Oka zarodników się rozprzestrzenia
+376|Odblokuj, docierając do
+377|Pierwsza gra. Powodzenia w lesie.
+378|Tryb błony · rysuj palcem ·
+379|ŚWIETLIK: PD LECĄ DO CIEBIE
+380|+15% promienia zbierania na poziom
+381|WSZYSTKO NA MAKS: PEŁNE LECZENIE
+382|fal odpartych. Organizm zdrowy.
+383|mało wrogów, pojawiły się ołtarze
+384|+25 zdrowia i leczenie 40
+385|Spowalnia mikroby wokół.
+386|Na maks. poziomie odblokowuje kombo «
+387|Ciernie trwają dłużej i palą mocniej
+388|Otwórz skrzynię z wraku
+389|Pierwsza obrona. Powodzenia, odporności.
+390|Pociski przebijają o jednego wroga więcej
+391|Echa biją o 8% mocniej na poziom
+392|echa idą tyłem i strzelają szybciej
+393|Tu jest glukoza: podwójna energia.
+394|Jednocześnie może istnieć o jedno echo więcej
+395|dwa razy więcej wrogów, ale słabszych
+396|zabij złotego wroga, weź skrzynię
+397|ANTYBIOTYK: NIE DZIAŁA NA WIRUSY
+398|Wynurz się z kadłubem powyżej 70%
+399|+25% obrażeń na strzał i +3% krytyków
+400|Wytwarza energię. Na glukozie dwa razy więcej.
+401|Pierwsze nurkowanie. Trzymaj światło przed sobą.
+402|Serce lasu zniszczone. Pomocne kopie:
+403|+50 maks. zdrowia i pełne leczenie
+404|Każdy strzał odbija się od 2 kolejnych wrogów
+405|PD przyciągane o 40% dalej
+406|Mitochondrium na glukozie daje dwa razy więcej energii.
+407|Ostrza krążą wokół ciebie i każdego echa
+408|Pętla krótsza o 2 s, echa pojawiają się częściej
+409|Echa mają 5 tarcz zamiast 3, wszystkie odnowione
+410|strzelasz dwa razy szybciej, ale wrogowie też są szybsi
+411|WASD lub strzałki, aby biec. Strzelanie automatyczne.
+412|Wypuszcza komórki T. Zatrzymują mikroby i atakują je.
+413|Każdy pocisk dzieli się na dwa przy trafieniu
+414|3 ostrza więcej, pełne obrażenia także dla ech
+415|Ty i twoje echa wysyłacie fale uderzeniowe
+416|Połyka cały mikrob. Rani silnych i bossów.
+417|Promienie łączą cię z echami i palą wrogów na linii
+418|Zrównoważony. Echa zadają 60% obrażeń, do 4 kopii.
+419|Serce już rozbite. W nieskończonej pętli pokonał cię:
+420|Ściana z błony komórkowej. Mikroby ją omijają lub przegryzają. Rysuj palcem.
+421|Skrzynia! Zbierz ją, by wybrać rzadkie ulepszenie.
+422|Mało tlenu! Znajdź kolumnę bąbelków albo się wynurz.
+423|Co 0,6 s uderza błyskawica i skacze dalej
+424|Ciernie trwają 3× dłużej, zryw zostawia pierścień cierni
+425|WASD pływanie, F chwytaki, Spacja sonar, E wynurzenie.
+426|Na końcu każdej pętli echa wybuchają i biją wszystko wokół
+427|Co 2 s na najsilniejszego wroga spada gwiazda
+428|Strzela przeciwciałami. Oznaczone mikroby dostają +25% obrażeń.
+429|Złoty wróg niesie skrzynię z rzadkim ulepszeniem. Zabij go!
+430|Co 2 s błyskawica trafia wroga i przeskakuje na sąsiadów
+431|160 zdrowia, ale wolniejszy. Echa mają 5 tarcz. Zaczyna z Falą uderzeniową.
+432|Promienie łączą wszystkie echa ze sobą i palą 1,6× mocniej
+433|Fioletowe widma polują na twoje echa. Każda kopia ma 3 tarcze.
+434|Twój ślad i ślad ech wypuszcza ciernie raniące wrogów
+435|. Śmierć kosztuje 60% ładunku, a kontrakty się nie liczą.
+436|Przeciągnij palcem, aby biec. Strzelanie automatyczne.
+437|Czerwona linia to zryw. Odsuń się albo użyj zrywu.
+438|Sonar słyszy oddech. Ogromny i powolny. Śpi pod nami.
+439|Gdzieś w kanionie leżą kapsuły z dziennikami zaginionej wyprawy.
+440|Mechaniczne ramiona wyważają skrzynię. Zostań blisko, aż wieko się otworzy.
+441|Klątwy utrudniają pętlę i się sumują. Lista jest w menu pauzy.
+442|Fala uderzeniowa szersza, mocniejsza i spowalnia wrogów o połowę na 2 s
+443|Każda pętla zmienia zasady: deszcz gwiazd, rój, złota pętla i więcej.
+444|Od razu pojawia się nowe echo i jednocześnie może istnieć o jedno więcej
+445|Węgorze taranują kadłub. Inżynier Marek jest pewien, że czegoś pilnują na dnie.
+446|To twoje echo. Powtarza twoją poprzednią drogę i strzela obok ciebie.
+447|Znaleźliśmy bramę. Kamienną, rzeźbioną. Zbudowaną na długo przed ludźmi.
+448|Chroń rdzeń w środku: buduj błony i komórki obronne. Mikroby nadchodzą ze wszystkich stron.
+449|Kolumna bąbelków uzupełnia tlen. Zostań w niej, aż pasek się zapełni.
+450|Jeśli to czytasz, nie budź go. Płyń w górę i nigdy nie wracaj. — L. O.
+451|Pętla 16 s: echa pojawiają się częściej, ale biją słabiej. Do 5 kopii. Zaczyna z Błyskawicą.
+452|Zanurz się w ciemnym kanionie po skarby. Wynurz się na czas, by zachować ładunek.
+453|Reflektor jakby tonie. Obok płyną meduzy, jakby wskazywały drogę w dół.
+454|Wskazówka: poruszaj się w kółko. Echo powtarza drogę i osłania cię z każdej strony.
+455|pętli. Wskazówka: weź «Promienie więzi», a promienie między tobą a kopiami staną się ścianą.
+456|Grzyby szybciej przegryzają ściany. Dotknij błony, by ją ulepszyć.
+457|Fioletowy Łowca ściga twoje kopie. Zabij go, zanim zdejmie im tarcze.
+458|Górny przycisk wzywa falę wcześniej. Każda zyskana sekunda daje energię.
+459|Pasożyty przeskakują ściany. Potrzebne są komórki B i T, nie tylko błony.
+460|Otchłań: tu żyją żabnice. Ich przynęta wygląda jak łup. Nie płyń do samotnych świateł.
+461|Zryw na chwilę daje nietykalność. Prześlizgnij się między wrogami.
+462|Stworzenia ogłuszone sonarem dostają podwójne obrażenia od chwytaków. Zostawiają cenne próbki.
+463|Tryb błony: przeciągnij palcem po polu, by rysować błony. Dotknij dolnego paska, by wyjść.
+464|. Wskazówka: otocz rdzeń błonami, zostaw przejście i postaw tam komórki B i spowalniacze.
+465|Przeciągnij palcem lub WASD. Strzelanie automatyczne. Zryw: przycisk po prawej lub Spacja.
+466|Świecące oczy w ścianie: węgorz przetnie kanion. W górę albo w dół!
+467|Co 20 sekund twoja droga staje się kopią, która ją powtarza i strzela z tobą.
+468|Boss! Trzymaj dystans i unikaj różowych strzałów. Strzałka przy krawędzi pokazuje, gdzie jest.
+469|Bakterie dzielą się, jeśli dasz im żyć. Antybiotyki je biją, ale nie działają na wirusy.
+470|Ołtarz: stań w kręgu, by go naładować. Echa też ładują, jeśli twoja droga tamtędy wiodła!
+471|Mikroby popełzną do rdzenia ze wszystkich stron. Dotknij pola: buduj błony i komórki obronne za nimi.
+472|Dzień 1. Zorza schodzi do kanionu. Łączność z powierzchnią czysta, załoga w dobrym nastroju. — Kapitan Lida Orłowa
+473|Rozwiń broń na maks. i weź parowane ulepszenie. Stanie się super wersją. Karty pokazują pary.
+474|Każda gra daje monety. Wydaj je tu na ulepszenia działające we wszystkich kolejnych grach.
+475|Przeciągnij, by płynąć. Podpłyń do łupu, a mechaniczne ramiona go złapią. «Chwytaki» biją stworzenia. «Wynurz się» ratuje ładunek, śmierć kosztuje 60%.
+476|Zwycięstwo zapisane. Opuść las albo zostań w nieskończonej pętli: wrogowie rosną w siłę, co 5 pętli dochodzi klątwa, a twój rekord pętli trwa dalej.
+477|Rdzeń jest w środku, mikroby wychodzą z ran na krawędziach. Dotknij pola: błony (rysuj palcem) odbijają i zatrzymują mikroby, komórki B strzelają przeciwciałami, węzły chłonne wypuszczają komórki T, makrofagi połykają, spowalniacze hamują, mitochondria dają energię (na glukozie dwa razy więcej). Przetrwaj 25 fal.
+478|Prowadź batyskaf w dół kanionu, zbieraj kryształy, perły i artefakty, otwieraj skrzynie z wraków. Chwytaki biją stworzenia (dwa razy mocniej, jeśli sonar je ogłuszył). Kolumny bąbelków uzupełniają tlen. Wykonuj kontrakty z przystani i szukaj dzienników zaginionej wyprawy Zorza. «Wynurz się» ratuje ładunek, śmierć kosztuje 60%.
+479|Ustawienia
+480|USTAWIENIA
+481|Język
+482|Muzyka
+483|Dźwięki
+484|Wibracje
+485|Wstrząsy ekranu
+486|Grafika
+487|Ładna
+488|Oszczędzanie baterii
+489|Wskazówki
+490|Pokaż ponownie
+491|Usuń cały postęp
+492|Usunąć rekordy, monety, ulepszenia i bohaterów? Tego nie da się cofnąć.
+493|Anuluj
+494|Usuń
+495|Polityka prywatności
+496|Gra nie zbiera ani nie wysyła żadnych danych osobowych. Cały postęp zostaje tylko na twoim urządzeniu. Bez reklam, analityki i zakupów.
+497|Wersja 1.0
+498|Udostępnij
+499|Wskazówki pojawią się ponownie
+500|Wynik skopiowany
+501|Nie udało się udostępnić
+502|poz.
+503|Pomiń
+504|Ulepsz ·
+505|Skrzynia
+506|ARTEFAKT
+507|Następne:
+508|Powierzchnia
+509|Zmierzch
+510|Północ
+511|Las
+512|Gwiazda
+513|Bez końca ·
+514|Otwórz skrzynię
+515|Zbierz 2 perły
+516|Zbierz 3 perły
+517|Zbierz 4 perły
+518|Złap 3 meduzy chwytakami
+519|Nowe echo za
+520|Pokonaj bossa
+521|Kaskada
+522|KASKADA
+523|KASKADA ×
+524|Kaskada! Spadające kryształy utworzyły nowy rząd lub grupę. Każde ogniwo łańcucha podnosi wynik.
+525|ŁAMIGŁÓWKA
+526|Kryształowa kaskada
+527|łamigłówka · bez końca
+528|Usuwaj rzędy i grupy 4 kryształów jednego koloru. Klejnoty z góry wywołują łańcuchy kaskad.
+529|Twoja pierwsza kaskada. Zbieraj kolory.
+530|pkt
+531|ZAPAS
+532|NASTĘPNY
+533|RZĘDY
+534|REKORD
+535|BUM!
+536|KONIEC GRY
+537|Kryształy dotarły do sufitu
+538|Wynik
+539|wynik
+540|Rzędy
+541|Zapas
+542|W lewo
+543|W prawo
+544|W dół
+545|Zrzuć
+546|Obróć
+547|Od poziomu 4 od dołu wyrastają rzędy kamieni. Kamienie pękają obok zniszczonej grupy, w pełnym rzędzie lub od bomby.
+548|Poziom 5: pojawia się piąty kolor kryształu. Trudniej o grupy.
+549|Kryształ-bomba wysadza wszystko wokół. Zrzuć go tam, gdzie stos jest najgorszy.
+550|Kamienie obok zniszczonej grupy też pękają.
+551|4 takie same kryształy obok siebie pękają, nawet gdy rząd nie jest pełny.
+552|Przesuwaj w lewo i w prawo, dotknij, by obrócić, przesuń w dół, by zrzucić. Usuwaj rzędy i grupy 4 takich samych kryształów.
+553|← → ruch, ↑ obrót, ↓ w dół, Spacja zrzut, C zapas. Usuwaj rzędy i grupy 4 takich samych kryształów.
+554|Wskazówka: zostaw studnię przy krawędzi na długie klocki i układaj te same kolory na sobie dla kaskad.
+555|Tryb Kaskada
+556|Spadają kryształowe klocki. Pełny rząd znika. 4 lub więcej takich samych kryształów obok siebie też pęka, to co wyżej spada i może wywołać łańcuch kaskad.
+557|Misje
+558|Misje dnia
+559|DZIŚ
+560|STATYSTYKI
+561|OSIĄGNIĘCIA
+562|PUSTE POLE
+563|Kuchnia
+564|KUCHNIA
+565|JEDZENIE KONTRA ROBALE
+566|Chaos w kuchni
+567|obrona · 20 fal
+568|Robale chcą tortu. Stawiaj tostery, galaretki i czajniki, zbieraj cukier i odkrywaj przepisy.
+569|Pierwsza zmiana w kuchni. Chroń tort.
+570|Cukiernica
+571|Toster
+572|Galaretka
+573|Serowa pułapka
+574|Pieprzniczka
+575|Lody
+576|Czajnik
+577|Popcorn
+578|daje cukier co 9 sekund
+579|strzela tostami wzdłuż toru
+580|mocna ściana, robale w niej grzęzną
+581|uzbraja się 8 sekund, potem wybucha pod robalem
+582|gorąca chmura na 3 pola przed sobą, pali robale
+583|kulki lodów spowalniające robale
+584|para trafia cały tor, nawet latające
+585|wybucha i trafia wszystko w polu 3×3
+586|Mrówka
+587|Karaluch
+588|Komar
+589|Żuk
+590|Osa
+591|Królowa szarańczy
+592|Ostry tost
+593|Słodka galaretka
+594|Mrożona herbata
+595|tost podpala robale
+596|galaretka sama się leczy
+597|para spowalnia robale
+598|Przepis
+599|PRZEPIS
+600|Postaw te przedmioty obok siebie.
+601|Wybierz przedmiot na dole, potem dotknij pola.
+602|To pole jest zajęte. Wybierz wolne.
+603|Za mało cukru: potrzeba
+604|Ten przedmiot jeszcze się ładuje.
+605|Szpatułka: dotknij przedmiotu, by go zdjąć i odzyskać połowę cukru.
+606|Robale schodzą do tortu. Pierwsze idą środkowym torem: postaw tam toster. Postaw cukiernice przy torcie i dotykaj spadającego cukru, by go zbierać.
+607|Karaluchy są szybkie. Stawiaj tostery z wyprzedzeniem.
+608|Komary przelatują nad przedmiotami prosto do tortu. Strącaj je tosterami i czajnikami.
+609|Żuki są bardzo wytrzymałe. Zatrzymaj je galaretką i bij z kilku stron.
+610|Ser uzbraja się 8 sekund. Do tego czasu robale go zjadają.
+611|Robale zjadają twoje przedmioty. Chroń je galaretką z przodu.
+612|PRZYGOTUJ SIĘ
+613|fala odparta
+614|KRÓLOWA SZARAŃCZY!
+615|KRÓLOWA POKONANA
+616|ROBAL DOTARŁ DO TORTU
+617|TORT ZJEDZONY
+618|UPIECZONO NOWY TORT
+619|kawałek
+620|NOWY PRZEDMIOT
+621|Kuchnia uratowana!
+622|Robale dorwały tort
+623|Wszystkie 20 fal odparte, tort cały.
+624|Wskazówka: w pierwszych sekundach postaw 2–3 cukiernice przy torcie i galaretkę przed tosterami, żeby ich nie zjedzono.
+625|Robale
+626|przepis
+627|cukier
+628|fala
+629|Tryb Kuchnia
+630|Robale schodzą do tortu. Wydawaj cukier na przedmioty: cukiernice dają cukier, tostery i czajniki biją, galaretka zatrzymuje. Niektóre przedmioty obok siebie dają premię przepisu.
+631|Cukier
+632|Tort
+633|Szybkość
+634|Szpatułka
+635|Odblokowanie po fali
+636|Przesuń po blacie lub dotknij pola.
+637|Obróć telefon
+638|Kuchnia jest poziomo, przedmioty i robale wyglądają większe.
+639|Graj tak
+640|daje cukier co 10 sekund
+641|strzela serią tostów wzdłuż toru
+642|uzbraja się 8 sekund, potem łapie robala
+643|miotacz ognia na 3 pola przed sobą, pali robale
+644|śnieżki spowalniające robale
+645|strumień pary trafia cały tor, nawet latające
+646|Ślimak
+647|Strzel
+648|WIELKA FALA
+649|TRZASK!
+650|Robale idą z prawej do tortu. Pierwsze wybierają środkowy tor: postaw tam toster. Postaw cukiernice przy torcie i dotykaj spadającego cukru, by go zbierać.
+651|Komary przelatują nad przedmiotami do tortu, a tost ledwo drapie skorupę ślimaka. Użyj na nich czajników i pieprzu.
+652|Strzele mocno gryzą i pryskają kwasem, gdy giną. Trzymaj je z dala od tosterów.
+653|Wybierz kartę przedmiotu, potem dotknij pola.
+654|Wskazówki w grze
+655|Samouczek
+656|Rdzeń jest w środku, mikroby wychodzą z ran na krawędziach. Jeśli rdzeń padnie, przegrywasz. Przetrwaj 25 fal.
+657|Błony
+658|Dotknij pola, by zbudować błonę. Możesz też rysować je palcem. Błony odbijają i zatrzymują mikroby.
+659|Obrońcy
+660|Komórki B strzelają przeciwciałami, węzły chłonne wypuszczają komórki T, makrofagi połykają, spowalniacze hamują.
+661|Energia
+662|Mitochondria dają energię, na glukozie dwa razy więcej. Przycisk fali na górze wzywa falę wcześniej za premię.
+663|Wrogowie
+664|Bakterie się dzielą, grzyby gryzą ściany, pasożyty je przeskakują. Antybiotyki biją bakterie, nie wirusy.
+665|Prowadź batyskaf w dół kanionu i zbieraj kryształy, perły i artefakty.
+666|Tlen i kadłub
+667|Kolumny bąbelków uzupełniają tlen. Nie uderzaj w skały. Wynurzenie ratuje ładunek, śmierć kosztuje 60%.
+668|Chwytaki same łapią znaleziska i biją stworzenia. Skrzynie z wraków otwierają się, gdy zostaniesz blisko.
+669|Sonar ogłusza stworzenia. Chwytaki biją ogłuszone dwa razy mocniej.
+670|Wydawaj kredyty na ulepszenia, bierz kontrakty i czytaj dzienniki zaginionej wyprawy Zorza.
+671|Pełny rząd znika.
+672|Grupy kolorów
+673|4 lub więcej takich samych kryształów obok siebie pęka, nawet gdy rząd nie jest pełny.
+674|Kaskady
+675|Po pęknięciu wszystko wyżej spada i może utworzyć nowy rząd lub grupę. Każde ogniwo mnoży wynik.
+676|Bomby i kamienie
+677|Bomba wysadza kwadrat 3×3. Od poziomu 4 wyrastają rzędy kamieni.
+678|Sterowanie
+679|Przesuwaj w lewo i w prawo, dotknij, by obrócić, przesuń w dół, by zrzucić. Na PC: strzałki, Spacja i C na zapas.
+680|Robale idą z prawej do tortu. Każdy, który dotrze, zjada kawałek. 6 miejsc po 12 poziomów, minigra na 6. i boss na 12.
+681|Cukiernice dają cukier, a kawałki spadają też z góry. Dotknij, by zebrać.
+682|Przedmioty
+683|Przeciągnij kartę na pole. Tostery strzelają, galaretka zatrzymuje, czajniki i pieprz biją cały tor, popcorn wybucha.
+684|Przepisy
+685|Przeciągnij przedmiot na taki sam, by je połączyć: toster + toster = podwójny toster. Przepisy sąsiadów działają zawsze: toster przy pieprzu, galaretka przy cukrze.
+686|Komary i osy przelatują nad przedmiotami. Tost ledwo rani ślimaki. Strzele pryskają kwasem.
+687|Kocioł
+688|BAR
+689|FAST FOOD I GWIAZDKI
+690|Twój własny bar
+691|gotowanie · kariera
+692|Otwórz
+693|Kupuj składniki, rób burgery, pizze i kebaby, zbieraj recenzje i pieniądze. Gwiazdki Michelin odblokowują składniki premium.
+694|Twoja pierwsza zmiana przy kuchence.
+695|Gwiazdki Michelin
+696|pieniądze
+697|Dzień
+698|DZIEŃ
+699|BAR · RANO
+700|Burgery
+701|Pizza
+702|Kebab
+703|Desery
+704|Napoje
+705|Sprzęt
+706|Otwórz bar
+707|KONIEC DNIA
+708|Dzień zakończony
+709|zamknięte
+710|Nowa gwiazdka Michelin!
+711|Nowe składniki premium w sklepie
+712|RECENZJE
+713|Do sklepu
+714|Utarg
+715|Obsłużono
+716|Wyszli głodni
+717|Średnia ocena
+718|Trzy gwiazdki Michelin! Jesteś na szczycie.
+719|Podczas jednej z twoich zmian przyjdzie inspektor Michelin.
+720|Poznasz go po berecie i monoklu. Obsłuż go na 4,5 gwiazdki lub więcej.
+721|Reputacja
+722|do wizyty inspektora Michelin
+723|Dziś nikt nie przyszedł.
+724|Kup składniki i otwórz bar. Drogie składniki podnoszą oceny i ceny.
+725|Najlepsze składniki idą pierwsze. Premium odblokowujesz gwiazdkami Michelin.
+726|Najpierw kup
+727|w zakładce
+728|w magazynie
+729|potrzeba
+730|zwykłe
+731|jakość
+732|masz
+733|Masz
+734|Wyrzuć
+735|Do pieca
+736|Wyjmij
+737|PRZYGOTUJ ZAMÓWIENIE
+738|GOTOWE
+739|pieniądze
+740|Burger
+741|Deser
+742|Napój
+743|Bułka
+744|Kotlet
+745|Ser
+746|Sałata
+747|Pomidor
+748|Sos
+749|Ciasto
+750|Pomidory
+751|Mozzarella
+752|Pepperoni
+753|Pieczarki
+754|Placek
+755|Mięso
+756|Biały sos
+757|Rożek
+758|Czekolada
+759|Pączek
+760|Kubek
+761|Cola
+762|Lemoniada
+763|Kawa
+764|Bułka burgerowa
+765|Maślana brioszka
+766|Wołowina z farmy
+767|Marmurkowa wołowina
+768|Wagyu
+769|Cheddar
+770|Dojrzały cheddar
+771|Świeża lodowa
+772|Młode liście
+773|Pomidor z farmy
+774|Pomidorki koktajlowe
+775|Sos domowy
+776|Sos truflowy
+777|Zakwas
+778|Ciasto 72 h
+779|Sos pomidorowy
+780|Sos z dojrzałych pomidorów
+781|Sos San Marzano
+782|Fior di latte
+783|Mozzarella di bufala
+784|Ostre salami
+785|Prosciutto
+786|Pieczarki
+787|Boczniaki
+788|Borowiki
+789|Cienki placek
+790|Chlebek tandoor
+791|Jagnięcina
+792|Marmurkowa cielęcina
+793|Jagnięcina z węgla
+794|Sos czosnkowy
+795|Sos jogurtowy
+796|Sos kmin-mięta
+797|Rożek waflowy
+798|Rożek rzemieślniczy
+799|Lody śmietankowe
+800|Gelato
+801|Wanilia z Madagaskaru
+802|Lody szafranowe
+803|Czekolada belgijska
+804|Gorzka 70%
+805|Pączek z kremem
+806|Pączek crème brûlée
+807|Cola rzemieślnicza
+808|Cola na cukrze trzcinowym
+809|Lemoniada domowa
+810|Lemoniada yuzu
+811|Arabica
+812|Geisha
+813|Jamaica Blue Mountain
+814|Piec do pizzy
+815|Odblokowuje pizzę
+816|Rożen do kebaba
+817|Odblokowuje kebab
+818|Zamrażarka
+819|Odblokowuje lody i pączki
+820|Ekspres do kawy
+821|Odblokowuje kawę
+822|Drugi grill
+823|Dwa kotlety naraz
+824|Szafa grająca
+825|Goście czekają dłużej
+826|GWIAZDKA MICHELIN!
+827|INSPEKTOR NIEZADOWOLONY
+828|INSPEKTOR WYSZEDŁ
+829|Inspektor Michelin
+830|Każdy gość pokazuje zamówienie w dymku. Złóż danie, dotykając składników na dole, potem dotknij gościa, by podać.
+831|Pizza się piecze. Wyjmij, gdy brzeg jest złoty: dotknij pieca.
+832|Najpierw połóż bułkę, potem przenieś kotlet z grilla na burgera.
+833|Najpierw złóż zamówienie na ladzie, potem dotknij gościa.
+834|Zamawiałem coś innego!
+835|To nie moje zamówienie.
+836|Pomylili zamówienie.
+837|Spalone i gorzkie.
+838|Węgiel zamiast obiadu.
+839|Czuć spaleniznę.
+840|Kotlet surowy w środku!
+841|Niedopieczone, aż strach.
+842|Blada, surowa pizza.
+843|Ciasto niedopieczone.
+844|Brakuje części zamówienia.
+845|Gdzie to, o co prosiłem?
+846|Czegoś brakuje.
+847|Czekałem wieki.
+848|Wolno, ale smacznie.
+849|Bardzo wolna obsługa.
+850|Dodali rzeczy, o które nie prosiłem.
+851|Było coś ekstra, ale zjadłem.
+852|Jak w restauracji!
+853|Czuć składniki premium.
+854|Najlepszy posiłek w tym roku!
+855|Szefie, jesteś geniuszem!
+856|Pyszne, wrócę!
+857|Idealnie!
+858|Szybko i smacznie.
+859|Najlepszy bar w okolicy!
+860|Nieźle.
+861|Dobre, ale może być lepiej.
+862|Przyzwoita przekąska.
+863|Takie sobie.
+864|Nie smakowało mi.
+865|Nie wrócę.
+866|Moje zamówienie nigdy nie przyszło.
+867|Zamówienia
+868|Każdy gość pokazuje zamówienie w dymku. Czeka, aż pasek nad nim się opróżni.
+869|Gotowanie
+870|Dotykaj składników na dole. Smaż kotlety i piecz pizzę, a wyjmuj je, gdy pasek jest w zielonej strefie.
+871|Podawanie
+872|Dotknij gościa. Oceni danie, napisze recenzję, zapłaci i zostawi napiwek, jeśli było świetne.
+873|Składniki
+874|Rano kupuj składniki i sprzęt. Drogie składniki podnoszą oceny i ceny.
+875|Dobre recenzje przyciągają tajnego inspektora w berecie. Obsłuż go na 4,5+ i zdobądź gwiazdkę, która odblokowuje składniki premium.
+876|Gwiazdka Michelin
+877|Zdobądź pierwszą gwiazdkę Michelin
+878|Trzy gwiazdki
+879|Zdobądź trzy gwiazdki Michelin
+880|Pięć gwiazdek
+881|Zakończ zmianę ze średnią 4,8+
+882|Zagraj we wszystkie 6 trybów
+883|=
+884|=
+885|=
+886|=
+887|=
+888|=
+889|=
+890|=
+891|=
+892|=
+893|=
+894|=
+895|=
+896|=
+897|=
+898|=
+899|=
+900|=
+901|=
+902|=
+903|INSPEKTOR CHCE LEPSZYCH SKŁADNIKÓW
+904|Smaczne, ale gwiazdka wymaga składników najwyższej klasy.
+905|=
+906|KOMBO
+907|ZMIANA
+908|Zmiana
+909|Zmiana zakończona
+910|Cel nieosiągnięty
+911|Spróbuj ponownie
+912|Zarobiono
+913|Cel
+914|zarobiono
+915|BAR · PRZED ZMIANĄ
+916|Zacznij zmianę
+917|Uzupełnij do 20
+918|+ bułka
+919|+ placek
+920|+ rożek
+921|dotknij: kotlet na grill
+922|Nikt tego nie zamawiał
+923|Grill
+924|2 kotlety naraz
+925|3 kotlety naraz
+926|4 kotlety, szybciej
+927|Talerze
+928|3 talerze
+929|4 talerze
+930|Automat z napojami
+931|Nalewa colę
+932|Nalewa szybciej
+933|Nalewa bardzo szybko
+934|Lodówka z lemoniadą
+935|Odblokowuje lemoniadę
+936|Maszyna do lodów
+937|Odblokowuje rożki
+938|2 rożki naraz
+939|Piecze szybciej
+940|Przytulna sala
+941|Cierpliwość +15%
+942|Cierpliwość +30%
+943|Cierpliwość +45%
+944|Kasa
+945|Monety zbierają się same
+946|Magazyn jest pełny na pierwszą zmianę. Dotknij składnika, by kupić 5 sztuk tej jakości, a «Uzupełnij» dokupi wszystko, czego brakuje.
+947|Najlepsze składniki idą pierwsze i podnoszą ceny i oceny. Premium odblokowujesz gwiazdkami Michelin.
+948|za
+949|Ten składnik się skończył. Uzupełnij w sklepie przed zmianą.
+950|Najpierw połóż bułkę na talerzu: kotlet idzie na nią.
+951|Nałóż sos pomidorowy i mozzarellę na ciasto, potem dotknij pieca.
+952|Gość w berecie i z monoklem to inspektor Michelin! Obsłuż go szybko najlepszymi składnikami.
+953|Dotykaj skrzynek ze składnikami, by złożyć danie na talerzu. Kotlety smażą się same. Dotknij gotowego dania, a poleci do zamawiającego.
+954|Każdy gość ma dymek z zamówieniem i serca cierpliwości. Każde podane danie oddaje jedno serce.
+955|Dotykaj skrzynek: bułki idą na talerze, kotlety na grill, dodatki na danie. Grill, piec i automat działają same.
+956|Dotknij gotowego dania, a poleci do gościa. Szybkie serie dają kombo. Zbieraj monety z lady, bo miejsce zostanie zajęte.
+957|Przed każdą zmianą uzupełnij zapasy i ulepsz kuchnię. Zarób na 1–3 gwiazdki zmiany i odblokuj następną.
+958|Nie do końca…
+959|Złe składniki.
+960|Chciałem inny dodatek.
+961|Pomieszali dodatki.
+962|Blender
+963|kręci ostrzami i sieka robale na sąsiednich polach
+964|Kręci ostrzami i sieka robale na sąsiednich polach
+965|BŁYSKAWICA!
+966|Tęczowy kryształ pasuje do każdego koloru i pomaga tworzyć grupy.
+967|Kryształ-błyskawica spala cały swój rząd, gdy pęka.
+968|Frytki
+969|Ziemniak
+970|Ziemniaki
+971|Ziemniaki z farmy
+972|Ziemniaki truflowe
+973|Frytkownica
+974|Odblokowuje frytki
+975|Smaży dwie porcje naraz
+976|+ ziemniak
+977|Kronika
+978|PĘTLA ECHA
+979|ODŁAMKI PAMIĘCI
+980|historia Pętli Echa i odłamki pamięci
+981|Wybierz grę
+982|📖 Fabuła
+983|15 pętli, trzy rozdziały ze scenami i zakończenie. Zbieraj odłamki pamięci.
+984|♾ Bez końca
+985|Bez fabuły i końca. Pętle nie ustają, wrogowie rosną w siłę, co 5 pętli przychodzi klątwa.
+986|TRYB BEZ KOŃCA
+987|Kontynuuj
+988|Zacznij
+989|Zapisz i wyjdź
+990|Postęp zapisany
+991|WZNOWIONO
+992|15 pętli, trzy rozdziały ze scenami i zakończenie. Postęp zapisuje się na początku każdej pętli.
+993|Przeciągnij, by płynąć. Podpłyń do łupu, a batyskaf go zbierze. Czerwony przycisk atakuje stworzenia.
+994|Stworzenia ogłuszone sonarem dostają podwójne obrażenia i zostawiają cenne próbki.
+995|KOMÓRKI
+996|ODPORNOŚĆ · ODPRAWA
+997|ODPORNOŚĆ · LAB
+998|Laboratorium
+999|Do chorób
+1000|Gwiazdki chorób odblokowują stałe ulepszenia. Za darmo:
+1001|Wyjść z gry?
+1002|Ta gra nie zostanie zapisana. Zdobyte gwiazdki i postęp zostają.
+1003|Zostań
+1004|Wyjdź
+1005|KIESZONKOWE
+1006|ŚWIATY
+1007|6 gier · jeden świetlik
+1008|Tryby
+1009|Kontynuuj ·
+1010|Wybierz grę. Lum cię przywita i wszystko pokaże.
+1011|Wszystkie zasady
+1012|=
+1013|ODPORNOŚĆ · CHOROBY
+1014|Choroby
+1015|Od przeziębienia do pandemii. Każda choroba trudniejsza od poprzedniej.
+1016|Pokonane choroby:
+1017|Pierwsza choroba: przeziębienie. Powodzenia, odporności.
+1018|obrona · 15 chorób
+1019|Chroń rdzeń przed chorobami, od przeziębienia do pandemii. Buduj błony i komórki obronne, bierz witaminy.
+1020|Witaminy
+1021|W trakcie fal po polu płyną kapsułki. Dotknij, by schować je do apteczki, i bierz, gdy robi się gorąco. C przyspiesza ataki, D zwiększa obrażenia, B daje więcej komórek T, A naprawia błony, E zmniejsza obrażenia, cynk leczy rdzeń, a żelazo daje energię, ale karmi bakterie.
+1022|Ukończone poziomy:
+1023|poziomów
+1024|Odblokuj wszystko (jak po ukończeniu gry)
+1025|KUCHNIA · MAPA
+1026|Do boju!
+1027|Do mapy
+1028|obrona · 6 miejsc · 72 poziomy
+1029|Robale chcą tortu. Stawiaj jedzenie, łącz takie same przedmioty w mocniejsze, przechodź miejsca i pokonuj bossów.
+1030|Warsztat
+1031|Stocznia
+1032|Targ
+1033|+3 miejsca na części
+1034|Ładownia pusta. Części leżą na dnie, we wrakach i skrzyniach.
+1035|Śmierć kosztuje 60% ładunku i kilka części.
+1036|pętla
+1037|· reflektor
+1038|Neutrofil
+1039|Komórka NK
+1040|Limfocyt T pomocniczy
+1041|Eozynofil
+1042|Komórka dendrytyczna
+1043|Komórka plazmatyczna
+1044|Komórka pamięci
+1045|Komórka T
+1046|Komórki T
+1047|Zarzuca sieć NET: łapie wszystkie mikroby wokół, spowalnia je i rani.
+1048|Naturalny zabójca. Bije mocno z daleka, podwójne obrażenia wirusom.
+1049|Dowódca: pobliskie komórki atakują o 30% szybciej i o 20% mocniej.
+1050|Rozsiewa wokół trujące ziarnistości. Potrójne obrażenia pasożytom.
+1051|Zwiadowca: oznacza wszystkie bliskie mikroby (+25% obrażeń) i daje energię za bliskie zabójstwa.
+1052|Fabryka przeciwciał: salwa w kilka celów naraz.
+1053|Pamięta dawne choroby: wszystkie komórki biją o 12% mocniej (do 3 komórek).
+1054|Promień sieci
+1055|Wzmacnia komórki w promieniu
+1056|Promień wybuchu
+1057|Promień oznaczania
+1058|za bliskie zabójstwo
+1059|przeciwciał na salwę
+1060|Wszystkie komórki
+1061|obrażenia
+1062|co
+1063|UKRYTE
+1064|Wyleczono
+1065|Kieszonkowe Światy
+1066|Kieszonkowe
+1067|Światy
+1068|Start
+1069|Sklep
+1070|Idź
+1071|Osiągnięcia
+1072|Magiczny kocioł
+1073|gotowanie · 120 przepisów
+1074|Wrzucaj składniki do kotła, pilnuj ognia i mieszaj. Odkrywaj przepisy z całego świata i zdobywaj rzadkie dania.
+1075|Do kotła
+1076|Kocioł czeka na pierwsze składniki.
+1077|Zjazd z gór
+1078|rower · zjazd bez końca
+1079|Zjeżdżaj z gór: skocznie, wąwozy, mosty i błoto. Ulepszaj rowery, rób salta i wykonuj zadania.
+1080|Jedź
+1081|Jazda!
+1082|Szlak czeka na twój pierwszy zjazd.
+1083|Rekord
+1084|rekord
+1085|iskry
+1086|GARAŻ
+1087|Rowery
+1088|Lakier
+1089|Kolarz
+1090|DOKĄD
+1091|Wróć do garażu
+1092|Kamyki strumienia
+1093|zen · łączenie · 12 kamieni
+1094|Łącz takie same kamyki w rzadkie klejnoty. Zbierają rosę nawet przy zamkniętej grze. Słuchaj strumienia i łap świecące ryby.
+1095|Do strumienia
+1096|Książka
+1097|Torba
+1098|Gotuj
+1099|Przeciągnij, by płynąć. Podpłyń do łupu, a batyskaf go zbierze. Czerwony przycisk atakuje stworzenia. «Wynurz się» ratuje ładunek, śmierć kosztuje 60%.
+1100|Szlak
+1101|Strumień
+1102|Prezenty
+1103|poziom
+1104|odblokowanie w pętli
+1105|Stroje dla Luma i twojego bohatera. Diamenty dają misje, prezenty i osiągnięcia.
+1106|Ukończone poziomy
+1107|Dziennik Zorzy
+1108|+15 zdrowia na stopień
+1109|+8% obrażeń na stopień
+1110|Lekkość
+1111|+5% szybkości na stopień
+1112|+1 losowanie na stopień
+1113|Echa biją o 8% mocniej na stopień
+1114|Przyciąganie
+1115|+15% promienia zbierania na stopień
+1116|Ty
+1117|Strażnik
+1118|Cześć! Jestem Lum, świetlik. Jesteś duchem lasu i właśnie się obudziłeś.
+1119|Gdzie jestem? Co się dzieje?
+1120|Nasz las wpadł w pułapkę czasu. Co 20 sekund czas się cofa. Nazywamy to pętlą.
+1121|Ale nie zaczynasz od zera! Twoja poprzednia droga staje się echem, twoją kopią. Biegnie i strzela razem z tobą.
+1122|Fioletowi Łowcy niszczą echa. Chroń kopie i bij najpierw Łowców.
+1123|A jak się stąd wydostać?
+1124|Przejdź 15 pętli i rozbij Serce pętli. Strzeże go Strażnik. Wtedy czas znów popłynie.
+1125|Jesteśmy na Bagnie. To druga część lasu, a wrogowie są tu silniejsi.
+1126|Dziwne… Mam wrażenie, że już tu byłem.
+1127|Byłeś. Jesteśmy tobą z dawnych prób. Przechodziłeś tędy wiele razy.
+1128|To czemu nic nie pamiętam?
+1129|Pętla wymazuje pamięć. Ale każda nowa pętla oddaje jej kawałek. To odłamki pamięci.
+1130|Zbieraj je! Opowiadają, kto uwięził las i dlaczego. Przeczytasz je w Kronice.
+1131|Oto Ruiny, samo serce lasu. Strażnik jest przed nami.
+1132|Stój, duchu. To ja zamknąłem las w pętli.
+1133|Nadciągała Zgnilizna, mroczna choroba pożerająca drzewa. Póki czas stoi, nie może się zbliżyć.
+1134|Ale w pętli las nie żyje. Ranek nie nadchodzi, kwiaty nie rosną.
+1135|Jeśli rozbijesz Serce pętli, czas znów ruszy. Na pewno jesteś gotów?
+1136|Jestem. Las pokona Zgniliznę, jeśli będziemy razem.
+1137|Serce rozbite. Pętla się skończyła.
+1138|Patrz, słońce! Pierwszy świt od stuleci!
+1139|A Zgnilizna?
+1140|Twoje echa weszły w ziemię i wyrosły nowymi drzewami. Ich światło przegoni Zgniliznę.
+1141|Dziękuję, duchu. Zbyt długo bałem się jutra.
+1142|TWOJA OBRONA
+1143|TO NURKOWANIE
+1144|TA GRA
+1145|TA ZMIANA
+1146|TWOJA KUCHNIA
+1147|TEN ZJAZD
+1148|TWÓJ STRUMIEŃ
+1149|Brak ulepszeń
+1150|Zbieraj kryształy PD: na każdym poziomie wybierasz nową umiejętność.
+1151|Bez końca: pętla {0}
+1152|pętla {0}
+1153|najlepsza fala
+1154|fala {0}
+1155|rekord głębokości
+1156|najlepszy wynik
+1157|ukończone poziomy
+1158|najlepszy zjazd
+1159|książka przepisów
+1160|najlepszy kamień
+1161|Najlepszy kamień: poziom
+1162|rosa
+1163|· prezenty strumienia
+1164|Strumień czeka na pierwsze kamyki.
+1165|wrogów
+1166|czas
+1167|Zwycięstwo zapisane. Opuść las albo zostań w nieskończonej pętli: twój rekord pętli trwa dalej.
+1168|Wrogowie rosną w siłę, klątwa co 5 pętli
+1169|STAŁE
+1170|Klejnoty dają gry, misje i prezenty. Kupione tu ulepszenia działają we wszystkich kolejnych grach.
+1171|klejnoty
+1172|Ulepszono
+1173|potrzeba
+1174|Graj!
+1175|Gracz
+1176|Nowy świat:
+1177|Świat dnia:
+1178|Odbierz!
+1179|fal
+1180|maks. komórek
+1181|typy komórek
+1182|Zadanie gwiazdkowe:
+1183|Weź {0} typy obrońców. Błony są zawsze dostępne.
+1184|Odblokowanie po
+1185|Płynie kapsułka witaminy! Dotknij, zanim się rozpuści: trafi do apteczki w lewym dolnym rogu.
+1186|APTECZKA PEŁNA
+1187|To witamina. Trafiła do apteczki w lewym dolnym rogu. Dotknij, gdy robi się gorąco: wzmocni obronę na kilka sekund.
+1188|LIMIT KOMÓREK:
+1189|komórki
+1190|Ulepsz
+1191|Maks. poziom
+1192|Rysuj
+1193|Sprzedaj
+1194|Jeszcze nic
+1195|Stawiaj błony i komórki obronne: pojawią się tutaj.
+1196|Zwycięstwo
+1197|Rdzeń powyżej 70%
+1198|zdobyta gwiazdka
+1199|nie wykonano
+1200|odblokowano nową komórkę
+1201|ukończono
+1202|Obrona upadła
+1203|Poziom {0}: {1}. Wskazówka: otocz rdzeń błonami, zostaw przejście i postaw tam komórki B i spowalniacze.
+1204|Bez antybiotyku
+1205|Bez gorączki
+1206|Weź {0} witamin(y)
+1207|Najwyżej {0} komórek (ściany się nie liczą)
+1208|Wezwij falę wcześniej {0} razy
+1209|Poz
+1210|Relikt
+1211|Perła
+1212|Kryształ
+1213|wszystko odzyskane
+1214|część stracono
+1215|zatonął
+1216|Buduj ulepszenia z części. Moduły pasują do każdego batyskafu.
+1217|Gotowe batyskafy. Kup raz i wybieraj, którym nurkować.
+1218|Sprzedaj zbędne części za kredyty.
+1219|kadłub
+1220|szybkość
+1221|ładownia
+1222|NA POKŁADZIE
+1223|Wybierz
+1224|Kup
+1225|Stragan pusty
+1226|Części leżą na dnie, we wrakach i skrzyniach. Wynieś je i sprzedaj zbędne.
+1227|Kupiec płaci
+1228|W ładowni
+1229|szt.
+1230|Łączna wartość
+1231|kr za sztukę
+1232|światło
+1233|CIOS
+1234|UGRYZIENIE
+1235|RAKIETY
+1236|SALWA
+1237|Batyskaf sam strzela rakietami w pobliskie stworzenia. Czerwony przycisk odpala dodatkową salwę.
+1238|Część! Wynurz się, by ją zatrzymać. W przystani części zamieniają się w ulepszenia.
+1239|Ładownia pełna
+1240|Ładownia pełna. Wynurz się, by rozładować części, albo kup batyskaf z większą ładownią.
+1241|Dron pomocnik lata po kanionie, szuka części i je przynosi.
+1242|Kontrakty
+1243|Zorza
+1244|Wynurz się! Mało O₂
+1245|Ładownia pełna!
+1246|WSZYSTKO ODBLOKOWANE
+1247|BŁYSKAWICA ×{0}!
+1248|GOLEM!
+1249|Kamienny golem! Rzuca twoimi kryształami na chybił trafił. Czasem z chaosu wychodzi kaskada.
+1250|Twoja najlepsza gra!
+1251|POZIOM {0} · RZĘDY {1}
+1252|pusto
+1253|PUNKTY
+1254|RZĘDY
+1255|Dojdź do pętli {0} w Echu
+1256|Pokonaj {0} wrogów w Echu
+1257|Przetrwaj {0} fal w Odporności
+1258|Zniszcz {0} mikrobów
+1259|Zanurz się na {0} m w Głębi
+1260|Wynieś ładunek za {0} kredytów
+1261|Zdobądź {0} pkt w Kaskadzie
+1262|Usuń {0} rzędów w Kaskadzie
+1263|Zrób kaskadę ×{0}
+1264|Przetrwaj {0} fal robali w Kuchni
+1265|Przegoń {0} robali
+1266|Ugotuj {0} dań w Kotle
+1267|Przejedź {0} m na Szlaku
+1268|Zrób {0} salt w jednym zjeździe
+1269|Zarób {0} monet na sprzedaży dań
+1270|Zagraj w {0} różne tryby
+1271|Graj {0} minut
+1272|misja wykonana
+1273|Misja wykonana
+1274|Wszystkie misje dnia!
+1275|Premia +{0} ◆ · seria {1}
+1276|osiągnięcia
+1277|za misje i osiągnięcia
+1278|Prezent dnia
+1279|Odbierz
+1280|Wróć jutro
+1281|dowolny tryb
+1282|zrobione
+1283|Wszystkie trzy: jeszcze <b>+{0} ◆</b>. Seria dni: <b>{1}</b>. Nowe misje za {2} h.
+1284|Pokonane choroby
+1285|Najlepsza fala
+1286|Rekord głębokości
+1287|Kredyty
+1288|Najlepszy wynik
+1289|Znalezione przepisy
+1290|Najlepszy zjazd
+1291|Najlepszy kamień
+1292|Gier tutaj
+1293|min
+1294|Rozegrane gry
+1295|Czas gry
+1296|h
+1297|Serie dzienne
+1298|Ostatnio:
+1299|Jeszcze nic: wszystko przed tobą
+1300|Zwykłe
+1301|Legenda
+1302|Twój wygląd
+1303|Bez czapki
+1304|Kolekcja
+1305|Założone
+1306|Załóż
+1307|Podstawowe
+1308|Zdejmij
+1309|Za mało klejnotów
+1310|Wykonuj misje i otwieraj prezenty
+1311|Kupiono!
+1312|Nowy poziom
+1313|Nagroda za poziom
+1314|Następny poziom
+1315|graj, wykonuj misje, zdobywaj osiągnięcia
+1316|Wracaj codziennie: duży prezent 7. dnia
+1317|Wróć jutro
+1318|Skrzynia Luma
+1319|Lum zbiera klejnoty w lesie. Otwieraj skrzynię co 4 godziny
+1320|Nagrody za poziomy
+1321|Rozegraj {0} gier
+1322|Zagraj w {0} różnych światach
+1323|Wykonaj wszystkie misje dnia {0} razy
+1324|Misje tygodnia
+1325|reset za
+1326|d
+1327|tydzień
+1328|odebrano
+1329|Misja tygodnia
+1330|Prosta grafika
+1331|Żeby gra działała płynnie. Można zmienić w Ustawieniach.
+1332|BOSS:
+1333|Robale idą z prawej do tortu. Pierwsze wybierają środkowy tor: postaw tam toster. Postaw cukiernice przy torcie i dotykaj spadającego cukru.
+1334|· PRZYGOTUJ SIĘ
+1335|· za
+1336|Pierwsza fala
+1337|Idą kolejne
+1338|PRZEPIS:
+1339|GARNEK ZAŁOŻONY
+1340|POŁĄCZENIE:
+1341|BOSS!
+1342|OSTATNIA FALA
+1343|+25 · fala odparta
+1344|Fuj!
+1345|Robale zjadają przedmioty. Chroń je galaretką z przodu.
+1346|TORT ZOSTAŁ ZJEDZONY
+1347|POKONANY
+1348|TRZASK!
+1349|SZARŻA!
+1350|CESARZOWA WPADA W SZAŁ
+1351|Pancerz!
+1352|POZIOM UKOŃCZONY
+1353|Robale dotarły do tortu
+1354|nowe połączenie
+1355|nowy przedmiot
+1356|Spróbuj ponownie
+1357|pokonane robale
+1358|uratowane torty
+1359|Ukończ poprzednie miejsce, by otworzyć to.
+1360|Fale:
+1361|, boss przychodzi w ostatniej.
+1362|WROGOWIE
+1363|Nagroda:
+1364|Zagraj ponownie
+1365|Weź do 8 przedmiotów:
+1366|Łączenie: przeciągnij przedmiot na taki sam
+1367|Wrzucaj składniki do garnka. Łącz je jak w prawdziwym przepisie: burak + kapusta + ziemniak = barszcz.
+1368|przepisów w książce
+1369|Brak składników
+1370|Kup na targu albo weź darmowy koszyk.
+1371|Koszyk za
+1372|Weź koszyk
+1373|dodaj składniki
+1374|to jeszcze nie przepis
+1375|nowy przepis?
+1376|Koszyk rolnika
+1377|Trzymaj ogień w zielonej strefie: dotknij Drewno. I mieszaj: rysuj palcem kółka w garnku. Bez mieszania się przypala!
+1378|Gotowanie
+1379|Jakość
+1380|Wymieszane
+1381|Przypalone
+1382|Mieszaj!
+1383|Wolno
+1384|Dobrze
+1385|Nie
+1386|Trochę
+1387|Czuć spaleniznę
+1388|Pali się!
+1389|Idealnie! Dalej
+1390|Słaby ogień: dołóż drewna
+1391|Za gorąco!
+1392|Mieszaj! Rysuj kółka w garnku
+1393|Pali się! Mieszaj szybciej!
+1394|PORAŻKA
+1395|Garnek się przegrzał bez mieszania. Trzymaj ogień w strefie i mieszaj.
+1396|Nie ma takiego przepisu. Próbuj połączeń prawdziwych dań.
+1397|NOWY PRZEPIS · +1% SZCZĘŚCIA
+1398|REKORD
+1399|IDEALNIE
+1400|Ogień w strefie
+1401|wymieszane
+1402|zbędne
+1403|szczęście
+1404|ugotowane dania
+1405|Nowy kocioł!
+1406|· lepiej trzyma ciepło, +szczęście
+1407|Nowe miejsce!
+1408|Natchnienie!
+1409|szczęście do
+1410|Złote danie!
+1411|· cena ×3, efekt ×2
+1412|Żeliwny kocioł
+1413|5. miejsce
+1414|Srebrny kocioł
+1415|6. miejsce
+1416|Złoty kocioł
+1417|Gwiezdny kocioł
+1418|znalezione dania
+1419|Szczęście szefa
+1420|efekt
+1421|Każde nowe danie: +1% szczęścia. Złota wersja: jeszcze +2%.
+1422|Dotknij dania, by zobaczyć jego rekord.
+1423|Podpowiedź:
+1424|i
+1425|więcej
+1426|ugotowano
+1427|Połącz 3 ×
+1428|→ Złote danie: statystyki +10, cena ×3
+1429|Zjedz
+1430|Torba pusta. Odkładaj tu dania, by sprzedać je później, albo połącz 3 takie same w złotą wersję.
+1431|Gotowe za
+1432|Za darmo: 5–6 składników
+1433|odblokowanie na
+1434|dania
+1435|Najpierw wrzuć składniki: dotknij ich na dole.
+1436|Salto w tył
+1437|Salto w przód
+1438|{0} s w powietrzu w jednym skoku
+1439|Zbierz {0} monet
+1440|{0} m bez upadku
+1441|Wheelie {0} s
+1442|Osiągnij {0} km/h
+1443|Kombo ×{0}
+1444|Przeskocz {0} dziur
+1445|{0} idealnych lądowań
+1446|Przejedź przez błoto
+1447|ZADANIE WYKONANE!
+1448|Gaz i hamulec po prawej, przechył po lewej. Upadasz tylko, gdy kolarz dotknie ziemi ciałem lub głową.
+1449|Obróć telefon, by widzieć więcej szlaku.
+1450|przejechano
+1451|SALTO W TYŁ
+1452|SALTO W PRZÓD
+1453|· kombo ×
+1454|LOT
+1455|AŁA!
+1456|WHEELIE
+1457|PUNKT KONTROLNY
+1458|JESZCZE RAZ
+1459|życia:
+1460|TURBO!
+1461|Nowy rekord!
+1462|Zjazd zakończony
+1463|Dystans
+1464|Salta
+1465|Maks. prędkość
+1466|=
+1467|szlak
+1468|zadania
+1469|dystans
+1470|Razem
+1471|Odblokowano nowy szlak
+1472|Magnetyczne zawieszenie z przodu i z tyłu
+1473|Amortyzatory z przodu i z tyłu
+1474|Tylko przedni widelec
+1475|Bez amortyzatorów
+1476|Jedziesz na
+1477|Jedź na
+1478|Kup za
+1479|Brakuje ci jeszcze
+1480|monet: zbieraj je na szlaku
+1481|▲ lepiej, ▼ gorzej niż twój rower
+1482|Odblokowanie: najlepszy zjazd
+1483|Rekord tutaj:
+1484|Jeszcze nie przejechano: w drogę!
+1485|Wybrano
+1486|Ulepszenia dla
+1487|Sylwetka
+1488|Koszulka
+1489|Kask
+1490|Przymiarka:
+1491|Twój rower
+1492|w «
+1493|Odłamek pamięci
+1494|Zobacz
+1495|jeszcze nieodblokowane
+1496|Od nowa
+1497|Kontynuuj · pętla
+1498|Odłamki {0}/15 · rekord: pętla {1}{2}
+1499|Rekord: pętla {0}
+1500|Jeszcze nie grano
+1501|Kontynuuj od pętli
+1502|{0} h {1} min
+1503|{0} min
+1504|Przeciągnij kamień na taki sam, by stworzyć nowy klejnot. Kamienie zbierają rosę nawet przy zamkniętej grze.
+1505|prezenty strumienia
+1506|Brak miejsca: połącz kilka kamieni
+1507|Za mało rosy
+1508|PREZENT STRUMIENIA
+1509|NOWY KAMIEŃ ·
+1510|Ulepszenia przyspieszają strumień i dodają blasku. Czasem przepływa świecąca ryba: dotknij jej!
+1511|Połącz kamienie: {0} z {1}
+1512|Stwórz {0}
+1513|Zrób kombo ×{0}
+1514|Przebij bąbelki: {0} z {1}
+1515|Złap gości: {0} z {1}
+1516|KOMBO ×
+1517|Z dna unoszą się bąbelki. Dotknij, by je przebić i zdobyć rosę!
+1518|Na pustym kamieniu usiadła żaba. Dotknij jej po prezent!
+1519|Ważka! Dotknij, zanim odleci: rosa i szybkość.
+1520|DESZCZ · WIĘCEJ KAMYKÓW
+1521|WAŻKA · ×2 PRZEZ 20 S
+1522|PREZENT ŻABY ·
+1523|Cel osiągnięty
+1524|CEL
+1525|Świecąca ryba! Dotknij jej: duży prezent rosy i ×2 przez pół minuty.
+1526|=
+1527|ROSA
+1528|WRZUĆ KAMYK
+1529|strumień przyniesie jeden · {0}s
+1530|brak miejsca: połącz kamienie
+1531|KOLEKCJA
+1532|Jeszcze nie znaleziono
+1533|GDY CIĘ NIE BYŁO
+1534|strumień szumiał przez {0} i zbierał rosę
+1535|ODBIERZ
+1536|ŚWIECĄCA RYBA · ×2
+1537|Roguelite · pętle czasu
+1538|Cześć! Jestem Lum, świetlik. Wszystko ci pokażę. To jest Pętla Echa.
+1539|Przeciągnij palcem, by biec. Strzelasz sam, tylko trzymaj się z dala od wrogów.
+1540|Co 20 sekund czas się cofa. Twoja poprzednia droga staje się echem: kopią, która biegnie i strzela obok ciebie.
+1541|Fioletowi Łowcy niszczą echa. Bij ich najpierw, by zachować sojuszników.
+1542|Zbieraj kryształy doświadczenia. Na każdym poziomie wybierasz ulepszenie.
+1543|Fabuła ma 15 pętli i zakończenie, Bez końca nie kończy się nigdy. Powodzenia!
+1544|To jest Odporność. Chronisz rdzeń w środku przed mikrobami. Zaczynamy od przeziębienia.
+1545|Dotknij pustego pola, a pojawi się menu. Wybierz, co zbudować: komórka B strzela przeciwciałami.
+1546|Mitochondrium daje energię. Postaw je na żółtej glukozie, by mieć dwa razy więcej.
+1547|Błony to ściany. Mikroby je omijają lub przegryzają. Poprowadź je długą drogą przed obrońcami.
+1548|W trakcie fal płyną kapsułki witamin. Dotknij, by je zebrać, i weź jedną, gdy robi się gorąco.
+1549|Każda choroba odblokowuje nowe komórki i gwiazdki. Przed poziomem wybierz, kogo zabrać.
+1550|To jest Głębia. Schodzisz batyskafem do ciemnego kanionu po skarby.
+1551|Przeciągnij, by płynąć. Podpłyń do łupu, a batyskaf go zbierze.
+1552|Pilnuj tlenu. Kolumny bąbelków go uzupełniają. Staraj się nie uderzać w skały.
+1553|Sonar ogłusza pobliskie stworzenia, a czerwony przycisk atakuje.
+1554|Wynurz się na czas, by zachować ładunek i części. W przystani buduj ulepszenia z części i kupuj nowe batyskafy.
+1555|To jest Kaskada. Z góry spadają kryształowe klocki.
+1556|Przesuwaj w lewo i w prawo, dotknij, by obrócić, przesuń w dół, by zrzucić.
+1557|Pełny rząd się usuwa. A 4 takie same kryształy obok siebie pękają nawet bez rzędu.
+1558|Po pęknięciu wszystko wyżej spada. Łańcuchy kaskad mnożą wynik.
+1559|Bomba wysadza kwadrat 3×3, a od poziomu 4 z dołu rosną kamienie. Nie pozwól im dojść do góry!
+1560|To jest Kuchnia. Robale idą z prawej do tortu, a ty bronisz go jedzeniem.
+1561|Cukiernice dają cukier, a kawałki spadają z góry. Dotknij, by je zebrać: wszystko kosztuje cukier.
+1562|Przeciągnij kartę na pole. Toster strzela, galaretka zatrzymuje, pieprz pali.
+1563|Przeciągnij przedmiot na taki sam, by je połączyć: dwa tostery stają się podwójnym tosterem.
+1564|Mapa ma 6 miejsc po 12 poziomów. Minigra na 6., boss na 12. Naprzód, szefie!
+1565|To jest Szlak, zjazd z gór przez łąki, lasy, kaniony i śnieg.
+1566|Gaz i hamulec po prawej, przechył po lewej. Trzymaj równowagę na nierównym terenie.
+1567|Ląduj na zboczu oboma kołami. Lądowanie na płaskim z dużej wysokości to upadek!
+1568|Monety i zadania dają pieniądze. W garażu kupuj rowery, ulepszenia i lakier.
+1569|Łuki to punkty kontrolne. Masz trzy życia na zjazd.
+1570|To jest Strumień. Tu nie trzeba się spieszyć: słuchaj wody i zbieraj kamienie.
+1571|Przeciągnij kamień na taki sam, by połączyć je w rzadszy i piękniejszy.
+1572|Jest 12 kamieni, od kamyka do Serca strumienia. Rzadsze zbierają więcej rosy.
+1573|Czasem przepływa świecąca ryba. Dotknij jej, by na chwilę podwoić rosę.
+1574|Rosa zbiera się nawet przy zamkniętej grze. Wydawaj ją na kamyki i ulepszenia.
+1575|To jest Kocioł. Prawdziwe gotowanie: łącz składniki jak w życiu.
+1576|Wrzucaj składniki. Burak, kapusta i ziemniak dają barszcz. Jajko i mleko omlet. Odkrywaj przepisy sam!
+1577|Podczas gotowania pilnuj ognia: dotykaj Drewno, by trzymać ciepło w zielonej strefie.
+1578|I mieszaj! Rysuj kółka w garnku. Bez mieszania wszystko się przypali.
+1579|Im lepiej gotujesz, tym wyższa ranga. Odkrywaj przepisy w Książce, by zdobyć szczęście i nowe kotły.
+1580|Roguelite: twoje echo walczy obok ciebie
+1581|Obrona: 15 chorób, od przeziębienia do pandemii
+1582|Nurkuj po skarby, buduj batyskafy
+1583|Łamigłówka z łańcuchami kryształów
+1584|Broń tortu przed robalami: 72 poziomy
+1585|Gotuj magiczne dania, zbieraj rzadkie
+1586|Zjazd z gór: triki i ulepszenia
+1587|Zen: łącz kamyki w klejnoty
+1588|Cześć! W co dziś gramy?
+1589|Witaj z powrotem! Tęskniłem.
+1590|Dotknij Tryby i wybierz grę. Wszystko ci pokażę!
+1591|Świetny dzień na nowy rekord!
+1592|Wschodząca gwiazda
+1593|Osiągnij poziom gracza 5
+1594|Legenda światów
+1595|Osiągnij poziom gracza 10
+1596|Pierwszy strój
+1597|Kup coś w sklepie
+1598|Fashionistka
+1599|Kup 6 rzeczy w sklepie
+1600|Łowca skarbów
+1601|Otwórz 10 skrzyń Luma
+1602|Tydzień bohatera
+1603|Wykonaj wszystkie misje tygodnia
+1604|Podróżnik
+1605|Zagraj we wszystkie 8 światów
+1606|Pierwszy krok
+1607|Rozegraj pierwszą grę
+1608|Złota rączka
+1609|Zagraj w 4 różne tryby
+1610|Stały bywalec
+1611|Rozegraj 50 gier
+1612|Cała godzina
+1613|Graj 60 minut
+1614|Dyscyplina
+1615|Wykonaj wszystkie misje dnia 3 razy
+1616|Rozdział I
+1617|Dojdź do pętli 5
+1618|Głębiej
+1619|Dojdź do pętli 10
+1620|Pęknięta pętla
+1621|Ukończ Pętlę Echa
+1622|Pokonaj 2000 wrogów w Echu
+1623|Mocna odporność
+1624|Przetrwaj 10 fal
+1625|Zdrowy!
+1626|Ukończ poziom Pełna odporność z 25 falami
+1627|Czyściciel
+1628|Zniszcz 1500 mikrobów
+1629|Zanurz się na 300 m
+1630|Otchłań
+1631|Zanurz się na 700 m
+1632|Doświadczony pilot
+1633|Zrób 15 nurkowań
+1634|Szlifierz klejnotów
+1635|Zdobądź 10 000 pkt w Kaskadzie
+1636|Reakcja łańcuchowa
+1637|Zrób kaskadę ×4
+1638|Prędkość światła
+1639|Osiągnij poziom 8 w Kaskadzie
+1640|Puste pole
+1641|Całkowicie wyczyść pole Kaskady
+1642|Szef kuchni
+1643|Ukończ 10 poziomów Kuchni
+1644|Tort uratowany
+1645|Ukończ wszystkie 72 poziomy Kuchni
+1646|Kucharz
+1647|Znajdź wszystkie 3 przepisy w jednej grze
+1648|Epickie danie
+1649|Ugotuj epickie danie w Kotle
+1650|Mityczny szef
+1651|Ugotuj mityczne danie
+1652|Ranga S
+1653|Zdobądź danie z rangą S
+1654|Kilometr
+1655|Przejedź 1000 m w jednym zjeździe
+1656|Potrójne salto
+1657|Zrób potrójne salto w jednym skoku
+1658|Korona
+1659|Kapelusz maga
+1660|Cylinder
+1661|Wianek
+1662|Czapka żołędź
+1663|Kokarda
+1664|Turkus
+1665|Szkarłat
+1666|Fiolet
+1667|Róż
+1668|Złoto
+1669|Noc
+1670|Pomarańcz
+1671|Niebo
+1672|Trawa
+1673|Gładki
+1674|Liście
+1675|Ogień
+1676|Tęcza
+1677|Czapki Luma
+1678|Szalik Luma
+1679|Szalik bohatera
+1680|Ramki
+1681|Kręgle z klopsików
+1682|Taśmociąg
+1683|Packa
+1684|Epickie
+1685|Legendarne
+1686|Mityczne
+1687|Marchew
+1688|Cebula
+1689|Czosnek
+1690|Kapusta
+1691|Burak
+1692|Ogórek
+1693|Papryka
+1694|Bakłażan
+1695|Koperek
+1696|Pietruszka
+1697|Szczypiorek
+1698|Bazylia
+1699|Mięta
+1700|Grzyb
+1701|Kurka
+1702|Trufla
+1703|Chili
+1704|Smocze chili
+1705|Mąka
+1706|Ryż
+1707|Makaron
+1708|Kluski
+1709|Jajko
+1710|Mleko
+1711|Masło
+1712|Śmietanka
+1713|Kurczak
+1714|Wołowina
+1715|Bekon
+1716|Ryba
+1717|Łosoś
+1718|Krewetka
+1719|Jabłko
+1720|Cytryna
+1721|Borówka
+1722|Truskawka
+1723|Miód
+1724|Wanilia
+1725|Szafran
+1726|Księżycowy owoc
+1727|Gwiezdna sól
+1728|Jajo feniksa
+1729|Kryształ pryzmat
+1730|Warzywa
+1731|Zioła
+1732|Przyprawy
+1733|Zboża
+1734|Nabiał
+1735|Owoce
+1736|Słodkie
+1737|Magia
+1738|Dziwny wywar
+1739|Przypalona breja
+1740|Miedziany kocioł
+1741|Smak
+1742|Sytość
+1743|Aromat
+1744|Podanie
+1745|Cukinia
+1746|Dynia
+1747|Kukurydza
+1748|Groszek
+1749|Brokuł
+1750|Szpinak
+1751|Rzodkiewka
+1752|Batat
+1753|Kolendra
+1754|Imbir
+1755|Boczniak
+1756|Shiitake
+1757|Banan
+1758|Mango
+1759|Wiśnia
+1760|Kokos
+1761|Ananas
+1762|Kwaśna śmietana
+1763|Twaróg
+1764|Wieprzowina
+1765|Parówki
+1766|Krab
+1767|Kasza gryczana
+1768|Płatki owsiane
+1769|Chleb
+1770|Orzechy
+1771|Cynamon
+1772|Sos sojowy
+1773|Curry w proszku
+1774|Alpejska łąka
+1775|Bór sosnowy
+1776|Czerwony kanion
+1777|Jesienny gaj
+1778|Śnieżny stok
+1779|Grań o zachodzie
+1780|Nocny las
+1781|Wulkan
+1782|Łagodne wzgórza i skocznie. Tu wszyscy zaczynają
+1783|Gęste sosny: zwalone pnie, korzenie i kałuże
+1784|Czerwone urwiska, jary i mosty nad rzeką
+1785|Złoty gaj: dołki i spadające liście
+1786|strome zjazdy
+1787|Stok narciarski: strome zjazdy i bramki slalomu
+1788|duże skoki
+1789|Grań w zachodzie słońca: najdłuższe skoki
+1790|Nocny las: świetliki, świecące grzyby i latarnia
+1791|Zbocze wulkanu: lawa w dziurach i popiół w powietrzu
+1792|Miejski
+1793|Tylko dla frajdy
+1794|Darmowy, łatwy w prowadzeniu
+1795|Bez amortyzatorów: czujesz każdy wybój
+1796|Hardtail
+1797|Dla początkujących
+1798|Widelec i przyczepne opony
+1799|Sztywny tył, wolne salta
+1800|=
+1801|Dla prędkości
+1802|Najszybszy na gładkim szlaku
+1803|Ślizga się na skale i błocie, sztywny
+1804|=
+1805|Lekki wspinacz
+1806|Szybko przyspiesza, miękki z przodu i z tyłu
+1807|Mały skok: duże skoki bolą
+1808|Wszechstronny
+1809|Dobry wszędzie, najlepsze salta
+1810|Bez słabych stron, ale i bez rekordów
+1811|=
+1812|Na kamienie
+1813|Duży skok połyka kamienie i korzenie
+1814|Cięższy pod górę
+1815|=
+1816|Na duże dropy
+1817|Wybacza najgorsze lądowania
+1818|Ciężki: wolny pod górę, trudniejsze salta
+1819|Magnetyczny
+1820|Superrower
+1821|Samoregulujące zawieszenie, bardzo szybki
+1822|Bardzo drogi
+1823|Składak miejski
+1824|Bez amortyzacji: każdy wybój bije w kierownicę. Małe koła, wysoka kierownica, bagażnik
+1825|Przedni widelec, sztywny tył. Opony z klockiem i hamulce tarczowe
+1826|Rower gravel
+1827|Cross-country
+1828|Lekki full: szybki pod górę, mały skok
+1829|Wszechstronny: skoki, korzenie i salta
+1830|Duży skok i lepkie opony: leci przez kamienie
+1831|Podwójna półka, ogromny skok: wybacza wszystko, ciężki pod górę
+1832|Prototyp magnetyczny
+1833|Magnetyczne zawieszenie dopasowuje się do każdego uderzenia i nigdy nie dobija
+1834|Przerzutki
+1835|maks. prędkość
+1836|Pedały
+1837|Opony
+1838|Amortyzatory
+1839|miękkie lądowania
+1840|Fabryczny
+1841|Czerwony
+1842|Niebieski
+1843|Limonka
+1844|Matowa czerń
+1845|Biały
+1846|Fioletowy
+1847|Chrom
+1848|Żółty
+1849|Zielony
+1850|Moro
+1851|Czarny
+1852|Neon
+1853|Sportowiec
+1854|Nowicjusz
+1855|Kurier
+1856|Weteran
+1857|Rowerzysta miejski
+1858|Zjazdowiec
+1859|Nocny jeździec
+1860|Mistrz
+1861|Freerider
+1862|Czas w powietrzu
+1863|Monety
+1864|Bez upadku
+1865|Wheelie
+1866|Dziury
+1867|Lądowania
+1868|Błoto
+1869|Rozdział I · Las
+1870|Rozdział II · Bagno
+1871|Rozdział III · Ruiny
+1872|Finał · Świt
+1873|Las żył zwyczajnie: za dnia słońce, nocą księżyc.
+1874|Pewnego dnia przyszła Zgnilizna, mroczna choroba pożerająca drzewa.
+1875|Łowcy służą pętli. Wymazują wszystko, co zbędne, nawet twoje echa.
+1876|Świetlik Lum zawsze był przy mnie, świecąc w ciemności.
+1877|Strażnik to pradawny obrońca lasu. Nie jest zły, tylko bardzo przestraszony.
+1878|Bagno powstało tam, gdzie Zgnilizna dotarła do wody.
+1879|By zatrzymać Zgniliznę, Strażnik zamknął cały las w jednym dniu.
+1880|W pętli Zgnilizna się nie zbliża, ale las też nie rośnie.
+1881|Lum był kiedyś duchem jak ja. Próbował zatrzymać Zgniliznę.
+1882|Echa to moje dawne kroki. Las pamięta każdy z nich.
+1883|Serce pętli ukryte jest w Ruinach. Póki jest całe, czas stoi.
+1884|Zgnilizna boi się światła. Im więcej światła w lesie, tym jest słabsza.
+1885|Jeśli Serce pęknie, echa wejdą w ziemię i staną się nowymi drzewami.
+1886|Wrogiem jest pętla, nie Strażnik. Rozbić trzeba tylko Serce.
+1887|Nadejdzie ranek, a las będzie żył dalej. Nawet jeśli to trochę straszne.
+1888|To twoje pierwsze echo! Powtarza twój bieg z ostatniej pętli.
+1889|Widzisz fioletowych? To Łowcy. Niszczą echa: bij ich pierwszych!
+1890|Następna pętla to walka ze Strażnikiem. Bierz ulepszenia!
+1891|Oto Strażnik! Pokonaj go, a pójdziemy w głąb lasu.
+1892|Jesteśmy na Bagnie. Wrogowie są silniejsi, trzymaj się blisko ech.
+1893|Każda nowa pętla oddaje odłamek pamięci. Czytaj je w Kronice.
+1894|Połowa drogi! Jeszcze 7 pętli.
+1895|Strażnik wkrótce wraca. Sprawdź ulepszenia.
+1896|Strażnik wrócił silniejszy. Nie przestawaj!
+1897|Ruiny! Ostatnia część lasu.
+1898|Jeszcze 3 pętle do Serca. Świetnie ci idzie!
+1899|Przypomniałem sobie: byłem duchem jak ty. Zgnilizna zmieniła mnie w świetlika.
+1900|Następna pętla jest ostatnia. Tam czeka Serce pętli.
+1901|Oto Serce pętli! Rozbij je, a las będzie wolny!
+1902|Kamyk
+1903|Żwirek
+1904|Jaspis
+1905|Agat
+1906|Jadeit
+1907|Turkus
+1908|Lapis lazuli
+1909|Ametyst
+1910|Kamień księżycowy
+1911|Opal
+1912|Szafir gwiaździsty
+1913|Serce strumienia
+1914|Nurt
+1915|Strumień częściej przynosi kamyki
+1916|Blask
+1917|Każdy kamień daje więcej rosy
+1918|Jeszcze jeden kamień brodu
+1919|Głębia
+1920|Kamienie przychodzą o poziom wyżej
+1921|Cicha godzina
+1922|Zbiera więcej czasu, gdy cię nie ma
+1923|Pełna odporność
+1924|Klasyczna próba 25 fal. Z każdą falą trudniej.
+1925|Odporność uczy się całe życie: każde zwycięstwo zostawia komórki pamięci.
+1926|=
+1927|Witamina C
+1928|Obrońcy atakują o 40% szybciej
+1929|Witamina C gromadzi się w neutrofilach i pomaga im szybciej znajdować i połykać mikroby.
+1930|=
+1931|Witamina D
+1932|+40% obrażeń mikrobom
+1933|Witamina D włącza katelicydynę w makrofagach, naturalny antybiotyk przeciw bakteriom i wirusom.
+1934|=
+1935|Witaminy B6 i B12
+1936|Węzły chłonne wytwarzają komórki T dwa razy częściej i więcej
+1937|B6 i B12 są potrzebne do podziału komórek, więc bez nich jest mniej limfocytów.
+1938|=
+1939|Witamina A
+1940|Błony się leczą, a z ran wychodzi mniej mikrobów
+1941|Witamina A utrzymuje zdrowe śluzówki i skórę, pierwszą ścianę, na którą trafiają mikroby.
+1942|=
+1943|Witamina E
+1944|Komórki dostają o połowę mniej obrażeń
+1945|Witamina E to przeciwutleniacz chroniący błony komórkowe przed uszkodzeniem.
+1946|=
+1947|Cynk
+1948|Rdzeń się leczy, a komórki T stają się wytrzymalsze
+1949|Grasica potrzebuje cynku, by tworzyć komórki T. Bez niego odporność słabnie.
+1950|=
+1951|Żelazo
+1952|+60 energii, ale bakterie dzielą się dwa razy szybciej
+1953|Nasze komórki potrzebują żelaza, ale bakterie też się nim żywią. Dlatego organizm ukrywa żelazo podczas infekcji.
+1954|Zapas energii
+1955|+30 energii na start
+1956|Mocny rdzeń
+1957|+30 zdrowia rdzenia
+1958|Silne przeciwciała
+1959|Wszystkie komórki +8% obrażeń
+1960|Szybki metabolizm
+1961|Mitochondria +15% energii
+1962|Zapas witamin
+1963|Witaminy pojawiają się o 20% częściej
+1964|Apteka
+1965|Antybiotyk i gorączka ładują się o 15% szybciej
+1966|Złom
+1967|Płyta pancerna
+1968|Zawór
+1969|Serwo
+1970|Soczewka
+1971|Zębatka
+1972|Chip
+1973|Rdzeń reaktora
+1974|Daje 25 cukru co 10 s
+1975|Strzela tostami, co 4. jest złoty i bije 3×
+1976|Mocna ściana, w której grzęzną robale
+1977|Gotowa od razu, łapie pierwszego robala
+1978|Robal, który ją ugryzie, zmienia tor
+1979|Pałeczki
+1980|Pałeczki wbijają się w robale i dalej je ranią
+1981|Młynek do pieprzu
+1982|Miotacz ognia na 4 pola przed sobą
+1983|Patelnia
+1984|Uderza bliskiego robala, odrzuca go i ogłusza
+1985|Rakieta z napoju
+1986|Musuje i mknie torem, pcha robale i zostawia pianę
+1987|Słoik miodu
+1988|Daje 25 cukru co 12 s, kto go ugryzie, przykleja się
+1989|Kulki spowalniają robale i zostawiają lodową kałużę
+1990|Packa
+1991|Rozgniata latające do 3 pól przed sobą
+1992|Taśma klejąca
+1993|Leży na ziemi: robale pełzną po niej powoli
+1994|Solniczka
+1995|Zostawia plamę soli: ślimaki topnieją
+1996|Strumień pary parzy cały tor, nawet latające
+1997|Tarka
+1998|Leży na ziemi i ściera pełzające
+1999|Katapulta-łyżka
+2000|Rzuca klopsikiem, który odbija się od drugiego robala
+2001|Kawiarka
+2002|Sąsiednie przedmioty działają 1,4× szybciej
+2003|Sieka robale na sąsiednich polach
+2004|Pączek-przynęta
+2005|Robale z sąsiednich torów idą do niego
+2006|Garnek
+2007|Zakłada się na dowolny przedmiot jako pancerz
+2008|Wybucha i trafia pole 3×3
+2009|Gofrownica
+2010|Piecze gorącego gofra i zrzuca go pod robala: grzęźnie w kratce
+2011|Mikrofalówka
+2012|Ładuje się i razi prądem pole 3×3
+2013|Podwójny toster
+2014|Toster + toster: strzela dwa razy szybciej
+2015|Słoik cukru
+2016|Cukiernica + cukiernica: dwa razy więcej cukru
+2017|Tort galaretkowy
+2018|Galaretka + galaretka: 3× wytrzymalsza, sama się leczy
+2019|Ognisty młynek
+2020|Płomień sięga 6 pól i pali mocniej
+2021|Pułapka na myszy
+2022|Nie da się zjeść i uzbraja się ponownie
+2023|Lodowy rożek
+2024|Odłamki lodu zamrażają robale
+2025|Warkocz czosnku
+2026|Bardzo wytrzymały, odpycha robale
+2027|Samowar
+2028|Para bije 3 tory naraz
+2029|Musujący sok przebija wszystko, bąbelki skaczą na sąsiednie tory
+2030|Wielka solniczka
+2031|Rzuca 3 szczypty soli
+2032|Szaszłyki
+2033|Strzela w 3 tory naraz
+2034|Robot kuchenny
+2035|Ostrza dwa razy mocniejsze i o większym zasięgu
+2036|Lodowa gofrownica
+2037|Lodowe gofry spadają na 3 tory i zamrażają robale
+2038|Kostka lodu
+2039|Klopsik
+2040|Mięsna bomba
+2041|Karaluch
+2042|Gąsienica
+2043|Świerszcz
+2044|Strzel
+2045|Biedronka
+2046|Pomrów
+2047|Termit
+2048|Pajączek
+2049|Pchła
+2050|Królowa mrówek
+2051|Rohatyniec
+2052|Modliszka
+2053|Ptasznik
+2054|Wielka ćma
+2055|Cesarzowa szarańczy
+2056|Deska do krojenia
+2057|Zwykła kuchnia. Cukier spada z góry.
+2058|Kuchenka
+2059|Palniki się zapalają i palą robale. Nic na nich nie postawisz.
+2060|Zlew
+2061|Kran czasem odpycha robale do tyłu w torze.
+2062|Lodówka
+2063|Zimno: robale i przedmioty są wolniejsze. Kostki lodu na blacie.
+2064|Spiżarnia
+2065|Ciemno: cukier nie spada, tył tonie we mgle.
+2066|Stół biesiadny
+2067|Finał: palniki, kran i wszystkie robale naraz.
+2068|Gorący tost
+2069|Klopsiki jadą taśmą. Wrzucaj je w 3 lewe kolumny: toczą się i odbijają od robali.
+2070|Bez cukru. Przedmioty przyjeżdżają taśmą za darmo, stawiaj je od razu.
+2071|Bez przedmiotów. Dotykaj robali, by je rozgnieść.
+2072|siła i cena efektu
+2073|czas trwania efektu
+2074|premia do ceny
+2075|Garnek mieści teraz
+2076|Najszybszy na gładkim szlaku, szosowa kierownica. Sztywny; cienkie opony ślizgają się na skale i błocie
+2077|Zakończ pętlę
+2078|Ziemniaki z koperkiem
+2079|Puree
+2080|Omlet
+2081|Jajka sadzone
+2082|Jajka z pomidorami
+2083|Ryż na mleku
+2084|Kompot owocowy
+2085|Zupa jarzynowa
+2086|Grzyby smażone z cebulą
+2087|Letnia sałatka
+2088|Makaron z serem
+2089|Barszcz
+2090|Kapuśniak
+2091|Ucha, zupa rybna
+2092|Zupa krem z grzybów
+2093|Gulasz
+2094|Naleśniki
+2095|Szakszuka
+2096|Chili con carne
+2097|Fondue serowe
+2098|Dżem truskawkowy
+2099|Rosół z makaronem
+2100|Ratatouille
+2101|Risotto z borowikami
+2102|Carbonara
+2103|Paella
+2104|Tom yum
+2105|Plow
+2106|Łosoś w śmietanie
+2107|Fondue czekoladowe
+2108|Ciasto czekoladowe
+2109|Makaron z truflami
+2110|Bouillabaisse
+2111|Smoczy stek
+2112|Księżycowy pudding
+2113|Ramen z blasku gwiazd
+2114|Uczta feniksa
+2115|Tęczowy tort
+2116|Nektar bogów
+2117|Kosmiczna zupa
+2118|Warzywa na parze
+2119|Gulasz warzywny
+2120|Mięso z grilla
+2121|Smażona ryba
+2122|Sałatka owocowa
+2123|Pieczone jabłko
+2124|Jajka na twardo
+2125|Kasza na dodatek
+2126|Karmel
+2127|Ciepłe mleko z miodem
+2128|Smażone ziemniaki
+2129|Kasza gryczana z masłem
+2130|Kasza gryczana z grzybami
+2131|Owsianka
+2132|Jajko na toście
+2133|Kanapka z serem
+2134|Kolba kukurydzy
+2135|Gorąca czekolada
+2136|Parówki z puree
+2137|Syrniki
+2138|Sok pomarańczowy
+2139|Zielony sos ziołowy
+2140|Sos śmietanowy
+2141|Słodkość
+2142|Bulion grzybowy
+2143|Mus owocowy
+2144|Magiczny eliksir
+2145|Mięso z warzywami
+2146|Ryba z warzywami
+2147|Kasza z warzywami
+2148|Mięso z dodatkiem
+2149|Jogurt z owocami
+2150|Owoce w syropie
+2151|Zupa dyniowa
+2152|Szarlotka
+2153|Sałatka winegret
+2154|Okroszka
+2155|Pielmieni
+2156|Pierogi
+2157|Pierogi z wiśniami
+2158|Gołąbki
+2159|Strogonow wołowy
+2160|Kurczak curry
+2161|Zupa cebulowa
+2162|Sałatka Cezar z kurczakiem
+2163|Sałatka grecka
+2164|Minestrone
+2165|Gyoza
+2166|Smażony ryż z jajkiem
+2167|Kurczak teriyaki
+2168|Smoothie bowl
+2169|Zupa krem z brokułów
+2170|Batat z miodem
+2171|Julienne z grzybów
+2172|Omlet ze szpinakiem
+2173|Solianka
+2174|Bibimbap
+2175|Tonkatsu
+2176|Japońskie curry
+2177|Krewetki w tempurze
+2178|Sajgonki
+2179|Phở bò
+2180|Pad thai
+2181|Lasagne
+2182|Smażone kalmary
+2183|Kurczak z ananasem
+2184|Sernik
+2185|Kleisty ryż z mango
+2186|Ramen z shiitake
+2187|Risotto truflowe
+2188|Krab królewski
+2189|Chili smoczego ognia
+2190|Księżycowe mochi
+2191|Złote curry
+2192|Bisque z kraba
+2193|Ramen płomienia feniksa
+2194|Tęczowe mochi
+2195|Gwiezdny krab
+2196|Automatycznie
+2197|język telefonu
+2198|Przetrwałem {0} fal w Odporności!
+2199|Zjechałem leśnym szlakiem i zrobiłem salto!
+2200|Mój kocioł gotuje legendarne dania! Wpadnij spróbować.
+2201|Przetrwałem {0} fal robali w Kuchni!
+2202|Zdobyłem {0} pkt w Kaskadzie!
+2203|Zanurzyłem się na {0} m w Głębi!
+2204|Doszedłem do pętli {0} w Pętli Echa!
+2205|Kieszonkowe|Światy
