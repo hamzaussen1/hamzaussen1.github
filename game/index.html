@@ -7083,10 +7083,13 @@ function spawnPG(type,x,y){
 function imHit(p,amt){if(p.dead)return;amt=Math.max(1,amt-p.armor)*(p.mark>0?1.25:1)*(vOn('D')?1.4:1)*(1+(IM.memB||0)/100+(IM.labDmg||0));p.hp-=amt;p.fl=.08;{const T=IM.time;p.dacc=(p.dacc||0)+amt;if(T-(p.dnT||0)>.16||p.hp<=0){dnumPush(IM.dn||(IM.dn=[]),p.x,p.y-p.r-3,p.dacc,p.mark>0?'#7fe8ff':'#eaffea',p.dacc>=18);p.dacc=0;p.dnT=T}}if(p.hp<=0)imKill(p,true)}
 function imKill(p,reward){
   p.dead=true;if(p.engaged)p.engaged.tgt=null;if(reward){IM.atp+=p.rew;IM.kills++;sfx('kill');for(const b of IM.bld)if(b.type==='dend'&&Math.hypot(b.x-p.x,b.y-p.y)<BLD.dend.st(b.lvl).range){IM.atp+=BLD.dend.st(b.lvl).atp;break}}
-  imBurst(p.x,p.y,p.type==='virus'||p.type==='super'?'#7dff7a':p.type==='bact'?'#b48cff':p.type==='parasite'?'#ff9f6b':'#ffd166',p.type==='super'?40:8,140);
+  /* a kill reads as a pop: a white flash, a ring of the microbe's colour and round droplets of it, where it used to be eight specks you could miss */
+  {const col=p.type==='virus'||p.type==='super'?'#7dff7a':p.type==='bact'?'#b48cff':p.type==='parasite'?'#ff9f6b':'#ffd166',big=p.type==='super';
+  IM.rings.push({x:p.x,y:p.y,r:p.r*.5,max:p.r*(big?4:2.6),life:.34,col,w:3},{x:p.x,y:p.y,r:p.r*.9,max:p.r*1.5,life:.16,col:'#ffffff',fill:1});
+  imBurst(p.x,p.y,col,big?40:12,big?170:120,1);imBurst(p.x,p.y,'#f4fff4',big?10:4,70,1)}
   if(p.type==='super'){IM.shake=14;banner('СУПЕРВИРУС УНИЧТОЖЕН')}
 }
-function imBurst(x,y,col,n,sp){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(IM.parts.length>420)IM.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;IM.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.6),max:.6,col,sz:rnd(1.5,3)})}}
+function imBurst(x,y,col,n,sp,rd){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(IM.parts.length>420)IM.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;IM.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.6),max:.6,col,sz:rd?rnd(2.2,4.4):rnd(1.5,3),rd})}}
 function imFever(){if(!IM||IM.mode!=='play'||IM.feverCd>0)return;IM.fever=6;IM.feverCd=40*(1-.15*(IM.labAnti||0));IM.usedFever=true;banner('ЖАР: МИКРОБЫ ЗАМЕДЛЕНЫ');sfx('nova')}
 function imAnti(){if(!IM||IM.mode!=='play'||IM.antiCd>0)return;IM.antiCd=55*(1-.15*(IM.labAnti||0));IM.usedAnti=true;let n=0;for(const p of IM.pg){if(p.type==='virus')continue;imHit(p,p.type==='super'?150:70);n++}
   IM.rings.push({x:ICORE.x,y:ICORE.y,r:10,max:420,life:.6,col:'#7fffd0'});banner(n?'АНТИБИОТИК':'АНТИБИОТИК: ВИРУСЫ ЕМУ НЕ ПОДДАЮТСЯ');sfx('level')}
@@ -7145,7 +7148,7 @@ function imUpdate(dt){
     else{const ax=u.home.x+Math.cos(M.time+u.ph)*16,ay=u.home.y+Math.sin(M.time+u.ph)*16;u.x+=(ax-u.x)*dt*2;u.y+=(ay-u.y)*dt*2;if(u.hp<u.maxHp)u.hp+=dt*3}
     if(u.hp<=0){u.dead=true;if(u.tgt&&u.tgt.engaged===u)u.tgt.engaged=null;imBurst(u.x,u.y,'#cfe6ff',8,90)}}
   for(const s of M.shots){if(s.done)continue;if(s.tgt.dead){s.done=1;continue}const dx=s.tgt.x-s.x,dy=s.tgt.y-s.y,d=Math.hypot(dx,dy)||1;s.ang=Math.atan2(dy,dx);
-    s.x+=dx/d*320*dt;s.y+=dy/d*320*dt;if(d<s.tgt.r+3){s.done=1;if(!s.core)s.tgt.mark=2;imHit(s.tgt,s.dmg)}}
+    s.x+=dx/d*320*dt;s.y+=dy/d*320*dt;if(d<s.tgt.r+3){s.done=1;if(!s.core)s.tgt.mark=2;M.rings.push({x:s.x,y:s.y,r:2,max:s.core?9:12,life:.2,col:s.core?'#b8ffd4':'#c8f6ff',w:2.4});imHit(s.tgt,s.dmg)}}
   M.shots=M.shots.filter(s=>!s.done);M.pg=M.pg.filter(p=>!p.dead);M.units=M.units.filter(u=>!u.dead);
   for(const q of M.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.9;q.vy*=.9;q.life-=dt}M.parts=M.parts.filter(q=>q.life>0);
   for(const r of M.rings){r.life-=dt;r.r+=(r.max-r.r)*Math.min(1,dt*12)}M.rings=M.rings.filter(r=>r.life>0);
@@ -7754,10 +7757,14 @@ function imRender(){
   for(const u of M.units)drawTcell(cx,u.x,u.y,u.r,M.time+u.ph,u.hp/u.maxHp);
   vitDraw(M);imCellsDraw(M);
   M.dn=dnumTick(M.dn,1/60);dnumDraw(M.dn,.7);
-  cx.lineCap='round';for(const s of M.shots){if(s.core){cx.globalCompositeOperation='lighter';cx.drawImage(glow('rgba(92,255,157,1)'),s.x-6,s.y-6,12,12);cx.globalCompositeOperation='source-over';cx.fillStyle='#eafff3';cx.beginPath();cx.arc(s.x,s.y,2,0,TAU);cx.fill();continue}
-    cx.strokeStyle='#9ff0ff';cx.lineWidth=1.8;cx.save();cx.translate(s.x,s.y);cx.rotate(s.ang+Math.PI/2);cx.beginPath();cx.moveTo(0,4);cx.lineTo(0,-1);cx.lineTo(-3,-4);cx.moveTo(0,-1);cx.lineTo(3,-4);cx.stroke();cx.restore()}
-  for(const r of M.rings){cx.strokeStyle=r.col;cx.globalAlpha=clamp(r.life*3,0,1);cx.lineWidth=2;cx.beginPath();cx.arc(r.x,r.y,r.r,0,TAU);cx.stroke()}cx.globalAlpha=1;
-  for(const q of M.parts){cx.globalAlpha=clamp(q.life/q.max,0,1);cx.fillStyle=q.col;cx.fillRect(q.x-q.sz/2,q.y-q.sz/2,q.sz,q.sz)}cx.globalAlpha=1;
+  cx.lineCap='round';for(const s of M.shots){if(s.core){cx.globalCompositeOperation='lighter';cx.drawImage(glow('rgba(92,255,157,1)'),s.x-10,s.y-10,20,20);cx.globalCompositeOperation='source-over';cx.fillStyle='#eafff3';cx.beginPath();cx.arc(s.x,s.y,3.2,0,TAU);cx.fill();continue}
+    /* an antibody you can follow: a glowing comet tail behind a white-cored Y, about twice the old 8 px tick */
+    const ca=Math.cos(s.ang),sa=Math.sin(s.ang);cx.globalCompositeOperation='lighter';cx.globalAlpha=1;cx.drawImage(glow('rgba(110,225,255,1)'),s.x-13,s.y-13,26,26);
+    const tg=cx.createLinearGradient(s.x,s.y,s.x-ca*26,s.y-sa*26);tg.addColorStop(0,'rgba(170,240,255,1)');tg.addColorStop(1,'rgba(170,240,255,0)');cx.strokeStyle=tg;cx.lineWidth=4;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x-ca*26,s.y-sa*26);cx.stroke();
+    cx.globalAlpha=1;cx.globalCompositeOperation='source-over';cx.save();cx.translate(s.x,s.y);cx.rotate(s.ang+Math.PI/2);cx.beginPath();cx.moveTo(0,6);cx.lineTo(0,-1);cx.lineTo(-4.5,-6);cx.moveTo(0,-1);cx.lineTo(4.5,-6);
+    cx.strokeStyle='#2a8fb8';cx.lineWidth=4.2;cx.stroke();cx.strokeStyle='#e6fbff';cx.lineWidth=2;cx.stroke();cx.restore()}
+  for(const r of M.rings){cx.globalAlpha=clamp(r.life*(r.fill?5:3),0,1);if(r.fill){cx.fillStyle=r.col;cx.beginPath();cx.arc(r.x,r.y,r.r,0,TAU);cx.fill();continue}cx.strokeStyle=r.col;cx.lineWidth=r.w||2;cx.beginPath();cx.arc(r.x,r.y,r.r,0,TAU);cx.stroke()}cx.globalAlpha=1;
+  for(const q of M.parts){cx.globalAlpha=clamp(q.life/q.max,0,1);cx.fillStyle=q.col;if(q.rd){cx.beginPath();cx.arc(q.x,q.y,q.sz/2*(.5+.5*q.life/q.max),0,TAU);cx.fill()}else cx.fillRect(q.x-q.sz/2,q.y-q.sz/2,q.sz,q.sz)}cx.globalAlpha=1;
   cx.restore();
   if(M.fever>0){cx.fillStyle=`rgba(255,120,60,${.1+Math.sin(M.time*6)*.04})`;cx.fillRect(0,0,W,H)}
   if(false){const g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,60,80,0)');g.addColorStop(1,`rgba(255,60,80,${.2+Math.sin(M.time*6)*.08})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
