@@ -40,7 +40,7 @@ Merge matching pebbles into rare gems. They gather dewdrops even while the game 
 ALSO
 • Hand-painted art, with its own style for every world
 • Play in portrait or landscape
-• English and Russian
+• 14 languages: the game picks your phone's language on its own
 • Adjustable sound, music and vibration
 • Progress in every mode saves automatically
 
