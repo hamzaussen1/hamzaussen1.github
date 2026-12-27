@@ -6402,7 +6402,12 @@ function drawHeroStage(t){
 const moss=Array.from({length:200},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*ARENA;return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(16,48),c:Math.random()<.6?'rgba(60,200,180,1)':'rgba(130,210,95,1)',a:rnd(.06,.16),ph:rnd(0,TAU)}});
 const stones=Array.from({length:26},()=>{const a=rnd(0,TAU),d=rnd(120,ARENA-80);return{x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(5,12),sh:rnd(.6,1)}});
 const shrooms=Array.from({length:40},()=>{const a=rnd(0,TAU),d=rnd(80,ARENA-40);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(3,6),c:Math.random()<.6?'rgba(255,176,206,1)':'rgba(190,235,120,1)'}});
-const ringTrees=Array.from({length:84},(_,i)=>{const a=i/84*TAU+rnd(-.03,.03),d=ARENA+rnd(20,140);return{x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(26,58)}});
+const ringTrees=Array.from({length:84},(_,i)=>{const a=i/84*TAU+rnd(-.03,.03),d=ARENA+rnd(20,140);return{x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(26,58),j:0}});
+/* beyond the clearing the forest goes on: six more rows of crowns, each further one larger and sunk deeper into the dark, so near the edge the screen shows a wood and not a flat blue void */
+const deepTrees=[];for(let j=6;j>=1;j--){const d0=ARENA+150+j*92,n=Math.round(TAU*d0/(64+j*7));for(let i=0;i<n;i++){const a=(i+rnd(-.3,.3))/n*TAU,d=d0+rnd(-34,34);deepTrees.push({x:Math.cos(a)*d,y:Math.sin(a)*d,r:rnd(34,62)+j*4,j})}}
+const OUTER=[{deep:'#08221f',c:['#174e3e','#24745a','#3e9a72']},{deep:'#101f12',c:['#2c4a22','#47702e','#6a9640']},{deep:'#0f1233',c:['#24305e','#34508a','#5378b0']},{deep:'#230b22',c:['#511c48','#7a2e66','#a84c88']}];
+function outerMix(a,b,t){const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,'0')).join('')}
+const _outerCols={};function outerCols(bi,j){const k=bi+'_'+j;if(_outerCols[k])return _outerCols[k];const O=OUTER[bi],t=Math.min(.82,j*.14);return _outerCols[k]=O.c.map(c=>outerMix(c,O.deep,t))}
 const tufts=Array.from({length:260},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-20);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(4,9),r:rnd(-.4,.4)}});
 const flowers=Array.from({length:110},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-30);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(2.2,3.6),k:Math.floor(Math.random()*4),r:rnd(0,TAU)}});
 const leaves=Array.from({length:110},()=>{const a=rnd(0,TAU),d=Math.sqrt(Math.random())*(ARENA-30);return{x:Math.cos(a)*d,y:Math.sin(a)*d,s:rnd(3,6),r:rnd(0,TAU),k:Math.random()<.5}});
@@ -6605,20 +6610,25 @@ function drawFloorLive(vw,vh,time,cx,fc,part){const P=k=>!part||part===k||(part=
     cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(x+1,y+1,z*1.3,z*.5,0,0,TAU);cx.fill();cx.fillStyle='#e8f4e8';cx.fillRect(x-z*.25,y-z*1.2,z*.5,z*1.2);
     cx.globalAlpha=.25*gl;cx.fillStyle=m.c;cx.beginPath();cx.arc(x,y-z*1.3,z*2.4,0,TAU);cx.fill();cx.globalAlpha=1;
     cx.fillStyle=m.c;cx.beginPath();cx.ellipse(x,y-z*1.25,z*1.15,z*.75,0,Math.PI,0);cx.fill();cx.fillStyle='rgba(255,255,255,.75)';cx.beginPath();cx.arc(x-z*.4,y-z*1.55,z*.18,0,TAU);cx.arc(x+z*.3,y-z*1.7,z*.13,0,TAU);cx.fill()}}}
+  const bi=Math.max(0,BIOMES.indexOf(B)),dp=OUTER[bi].deep;
+  /* the wood beyond the clearing never moves, so it lives on the still layer (rebuilt only when the camera drifts), not on the live one rebuilt ten times a second */
+  if(P('S2')){
+  cx.fillStyle=dp;cx.beginPath();cx.arc(0,0,ARENA+3000,0,TAU);cx.arc(0,0,ARENA+40,0,TAU,true);cx.fill();
+  for(const t of deepTrees.concat(ringTrees)){if(!vis(t.x,t.y,t.r))continue;const TC=outerCols(bi,t.j);cx.fillStyle='rgba(0,8,10,.45)';cx.beginPath();cx.ellipse(t.x+t.r*.18,t.y+t.r*.25,t.r*1.05,t.r*.95,0,0,TAU);cx.fill();
+    cx.fillStyle=TC[0];cx.beginPath();for(let k=0;k<7;k++){const a=k/7*TAU+t.r;cx.moveTo(t.x+Math.cos(a)*t.r*.62+t.r*.38,t.y+Math.sin(a)*t.r*.62);cx.arc(t.x+Math.cos(a)*t.r*.62,t.y+Math.sin(a)*t.r*.62,t.r*.38,0,TAU)}cx.arc(t.x,t.y,t.r*.7,0,TAU);cx.fill();
+    cx.fillStyle=TC[1];cx.beginPath();cx.arc(t.x-t.r*.15,t.y-t.r*.18,t.r*.62,0,TAU);cx.arc(t.x+t.r*.32,t.y-t.r*.02,t.r*.38,0,TAU);cx.arc(t.x-t.r*.42,t.y+t.r*.12,t.r*.34,0,TAU);cx.fill();
+    cx.fillStyle=TC[2];cx.beginPath();cx.arc(t.x-t.r*.28,t.y-t.r*.32,t.r*.32,0,TAU);cx.arc(t.x+t.r*.12,t.y-t.r*.38,t.r*.2,0,TAU);cx.fill();
+    cx.fillStyle=`rgba(190,240,200,${.35-t.j*.05})`;cx.beginPath();cx.arc(t.x-t.r*.36,t.y-t.r*.42,t.r*.12,0,TAU);cx.arc(t.x-t.r*.12,t.y-t.r*.5,t.r*.07,0,TAU);cx.fill();
+    cx.strokeStyle='rgba(0,10,12,.55)';cx.lineWidth=1.5;cx.beginPath();cx.arc(t.x,t.y,t.r*.98,0,TAU);cx.stroke()}}
   if(P('A3')){
   cx.strokeStyle='rgba(143,245,227,.1)';cx.lineWidth=2;cx.beginPath();cx.arc(0,0,110,0,TAU);cx.stroke();
-  const g=cx.createRadialGradient(0,0,ARENA-120,0,0,ARENA+40);g.addColorStop(0,'rgba(11,58,110,0)');g.addColorStop(1,'rgba(11,58,110,.85)');
+  const dr=parseInt(dp.slice(1,3),16),dg=parseInt(dp.slice(3,5),16),db=parseInt(dp.slice(5,7),16);
+  const g=cx.createRadialGradient(0,0,ARENA-120,0,0,ARENA+40);g.addColorStop(0,`rgba(${dr},${dg},${db},0)`);g.addColorStop(1,`rgba(${dr},${dg},${db},.6)`);
   /* the vignette is fully transparent inside ARENA-120, so only its ring is filled: the same pixels, but in the middle of the arena
      (most of the time) there is nothing to paint, where a fill of the whole disc cost ~6 ms every time the live floor layer was rebuilt */
   cx.fillStyle=g;cx.beginPath();cx.arc(0,0,ARENA+40,0,TAU);cx.arc(0,0,ARENA-120,0,TAU,true);cx.fill();
-  cx.fillStyle='#0b3a6e';cx.beginPath();cx.arc(0,0,ARENA+3000,0,TAU);cx.arc(0,0,ARENA+40,0,TAU,true);cx.fill();
   cx.strokeStyle=B.edge;cx.lineWidth=2;cx.setLineDash([10,14]);cx.beginPath();cx.arc(0,0,ARENA,0,TAU);cx.stroke();cx.setLineDash([]);
-  for(const t of ringTrees){if(!vis(t.x,t.y,t.r))continue;cx.fillStyle='rgba(4,20,40,.45)';cx.beginPath();cx.ellipse(t.x+t.r*.18,t.y+t.r*.25,t.r*1.05,t.r*.95,0,0,TAU);cx.fill();
-    cx.fillStyle='#174e3e';cx.beginPath();for(let k=0;k<7;k++){const a=k/7*TAU+t.r;cx.moveTo(t.x+Math.cos(a)*t.r*.62+t.r*.38,t.y+Math.sin(a)*t.r*.62);cx.arc(t.x+Math.cos(a)*t.r*.62,t.y+Math.sin(a)*t.r*.62,t.r*.38,0,TAU)}cx.arc(t.x,t.y,t.r*.7,0,TAU);cx.fill();
-    cx.fillStyle='#24745a';cx.beginPath();cx.arc(t.x-t.r*.15,t.y-t.r*.18,t.r*.62,0,TAU);cx.arc(t.x+t.r*.32,t.y-t.r*.02,t.r*.38,0,TAU);cx.arc(t.x-t.r*.42,t.y+t.r*.12,t.r*.34,0,TAU);cx.fill();
-    cx.fillStyle='#3e9a72';cx.beginPath();cx.arc(t.x-t.r*.28,t.y-t.r*.32,t.r*.32,0,TAU);cx.arc(t.x+t.r*.12,t.y-t.r*.38,t.r*.2,0,TAU);cx.fill();
-    cx.fillStyle='rgba(190,240,200,.35)';cx.beginPath();cx.arc(t.x-t.r*.36,t.y-t.r*.42,t.r*.12,0,TAU);cx.arc(t.x-t.r*.12,t.y-t.r*.5,t.r*.07,0,TAU);cx.fill();
-    cx.strokeStyle='rgba(6,24,40,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(t.x,t.y,t.r*.98,0,TAU);cx.stroke()}}
+}
 }
 
 /* ---------- ambience particles (screen space) ---------- */
