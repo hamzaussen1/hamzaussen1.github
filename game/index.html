@@ -219,6 +219,15 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .evChip i{width:8px;height:8px;transform:rotate(45deg);background:var(--evc,#f4a640);box-shadow:0 0 8px var(--evc,#f4a640);flex:none}
 .evChip b{color:var(--evc,#f4a640);font-weight:600;letter-spacing:.06em;white-space:nowrap}
 .evChip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* the event chip reads as a plate of its own, tinted by the event, instead of bare text lying on the busy field */
+#hud .evChip:is(#_#_#_,.evChip){align-self:flex-start;flex:0 0 auto!important;width:auto;max-width:min(440px,100%);margin-right:auto;box-sizing:border-box;gap:7px;padding:4px 11px 4px 4px;border-radius:999px;
+  background:linear-gradient(180deg,#0d2b2ee8,#071a1ce8);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--evc,#f4a640) 70%,#000),inset 0 1px 0 #ffffff1a,0 3px 8px #0007;font:600 11.5px/1.25 Commissioner,sans-serif;color:#d6ecea}
+#hud .evChip:is(#_#_#_,.evChip) i{width:22px;height:22px;transform:none;border-radius:50%;display:grid;place-items:center;color:#10282a;background:radial-gradient(circle at 35% 30%,#fff8,transparent 55%),var(--evc,#f4a640);box-shadow:0 0 10px color-mix(in srgb,var(--evc,#f4a640) 70%,transparent),inset 0 -2px 0 #0003}
+#hud .evChip:is(#_#_#_,.evChip) i svg{width:14px;height:14px}
+#hud .evChip:is(#_#_#_,.evChip) b{font:800 12px/1.2 Rubik,Commissioner,sans-serif;letter-spacing:.03em;text-shadow:0 1px 0 #000}
+#hud .evChip:is(#_#_#_,.evChip) span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}
+#hud .evChip.evIn:is(#_#_#_,.evChip){animation:evIn 1.6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes evIn{0%{transform:scale(.6);opacity:0}14%{transform:scale(1.12);opacity:1}24%{transform:scale(1)}0%,60%{box-shadow:0 0 0 2px var(--evc,#f4a640),0 0 22px var(--evc,#f4a640),0 3px 8px #0007}}
 #dashBtn{position:fixed;z-index:6;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 58px);
   width:76px;height:76px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   background:radial-gradient(circle,#0d3b42ee 60%,transparent 61%),conic-gradient(var(--spirit) var(--cd,360deg),#2c6a6e55 0);touch-action:none}
@@ -4766,6 +4775,11 @@ const EVENTS=[
   {id:'calm',   name:'Затишье',      desc:'мало врагов, появились алтари',col:'#a6dd7e'},
   {id:'frenzy', name:'Ярость',       desc:'ты стреляешь вдвое быстрее, враги тоже быстрее',col:'#ff6b8a'},
 ];
+/* loop-event chip: one glyph per event, so the rule of the loop reads at a glance even when the field is busy */
+const EV_IC=(()=>{const w=(d,ex='')=>`<svg viewBox="0 0 20 20" aria-hidden="true">${ex}<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+ return{gold:w('M10 3.2l2 4.1 4.5.6-3.3 3.1.8 4.5-4-2.2-4 2.2.8-4.5L3.5 7.9 8 7.3z'),swarm:w('','<g fill="currentColor"><circle cx="6" cy="7" r="2.2"/><circle cx="13" cy="5.5" r="1.8"/><circle cx="14.5" cy="12" r="2.4"/><circle cx="7.5" cy="14" r="1.9"/><circle cx="10.5" cy="9.5" r="1.5"/></g>'),
+ meteor:w('M3 3l7 7M6 2.5l5.5 5.5M2.5 6L8 11.5','<circle cx="13" cy="13" r="4.2" fill="currentColor"/>'),elite:w('M3.5 14.5h13l1-8-4.5 3.2L10 4 7 9.7 2.5 6.5z'),
+ reverse:w('M9.5 5 4 10l5.5 5M16 5l-5.5 5 5.5 5'),calm:w('M4 16C4 9 8.5 4.5 16 4c0 7.5-4.5 12-12 12zM4 16l6.5-6.5'),frenzy:w('M10 2.5c1 3 4.5 4.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-1.8.8-3 2-4 0 1.5.7 2.4 1.6 2.7C8.7 7.4 9 5 10 2.5z')}})();
 const ev=id=>S.event&&S.event.id===id;
 const BIOMES=[
   {name:'Лес Эха',floor:'#2f8f6a',patch:'#277d5d',tuft:'#4fb382',stone:'#5d8f86',hi:'#9fd6c4',edge:'rgba(255,230,140,.75)'},
@@ -5833,7 +5847,7 @@ function hud(){
   if((hudCache.f=(hudCache.f||0)+1)%15===1){const h=$('hud').offsetHeight;if(hudCache.h!==h){hudCache.h=h;document.documentElement.style.setProperty('--hudH',(h+6)+'px')}}setW('xpLine',S.xp/S.xpNext);
   setT('lvl',String(S.level));setT('kills',String(S.kills));
   if(hudCache.dots!==S.st.echoCap+':'+S.echoes.length)buildDots();
-  const ec=$('evChip');if(S.event){if(hudCache.ev!==S.event.id){hudCache.ev=S.event.id;ec.hidden=false;ec.style.setProperty('--evc',S.event.col);$('evName').textContent=S.event.name;$('evDesc').textContent=S.event.desc}}else if(hudCache.ev){hudCache.ev=null;ec.hidden=true}
+  const ec=$('evChip');if(S.event){if(hudCache.ev!==S.event.id){hudCache.ev=S.event.id;ec.hidden=false;ec.style.setProperty('--evc',S.event.col);$('evDot').innerHTML=EV_IC[S.event.id]||'';$('evName').textContent=S.event.name;$('evDesc').textContent=S.event.desc;ec.classList.remove('evIn');void ec.offsetWidth;ec.classList.add('evIn')}}else if(hudCache.ev){hudCache.ev=null;ec.hidden=true}
   const cdDeg=Math.round(360*(1-clamp(S.p.dashCd/2.2,0,1)));if(hudCache.cd!==cdDeg){hudCache.cd=cdDeg;const db=$('dashBtn');db.style.setProperty('--cd',cdDeg+'deg');db.classList.toggle('cool',cdDeg<360)}
   const bw=$('bossWrap');if(S.boss&&S.mode==='play'){bw.hidden=false;setW('bossLine',S.boss.hp/S.boss.maxHp)}else if(!bw.hidden)bw.hidden=true;
 }
