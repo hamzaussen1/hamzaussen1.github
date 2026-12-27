@@ -1,0 +1,2206 @@
+0|Flachwasser
+1|An der Oberfläche
+2|m
+3|s
+4|ST
+5|von
+6|Cr
+7|Alles
+8|Dock
+9|Geist
+10|FIEBER
+11|Fieber
+12|Schwarm
+13|ECHO
+14|Echo
+15|an
+16|Wald
+17|45 s
+18|Streuung
+19|FRACHT
+20|Wut
+21|Fracht
+22|MAX
+23|Maß
+24|Flach
+25|EP
+26|Horde
+27|Kraft
+28|Sumpf
+29|KERN
+30|aus
+31|Fracht
+32|Aal
+33|Boss:
+34|Panzer
+35|Zum Dock
+36|WELLE
+37|Virus
+38|Welle
+39|Zeit
+40|HELDEN
+41|KAPITEL
+42|KAPITEL
+43|Kapitel
+44|Sturm
+45|Graben
+46|Salven
+47|Ton:
+48|Keiler
+49|Combo
+50|Zurück
+51|Jagd
+52|SCHLEIFE
+53|Pause
+54|Schleifen
+55|Schleife
+56|SPRINT
+57|Modus
+58|Ruinen
+59|Sprint
+60|SONAR
+61|Sonar
+62|Membran
+63|Wächter
+64|Kills
+65|Aal
+66|Glück
+67|ECHO #
+68|Combo
+69|Münzen
+70|neu
+71|für
+72|· WUNDEN:
+73|· Schaden
+74|ALTAR
+75|Abgrund
+76|Menü
+77|Fertig
+78|Pilz
+79|Weiter
+80|Spielen
+81|GREIFER
+82|COMBO:
+83|RUMPF
+84|Greifer
+85|Wurzel
+86|Rumpf
+87|MÜNZEN
+88|Magnet
+89|Qualle
+90|Blitz
+91|Waffen
+92|SIEG
+93|LEERTASTE
+94|Erinnerung
+95|Selten
+96|GELÖSCHT
+97|TRUHE
+98|Geschoss
+99|Eile
+100|Sporling
+101|KERN ·
+102|Raserei
+103|Unfall
+104|Qualle
+105|Quallen
+106|Schleifen
+107|selten
+108|I · WALD
+109|· Glukose
+110|Flaschen
+111|Welle 1
+112|TIEFE
+113|Tiefe
+114|Nochmal
+115|Schließen
+116|Flaute
+117|Gold
+118|CREDITS
+119|Lymphknoten
+120|Tintenfisch
+121|Combo «
+122|Combo ·
+123|Echowald
+124|Heilung
+125|VERTEIDIGUNG
+126|Glühwürmchen
+127|Jäger
+128|SCHLEIFE 1
+129|REGELN
+130|Parasit
+131|Einsammeln
+132|Verstanden
+133|Rekord:
+134|Rekorde
+135|Gespeichert
+136|B-Zelle
+137|Wackeln:
+138|STUFE
+139|Stufe
+140|ENERGIE
+141|Tiefe
+142|»: benötigt
+143|ALTAR ×
+144|Bakterie
+145|AUFGETAUCHT
+146|Bewegung
+147|Ton an
+148|Leben
+149|Wendigkeit
+150|Maximum
+151|Schaden
+152|Jäger
+153|Ursache:
+154|Geschafft
+155|Upgrades
+156|Truhe +
+157|Anglerfisch
+158|Tintenfisch
+159|Credits
+160|geschafft
+161|s · Schaden
+162|. Schleife.
+163|II · SUMPF
+164|· Credits
+165|T-Zellen bis
+166|Überleben
+167|Mitochondrium
+168|Reichweite
+169|Motor
+170|Zähigkeit
+171|Sternenregen
+172|Ton aus
+173|Ton: an
+174|IMMUNITÄT
+175|Immunität
+176|Schleifen 1–5
+177|Gebaut
+178|Bauen
+179|Verkaufen ·
+180|Scheinwerfer
+181|Haltbarkeit
+182|REKORD, M
+183|Rekord, m
+184|DEIN WEG
+185|STUFE 2
+186|Echo-Schleife
+187|KERN ZERSTÖRT
+188|Perlen
+189|Haltbarkeit
+190|Anglerfisch
+191|(Glukose ×2)
+192|· Sauerstoff
+193|· geschafft
+194|ANTIBIOTIKUM
+195|Antibiotikum
+196|Sporenauge
+197|Tiefe, m
+198|Spielanleitung
+199|Aufträge:
+200|Waldgeist
+201|Gesperrt
+202|TAUCHGANG
+203|FLUCH:
+204|Stumpfgolem
+205|Geborgen
+206|Makrophage
+207|Anziehung
+208|Durchschlag
+209|Seltene Gabe
+210|WÄCHTER DES WALDES
+211|Strahlennetz
+212|Kopienkraft
+213|Sporenkopf
+214|Supervirus
+215|Zerstört
+216|beginnt
+217|gebaut:
+218|% innerhalb von
+219|, verloren:
+220|III · RUINEN
+221|Kopienexplosion
+222|Wellen gehalten
+223|Bremser
+224|Bindestrahlen
+225|Tauche bis
+226|Neu würfeln
+227|Tauchgang
+228|HERZ DES WALDES
+229|Herz des Waldes
+230|DEINE SAMMLUNG
+231|Wackeln: an
+232|· SUPERVIRUS
+233|ARTEFAKT · +
+234|Mehr Kopien
+235|Klingensturm
+236|Bremst um
+237|Spielfeld
+238|Dornenpfad
+239|Extra-Kopie
+240|Beste Schleife
+241|NEUER REKORD
+242|Zurückspulen
+243|Wellen gehalten:
+244|Zeiteule
+245|Besiegt:
+246|Felsrammen
+247|Dornenspur
+248|Doppelte EP
+249|noch nicht gespielt
+250|noch nicht getaucht
+251|s · vorher +
+252|+12% Tempo
+253|· Greiferhieb
+254|Endlos
+255|TIEFE · DOCK
+256|Bis zum Echo
+257|Uralter Hirsch
+258|RUNDE VORBEI
+259|Goldene Schleife
+260|Zähe Kopien
+261|Frostwelle
+262|Neu würfeln ·
+263|Rekord: Welle
+264|Rekord: Schleife
+265|Schleifen-Ereignisse
+266|Stärkt die Echos
+267|Kettenblitz
+268|WAS EINSAMMELN
+269|s · Scheinwerfer
+270|· neu alle
+271|» genau jetzt
+272|Endlos:
+273|Schockwelle
+274|Mit Greifern fangen
+275|Kurze Schleife
+276|Volle Heilung
+277|Mitternachtszone
+278|Membranen zeichnen
+279|DER WÄCHTER TOBT
+280|WÄCHTER BESIEGT
+281|Du hast überlebt
+282|Münzen · im Dock
+283|+15 s Sauerstoff
+284|+30 Haltbarkeit
+285|· ein Schuss alle
+286|· Held freigeschaltet:
+287|ALTAR: DETONATION
+288|ALTAR: HEILUNG
+289|Geteilte Schüsse
+290|AURORA-LOGBUCH
+291|Gesperrt · Schleife
+292|Kreisende Klingen
+293|Schaltet die Combo frei «
+294|Sternschnuppen
+295|Letzte Welle
+296|Modus Tiefe
+297|DAS HERZ TOBT
+298|Nächster Held
+299|Dämmerzone
+300|Letzte Schleife
+301|auf Max-Stufe
+302|ALTAR: ECHOSCHILDE
+303|TAUCHBOOT VERLOREN
+304|WELLE GEHALTEN · +
+305|Mit Fracht auftauchen
+306|Wähle ein Upgrade
+307|Die Abwehr ist gefallen
+308|In der Schleife bleiben
+309|mehr Jäger
+310|Die Schleife ist gerissen
+311|Vorheriger Held
+312|Seltenes Upgrade
+313|Feuerrate
+314|Leben · alle
+315|läuft · Mikroben:
+316|ENDLOSE SCHLEIFE
+317|ZEIT ANGEHALTEN
+318|Verlassen und beenden
+319|Aurora-Logbuch ·
+320|AUFTRAG ERFÜLLT
+321|Kein Sauerstoff mehr
+322|Strahlen brennen stärker
+323|Körperabwehr
+324|Überspringen · +3 ◆
+325|Modus Immunität
+326|Licht reicht 25 weiter
+327|Echo wird aufgezeichnet…
+328|Energie pro Sekunde
+329|+10% Lauftempo
+330|»: Max-Stufe +
+331|Meiste Kills
+332|Infektion besiegt
+333|Überspringen · +20 ♥
+334|Altar: stell dich hinein
+335|Verschlingt Mikroben bis
+336|Noch keine Upgrades.
+337|Alle EP heranziehen
+338|Herz des Waldes zerstört
+339|Breiterer, häufigerer Puls
+340|Gegner 30% zäher
+341|+8% Schaden pro Stufe
+342|Tauchboot «Taucher»
+343|Mehr Ziele und Schaden
+344|Aurora-Logbuch · 0/
+345|Max. Tiefe
+346|Neues Echo in 20 s
+347|DAS HERZ IST WIEDER ZERBROCHEN
+348|SUPERVIRUS ZERSTÖRT
+349|Sekunden bis zum nächsten Echo
+350|Du bist der Schleife entkommen
+351|Häufiger, breiter, stärker
+352|Bosse starten wütend
+353|Gegner 15% schneller
+354|30% mehr Gegner
+355|ALTAR: NEUE STUFE
+356|+1 Neuwurf pro Stufe
+357|. Gesammelte Flüche:
+358|FIEBER: MIKROBEN VERLANGSAMT
+359|Finde ein uraltes Artefakt
+360|Überleben · Tauchen
+361|Basisverteidigung · 25 Wellen
+362|+5% Tempo pro Stufe
+363|Tauchaufträge
+364|Echos treffen 20% stärker
+365|+1 Klinge und mehr Schaden
+366|+1 Geschoss pro Salve
+367|Du schießt 14% schneller
+368|nicht in roten Kreisen stehen
+369|+15 Leben pro Stufe
+370|Gefundene Aurora-Logbücher:
+371|Noch nichts gebaut.
+372|TRUHE: HEILUNG & STUFE
+373|+1 Treffer und mehr Reichweite
+374|Endlos · Flüche:
+375|Das Feuer des Sporenauges breitet sich aus
+376|Wird freigeschaltet bei
+377|Erste Runde. Viel Glück im Wald.
+378|Membranmodus · mit dem Finger zeichnen ·
+379|GLÜHWÜRMCHEN: EP FLIEGEN ZU DIR
+380|+15% Sammelradius pro Stufe
+381|ALLES AUF MAX: VOLLE HEILUNG
+382|Wellen gehalten. Der Körper ist gesund.
+383|wenige Gegner, Altäre erschienen
+384|+25 Leben und 40 Heilung
+385|Verlangsamt Mikroben ringsum.
+386|Auf Max-Stufe: schaltet die Combo frei «
+387|Dornen halten länger und brennen stärker
+388|Öffne eine Truhe aus einem Wrack
+389|Erste Verteidigung. Viel Glück, Immunsystem.
+390|Geschosse durchschlagen einen Gegner mehr
+391|Echos treffen 8% stärker pro Stufe
+392|Echos laufen rückwärts und schießen schneller
+393|Hier ist Glukose: doppelte Energie.
+394|Ein Echo mehr kann gleichzeitig existieren
+395|doppelt so viele Gegner, aber schwächer
+396|töte den goldenen Gegner, nimm die Truhe
+397|ANTIBIOTIKUM: WIRKT NICHT GEGEN VIREN
+398|Tauche mit Rumpf über 70% auf
+399|+25% Schussschaden und +3% Kritchance
+400|Erzeugt Energie. Doppelt so viel auf Glukose.
+401|Erster Tauchgang. Halte das Licht nach vorn.
+402|Herz des Waldes zerstört. Geholfen haben Kopien:
+403|+50 max. Leben und volle Heilung
+404|Jeder Schuss springt auf 2 weitere Gegner
+405|EP werden 40% weiter angezogen
+406|Ein Mitochondrium auf Glukose erzeugt doppelt so viel Energie.
+407|Klingen kreisen um dich und jedes Echo
+408|Schleife 2 s kürzer, Echos erscheinen öfter
+409|Echos haben 5 statt 3 Schilde, alle erneuert
+410|du schießt doppelt so schnell, aber die Gegner sind auch schneller
+411|WASD oder Pfeiltasten zum Laufen. Geschossen wird automatisch.
+412|Setzt T-Zellen frei. Sie halten Mikroben fest und greifen sie an.
+413|Jedes Geschoss teilt sich beim Treffer in zwei
+414|3 weitere Klingen, voller Schaden auch für Echos
+415|Du und deine Echos sendet Schockwellen aus
+416|Verschlingt eine Mikrobe ganz. Verletzt starke Gegner und Bosse.
+417|Strahlen verbinden dich mit den Echos und verbrennen Gegner auf der Linie
+418|Ausgewogen. Echos machen 60% Schaden, bis zu 4 Kopien.
+419|Das Herz ist schon zerbrochen. In der endlosen Schleife besiegt von:
+420|Eine Wand aus Zellmembran. Mikroben gehen außen herum oder nagen sich durch. Mit dem Finger zeichnen.
+421|Eine Truhe! Nimm sie, um ein seltenes Upgrade zu wählen.
+422|Wenig Sauerstoff! Finde eine Blasensäule oder tauche auf.
+423|Alle 0,6 s schlägt ein Blitz ein und springt weiter
+424|Dornen halten 3× länger, der Sprint hinterlässt einen Dornenring
+425|WASD zum Schwimmen, F Greifer, Leertaste Sonar, E Auftauchen.
+426|Am Ende jeder Schleife explodieren die Echos und treffen alles in der Nähe
+427|Alle 2 s fällt ein Stern auf den stärksten Gegner
+428|Schießt Antikörper. Markierte Mikroben erleiden +25% Schaden.
+429|Ein goldener Gegner trägt eine Truhe mit seltenem Upgrade. Töte ihn!
+430|Alle 2 s trifft ein Blitz einen Gegner und springt zu Nachbarn
+431|160 Leben, aber langsamer. Echos haben 5 Schilde. Startet mit Schockwelle.
+432|Strahlen verbinden alle Echos miteinander und brennen 1,6× stärker
+433|Violette Geister jagen deine Echos. Jede Kopie hat 3 Schilde.
+434|Deine Spur und die der Echos lassen Dornen sprießen, die Gegner verletzen
+435|. Sterben kostet 60% der Fracht, und Aufträge zählen nicht.
+436|Zieh den Finger, um zu laufen. Geschossen wird automatisch.
+437|Die rote Linie ist ein Sprint. Geh aus dem Weg oder sprinte selbst.
+438|Das Sonar hört Atmen. Riesig und langsam. Es schläft unter uns.
+439|Irgendwo im Canyon liegen Kapseln mit den Logbüchern einer verschollenen Expedition.
+440|Die Greifarme knacken eine Truhe. Bleib in der Nähe, bis der Deckel aufgeht.
+441|Flüche erschweren die Schleife und stapeln sich. Die Liste steht im Pausenmenü.
+442|Schockwelle breiter, stärker und halbiert 2 s lang das Tempo der Gegner
+443|Jede Schleife ändert die Regeln: Sternenregen, Schwarm, goldene Schleife und mehr.
+444|Ein neues Echo erscheint sofort, und eines mehr kann gleichzeitig existieren
+445|Aale rammen den Rumpf. Ingenieur Mark ist sicher, dass sie etwas am Grund bewachen.
+446|Das ist dein Echo. Es wiederholt deinen letzten Weg und schießt neben dir.
+447|Wir haben ein Tor gefunden. Aus Stein, verziert. Lange vor den Menschen erbaut.
+448|Schütze den Kern in der Mitte: baue Membranen und Abwehrzellen. Mikroben kommen von überall.
+449|Eine Blasensäule füllt Sauerstoff auf. Bleib drin, bis die Leiste voll ist.
+450|Wenn du das liest, weck es nicht. Steig auf und komm nie zurück. — L. O.
+451|16-s-Schleife: Echos erscheinen öfter, treffen aber schwächer. Bis zu 5 Kopien. Startet mit Blitz.
+452|Tauche in einen dunklen Canyon nach Schätzen. Tauch rechtzeitig auf, um die Fracht zu behalten.
+453|Der Scheinwerfer scheint zu versinken. Quallen schwimmen nebenher, als zeigten sie den Weg hinab.
+454|Tipp: bewege dich im Kreis. Das Echo wiederholt den Weg und deckt dich von allen Seiten.
+455|Schleifen. Tipp: nimm «Bindestrahlen», dann werden die Strahlen zwischen dir und den Kopien zur Wand.
+456|Pilze nagen am schnellsten durch Wände. Tippe auf eine Membran, um sie zu verbessern.
+457|Ein violetter Jäger verfolgt deine Kopien. Töte ihn, bevor er ihre Schilde abzieht.
+458|Der obere Knopf ruft die Welle früher. Jede gesparte Sekunde gibt Energie.
+459|Parasiten springen über Wände. Du brauchst B- und T-Zellen, nicht nur Membranen.
+460|Der Abgrund: hier leben Anglerfische. Ihr Köder sieht aus wie Beute. Schwimm nicht zu einzelnen Lichtern.
+461|Der Sprint macht dich kurz unverwundbar. Schlüpf durch die Gegner.
+462|Vom Sonar betäubte Kreaturen erleiden doppelten Greiferschaden. Sie lassen wertvolle Proben fallen.
+463|Membranmodus: zieh den Finger übers Feld, um Membranen zu zeichnen. Tippe auf die Leiste unten zum Beenden.
+464|. Tipp: umgib den Kern mit Membranen, lass einen Durchgang und stelle dort B-Zellen und Bremser auf.
+465|Finger ziehen oder WASD. Geschossen wird automatisch. Sprint: Knopf rechts oder Leertaste.
+466|Leuchtende Augen in der Wand: gleich schießt ein Aal durch den Canyon. Nach oben oder unten!
+467|Alle 20 Sekunden wird dein Weg zu einer Kopie, die ihn wiederholt und mit dir schießt.
+468|Boss! Halte Abstand und weich den rosa Schüssen aus. Der Pfeil am Rand zeigt, wo er ist.
+469|Bakterien teilen sich, wenn man sie leben lässt. Antibiotika treffen sie, wirken aber nicht gegen Viren.
+470|Altar: stell dich in den Kreis, um ihn aufzuladen. Echos laden auch, wenn dein Weg durch ihn führte!
+471|Die Mikroben kriechen von allen Seiten zum Kern. Tippe auf ein Feld: baue Membranen und dahinter Abwehrzellen.
+472|Tag 1. Die Aurora sinkt in den Canyon. Verbindung zur Oberfläche klar, die Crew gut gelaunt. — Kapitänin Lida Orlowa
+473|Bring eine Waffe auf Max und nimm ihr Partner-Upgrade. Sie wird zur Superversion. Die Karten zeigen die Paare.
+474|Jede Runde bringt Münzen. Gib sie hier für Upgrades aus, die in allen künftigen Runden wirken.
+475|Ziehen zum Schwimmen. Schwimm nah an Beute, und die Greifarme schnappen sie. «Greifer» trifft Kreaturen. «Auftauchen» sichert die Fracht, Sterben kostet 60%.
+476|Sieg gespeichert. Verlasse den Wald oder bleib in der endlosen Schleife: Gegner werden stärker, alle 5 Schleifen kommt ein Fluch, und dein Schleifenrekord zählt weiter.
+477|Der Kern ist in der Mitte, Mikroben kriechen aus Wunden am Rand. Tippe auf ein Feld: Membranen (mit dem Finger zeichnen) lenken und halten Mikroben, B-Zellen schießen Antikörper, Lymphknoten setzen T-Zellen frei, Makrophagen verschlingen, Bremser verlangsamen, Mitochondrien erzeugen Energie (doppelt auf Glukose). Halte 25 Wellen.
+478|Steuere das Tauchboot den Canyon hinab, sammle Kristalle, Perlen und Artefakte, öffne Truhen aus Wracks. Greifer treffen Kreaturen (doppelt, wenn das Sonar sie betäubt hat). Blasensäulen füllen Sauerstoff auf. Erfülle Dock-Aufträge und suche die Logbücher der verschollenen Aurora-Expedition. «Auftauchen» sichert die Fracht, Sterben kostet 60%.
+479|Einstellungen
+480|OPTIONEN
+481|Sprache
+482|Musik
+483|Sounds
+484|Vibration
+485|Bildschirmwackeln
+486|Grafik
+487|Schön
+488|Akkusparen
+489|Tipps
+490|Erneut zeigen
+491|Gesamten Fortschritt löschen
+492|Rekorde, Münzen, Upgrades und Helden löschen? Das kann nicht rückgängig gemacht werden.
+493|Abbrechen
+494|Löschen
+495|Datenschutzerklärung
+496|Das Spiel sammelt und sendet keine persönlichen Daten. Der gesamte Fortschritt bleibt nur auf deinem Gerät. Keine Werbung, keine Analyse, keine Käufe.
+497|Version 1.0
+498|Teilen
+499|Tipps werden wieder angezeigt
+500|Ergebnis kopiert
+501|Teilen fehlgeschlagen
+502|St.
+503|Überspringen
+504|Verbessern ·
+505|Truhe
+506|ARTEFAKT
+507|Nächste:
+508|Oberfläche
+509|Dämmerung
+510|Mitternacht
+511|Wald
+512|Stern
+513|Endlos ·
+514|Öffne eine Truhe
+515|Sammle 2 Perlen
+516|Sammle 3 Perlen
+517|Sammle 4 Perlen
+518|Fange 3 Quallen mit den Greifern
+519|Neues Echo in
+520|Besiege den Boss
+521|Kaskade
+522|KASKADE
+523|KASKADE ×
+524|Kaskade! Die gefallenen Kristalle bilden eine neue Reihe oder Gruppe. Jedes Kettenglied erhöht die Punkte.
+525|PUZZLE
+526|Kristallkaskade
+527|Puzzle · endlos
+528|Räume Reihen und Gruppen aus 4 gleichfarbigen Kristallen ab. Edelsteine von oben lösen Kettenkaskaden aus.
+529|Deine erste Kaskade. Sammle die Farben.
+530|Pkt.
+531|HALTEN
+532|NÄCHSTE
+533|REIHEN
+534|REKORD
+535|BUMM!
+536|SPIEL VORBEI
+537|Die Kristalle erreichten die Decke
+538|Punkte
+539|Punkte
+540|Reihen
+541|Halten
+542|Links
+543|Rechts
+544|Runter
+545|Fallen lassen
+546|Drehen
+547|Ab Stufe 4 steigen unten Steinreihen auf. Steine brechen neben einer zerstörten Gruppe, in einer vollen Reihe oder durch eine Bombe.
+548|Stufe 5: eine fünfte Kristallfarbe erscheint. Gruppen werden schwerer.
+549|Ein Bombenkristall sprengt alles ringsum. Lass ihn dort fallen, wo der Stapel am schlimmsten ist.
+550|Steine neben einer zerstörten Gruppe brechen ebenfalls.
+551|4 gleiche Kristalle nebeneinander zerbrechen, auch wenn die Reihe nicht voll ist.
+552|Wisch nach links und rechts, tippe zum Drehen, wisch nach unten zum Fallenlassen. Räume Reihen und Gruppen aus 4 gleichen Kristallen ab.
+553|← → bewegen, ↑ drehen, ↓ schneller, Leertaste fallen lassen, C halten. Räume Reihen und Gruppen aus 4 gleichen Kristallen ab.
+554|Tipp: lass am Rand einen Schacht für lange Teile frei und stapel gleiche Farben, um Kaskaden auszulösen.
+555|Modus Kaskade
+556|Kristallteile fallen herab. Eine volle Reihe verschwindet. 4 oder mehr gleiche Kristalle nebeneinander zerbrechen ebenfalls, alles darüber fällt und kann eine Kettenkaskade auslösen.
+557|Aufgaben
+558|Tagesaufgaben
+559|HEUTE
+560|STATISTIK
+561|ERFOLGE
+562|LEERES FELD
+563|Küche
+564|KÜCHE
+565|ESSEN GEGEN KÄFER
+566|Küchenchaos
+567|Verteidigung · 20 Wellen
+568|Die Käfer wollen den Kuchen. Stell Toaster, Wackelpudding und Teekessel auf, sammle Zucker und entdecke Rezepte.
+569|Erste Schicht in der Küche. Schütze den Kuchen.
+570|Zuckerdose
+571|Toaster
+572|Wackelpudding
+573|Käsefalle
+574|Pfefferstreuer
+575|Eis
+576|Teekessel
+577|Popcorn
+578|gibt alle 9 Sekunden Zucker
+579|schießt Toast die Bahn entlang
+580|eine feste Wand, in der Käfer stecken bleiben
+581|stellt sich in 8 Sekunden scharf und explodiert dann unter einem Käfer
+582|eine Feuerwolke 3 Felder voraus, verbrennt Käfer
+583|Eiskugeln, die Käfer verlangsamen
+584|Dampf trifft die ganze Bahn, sogar Flieger
+585|explodiert und trifft alles in einem 3×3-Bereich
+586|Ameise
+587|Kakerlake
+588|Mücke
+589|Käfer
+590|Wespe
+591|Heuschreckenkönigin
+592|Scharfer Toast
+593|Süßer Wackelpudding
+594|Eistee
+595|der Toast setzt Käfer in Brand
+596|der Wackelpudding heilt sich selbst
+597|der Dampf verlangsamt Käfer
+598|Rezept
+599|REZEPT
+600|Stell diese Gegenstände nebeneinander.
+601|Wähle unten einen Gegenstand und tippe auf ein Feld.
+602|Das Feld ist belegt. Wähle ein freies.
+603|Nicht genug Zucker: benötigt
+604|Der Gegenstand lädt noch nach.
+605|Pfannenwender: tippe auf einen Gegenstand, um ihn zu entfernen und die Hälfte des Zuckers zurückzubekommen.
+606|Die Käfer krabbeln hinab zum Kuchen. Die ersten kommen über die mittlere Bahn: stell dort einen Toaster auf. Stell Zuckerdosen neben den Kuchen und tippe auf fallenden Zucker, um ihn zu fangen.
+607|Kakerlaken sind schnell. Stell Toaster früh auf.
+608|Mücken fliegen über die Gegenstände direkt zum Kuchen. Hol sie mit Toastern und Teekesseln runter.
+609|Käfer sind sehr zäh. Halte sie mit Wackelpudding auf und greif von mehreren Seiten an.
+610|Der Käse braucht 8 Sekunden zum Scharfstellen. Bis dahin fressen ihn die Käfer einfach.
+611|Käfer fressen deine Gegenstände. Schütz sie mit Wackelpudding davor.
+612|MACH DICH BEREIT
+613|Welle gehalten
+614|HEUSCHRECKENKÖNIGIN!
+615|KÖNIGIN BESIEGT
+616|EIN KÄFER ERREICHTE DEN KUCHEN
+617|KUCHEN GEFRESSEN
+618|NEUER KUCHEN GEBACKEN
+619|Stück
+620|NEUER GEGENSTAND
+621|Die Küche ist gerettet!
+622|Die Käfer haben den Kuchen erwischt
+623|Alle 20 Wellen gehalten, der Kuchen ist heil.
+624|Tipp: stell in den ersten Sekunden 2–3 Zuckerdosen neben den Kuchen und Wackelpudding vor die Toaster, damit sie nicht gefressen werden.
+625|Käfer
+626|Rezept
+627|Zucker
+628|Welle
+629|Modus Küche
+630|Die Käfer krabbeln hinab zum Kuchen. Gib Zucker für Gegenstände aus: Zuckerdosen geben Zucker, Toaster und Teekessel greifen an, Wackelpudding hält auf. Manche Gegenstände nebeneinander geben einen Rezeptbonus.
+631|Zucker
+632|Kuchen
+633|Tempo
+634|Pfannenwender
+635|Frei nach Welle
+636|Aufs Feld ziehen oder auf ein Feld tippen.
+637|Dreh dein Handy
+638|Die Küche ist im Querformat, so wirken Gegenstände und Käfer größer.
+639|So spielen
+640|gibt alle 10 Sekunden Zucker
+641|schießt eine Toastsalve die Bahn entlang
+642|stellt sich in 8 Sekunden scharf und schnappt dann einen Käfer
+643|ein Flammenwerfer 3 Felder voraus, verbrennt Käfer
+644|Schneebälle, die Käfer verlangsamen
+645|ein Dampfstrahl trifft die ganze Bahn, sogar Flieger
+646|Schnecke
+647|Bombardierkäfer
+648|GROSSE WELLE
+649|SCHNAPP!
+650|Die Käfer krabbeln von rechts zum Kuchen. Die ersten kommen über die mittlere Bahn: stell dort einen Toaster auf. Stell Zuckerdosen neben den Kuchen und tippe auf fallenden Zucker, um ihn zu fangen.
+651|Mücken fliegen über die Gegenstände zum Kuchen, und Toast kratzt kaum am Schneckenhaus. Nimm Teekessel und Pfeffer gegen sie.
+652|Bombardierkäfer beißen kräftig und spritzen beim Sterben Säure. Halt sie von deinen Toastern fern.
+653|Wähle eine Gegenstandskarte und tippe auf ein Feld.
+654|Tipps im Spiel
+655|Tutorial
+656|Der Kern ist in der Mitte, Mikroben kriechen aus Wunden am Rand. Fällt der Kern, ist das Spiel vorbei. Halte 25 Wellen.
+657|Membranen
+658|Tippe auf ein Feld, um eine Membran zu bauen. Du kannst sie auch mit dem Finger zeichnen. Membranen lenken und halten Mikroben.
+659|Verteidiger
+660|B-Zellen schießen Antikörper, Lymphknoten setzen T-Zellen frei, Makrophagen verschlingen, Bremser verlangsamen.
+661|Energie
+662|Mitochondrien erzeugen Energie, doppelt so viel auf Glukose. Der Wellenknopf oben ruft die Welle früher für einen Bonus.
+663|Gegner
+664|Bakterien teilen sich, Pilze nagen an Wänden, Parasiten springen darüber. Antibiotika treffen Bakterien, aber keine Viren.
+665|Steuere das Tauchboot den Canyon hinab und sammle Kristalle, Perlen und Artefakte.
+666|Sauerstoff und Rumpf
+667|Blasensäulen füllen Sauerstoff auf. Ramm keine Felsen. Auftauchen sichert die Fracht, Sterben kostet 60%.
+668|Greifer schnappen Funde und treffen Kreaturen von selbst. Truhen aus Wracks öffnen sich, wenn du in der Nähe bleibst.
+669|Das Sonar betäubt Kreaturen. Greifer treffen betäubte doppelt so hart.
+670|Gib Credits für Upgrades aus, nimm Aufträge an und lies die Logbücher der verschollenen Aurora-Expedition.
+671|Eine volle Reihe verschwindet.
+672|Farbgruppen
+673|4 oder mehr gleiche Kristalle nebeneinander zerbrechen, auch wenn die Reihe nicht voll ist.
+674|Kaskaden
+675|Nach einem Bruch fällt alles darüber und kann eine neue Reihe oder Gruppe bilden. Jedes Kettenglied vervielfacht die Punkte.
+676|Bomben und Steine
+677|Eine Bombe sprengt ein 3×3-Quadrat. Ab Stufe 4 steigen Steinreihen auf.
+678|Steuerung
+679|Wisch nach links und rechts, tippe zum Drehen, wisch nach unten zum Fallenlassen. Am PC: Pfeiltasten, Leertaste und C zum Halten.
+680|Die Käfer krabbeln von rechts zum Kuchen. Jeder, der ankommt, frisst ein Stück. 6 Orte mit je 12 Stufen, ein Minispiel auf der 6. und ein Boss auf der 12.
+681|Zuckerdosen geben Zucker, und von oben fallen Würfel. Tippe, um sie zu fangen.
+682|Gegenstände
+683|Zieh eine Karte auf ein Feld. Toaster schießen, Wackelpudding hält auf, Teekessel und Pfeffer treffen die ganze Bahn, Popcorn explodiert.
+684|Rezepte
+685|Zieh einen Gegenstand auf einen gleichen, um sie zu verschmelzen: Toaster + Toaster = Doppeltoaster. Nachbarrezepte gelten weiter: Toaster neben Pfeffer, Wackelpudding neben Zucker.
+686|Mücken und Wespen fliegen über die Gegenstände. Toast verletzt Schnecken kaum. Bombardierkäfer spritzen Säure.
+687|Kessel
+688|IMBISS
+689|FASTFOOD UND STERNE
+690|Dein eigener Imbiss
+691|Kochen · Karriere
+692|Öffnen
+693|Kauf Zutaten, mach Burger, Pizza und Döner, sammle Bewertungen und Geld. Michelin-Sterne schalten Premium-Zutaten frei.
+694|Deine erste Schicht am Herd.
+695|Michelin-Sterne
+696|Geld
+697|Tag
+698|TAG
+699|IMBISS · MORGEN
+700|Burger
+701|Pizza
+702|Döner
+703|Desserts
+704|Getränke
+705|Ausstattung
+706|Imbiss öffnen
+707|TAGESENDE
+708|Tag beendet
+709|geschlossen
+710|Neuer Michelin-Stern!
+711|Neue Premium-Zutaten sind im Laden
+712|BEWERTUNGEN
+713|Zum Laden
+714|Umsatz
+715|Bedient
+716|Hungrig gegangen
+717|Durchschnitt
+718|Drei Michelin-Sterne! Du bist ganz oben.
+719|Während einer deiner Schichten kommt ein Michelin-Inspektor.
+720|Du erkennst ihn an Baskenmütze und Monokel. Serviere ihm 4,5 Sterne oder mehr.
+721|Ruf
+722|bis zum Besuch des Michelin-Inspektors
+723|Heute kam niemand.
+724|Kauf Zutaten und öffne den Imbiss. Teure Zutaten erhöhen Bewertungen und Preise.
+725|Die besten Zutaten werden zuerst verwendet. Premium-Zutaten schaltest du mit Michelin-Sternen frei.
+726|Kauf zuerst
+727|im Reiter
+728|vorrätig
+729|benötigt
+730|normal
+731|Qualität
+732|hast
+733|Hast
+734|Wegwerfen
+735|In den Ofen
+736|Herausnehmen
+737|STELL DIE BESTELLUNG ZUSAMMEN
+738|FERTIG
+739|Geld
+740|Burger
+741|Dessert
+742|Getränk
+743|Brötchen
+744|Patty
+745|Käse
+746|Salat
+747|Tomate
+748|Soße
+749|Teig
+750|Tomaten
+751|Mozzarella
+752|Peperoni
+753|Pilze
+754|Fladenbrot
+755|Fleisch
+756|Weiße Soße
+757|Waffel
+758|Schokolade
+759|Donut
+760|Becher
+761|Cola
+762|Limonade
+763|Kaffee
+764|Brioche
+765|Butterbrioche
+766|Hofrind
+767|Marmoriertes Rind
+768|Wagyu
+769|Cheddar
+770|Gereifter Cheddar
+771|Frischer Eisbergsalat
+772|Microgreens
+773|Hoftomate
+774|Kirschtomaten
+775|Haussoße
+776|Trüffelsoße
+777|Sauerteig
+778|72-Stunden-Teig
+779|Tomatensoße
+780|Soße aus reifen Tomaten
+781|San-Marzano-Soße
+782|Fior di Latte
+783|Büffelmozzarella
+784|Scharfe Salami
+785|Schinken
+786|Champignons
+787|Austernpilze
+788|Steinpilze
+789|Dünnes Fladenbrot
+790|Tandoor-Fladenbrot
+791|Lamm
+792|Marmoriertes Kalb
+793|Lamm vom Grill
+794|Knoblauchsoße
+795|Joghurtsoße
+796|Kreuzkümmel-Minz-Soße
+797|Waffeltüte
+798|Handgemachte Waffel
+799|Sahneeis
+800|Gelato
+801|Madagaskar-Vanille
+802|Safraneis
+803|Belgische Schokolade
+804|Zartbitter 70%
+805|Donut mit Creme
+806|Crème-brûlée-Donut
+807|Craft-Cola
+808|Rohrzucker-Cola
+809|Hausgemachte Limonade
+810|Yuzu-Limonade
+811|Arabica
+812|Geisha
+813|Jamaica Blue Mountain
+814|Pizzaofen
+815|Schaltet Pizza frei
+816|Dönergrill
+817|Schaltet Döner frei
+818|Gefriertruhe
+819|Schaltet Eis und Donuts frei
+820|Kaffeemaschine
+821|Schaltet Kaffee frei
+822|Zweiter Grill
+823|Zwei Patties gleichzeitig
+824|Jukebox
+825|Gäste warten länger
+826|MICHELIN-STERN!
+827|DER INSPEKTOR IST UNZUFRIEDEN
+828|DER INSPEKTOR IST GEGANGEN
+829|Michelin-Inspektor
+830|Jeder Gast zeigt seine Bestellung in einer Sprechblase. Stell das Gericht zusammen, indem du unten auf Zutaten tippst, und tippe dann auf den Gast, um zu servieren.
+831|Die Pizza backt. Hol sie raus, wenn der Rand golden ist: tippe auf den Ofen.
+832|Leg zuerst ein Brötchen hin, dann das Patty vom Grill auf den Burger.
+833|Stell die Bestellung zuerst auf der Theke zusammen, dann tippe auf den Gast.
+834|Ich hatte etwas anderes bestellt!
+835|Das ist nicht meine Bestellung.
+836|Meine Bestellung wurde verwechselt.
+837|Verbrannt und bitter.
+838|Kohle statt Abendessen.
+839|Riecht verbrannt.
+840|Das Patty ist innen roh!
+841|Halb roh, man traut sich nicht.
+842|Blasse, rohe Pizza.
+843|Der Teig ist nicht durch.
+844|Ein Teil der Bestellung fehlt.
+845|Wo ist das, was ich wollte?
+846|Da fehlt etwas.
+847|Ewig gewartet.
+848|Langsam, aber lecker.
+849|Sehr langsamer Service.
+850|Da war etwas drauf, das ich nicht wollte.
+851|Zu viel drauf, aber gegessen.
+852|Restaurantniveau!
+853|Man schmeckt die Premium-Zutaten.
+854|Das Beste, was ich dieses Jahr gegessen habe!
+855|Chef, du bist ein Genie!
+856|Lecker, ich komme wieder!
+857|Perfekt!
+858|Schnell und lecker.
+859|Der beste Imbiss im Viertel!
+860|Nicht schlecht.
+861|Lecker, aber da geht noch was.
+862|Ein ordentlicher Snack.
+863|Na ja.
+864|Hat mir nicht geschmeckt.
+865|Ich komme nicht wieder.
+866|Meine Bestellung kam nie.
+867|Bestellungen
+868|Jeder Gast zeigt seine Bestellung in einer Sprechblase. Er wartet, bis die Leiste oben leer ist.
+869|Kochen
+870|Tippe unten auf Zutaten. Brate Patties und backe Pizza, und hol sie raus, solange die Leiste im grünen Bereich ist.
+871|Servieren
+872|Tippe auf den Gast. Er bewertet das Gericht, schreibt eine Kritik, zahlt und gibt Trinkgeld, wenn es super ist.
+873|Zutaten
+874|Morgens kaufst du Zutaten und Ausstattung. Teure Zutaten erhöhen Bewertungen und Preise.
+875|Gute Bewertungen locken einen geheimen Inspektor mit Baskenmütze an. Serviere ihm 4,5+, um einen Stern zu bekommen, der Premium-Zutaten freischaltet.
+876|Michelin-Stern
+877|Hol deinen ersten Michelin-Stern
+878|Drei Sterne
+879|Hol drei Michelin-Sterne
+880|Fünf Sterne
+881|Beende eine Schicht mit Schnitt 4,8+
+882|Spiele alle 6 Modi
+883|=
+884|=
+885|=
+886|=
+887|=
+888|=
+889|=
+890|=
+891|=
+892|=
+893|=
+894|=
+895|=
+896|=
+897|=
+898|=
+899|=
+900|=
+901|=
+902|=
+903|DER INSPEKTOR WILL BESSERE ZUTATEN
+904|Lecker, aber für einen Stern braucht es erstklassige Zutaten.
+905|=
+906|COMBO
+907|SCHICHT
+908|Schicht
+909|Schicht beendet
+910|Ziel nicht erreicht
+911|Nochmal versuchen
+912|Verdient
+913|Ziel
+914|verdient
+915|IMBISS · VOR DER SCHICHT
+916|Schicht starten
+917|Auf 20 auffüllen
+918|+ Brötchen
+919|+ Fladenbrot
+920|+ Waffel
+921|tippen: Patty auf den Grill
+922|Das hat niemand bestellt
+923|Grill
+924|2 Patties gleichzeitig
+925|3 Patties gleichzeitig
+926|4 Patties, schneller
+927|Teller
+928|3 Teller
+929|4 Teller
+930|Getränkeautomat
+931|Schenkt Cola aus
+932|Schenkt schneller aus
+933|Schenkt sehr schnell aus
+934|Limonadenkühler
+935|Schaltet Limonade frei
+936|Eismaschine
+937|Schaltet Eiswaffeln frei
+938|2 Waffeln gleichzeitig
+939|Backt schneller
+940|Gemütlicher Gastraum
+941|Geduld +15%
+942|Geduld +30%
+943|Geduld +45%
+944|Kasse
+945|Münzen sammeln sich selbst
+946|Für deine erste Schicht ist der Vorrat voll. Tippe auf eine Zutat, um 5 in dieser Qualität zu kaufen, und «Auffüllen» ergänzt alles Nötige.
+947|Die besten Zutaten werden zuerst verwendet und erhöhen Preise und Bewertungen. Premium-Zutaten schaltest du mit Michelin-Sternen frei.
+948|für
+949|Diese Zutat ist alle. Füll vor der Schicht im Laden auf.
+950|Leg zuerst ein Brötchen auf einen Teller: das Patty kommt obendrauf.
+951|Gib Tomatensoße und Mozzarella auf den Teig und tippe auf den Ofen.
+952|Der Gast mit Baskenmütze und Monokel ist ein Michelin-Inspektor! Bedien ihn schnell mit deinen besten Zutaten.
+953|Tippe auf Zutatenkisten, um ein Gericht auf einem Teller zusammenzustellen. Patties braten von selbst. Tippe auf ein fertiges Gericht, und es fliegt zu dem, der es bestellt hat.
+954|Jeder Gast hat eine Bestellblase und Geduldsherzen. Jedes servierte Gericht gibt ein Herz zurück.
+955|Tippe auf die Kisten: Brötchen kommen auf Teller, Patties auf den Grill, Beläge aufs Gericht. Grill, Ofen und Getränkeautomat arbeiten von selbst.
+956|Tippe auf ein fertiges Gericht, und es fliegt zum Besteller. Schnelle Serien geben Combos. Sammle die Münzen von der Theke, sonst bleibt der Platz belegt.
+957|Füll vor jeder Schicht auf und verbessere die Küche. Verdiene genug für 1–3 Schichtsterne, um die nächste freizuschalten.
+958|Nicht ganz…
+959|Falsche Zutaten.
+960|Ich wollte einen anderen Belag.
+961|Die Beläge wurden verwechselt.
+962|Mixer
+963|dreht die Messer und häckselt Käfer auf Nachbarfeldern
+964|Dreht die Messer und häckselt Käfer auf Nachbarfeldern
+965|BLITZ!
+966|Ein Regenbogenkristall passt zu jeder Farbe und hilft beim Gruppenbilden.
+967|Ein Blitzkristall verbrennt beim Zerbrechen seine ganze Reihe.
+968|Pommes
+969|Kartoffel
+970|Kartoffeln
+971|Hofkartoffeln
+972|Trüffelkartoffeln
+973|Fritteuse
+974|Schaltet Pommes frei
+975|Frittiert zwei Portionen gleichzeitig
+976|+ Kartoffel
+977|Chronik
+978|ECHO-SCHLEIFE
+979|ERINNERUNGSSPLITTER
+980|die Geschichte der Echo-Schleife und die Erinnerungssplitter
+981|Wähle ein Spiel
+982|📖 Geschichte
+983|15 Schleifen, drei Kapitel mit Szenen und ein Ende. Sammle Erinnerungssplitter.
+984|♾ Endlos
+985|Ohne Geschichte und Ende. Die Schleifen hören nicht auf, die Gegner werden stärker und alle 5 Schleifen kommt ein Fluch.
+986|ENDLOSMODUS
+987|Fortsetzen
+988|Starten
+989|Speichern und beenden
+990|Fortschritt gespeichert
+991|FORTGESETZT
+992|15 Schleifen, drei Kapitel mit Szenen und ein Ende. Der Fortschritt wird zu Beginn jeder Schleife gespeichert.
+993|Ziehen zum Schwimmen. Schwimm nah an Beute, und das Tauchboot nimmt sie auf. Der rote Knopf greift Kreaturen an.
+994|Vom Sonar betäubte Kreaturen erleiden doppelten Schaden und lassen wertvolle Proben fallen.
+995|ZELLEN
+996|IMMUNITÄT · BRIEFING
+997|IMMUNITÄT · LABOR
+998|Labor
+999|Zu den Krankheiten
+1000|Sterne aus Krankheiten schalten dauerhafte Upgrades frei. Kostenlos:
+1001|Spiel verlassen?
+1002|Diese Runde wird nicht gespeichert. Verdiente Sterne und Fortschritt bleiben.
+1003|Bleiben
+1004|Verlassen
+1005|TASCHEN
+1006|WELTEN
+1007|6 Spiele · ein Glühwürmchen
+1008|Modi
+1009|Fortsetzen ·
+1010|Wähle ein Spiel. Lum empfängt dich und zeigt dir alles.
+1011|Alle Regeln
+1012|=
+1013|IMMUNITÄT · KRANKHEITEN
+1014|Krankheiten
+1015|Von der Erkältung bis zur Pandemie. Jede Krankheit ist schwerer als die vorige.
+1016|Besiegte Krankheiten:
+1017|Erste Krankheit: eine Erkältung. Viel Glück, Immunsystem.
+1018|Verteidigung · 15 Krankheiten
+1019|Schütze den Kern vor Krankheiten, von der Erkältung bis zur Pandemie. Baue Membranen und Abwehrzellen, nimm Vitamine.
+1020|Vitamine
+1021|Während der Wellen treiben Kapseln übers Feld. Tippe darauf, um sie ins Erste-Hilfe-Set zu legen, und nimm sie, wenn es eng wird. C beschleunigt Angriffe, D erhöht den Schaden, B gibt mehr T-Zellen, A repariert Membranen, E senkt den Schaden, Zink heilt den Kern und Eisen gibt Energie, füttert aber Bakterien.
+1022|Geschaffte Stufen:
+1023|Stufen
+1024|Alles freischalten (als wäre das Spiel durch)
+1025|KÜCHE · KARTE
+1026|In den Kampf!
+1027|Zur Karte
+1028|Verteidigung · 6 Orte · 72 Stufen
+1029|Die Käfer wollen den Kuchen. Stell Essen auf, verschmelze gleiche Gegenstände zu stärkeren, meistere die Orte und besiege die Bosse.
+1030|Werkstatt
+1031|Werft
+1032|Markt
+1033|+3 Plätze für Teile
+1034|Der Laderaum ist leer. Teile liegen am Grund, in Wracks und Truhen.
+1035|Sterben kostet 60% der Fracht und einige Teile.
+1036|Schleife
+1037|· Scheinwerfer
+1038|Neutrophiler
+1039|NK-Zelle
+1040|T-Helferzelle
+1041|Eosinophiler
+1042|Dendritische Zelle
+1043|Plasmazelle
+1044|Gedächtniszelle
+1045|T-Zelle
+1046|T-Zellen
+1047|Wirft ein NET-Netz: fängt alle Mikroben ringsum, verlangsamt und verletzt sie.
+1048|Natürliche Killerzelle. Trifft hart aus der Ferne, doppelter Schaden gegen Viren.
+1049|Kommandant: Nachbarzellen greifen 30% schneller und 20% stärker an.
+1050|Verstreut giftige Granula ringsum. Dreifacher Schaden gegen Parasiten.
+1051|Späherin: markiert alle Mikroben in der Nähe (+25% Schaden) und gibt Energie für Kills in der Nähe.
+1052|Antikörperfabrik: eine Salve auf mehrere Ziele gleichzeitig.
+1053|Erinnert sich an frühere Krankheiten: alle Zellen treffen 12% stärker (bis zu 3 Zellen).
+1054|Netzradius
+1055|Stärkt Zellen im Radius
+1056|Explosionsradius
+1057|Markierungsradius
+1058|pro Kill in der Nähe
+1059|Antikörper pro Salve
+1060|Alle Zellen
+1061|Schaden
+1062|alle
+1063|VERBORGEN
+1064|Geheilt
+1065|Taschenwelten
+1066|Taschen
+1067|Welten
+1068|Start
+1069|Laden
+1070|Los
+1071|Erfolge
+1072|Zauberkessel
+1073|Kochen · 120 Rezepte
+1074|Wirf Zutaten in den Kessel, achte aufs Feuer und rühre. Entdecke Rezepte aus aller Welt und ergattere seltene Gerichte.
+1075|Zum Kessel
+1076|Der Kessel wartet auf seine ersten Zutaten.
+1077|Bergabfahrt
+1078|Bike · endlose Abfahrt
+1079|Flieg die Berge hinab: Rampen, Schluchten, Brücken und Schlamm. Rüste Bikes auf, mach Saltos und erfülle Aufgaben.
+1080|Fahren
+1081|Los geht's!
+1082|Der Trail wartet auf deine erste Abfahrt.
+1083|Rekord
+1084|Rekord
+1085|Funken
+1086|GARAGE
+1087|Bikes
+1088|Lack
+1089|Fahrer
+1090|WOHIN
+1091|Zurück zur Garage
+1092|Bachkiesel
+1093|Zen · Verschmelzen · 12 Steine
+1094|Verschmelze gleiche Kiesel zu seltenen Edelsteinen. Sie sammeln Tau, selbst wenn das Spiel zu ist. Lausche dem Bach und fang die Leuchtfische.
+1095|Zum Bach
+1096|Buch
+1097|Tasche
+1098|Kochen
+1099|Ziehen zum Schwimmen. Schwimm nah an Beute, und das Tauchboot nimmt sie auf. Der rote Knopf greift Kreaturen an. «Auftauchen» sichert die Fracht, Sterben kostet 60%.
+1100|Trail
+1101|Bach
+1102|Geschenke
+1103|Stufe
+1104|frei ab Schleife
+1105|Outfits für Lum und deinen Helden. Diamanten gibt es für Aufgaben, Geschenke und Erfolge.
+1106|Geschaffte Stufen
+1107|Aurora-Logbuch
+1108|+15 Leben pro Rang
+1109|+8% Schaden pro Rang
+1110|Leichtigkeit
+1111|+5% Tempo pro Rang
+1112|+1 Neuwurf pro Rang
+1113|Echos treffen 8% stärker pro Rang
+1114|Anziehung
+1115|+15% Sammelradius pro Rang
+1116|Du
+1117|Wächter
+1118|Hallo! Ich bin Lum, ein Glühwürmchen. Du bist ein Waldgeist und gerade erwacht.
+1119|Wo bin ich? Was ist hier los?
+1120|Unser Wald steckt in einer Zeitfalle. Alle 20 Sekunden spult die Zeit zurück. Das nennt man eine Schleife.
+1121|Aber du fängst nicht bei null an! Dein letzter Weg wird zu einem Echo, einer Kopie von dir. Es läuft und schießt mit dir zusammen.
+1122|Die violetten Jäger zerbrechen Echos. Schütze deine Kopien und greif die Jäger zuerst an.
+1123|Und wie komme ich hier raus?
+1124|Überstehe 15 Schleifen und zerbrich das Herz der Schleife. Der Wächter beschützt es. Dann läuft die Zeit wieder vorwärts.
+1125|Wir sind im Sumpf angekommen. Das ist der zweite Teil des Waldes, und die Gegner sind hier stärker.
+1126|Seltsam… Ich habe das Gefühl, schon einmal hier gewesen zu sein.
+1127|Das warst du auch. Wir sind du aus früheren Versuchen. Du bist hier schon oft gegangen.
+1128|Und warum erinnere ich mich an nichts?
+1129|Die Schleife löscht die Erinnerung. Aber jede neue Schleife bringt ein Stück zurück. Das sind die Erinnerungssplitter.
+1130|Sammle sie! Sie erzählen, wer den Wald gefangen hat und warum. Du kannst sie in der Chronik lesen.
+1131|Das sind die Ruinen, das Herz des Waldes. Vor uns ist der Wächter.
+1132|Halt, Geist. Ich war es, der den Wald in die Schleife gesperrt hat.
+1133|Die Fäule kam näher, eine dunkle Krankheit, die Bäume frisst. Solange die Zeit stillsteht, kommt sie nicht heran.
+1134|Aber in der Schleife lebt der Wald nicht. Es wird nie Morgen, die Blumen wachsen nie.
+1135|Wenn du das Herz der Schleife zerbrichst, läuft die Zeit weiter. Bist du wirklich bereit?
+1136|Ich bin bereit. Der Wald kann die Fäule besiegen, wenn wir zusammenhalten.
+1137|Das Herz ist zerbrochen. Die Schleife ist vorbei.
+1138|Sieh nur, die Sonne! Zum ersten Mal seit Jahrhunderten wird es Morgen!
+1139|Und die Fäule?
+1140|Deine Echos sind in die Erde gesunken und zu neuen Bäumen gewachsen. Ihr Licht vertreibt die Fäule.
+1141|Danke, Geist. Ich hatte zu lange Angst vor dem Morgen.
+1142|DEINE ABWEHR
+1143|DIESER TAUCHGANG
+1144|DIESE RUNDE
+1145|DIESE SCHICHT
+1146|DEINE KÜCHE
+1147|DIESE ABFAHRT
+1148|DEIN BACH
+1149|Noch keine Upgrades
+1150|Sammle EP-Kristalle: bei jedem Stufenaufstieg wählst du eine neue Fähigkeit.
+1151|Endlos: Schleife {0}
+1152|Schleife {0}
+1153|beste Welle
+1154|Welle {0}
+1155|Tiefenrekord
+1156|Bestwert
+1157|geschaffte Stufen
+1158|beste Abfahrt
+1159|Rezeptbuch
+1160|bester Stein
+1161|Bester Stein: Stufe
+1162|Tau
+1163|· Geschenke des Bachs
+1164|Der Bach wartet auf seine ersten Kiesel.
+1165|Gegner
+1166|Zeit
+1167|Sieg gespeichert. Verlasse den Wald oder bleib in der endlosen Schleife: dein Schleifenrekord zählt weiter.
+1168|Gegner werden stärker, alle 5 Schleifen ein Fluch
+1169|DAUERHAFT
+1170|Edelsteine gibt es für Runden, Aufgaben und Geschenke. Hier gekaufte Upgrades gelten in allen künftigen Runden.
+1171|Edelsteine
+1172|Verbessert
+1173|benötigt
+1174|Spielen!
+1175|Spieler
+1176|Neue Welt:
+1177|Welt des Tages:
+1178|Abholen!
+1179|Wellen
+1180|max. Zellen
+1181|Zelltypen
+1182|Sternaufgabe:
+1183|Nimm {0} Arten von Verteidigern mit. Membranen gibt es immer.
+1184|Frei nach
+1185|Eine Vitaminkapsel treibt vorbei! Tippe darauf, bevor sie sich auflöst: sie kommt ins Set unten links.
+1186|SET VOLL
+1187|Das ist ein Vitamin. Es liegt im Set unten links. Tippe darauf, wenn es eng wird: es stärkt deine Abwehr ein paar Sekunden.
+1188|ZELLLIMIT:
+1189|Zellen
+1190|Verbessern
+1191|Max-Stufe
+1192|Zeichnen
+1193|Verkaufen
+1194|Noch nichts
+1195|Stell Membranen und Abwehrzellen auf: sie erscheinen hier.
+1196|Sieg
+1197|Kern über 70%
+1198|Stern erhalten
+1199|nicht erfüllt
+1200|neue Zelle freigeschaltet
+1201|geschafft
+1202|Die Abwehr ist gefallen
+1203|Stufe {0}: {1}. Tipp: umgib den Kern mit Membranen, lass einen Durchgang und stelle dort B-Zellen und Bremser auf.
+1204|Ohne Antibiotikum
+1205|Ohne Fieber
+1206|Nimm {0} Vitamin(e)
+1207|Höchstens {0} Zellen (Wände zählen nicht)
+1208|Ruf {0}-mal eine Welle früher
+1209|St
+1210|Relikt
+1211|Perle
+1212|Kristall
+1213|alles geborgen
+1214|ein Teil ging verloren
+1215|gesunken
+1216|Baue Upgrades aus Teilen. Module wandern auf jedes deiner Tauchboote.
+1217|Fertige Tauchboote. Einmal kaufen und wählen, mit welchem du tauchst.
+1218|Verkaufe überzählige Teile für Credits.
+1219|Rumpf
+1220|Tempo
+1221|Laderaum
+1222|AN BORD
+1223|Wählen
+1224|Kaufen
+1225|Der Stand ist leer
+1226|Teile liegen am Grund, in Wracks und Truhen. Bring sie hoch und verkaufe die überzähligen.
+1227|Der Händler zahlt
+1228|Im Laderaum
+1229|Stk.
+1230|Gesamtwert
+1231|Cr pro Stück
+1232|Licht
+1233|SCHLAG
+1234|BISS
+1235|RAKETEN
+1236|SALVE
+1237|Das Tauchboot feuert von selbst Raketen auf Kreaturen in der Nähe. Der rote Knopf gibt eine Extrasalve.
+1238|Ein Teil! Tauch auf, um es zu behalten. Im Dock werden Teile zu Upgrades.
+1239|Laderaum voll
+1240|Laderaum voll. Tauch auf, um Teile abzuladen, oder kauf ein Tauchboot mit größerem Laderaum.
+1241|Die Helferdrohne fliegt durch den Canyon nach Teilen und bringt sie zurück.
+1242|Aufträge
+1243|=
+1244|Auftauchen! Wenig O₂
+1245|Laderaum voll!
+1246|ALLES FREIGESCHALTET
+1247|BLITZ ×{0}!
+1248|GOLEM!
+1249|Ein Steingolem! Er wirft deine Kristalle zufällig herum. Manchmal wird aus dem Chaos eine Kaskade.
+1250|Deine beste Runde!
+1251|STUFE {0} · REIHEN {1}
+1252|leer
+1253|PUNKTE
+1254|REIHEN
+1255|Erreiche Schleife {0} in Echo
+1256|Besiege {0} Gegner in Echo
+1257|Halte {0} Wellen in Immunität
+1258|Zerstöre {0} Mikroben
+1259|Tauche auf {0} m in Tiefe
+1260|Birg Fracht für {0} Credits
+1261|Hol {0} Punkte in Kaskade
+1262|Räume {0} Reihen in Kaskade
+1263|Mach eine Kaskade ×{0}
+1264|Halte {0} Käferwellen in der Küche
+1265|Vertreibe {0} Käfer
+1266|Koche {0} Gerichte im Kessel
+1267|Fahre {0} m auf dem Trail
+1268|Mach {0} Saltos in einer Abfahrt
+1269|Verdiene {0} Münzen mit Gerichten
+1270|Spiele {0} verschiedene Modi
+1271|Spiele {0} Minuten
+1272|Aufgabe erledigt
+1273|Aufgabe erledigt
+1274|Alle Tagesaufgaben!
+1275|Bonus +{0} ◆ · Serie {1}
+1276|Erfolg
+1277|für Aufgaben und Erfolge
+1278|Tagesgeschenk
+1279|Abholen
+1280|Komm morgen wieder
+1281|beliebiger Modus
+1282|erledigt
+1283|Alle drei: noch <b>+{0} ◆</b>. Tagesserie: <b>{1}</b>. Neue Aufgaben in {2} Std.
+1284|Besiegte Krankheiten
+1285|Beste Welle
+1286|Tiefenrekord
+1287|Credits
+1288|Bestwert
+1289|Gefundene Rezepte
+1290|Beste Abfahrt
+1291|Bester Stein
+1292|Runden hier
+1293|Min.
+1294|Gespielte Runden
+1295|Spielzeit
+1296|Std.
+1297|Tagesserien
+1298|Zuletzt:
+1299|Noch nichts – alles liegt vor dir
+1300|Gewöhnlich
+1301|Legende
+1302|Dein Aussehen
+1303|Kein Hut
+1304|Sammlung
+1305|Angelegt
+1306|Anlegen
+1307|Standard
+1308|Ablegen
+1309|Nicht genug Edelsteine
+1310|Erledige Aufgaben und öffne Geschenke
+1311|Gekauft!
+1312|Neue Stufe
+1313|Stufenbelohnung
+1314|Nächste Stufe
+1315|spiele, erledige Aufgaben, sammle Erfolge
+1316|Komm jeden Tag: am 7. Tag ein großes Geschenk
+1317|Komm morgen wieder
+1318|Lums Truhe
+1319|Lum sammelt Edelsteine im Wald. Öffne die Truhe alle 4 Stunden
+1320|Stufenbelohnungen
+1321|Spiele {0} Runden
+1322|Spiele {0} verschiedene Welten
+1323|Erledige {0}-mal alle Tagesaufgaben
+1324|Wochenaufgaben
+1325|Neustart in
+1326|T
+1327|Woche
+1328|abgeholt
+1329|Wochenaufgabe
+1330|Vereinfachte Grafik
+1331|Damit das Spiel flüssig läuft. Änderbar in den Einstellungen.
+1332|BOSS:
+1333|Die Käfer krabbeln von rechts zum Kuchen. Die ersten nehmen die mittlere Bahn: stell dort einen Toaster auf. Stell Zuckerdosen neben den Kuchen und tippe auf fallenden Zucker.
+1334|· MACH DICH BEREIT
+1335|· in
+1336|Erste Welle
+1337|Es kommen noch
+1338|REZEPT:
+1339|TOPF ANGELEGT
+1340|VERSCHMELZUNG:
+1341|BOSS!
+1342|LETZTE WELLE
+1343|+25 · Welle gehalten
+1344|Igitt!
+1345|Käfer fressen die Gegenstände. Schütz sie mit Wackelpudding davor.
+1346|KUCHEN GEFRESSEN
+1347|BESIEGT
+1348|KNACK!
+1349|RAMME!
+1350|DIE KAISERIN TOBT
+1351|Panzer!
+1352|STUFE GESCHAFFT
+1353|Die Käfer erreichten den Kuchen
+1354|neue Verschmelzung
+1355|neuer Gegenstand
+1356|Nochmal
+1357|besiegte Käfer
+1358|gerettete Kuchen
+1359|Schaffe den vorigen Ort, um diesen zu öffnen.
+1360|Wellen:
+1361|, der Boss kommt in der letzten.
+1362|GEGNER
+1363|Belohnung:
+1364|Nochmal spielen
+1365|Nimm bis zu 8 Gegenstände mit:
+1366|Verschmelzen: zieh einen Gegenstand auf einen gleichen
+1367|Wirf Zutaten in den Topf. Kombiniere sie wie in einem echten Rezept: Rote Bete + Kohl + Kartoffel = Borschtsch.
+1368|Rezepte im Buch
+1369|Keine Zutaten
+1370|Kauf auf dem Markt oder nimm einen Gratiskorb.
+1371|Korb in
+1372|Korb nehmen
+1373|füge Zutaten hinzu
+1374|noch kein Rezept
+1375|neues Rezept?
+1376|Bauernkorb
+1377|Halte das Feuer im grünen Bereich: tippe auf Holz. Und rühre: zeichne mit dem Finger Kreise im Topf. Ohne Rühren brennt es an!
+1378|Garstufe
+1379|Qualität
+1380|Gerührt
+1381|Angebrannt
+1382|Rühren!
+1383|Langsam
+1384|Gut
+1385|Nein
+1386|Etwas
+1387|Riecht angebrannt
+1388|Es brennt!
+1389|Perfekt! Weiter so
+1390|Schwaches Feuer: leg Holz nach
+1391|Zu heiß!
+1392|Rühren! Zeichne Kreise im Topf
+1393|Es brennt! Schneller rühren!
+1394|MISSLUNGEN
+1395|Der Topf ist ohne Rühren überhitzt. Halte das Feuer im Bereich und rühre.
+1396|Dieses Rezept gibt es nicht. Versuch Kombinationen echter Gerichte.
+1397|NEUES REZEPT · +1% GLÜCK
+1398|REKORD
+1399|PERFEKT
+1400|Feuer im Bereich
+1401|gerührt
+1402|nutzlos
+1403|Glück
+1404|Gerichte
+1405|Neuer Kessel!
+1406|· hält die Hitze besser, +Glück
+1407|Neuer Platz!
+1408|Inspiriert!
+1409|Glück für
+1410|Goldenes Gericht!
+1411|· Preis ×3, Wirkung ×2
+1412|Gusseisenkessel
+1413|5. Platz
+1414|Silberkessel
+1415|6. Platz
+1416|Goldkessel
+1417|Sternenkessel
+1418|Gerichte gefunden
+1419|Kochglück
+1420|Wirkung
+1421|Jedes neue Gericht: +1% Glück. Eine goldene Version: weitere +2%.
+1422|Tippe auf ein Gericht, um seinen Rekord zu sehen.
+1423|Hinweis:
+1424|und
+1425|mehr
+1426|gekocht
+1427|Vereine 3 ×
+1428|→ Goldenes Gericht: Werte +10, Preis ×3
+1429|Essen
+1430|Die Tasche ist leer. Bewahre hier Gerichte auf, um sie später zu verkaufen, oder sammle 3 gleiche für eine goldene Version.
+1431|Fertig in
+1432|Gratis: 5–6 Zutaten
+1433|frei mit
+1434|Gerichte
+1435|Wirf zuerst Zutaten hinein: tippe unten darauf.
+1436|Rückwärtssalto
+1437|Vorwärtssalto
+1438|{0} s in der Luft bei einem Sprung
+1439|Sammle {0} Münzen
+1440|{0} m ohne Sturz
+1441|Wheelie {0} s
+1442|Erreiche {0} km/h
+1443|Combo ×{0}
+1444|Überspringe {0} Lücken
+1445|{0} perfekte Landungen
+1446|Fahr durch den Schlamm
+1447|AUFGABE ERLEDIGT!
+1448|Gas und Bremse rechts, Neigen links. Du stürzt nur, wenn der Fahrer mit Körper oder Kopf den Boden berührt.
+1449|Dreh dein Handy, um mehr vom Trail zu sehen.
+1450|gefahren
+1451|RÜCKWÄRTSSALTO
+1452|VORWÄRTSSALTO
+1453|· Combo ×
+1454|AIR
+1455|AUA!
+1456|WHEELIE
+1457|CHECKPOINT
+1458|VERSUCH'S NOCHMAL
+1459|Leben:
+1460|TURBO!
+1461|Neuer Rekord!
+1462|Abfahrt beendet
+1463|Strecke
+1464|Saltos
+1465|Höchsttempo
+1466|=
+1467|Trail
+1468|Aufgaben
+1469|Strecke
+1470|Gesamt
+1471|Neuer Trail freigeschaltet
+1472|Magnetfederung vorne und hinten
+1473|Dämpfer vorne und hinten
+1474|Nur Federgabel vorne
+1475|Keine Dämpfer
+1476|Du fährst dieses
+1477|Dieses fahren
+1478|Kaufen für
+1479|Du brauchst noch
+1480|Münzen – sammle sie auf dem Trail
+1481|▲ besser, ▼ schlechter als dein Bike
+1482|Freischaltung: beste Abfahrt
+1483|Rekord hier:
+1484|Noch nicht gefahren – los!
+1485|Ausgewählt
+1486|Upgrades für
+1487|Silhouette
+1488|Trikot
+1489|Helm
+1490|Anprobe:
+1491|Dein Bike
+1492|in «
+1493|Erinnerungssplitter
+1494|Ansehen
+1495|noch nicht freigeschaltet
+1496|Neu beginnen
+1497|Fortsetzen · Schleife
+1498|Splitter {0}/15 · Rekord: Schleife {1}{2}
+1499|Rekord: Schleife {0}
+1500|Noch nicht gespielt
+1501|Ab Schleife fortsetzen
+1502|{0} Std. {1} Min.
+1503|{0} Min.
+1504|Zieh einen Stein auf einen gleichen, um einen neuen Edelstein zu erschaffen. Steine sammeln Tau, selbst wenn das Spiel zu ist.
+1505|Geschenke des Bachs
+1506|Kein Platz – vereine ein paar Steine
+1507|Nicht genug Tau
+1508|GESCHENK DES BACHS
+1509|NEUER STEIN ·
+1510|Upgrades beschleunigen den Bach und bringen mehr Glanz. Manchmal schwimmt ein Leuchtfisch vorbei – tippe darauf!
+1511|Vereine Steine: {0} von {1}
+1512|Erschaffe einen {0}
+1513|Mach eine Combo ×{0}
+1514|Lass Blasen platzen: {0} von {1}
+1515|Fang Besucher: {0} von {1}
+1516|COMBO ×
+1517|Vom Grund steigen Blasen auf. Tippe darauf, um sie platzen zu lassen und Tau zu bekommen!
+1518|Ein Frosch sitzt auf einem leeren Stein. Tippe darauf für ein Geschenk!
+1519|Eine Libelle! Tippe darauf, bevor sie wegfliegt: Tau und Tempo.
+1520|REGEN · MEHR KIESEL
+1521|LIBELLE · ×2 FÜR 20 S
+1522|FROSCHGESCHENK ·
+1523|Ziel erreicht
+1524|ZIEL
+1525|Ein Leuchtfisch! Tippe darauf: ein großes Taugeschenk und ×2 für eine halbe Minute.
+1526|=
+1527|TAU
+1528|KIESEL ABWERFEN
+1529|der Bach bringt einen · {0}s
+1530|kein Platz – vereine Steine
+1531|SAMMLUNG
+1532|Noch nicht gefunden
+1533|WÄHREND DU WEG WARST
+1534|der Bach plätscherte {0} lang und sammelte Tau
+1535|EINSAMMELN
+1536|LEUCHTFISCH · ×2
+1537|Roguelite · Zeitschleifen
+1538|Hallo! Ich bin Lum, das Glühwürmchen. Ich zeig dir alles. Das ist die Echo-Schleife.
+1539|Zieh den Finger, um zu laufen. Du schießt automatisch, halt dich einfach von den Gegnern fern.
+1540|Alle 20 Sekunden spult die Zeit zurück. Dein voriger Weg wird zu einem Echo: einer Kopie, die neben dir läuft und schießt.
+1541|Die violetten Jäger zerbrechen Echos. Greif sie zuerst an, um deine Helfer zu behalten.
+1542|Sammle Erfahrungskristalle. Bei jedem Stufenaufstieg wählst du ein Upgrade.
+1543|Die Geschichte hat 15 Schleifen und ein Ende, Endlos hört nie auf. Viel Glück!
+1544|Das ist Immunität. Du schützt den Kern in der Mitte vor Mikroben. Wir beginnen mit einer Erkältung.
+1545|Tippe auf ein leeres Feld, dann erscheint ein Menü. Wähle, was du baust: eine B-Zelle schießt Antikörper.
+1546|Ein Mitochondrium erzeugt Energie. Stell es auf gelbe Glukose, dann gibt es doppelt so viel.
+1547|Membranen sind Wände. Mikroben gehen außen herum oder nagen sich durch. Lass sie einen langen Umweg an deinen Verteidigern vorbei nehmen.
+1548|Während der Wellen treiben Vitaminkapseln vorbei. Tippe darauf, um sie zu sammeln, und nimm eine, wenn es eng wird.
+1549|Jede Krankheit schaltet neue Zellen und Sterne frei. Wähle vor einer Stufe, wen du mitnimmst.
+1550|Das ist Tiefe. Du tauchst mit einem Tauchboot in einen dunklen Canyon nach Schätzen.
+1551|Ziehen zum Schwimmen. Schwimm nah an Beute, und das Tauchboot nimmt sie auf.
+1552|Achte auf den Sauerstoff. Blasensäulen füllen ihn auf. Versuch, nicht gegen Felsen zu fahren.
+1553|Das Sonar betäubt Kreaturen in der Nähe, und der rote Knopf greift an.
+1554|Tauch rechtzeitig auf, um Fracht und Teile zu behalten. Im Dock baust du Upgrades aus Teilen und kaufst neue Tauchboote.
+1555|Das ist Kaskade. Von oben fallen Kristallteile.
+1556|Zieh nach links und rechts, tippe zum Drehen, wisch nach unten zum Fallenlassen.
+1557|Eine volle Reihe wird abgeräumt. Und 4 gleiche Kristalle nebeneinander zerbrechen auch ohne Reihe.
+1558|Nach einem Bruch fällt alles darüber. Kaskadenketten vervielfachen die Punkte.
+1559|Eine Bombe sprengt ein 3×3-Quadrat, und ab Stufe 4 wachsen unten Steine. Lass sie nicht bis oben kommen!
+1560|Das ist Küche. Die Käfer krabbeln von rechts zum Kuchen, und du verteidigst ihn mit Essen.
+1561|Zuckerdosen geben Zucker, und von oben fallen Würfel. Tippe, um sie zu fangen: alles kostet Zucker.
+1562|Zieh eine Karte auf ein Feld. Der Toaster schießt, Wackelpudding hält auf, Pfeffer brennt.
+1563|Zieh einen Gegenstand auf einen gleichen, um sie zu verschmelzen: zwei Toaster werden zum Doppeltoaster.
+1564|Die Karte hat 6 Orte mit je 12 Stufen. Ein Minispiel auf der 6. und ein Boss auf der 12. Auf geht's, Chef!
+1565|Das ist der Trail, eine Bergabfahrt durch Wiesen, Wälder, Canyons und Schnee.
+1566|Gas und Bremse rechts, Neigen links. Halte auf unebenem Boden das Gleichgewicht.
+1567|Lande mit beiden Rädern am Hang. Aus großer Höhe flach zu landen ist ein Sturz!
+1568|Münzen und Aufgaben bringen Geld. Kauf Bikes, Upgrades und Lack in der Garage.
+1569|Die Bögen sind Checkpoints. Pro Abfahrt hast du drei Leben.
+1570|Das ist der Bach. Hier gibt es keine Eile: lausche dem Wasser und sammle Steine.
+1571|Zieh einen Stein auf einen gleichen, um sie zu einem selteneren und schöneren zu vereinen.
+1572|Es gibt 12 Steine, vom Kiesel bis zum Herz des Bachs. Seltenere sammeln mehr Tau.
+1573|Manchmal schwimmt ein Leuchtfisch vorbei. Tippe darauf, um den Tau eine Weile zu verdoppeln.
+1574|Tau sammelt sich auch, wenn das Spiel zu ist. Gib ihn für Kiesel und Upgrades aus.
+1575|Das ist der Kessel. Echtes Kochen: kombiniere Zutaten wie im echten Leben.
+1576|Wirf Zutaten hinein. Rote Bete, Kohl und Kartoffel ergeben Borschtsch. Ei und Milch ein Omelett. Entdecke Rezepte selbst!
+1577|Achte beim Kochen aufs Feuer: tippe auf Holz, um die Hitze im grünen Bereich zu halten.
+1578|Und rühren! Zeichne Kreise im Topf. Ohne Rühren brennt alles an.
+1579|Je besser du kochst, desto höher der Rang. Entdecke Rezepte im Buch für Glück und neue Kessel.
+1580|Roguelite: dein Echo kämpft an deiner Seite
+1581|Verteidigung: 15 Krankheiten, von Erkältung bis Pandemie
+1582|Tauche nach Schätzen, baue Tauchboote
+1583|Puzzle mit Kristallketten
+1584|Verteidige den Kuchen vor Käfern: 72 Stufen
+1585|Koche Zaubergerichte, sammle die seltenen
+1586|Bergabfahrt: Tricks und Upgrades
+1587|Zen: vereine Kiesel zu Edelsteinen
+1588|Hallo! Was spielen wir heute?
+1589|Willkommen zurück! Ich hab dich vermisst.
+1590|Tippe auf Modi und wähle ein Spiel. Ich zeig dir alles!
+1591|Ein toller Tag für einen neuen Rekord!
+1592|Aufsteigender Stern
+1593|Erreiche Spielerstufe 5
+1594|Legende der Welten
+1595|Erreiche Spielerstufe 10
+1596|Erstes Outfit
+1597|Kauf etwas im Laden
+1598|Modefan
+1599|Kauf 6 Artikel im Laden
+1600|Schatzsucher
+1601|Öffne 10 Truhen von Lum
+1602|Heldenwoche
+1603|Erledige alle Wochenaufgaben
+1604|Weltenbummler
+1605|Spiele alle 8 Welten
+1606|Erster Schritt
+1607|Spiele deine erste Runde
+1608|Alleskönner
+1609|Spiele 4 verschiedene Modi
+1610|Stammgast
+1611|Spiele 50 Runden
+1612|Eine ganze Stunde
+1613|Spiele 60 Minuten
+1614|Disziplin
+1615|Erledige 3-mal alle Tagesaufgaben
+1616|Kapitel I
+1617|Erreiche Schleife 5
+1618|Tiefer hinein
+1619|Erreiche Schleife 10
+1620|Schleife zerbrochen
+1621|Schließe die Echo-Schleife ab
+1622|Besiege 2000 Gegner in Echo
+1623|Starkes Immunsystem
+1624|Halte 10 Wellen
+1625|Gesund!
+1626|Schaffe die Stufe Volle Immunität mit 25 Wellen
+1627|Saubermacher
+1628|Zerstöre 1500 Mikroben
+1629|Tauche auf 300 m
+1630|Der Abgrund
+1631|Tauche auf 700 m
+1632|Erfahrener Pilot
+1633|Mach 15 Tauchgänge
+1634|Edelsteinschleifer
+1635|Hol 10 000 Punkte in Kaskade
+1636|Kettenreaktion
+1637|Mach eine Kaskade ×4
+1638|Lichtgeschwindigkeit
+1639|Erreiche Stufe 8 in Kaskade
+1640|Leeres Feld
+1641|Räume das Kaskade-Feld komplett leer
+1642|Koch
+1643|Schaffe 10 Stufen der Küche
+1644|Kuchen gerettet
+1645|Schaffe alle 72 Stufen der Küche
+1646|Küchenprofi
+1647|Finde alle 3 Rezepte in einer Runde
+1648|Episches Gericht
+1649|Koche ein episches Gericht im Kessel
+1650|Mythischer Koch
+1651|Koche ein mythisches Gericht
+1652|Rang S
+1653|Hol ein Gericht mit Rang S
+1654|Ein Kilometer
+1655|Fahre 1000 m in einer Abfahrt
+1656|Dreifachsalto
+1657|Mach einen Dreifachsalto in einem Sprung
+1658|Krone
+1659|Zauberhut
+1660|Zylinder
+1661|Blumenkranz
+1662|Eichelmütze
+1663|Schleife
+1664|Türkis
+1665|Scharlach
+1666|Violett
+1667|Rosa
+1668|Gold
+1669|Nacht
+1670|Orange
+1671|Himmel
+1672|Gras
+1673|Schlicht
+1674|Blätter
+1675|Feuer
+1676|Regenbogen
+1677|Lums Hüte
+1678|Lums Schal
+1679|Heldenschal
+1680|Rahmen
+1681|Fleischbällchen-Bowling
+1682|Förderband
+1683|Fliegenklatsche
+1684|Episch
+1685|Legendär
+1686|Mythisch
+1687|Karotte
+1688|Zwiebel
+1689|Knoblauch
+1690|Kohl
+1691|Rote Bete
+1692|Gurke
+1693|Paprika
+1694|Aubergine
+1695|Dill
+1696|Petersilie
+1697|Frühlingszwiebel
+1698|Basilikum
+1699|Minze
+1700|Champignon
+1701|Pfifferling
+1702|Trüffel
+1703|Chili
+1704|Drachenpfeffer
+1705|Mehl
+1706|Reis
+1707|Nudeln
+1708|Bandnudeln
+1709|Ei
+1710|Milch
+1711|Butter
+1712|Sahne
+1713|Hähnchen
+1714|Rindfleisch
+1715|Speck
+1716|Fisch
+1717|Lachs
+1718|Garnele
+1719|Apfel
+1720|Zitrone
+1721|Heidelbeere
+1722|Erdbeere
+1723|Honig
+1724|Vanille
+1725|Safran
+1726|Mondfrucht
+1727|Sternensalz
+1728|Phönixei
+1729|Prismakristall
+1730|Gemüse
+1731|Kräuter
+1732|Gewürze
+1733|Getreide
+1734|Milchprodukte
+1735|Obst
+1736|Süßes
+1737|Magie
+1738|Seltsames Gebräu
+1739|Verbrannter Matsch
+1740|Kupferkessel
+1741|Geschmack
+1742|Sättigung
+1743|Aroma
+1744|Anrichten
+1745|Zucchini
+1746|Kürbis
+1747|Mais
+1748|Erbsen
+1749|Brokkoli
+1750|Spinat
+1751|Radieschen
+1752|Süßkartoffel
+1753|Koriander
+1754|Ingwer
+1755|Austernpilz
+1756|Shiitake
+1757|Banane
+1758|Mango
+1759|Kirsche
+1760|Kokosnuss
+1761|Ananas
+1762|Saure Sahne
+1763|Quark
+1764|Schweinefleisch
+1765|Würstchen
+1766|Krabbe
+1767|Buchweizen
+1768|Haferflocken
+1769|Brot
+1770|Nüsse
+1771|Zimt
+1772|Sojasoße
+1773|Currypulver
+1774|Almwiese
+1775|Kiefernwald
+1776|Roter Canyon
+1777|Herbsthain
+1778|Schneehang
+1779|Grat im Abendrot
+1780|Nachtwald
+1781|Vulkan
+1782|Sanfte Hügel und Rampen. Hier fangen alle an
+1783|Dichte Kiefern: Stämme im Weg, Wurzeln und Pfützen
+1784|Rote Klippen, Abbrüche und Brücken über den Fluss
+1785|Goldener Hain: Wellen und fallendes Laub
+1786|steile Abfahrten
+1787|Skipiste: steile Abfahrten und Slalomtore
+1788|große Sprünge
+1789|Grat bei Sonnenuntergang: die weitesten Sprünge
+1790|Nachtwald: Glühwürmchen, leuchtende Pilze und ein Leuchtturm
+1791|Vulkanhang: Lava in den Lücken und Asche in der Luft
+1792|Stadtrad
+1793|Nur zum Spaß
+1794|Gratis, leicht zu fahren
+1795|Keine Dämpfer: du spürst jede Unebenheit
+1796|Hardtail
+1797|Für Einsteiger
+1798|Federgabel und griffige Reifen
+1799|Starres Heck, langsame Saltos
+1800|=
+1801|Für Tempo
+1802|Das schnellste auf glattem Trail
+1803|Rutscht auf Fels und Schlamm, starr
+1804|=
+1805|Leichter Kletterer
+1806|Beschleunigt schnell, weich vorne und hinten
+1807|Wenig Federweg: große Sprünge tun weh
+1808|Allrounder
+1809|Gut in allem, die besten Saltos
+1810|Keine Schwächen, aber auch keine Rekorde
+1811|=
+1812|Für Steinfelder
+1813|Viel Federweg schluckt Steine und Wurzeln
+1814|Bergauf schwerer
+1815|=
+1816|Für große Drops
+1817|Verzeiht die schlimmsten Landungen
+1818|Schwer: bergauf langsam, Saltos schwerer
+1819|Magnetisch
+1820|Superbike
+1821|Selbstregelnde Federung, sehr schnell
+1822|Sehr teuer
+1823|Faltrad für die Stadt
+1824|Keine Federung: jede Unebenheit schlägt in den Lenker. Kleine Räder, hoher Lenker, Gepäckträger
+1825|Federgabel vorne, starres Heck. Stollenreifen und Scheibenbremsen
+1826|Gravelbike
+1827|Cross-Country
+1828|Leichtes Fully: bergauf schnell, wenig Federweg
+1829|Der Allrounder: Sprünge, Wurzeln und Saltos
+1830|Viel Federweg und klebrige Reifen: fliegt durch Steinfelder
+1831|Doppelbrückengabel, riesiger Federweg: verzeiht alles, bergauf schwer
+1832|Magnetprototyp
+1833|Die Magnetfederung passt sich jedem Schlag an und schlägt nie durch
+1834|Gänge
+1835|Höchsttempo
+1836|Pedale
+1837|Reifen
+1838|Dämpfer
+1839|weiche Landungen
+1840|Werkslack
+1841|Rot
+1842|Blau
+1843|Limette
+1844|Mattschwarz
+1845|Weiß
+1846|Lila
+1847|Chrom
+1848|Gelb
+1849|Grün
+1850|Tarnmuster
+1851|Schwarz
+1852|Neon
+1853|Sportler
+1854|Neuling
+1855|Kurier
+1856|Veteran
+1857|Stadtfahrer
+1858|Downhiller
+1859|Nachtfahrer
+1860|Champion
+1861|Freerider
+1862|Airtime
+1863|Münzen
+1864|Ohne Sturz
+1865|Wheelie
+1866|Lücken
+1867|Landungen
+1868|Schlamm
+1869|Kapitel I · Der Wald
+1870|Kapitel II · Der Sumpf
+1871|Kapitel III · Die Ruinen
+1872|Finale · Morgengrauen
+1873|Der Wald lebte ein gewöhnliches Leben: tagsüber Sonne, nachts Mond.
+1874|Eines Tages kam die Fäule, eine dunkle Krankheit, die Bäume frisst.
+1875|Die Jäger dienen der Schleife. Sie löschen alles Überzählige, sogar deine Echos.
+1876|Lum, das Glühwürmchen, war immer an meiner Seite und leuchtete im Dunkeln.
+1877|Der Wächter ist der alte Beschützer des Waldes. Er ist nicht böse, nur sehr verängstigt.
+1878|Der Sumpf entstand dort, wo die Fäule das Wasser erreichte.
+1879|Um die Fäule aufzuhalten, sperrte der Wächter den ganzen Wald in einen einzigen Tag.
+1880|In der Schleife kommt die Fäule nicht näher, aber der Wald wächst auch nicht.
+1881|Lum war einst ein Geist wie ich. Er versuchte, die Fäule aufzuhalten.
+1882|Die Echos sind meine früheren Schritte. Der Wald erinnert sich an jeden davon.
+1883|Das Herz der Schleife ist in den Ruinen versteckt. Solange es heil ist, bewegt sich die Zeit nicht.
+1884|Die Fäule fürchtet das Licht. Je mehr Licht im Wald, desto schwächer wird sie.
+1885|Zerbricht das Herz, sinken die Echos in die Erde und werden zu neuen Bäumen.
+1886|Der Feind ist die Schleife, nicht der Wächter. Nur das Herz muss zerbrechen.
+1887|Der Morgen wird kommen, und der Wald wird weiterleben. Auch wenn es ein bisschen Angst macht.
+1888|Das ist dein erstes Echo! Es wiederholt, wie du in der letzten Schleife gelaufen bist.
+1889|Siehst du die violetten? Das sind Jäger. Sie zerbrechen Echos – greif sie zuerst an!
+1890|Die nächste Schleife ist der Kampf mit dem Wächter. Hol dir Upgrades!
+1891|Das ist der Wächter! Besiege ihn, dann gehen wir tiefer in den Wald.
+1892|Wir sind im Sumpf. Die Gegner sind stärker, bleib nah bei deinen Echos.
+1893|Jede neue Schleife bringt einen Erinnerungssplitter zurück. Lies sie in der Chronik.
+1894|Halbzeit! Noch 7 Schleifen.
+1895|Der Wächter kommt bald zurück. Prüf deine Upgrades.
+1896|Der Wächter ist stärker zurück. Hör nicht auf!
+1897|Die Ruinen! Der letzte Teil des Waldes.
+1898|Noch 3 Schleifen bis zum Herzen. Du machst das großartig!
+1899|Ich habe mich erinnert: früher war ich ein Geist wie du. Die Fäule hat mich in ein Glühwürmchen verwandelt.
+1900|Die nächste Schleife ist die letzte. Dort wartet das Herz der Schleife.
+1901|Da ist das Herz der Schleife! Zerbrich es, und der Wald ist frei!
+1902|Kiesel
+1903|Flussstein
+1904|Jaspis
+1905|Achat
+1906|Jade
+1907|Türkis
+1908|Lapislazuli
+1909|Amethyst
+1910|Mondstein
+1911|Opal
+1912|Sternsaphir
+1913|Herz des Bachs
+1914|Strömung
+1915|Der Bach bringt öfter Kiesel
+1916|Glanz
+1917|Jeder Stein gibt mehr Tau
+1918|Ein Trittstein mehr
+1919|Tiefe
+1920|Steine kommen eine Stufe höher
+1921|Stille Stunde
+1922|Sammelt mehr Zeit, während du weg bist
+1923|Volle Immunität
+1924|Die klassische Probe mit 25 Wellen. Mit jeder Welle schwerer.
+1925|Das Immunsystem lernt ein Leben lang: jeder Sieg hinterlässt Gedächtniszellen.
+1926|=
+1927|Vitamin C
+1928|Verteidiger greifen 40% schneller an
+1929|Vitamin C sammelt sich in Neutrophilen und hilft ihnen, Mikroben schneller zu finden und zu verschlingen.
+1930|=
+1931|Vitamin D
+1932|+40% Schaden gegen Mikroben
+1933|Vitamin D aktiviert in Makrophagen Cathelicidin, ein natürliches Antibiotikum gegen Bakterien und Viren.
+1934|=
+1935|Vitamine B6 und B12
+1936|Lymphknoten erzeugen doppelt so oft T-Zellen, und mehr davon
+1937|B6 und B12 brauchen Zellen zum Teilen, ohne sie gibt es weniger Lymphozyten.
+1938|=
+1939|Vitamin A
+1940|Membranen heilen, und aus Wunden kommen weniger Mikroben
+1941|Vitamin A hält Schleimhäute und Haut gesund, die erste Mauer, auf die Mikroben treffen.
+1942|=
+1943|Vitamin E
+1944|Zellen erleiden halben Schaden
+1945|Vitamin E ist ein Antioxidans, das Zellmembranen vor Schäden schützt.
+1946|=
+1947|Zink
+1948|Der Kern heilt, und T-Zellen werden zäher
+1949|Der Thymus braucht Zink, um T-Zellen zu bilden. Ohne Zink wird das Immunsystem schwächer.
+1950|=
+1951|Eisen
+1952|+60 Energie, aber Bakterien teilen sich doppelt so schnell
+1953|Unsere Zellen brauchen Eisen, aber Bakterien ernähren sich auch davon. Deshalb versteckt der Körper bei einer Infektion das Eisen.
+1954|Energiereserve
+1955|+30 Startenergie
+1956|Zäher Kern
+1957|+30 Kernleben
+1958|Starke Antikörper
+1959|Alle Zellen +8% Schaden
+1960|Schneller Stoffwechsel
+1961|Mitochondrien +15% Energie
+1962|Vitaminvorrat
+1963|Vitamine erscheinen 20% öfter
+1964|Apotheke
+1965|Antibiotikum und Fieber laden 15% schneller
+1966|Schrott
+1967|Panzerplatte
+1968|Ventil
+1969|Servo
+1970|Linse
+1971|Zahnrad
+1972|Mikrochip
+1973|Reaktorkern
+1974|Gibt alle 10 s 25 Zucker
+1975|Schießt Toast, jeder 4. ist golden und trifft 3×
+1976|Eine feste Wand, in der Käfer stecken bleiben
+1977|Sofort bereit, fängt den ersten Käfer
+1978|Ein Käfer, der hineinbeißt, wechselt die Bahn
+1979|Essstäbchen
+1980|Die Stäbchen stecken in Käfern und verletzen weiter
+1981|Pfeffermühle
+1982|Flammenwerfer 4 Felder voraus
+1983|Bratpfanne
+1984|Trifft einen Käfer in der Nähe, stößt ihn weg und betäubt ihn
+1985|Limo-Rakete
+1986|Sprudelt und schießt ihre Bahn entlang, schiebt Käfer und hinterlässt Schaum
+1987|Honigglas
+1988|Gibt alle 12 s 25 Zucker, wer hineinbeißt, klebt fest
+1989|Kugeln verlangsamen Käfer und hinterlassen eine Eispfütze
+1990|Fliegenklatsche
+1991|Erschlägt Flieger bis zu 3 Felder voraus
+1992|Klebeband
+1993|Liegt am Boden: Käfer kriechen langsam darüber
+1994|Salzstreuer
+1995|Hinterlässt einen Salzfleck: Schnecken schmelzen
+1996|Ein Dampfstrahl verbrüht die ganze Bahn, sogar Flieger
+1997|Reibe
+1998|Liegt am Boden und raspelt Krabbler
+1999|Löffelkatapult
+2000|Wirft ein Fleischbällchen, das zu einem zweiten Käfer springt
+2001|Kaffeemaschine
+2002|Gegenstände daneben arbeiten 1,4× schneller
+2003|Häckselt Käfer auf Nachbarfeldern
+2004|Köder-Donut
+2005|Käfer von Nachbarbahnen gehen zu ihm
+2006|Topf
+2007|Wird als Rüstung auf jeden Gegenstand gesetzt
+2008|Explodiert und trifft einen 3×3-Bereich
+2009|Waffeleisen
+2010|Backt eine heiße Waffel und lässt sie unter einen Käfer fallen: er bleibt im Gitter stecken
+2011|Mikrowelle
+2012|Lädt sich auf und schockt einen 3×3-Bereich
+2013|Doppeltoaster
+2014|Toaster + Toaster: schießt doppelt so schnell
+2015|Zuckerglas
+2016|Zuckerdose + Zuckerdose: doppelt so viel Zucker
+2017|Wackelpuddingtorte
+2018|Wackelpudding + Wackelpudding: 3× zäher, heilt sich selbst
+2019|Feuermühle
+2020|Die Flamme reicht 6 Felder und brennt stärker
+2021|Mausefalle
+2022|Wird nicht gefressen und spannt sich neu
+2023|Eiswaffel
+2024|Eissplitter frieren Käfer ein
+2025|Knoblauchzopf
+2026|Sehr zäh, vertreibt Käfer
+2027|Samowar
+2028|Dampf trifft 3 Bahnen auf einmal
+2029|Sprudelsaft durchschlägt alles, Blasen springen auf Nachbarbahnen
+2030|Riesensalzstreuer
+2031|Wirft 3 Prisen Salz
+2032|Spieße
+2033|Schießt auf 3 Bahnen gleichzeitig
+2034|Küchenmaschine
+2035|Messer doppelt so stark und mit mehr Reichweite
+2036|Eiswaffeleisen
+2037|Eiswaffeln fallen auf 3 Bahnen und frieren Käfer ein
+2038|Eiswürfel
+2039|Fleischbällchen
+2040|Fleischbombe
+2041|Kakerlake
+2042|Raupe
+2043|Grille
+2044|Bombardierkäfer
+2045|Marienkäfer
+2046|Nacktschnecke
+2047|Termite
+2048|Spinnchen
+2049|Floh
+2050|Ameisenkönigin
+2051|Nashornkäfer
+2052|Gottesanbeterin
+2053|Tarantel
+2054|Riesenmotte
+2055|Heuschreckenkaiserin
+2056|Schneidebrett
+2057|Eine normale Küche. Von oben fällt Zucker.
+2058|Herd
+2059|Die Platten flammen auf und verbrennen Käfer. Darauf kann man nichts stellen.
+2060|Spüle
+2061|Der Wasserhahn spült Käfer manchmal eine Bahn zurück.
+2062|Kühlschrank
+2063|Kalt: Käfer und Gegenstände sind langsamer. Eiswürfel auf dem Feld.
+2064|Vorratskammer
+2065|Dunkel: kein Zucker fällt, der Hintergrund liegt im Nebel.
+2066|Festtafel
+2067|Finale: Herdplatten, Wasserhahn und alle Käfer auf einmal.
+2068|Heißer Toast
+2069|Fleischbällchen kommen auf einem Förderband. Lass sie in die 3 linken Spalten fallen: sie rollen und prallen an Käfern ab.
+2070|Kein Zucker. Gegenstände kommen gratis auf einem Förderband, stell sie sofort auf.
+2071|Keine Gegenstände. Tippe auf Käfer, um sie zu zerquetschen.
+2072|Stärke und Preis der Wirkung
+2073|Dauer der Wirkung
+2074|Preisbonus
+2075|Jetzt passen in den Topf
+2076|Das schnellste auf glattem Trail, Rennlenker. Starr; dünne Reifen rutschen auf Fels und Schlamm
+2077|Schleife beenden
+2078|Salzkartoffeln mit Dill
+2079|Kartoffelpüree
+2080|Omelett
+2081|Spiegeleier
+2082|Eier mit Tomaten
+2083|Milchreis
+2084|Kompott
+2085|Gemüsesuppe
+2086|Gebratene Pilze mit Zwiebeln
+2087|Sommersalat
+2088|Käsemakkaroni
+2089|Borschtsch
+2090|Schtschi
+2091|Ucha, Fischsuppe
+2092|Pilzcremesuppe
+2093|Gulasch
+2094|Pfannkuchen
+2095|Shakshuka
+2096|Chili con Carne
+2097|Käsefondue
+2098|Erdbeermarmelade
+2099|Hühnernudelsuppe
+2100|Ratatouille
+2101|Steinpilzrisotto
+2102|Carbonara
+2103|Paella
+2104|Tom Yum
+2105|Plow
+2106|Lachs in Sahne
+2107|Schokoladenfondue
+2108|Schokoladentorte
+2109|Trüffelpasta
+2110|Bouillabaisse
+2111|Drachensteak
+2112|Mondpudding
+2113|Sternenlicht-Ramen
+2114|Phönixfestmahl
+2115|Regenbogentorte
+2116|Nektar der Götter
+2117|Kosmische Suppe
+2118|Gedämpftes Gemüse
+2119|Gemüseeintopf
+2120|Gegrilltes Fleisch
+2121|Gebratener Fisch
+2122|Obstsalat
+2123|Bratapfel
+2124|Gekochte Eier
+2125|Getreidebeilage
+2126|Karamell
+2127|Warme Milch mit Honig
+2128|Bratkartoffeln
+2129|Buchweizen mit Butter
+2130|Buchweizen mit Pilzen
+2131|Haferbrei
+2132|Ei auf Toast
+2133|Käsesandwich
+2134|Gekochter Maiskolben
+2135|Heiße Schokolade
+2136|Würstchen mit Püree
+2137|Syrniki
+2138|Orangensaft
+2139|Grüne Kräutersoße
+2140|Sahnesoße
+2141|Süßigkeit
+2142|Pilzbrühe
+2143|Obstmus
+2144|Zaubertrank
+2145|Fleisch mit Gemüse
+2146|Fisch mit Gemüse
+2147|Getreide mit Gemüse
+2148|Fleisch mit Beilage
+2149|Fruchtjoghurt
+2150|Obst in Sirup
+2151|Kürbiscremesuppe
+2152|Apfel-Scharlotka
+2153|Vinegret-Salat
+2154|Okroschka
+2155|Pelmeni
+2156|Wareniki
+2157|Kirsch-Wareniki
+2158|Kohlrouladen
+2159|Bœuf Stroganoff
+2160|Hähnchencurry
+2161|Zwiebelsuppe
+2162|Caesar Salad mit Hähnchen
+2163|Griechischer Salat
+2164|Minestrone
+2165|Gyoza
+2166|Gebratener Reis mit Ei
+2167|Teriyaki-Hähnchen
+2168|Smoothie Bowl
+2169|Brokkolicremesuppe
+2170|Süßkartoffel mit Honig
+2171|Pilz-Julienne
+2172|Spinatomelett
+2173|Soljanka
+2174|Bibimbap
+2175|Tonkatsu
+2176|Japanisches Curry
+2177|Garnelen-Tempura
+2178|Frühlingsrollen
+2179|Pho Bo
+2180|Pad Thai
+2181|Lasagne
+2182|Frittierte Calamari
+2183|Hähnchen mit Ananas
+2184|Käsekuchen
+2185|Mango Sticky Rice
+2186|Shiitake-Ramen
+2187|Trüffelrisotto
+2188|Königskrabbe
+2189|Drachenfeuer-Chili
+2190|Mond-Mochi
+2191|Goldenes Curry
+2192|Krabbenbisque
+2193|Phönixflammen-Ramen
+2194|Regenbogen-Mochi
+2195|Sternenkrabbe
+2196|Automatisch
+2197|Sprache des Handys
+2198|Ich habe {0} Wellen in Immunität gehalten!
+2199|Ich bin den Waldtrail gefahren und habe einen Salto gemacht!
+2200|Mein Kessel kocht legendäre Gerichte! Komm probieren.
+2201|Ich habe {0} Käferwellen in der Küche gehalten!
+2202|Ich habe {0} Punkte in Kaskade geholt!
+2203|Ich bin in Tiefe auf {0} m getaucht!
+2204|Ich habe Schleife {0} in der Echo-Schleife erreicht!
+2205|Taschen-|welten
