@@ -8444,7 +8444,8 @@ function dWalls(g,top,bot,col,edge){
       g.fillStyle=crRGBA(crShade(col,.4),.5);g.beginPath();g.ellipse(x+sd*(6+f*10),y,5+f*7,3+f*3,f,0,TAU);g.fill();g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(x+sd*(6+f*10),y+2.5,5+f*7,2,f,0,Math.PI);g.fill();
       if(f>.55){g.fillStyle=f>.8?'rgba(120,200,120,.35)':'rgba(220,120,140,.3)';g.beginPath();g.arc(x+sd*3,y-4,2.5+f*2,0,TAU);g.fill()}}
     g.restore();
-    edgeP();g.strokeStyle='rgba(2,8,10,.7)';g.lineWidth=5;g.stroke();g.strokeStyle=edge;g.lineWidth=2;g.stroke()}
+    edgeP();g.strokeStyle='rgba(2,8,10,.7)';g.lineWidth=5;g.stroke();g.strokeStyle=edge;g.lineWidth=2;g.stroke();
+}
 }
 /* the canyon walls never move or animate, yet painting them (two very wide soft strokes, a texture fill and the strata, per
    wall) took ~6 ms of a landscape frame. They are now painted into a world-anchored layer with a margin, at screen resolution,
@@ -8509,10 +8510,19 @@ function dBack(D,dm,post,zL){let t=D.t,cy=D.camY,dk=post?clamp((dm-25)/260,0,1):
 let dHudFC=null;function dHudFloor(){const key=W+'x'+H,now=performance.now();if(dHudFC&&dHudFC.key===key&&now-dHudFC.at<1000)return dHudFC.v;
   let v=0;const hud=$('dpHud');if(hud&&!hud.hidden)for(const el of hud.querySelectorAll('.dpContracts,.dpBars,.gauge,.dpRead,#dpPause')){const r=el.getBoundingClientRect();if(r.width&&r.bottom<H*.6&&r.right>W/2-70&&r.left<W/2+70)v=Math.max(v,r.bottom)}
   dHudFC={key,at:now,v};return v}
+/* past ~100 m the dark layer hid the canyon walls completely, so the sub floated in a void and hit rock it could not see; the edge
+   now glows through the dark in the zone's colour (cyan, then violet, then ember), with a string of glowing moss along the face */
+function dWallRim(D,dm,k,P,top,bot){const a=clamp((dm-90)/160,0,1);if(a<=0)return;const col=dm<450?'95,227,255':dm<850?'183,140,255':'255,154,90',st=14,y0=Math.floor(top/st)*st;
+  for(const side of [-1,1]){const wx=side<0?wallL:wallR;cx.beginPath();for(let y=y0;y<=bot+st;y+=st){const [x,yy]=P(wx(y),y);y===y0?cx.moveTo(x,yy):cx.lineTo(x,yy)}
+    cx.lineJoin='round';cx.strokeStyle=`rgba(${col},${.05*a})`;cx.lineWidth=22*k;cx.stroke();cx.strokeStyle=`rgba(${col},${.12*a})`;cx.lineWidth=8*k;cx.stroke();cx.strokeStyle=`rgba(${col},${.5*a})`;cx.lineWidth=1.6*k;cx.stroke();
+    const g=glow(`rgba(${col},1)`);for(let y=Math.floor(top/34)*34;y<bot+34;y+=34){const h=Math.sin(y*7.137+(side>0?3.1:0))*43758.5453,f=h-Math.floor(h);if(f<.4)continue;
+      const [x,yy]=P(wx(y)+side*(3+f*7),y+f*14),r=(5+f*6)*k;cx.globalAlpha=a*(.55+.3*Math.sin(D.t*1.6+f*20));cx.drawImage(g,x-r,yy-r,r*2,r*2)}cx.globalAlpha=1}}
 function dRender(){
   const D=DP,s=D.sub;cx.setTransform(DPR,0,0,DPR,0,0);
   /* landscape phones used to draw the dive at 0.6x (the sub ~60px wide on an 844px screen); fit 500 units of height instead, ~30% larger, and the look-ahead keeps the view below as deep as before */
-  const k=W>H?Math.min(W/400,H/500):Math.min(W,H*.62)/400,dm=depthM(D.camY),[c1,c2]=waterCol(dm);
+  /* portrait phones fit 530 units across, not 400: at 400 the canyon (600-700 wide) was wider than the screen, so with the sub in the middle
+     neither wall was ever in view and the dive read as an empty void; the sub is now drawn the same size as in landscape */
+  const k=W>H?Math.min(W/400,H/500):Math.min(W,H*.62)/530,dm=depthM(D.camY),[c1,c2]=waterCol(dm);
   dLayPrep(D,dm);{const L=dLay[0];if(L.redraw){const gr=L.g.createLinearGradient(0,0,0,H);gr.addColorStop(0,c1);gr.addColorStop(1,c2);L.g.fillStyle=gr;L.g.fillRect(0,0,W,H)}dBack(D,dm,0,L)}
   const sh=shakeOn?D.shake:0;const ox=W/2-(D.camX||0)*k+(sh?rnd(-sh,sh):0),oy=Math.min(H*.45,Math.max(H*(.45-(D.lead||0)),dHudFloor()+32*k))+(sh?rnd(-sh,sh):0);
   // far silhouettes (parallax) and haze
@@ -8642,6 +8652,7 @@ function dRender(){
   {const [gx,gy]=P(...lampSphere(s)),oc=orbCol(s),big=s.kind==='crab'||!s.kind;cx.globalAlpha=.95;cx.drawImage(glow(oc),gx-(big?34:20)*k,gy-(big?34:20)*k,(big?68:40)*k,(big?68:40)*k);cx.globalAlpha=1;cx.fillStyle=big?'#d8fff6':'rgba(255,250,230,.9)';cx.beginPath();cx.arc(gx,gy,(big?4.5:2)*k,0,TAU);cx.fill()
     const [lx,ly]=P(...lampPos(s));const bg=cx.createLinearGradient(lx,ly,lx+s.face*170*k,ly+70*k);bg.addColorStop(0,'rgba(255,250,210,.28)');bg.addColorStop(1,'rgba(255,250,210,0)');cx.fillStyle=bg;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(lx+s.face*190*k,ly+20*k);cx.lineTo(lx+s.face*170*k,ly+95*k);cx.closePath();cx.fill();
     const [dx2,dy2]=P(s.x+s.face*8*SUBSC,s.y);cx.globalAlpha=.45;cx.drawImage(glow('rgba(120,255,190,1)'),dx2-20*k,dy2-20*k,40*k,40*k);cx.globalAlpha=1}
+  dWallRim(D,dm,k,P,top,bot);
   for(const d of D.decor){if(d.kind!=='glow')continue;const [x,y]=P(d.x+(d.side?4:-4),d.y);if(y<-30||y>H+30)continue;cx.globalAlpha=.5+Math.sin(D.t*2+d.ph)*.25;cx.drawImage(glow(d.h<.5?'rgba(111,255,224,1)':'rgba(170,120,255,1)'),x-10*k,y-10*k,20*k,20*k)}
   for(const f of D.fish){if(!f.glow)continue;const [x,y]=P(f.x,f.y);cx.globalAlpha=.5;cx.drawImage(glow('rgba(111,255,224,1)'),x-6*k,y-6*k,12*k,12*k)}
   for(const m of D.mobs){const [x,y]=P(m.x,m.y);if(y<-60||y>H+60)continue;
