@@ -1,7 +1,7 @@
 // Собирает версию для Яндекс Игр: release/yandex-build/ и архив store/yandex/karmannye-miry-yandex.zip
 // (index.html в корне архива, рядом папка music).
 //  - подключает SDK (/sdk.js), вызывает YaGames.init, LoadingAPI.ready, GameplayAPI start/stop;
-//  - язык при первом запуске берётся из SDK (environment.i18n.lang);
+//  - язык берётся из SDK (environment.i18n.lang) через window.__ylang, если игрок не выбрал язык сам в настройках;
 //  - прогресс (ключи echoloop_* в localStorage) копируется в данные игрока (player.setData) и при запуске
 //    берётся оттуда, если облачная копия новее; без SDK или без сети игра работает на localStorage;
 //  - при сворачивании вкладки и по событию game_api_pause игра ставится на паузу и звук выключается;
@@ -53,8 +53,8 @@ function applyCloud(d){var L=ls();if(!L||!d||!d.__ts)return;if(d.__ts<=+(L.getIt
  for(var k2 in d)if(own(k2)&&typeof d[k2]==='string')oSet.call(L,k2,d[k2]);oSet.call(L,TS,String(d.__ts))}
 function flush(now){timer=null;if(!player)return;lastSave=Date.now();try{player.setData(snapshot(),!!now).catch(function(){})}catch(e){}}
 function queue(){if(!player||timer)return;timer=setTimeout(flush,Math.max(1500,5000-(Date.now()-lastSave)))}
-function setLang(){var L=ls();if(!L||!ysdk)return;var lang='';try{lang=ysdk.environment.i18n.lang||''}catch(e){}
- if(!lang||L.getItem('echoloop_settings'))return;oSet.call(L,'echoloop_settings',JSON.stringify({lang:/^(ru|be|kk|uk|uz)/i.test(lang)?'ru':'en'}))}
+/* the game's own detectLang() reads window.__ylang first; a language the player picked by hand in the settings still wins */
+function setLang(){if(!ysdk)return;try{var lang=ysdk.environment.i18n.lang||'';if(lang)window.__ylang=String(lang).toLowerCase()}catch(e){}}
 function sendReady(){if(readySent||!booted||!ysdk)return;readySent=true;try{ysdk.features.LoadingAPI.ready()}catch(e){}}
 function boot(){if(booted)return;booted=true;var s=document.createElement('script');s.textContent=document.getElementById('yaGame').textContent;document.body.appendChild(s);
  requestAnimationFrame(function(){requestAnimationFrame(sendReady)});setInterval(tick,500)}
