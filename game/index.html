@@ -6915,14 +6915,18 @@ function drawVit(g,k,x,y,r,ang,t){const V=VIT[k];g.save();g.translate(x,y);g.rot
   g.strokeStyle='rgba(20,30,40,.55)';g.lineWidth=Math.max(1,r*.08);g.beginPath();g.moveTo(-w/2+h/2,-h/2);g.lineTo(w/2-h/2,-h/2);g.arc(w/2-h/2,0,h/2,-Math.PI/2,Math.PI/2);g.lineTo(-w/2+h/2,h/2);g.arc(-w/2+h/2,0,h/2,Math.PI/2,Math.PI*1.5);g.closePath();g.stroke();
   g.rotate(-ang);g.fillStyle='#ffffff';g.strokeStyle='rgba(20,30,40,.7)';g.lineWidth=Math.max(1.5,r*.12);g.font=`900 ${Math.round(r*(V.l.length>1?.72:.9))}px Commissioner,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.strokeText(V.l,-w*.22,1);g.fillText(V.l,-w*.22,1);g.restore()}
 function vitSpawn(M){let w=0;for(const k of VKEYS)w+=VIT[k].w;let x=Math.random()*w,k='C';for(const kk of VKEYS){x-=VIT[kk].w;if(x<=0){k=kk;break}}
-  for(let tries=0;tries<20;tries++){const c=1+Math.floor(Math.random()*(GW-2)),r=1+Math.floor(Math.random()*(GH-2));const g=M.grid[c][r];if(g.block||g.b)continue;const [px,py]=cellC(c,r);if(Math.hypot(px-ICORE.x,py-ICORE.y)<70)continue;
-    M.caps.push({k,x:px,y:py-40,ty:py,life:11,ph:rnd(0,TAU),born:M.time});sfx('bubble');return}}
+  for(let tries=0;tries<20;tries++){const c=1+Math.floor(Math.random()*(GW-2)),r=1+Math.floor(Math.random()*(GH-2));const g=M.grid[c][r];if(g.block||g.b)continue;const [px,py]=cellC(c,r);if(Math.hypot(px-ICORE.x,py-ICORE.y)<70)continue;if(vitUnderHud(px,py)&&tries<19)continue;
+    M.caps.push({k,x:px,y:py-40,ty:py,life:12,ph:rnd(0,TAU),born:M.time});sfx('bubble');
+    imTip('im_vitsee',kTr('Плывёт капсула витамина! Тапни её, пока не растворилась: она ляжет в аптечку слева внизу.','A vitamin capsule is floating by! Tap it before it dissolves: it goes to the kit at the bottom left.'));return}}
+/* a capsule that lands under the kit, the antibiotic/fever buttons or the top bar cannot be seen or tapped, so such cells are skipped */
+function vitUnderHud(px,py){const M=IM,sx=px*M.k+M.ox,sy=py*M.k+M.oy,m=34;if(sx<m||sy<m||sx>innerWidth-m||sy>innerHeight-m)return true;
+  for(const id of ['vitBar','antiBtn','feverBtn','imHud']){const e=$(id);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(!r.width)continue;if(sx>r.left-m&&sx<r.right+m&&sy>r.top-m&&sy<r.bottom+m)return true}return false}
 function vitUpdate(M,dt){for(const k in M.buff)if(M.buff[k]>0)M.buff[k]-=dt;
   if(M.inWave){M.vitT-=dt;if(M.vitT<=0){M.vitT=rnd(12,17)*(1-.2*(M.labVit||0));vitSpawn(M)}}
   for(const c of M.caps){c.life-=dt;c.y+=(c.ty-c.y)*Math.min(1,dt*3);if(c.fly!==undefined)c.fly+=dt*2.6}
   M.caps=M.caps.filter(c=>c.fly!==undefined?c.fly<1:c.life>0);
   if(Math.floor(M.time*4)!==Math.floor((M.time-dt)*4))vitBar()}
-function vitTap(px,py){const M=IM;const [x,y]=imToLogical(px,py);for(const c of M.caps){if(c.fly!==undefined)continue;if(Math.hypot(c.x-x,c.y-y)<26){
+function vitTap(px,py){const M=IM;const [x,y]=imToLogical(px,py);for(const c of M.caps){if(c.fly!==undefined)continue;if(Math.hypot(c.x-x,c.y-y)<34){
     if(M.vits.length>=3){M.rings.push({x:c.x,y:c.y,r:4,max:30,life:.3,col:'#ff6b8a'});banner(kTr('АПТЕЧКА ПОЛНА','KIT IS FULL'));sfx('hurt');return true}
     M.vits.push(c.k);c.fly=0;sfx('gem');vibe(15);M.rings.push({x:c.x,y:c.y,r:4,max:34,life:.4,col:VIT[c.k].col[0]});vitBar();
     imTip('im_vit',kTr('Это витамин. Он лёг в аптечку слева внизу. Нажми на него, когда станет трудно: он усилит защиту на несколько секунд.','That is a vitamin. It went to the kit at the bottom left. Tap it when things get hard: it boosts your defense for a few seconds.'));return true}}return false}
@@ -6938,11 +6942,20 @@ function vitBar(){const M=IM;if(!M)return;const box=$('vitBar');if(!box.querySel
   let h='';for(let i=0;i<3;i++){const k=M.vits[i];h+=k?`<button class="vSlot on" data-i="${i}" style="--vc:${VIT[k].col[0]}" aria-label="${kTr(VIT[k].n,VIT[k].en)}"><img src="${vitIcon(k)}" alt=""></button>`:'<span class="vSlot"></span>'}
   const sl=box.querySelector('.vSlots');if(sl.dataset.h!==h){sl.dataset.h=h;sl.innerHTML=h;for(const b of sl.querySelectorAll('button'))b.onpointerdown=e=>{e.preventDefault();e.stopPropagation();initAudio();vitTake(+b.dataset.i)}}
   const act=VKEYS.filter(k=>M.buff[k]>0);box.querySelector('.vActs').innerHTML=act.map(k=>{const f=M.buff[k]/VIT[k].dur;return `<span class="vAct" style="--vc:${VIT[k].col[0]};--p:${Math.round(f*360)}deg"><b>${VIT[k].l}</b><i>${Math.ceil(M.buff[k])}</i></span>`}).join('')}
+/* a floating capsule reads as something to tap: a ring in its vitamin's colour pulses out of it, a ring around it runs down
+   with the time it has left, and a small finger marker bobs above it; all of it is louder while the star task asks for vitamins */
+function vitLure(M,c,x,y){const t=M.time,col=VIT[c.k].col[0],ch=IMCH[imLv],want=ch&&ch.k==='vit'&&(M.vitUsed||0)+M.vits.length<ch.n,age=t-c.born,
+  a=(want||age<4?1:.6);
+  for(let i=0;i<2;i++){const f=((t*.8+i*.5+c.ph)%1);cx.globalAlpha=a*(1-f)*.75;cx.strokeStyle=col;cx.lineWidth=2.4*(1-f)+.6;cx.beginPath();cx.arc(x,y,20+f*26,0,TAU);cx.stroke()}
+  const left=clamp(c.life/12,0,1);cx.globalAlpha=a*.95;cx.lineCap='round';cx.strokeStyle='rgba(20,10,20,.55)';cx.lineWidth=5;cx.beginPath();cx.arc(x,y,21,0,TAU);cx.stroke();
+  cx.strokeStyle=left<.25?'#ff6b8a':'#fff6dc';cx.lineWidth=3;cx.beginPath();cx.arc(x,y,21,-Math.PI/2,-Math.PI/2+TAU*left);cx.stroke();cx.lineCap='butt';
+  const by=y-36-Math.abs(Math.sin(t*3.2+c.ph))*6;cx.globalAlpha=a;cx.fillStyle='#fff';cx.strokeStyle='rgba(60,10,30,.8)';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(x,by+9);cx.lineTo(x-6,by);cx.lineTo(x-2.6,by);cx.lineTo(x-2.6,by-7);cx.lineTo(x+2.6,by-7);cx.lineTo(x+2.6,by);cx.lineTo(x+6,by);cx.closePath();cx.fill();cx.stroke();cx.globalAlpha=1}
 function vitDraw(M){for(const c of M.caps){const born=clamp((M.time-c.born)/.4,0,1),bob=Math.sin(M.time*3+c.ph)*3,blink=c.fly===undefined&&c.life<3&&Math.sin(M.time*18)>0;if(blink)continue;
     let x=c.x,y=c.y+bob,s=kElastic(born);if(c.fly!==undefined){const e=c.fly*c.fly;x+=(-40-x)*e;y+=(IMH+40-y)*e;s=1-c.fly*.5}
-    cx.globalCompositeOperation='lighter';cx.globalAlpha=.6+.25*Math.sin(M.time*5+c.ph);cx.drawImage(glow('rgba(255,240,180,1)'),x-28,y-28,56,56);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
-    cx.strokeStyle=`rgba(255,255,255,${.35+.2*Math.sin(M.time*4+c.ph)})`;cx.lineWidth=1.2;cx.beginPath();cx.arc(x,y,16+Math.sin(M.time*4+c.ph)*2,0,TAU);cx.stroke();
-    drawVit(cx,c.k,x,y,11*s,Math.sin(M.time*1.5+c.ph)*.5,M.time)}
+    if(c.fly===undefined)vitLure(M,c,x,y);
+    cx.globalCompositeOperation='lighter';cx.globalAlpha=.7+.25*Math.sin(M.time*5+c.ph);cx.drawImage(glow('rgba(255,240,180,1)'),x-34,y-34,68,68);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+    drawVit(cx,c.k,x,y,15*s,Math.sin(M.time*1.5+c.ph)*.5,M.time)}
   const act=VKEYS.filter(k=>vOn(k));if(act.length){cx.globalAlpha=.18+.08*Math.sin(M.time*4);for(const [i,k] of act.entries()){cx.strokeStyle=VIT[k].col[0];cx.lineWidth=3;cx.beginPath();cx.arc(ICORE.x,ICORE.y,CS*.92+8+i*5,0,TAU);cx.stroke()}cx.globalAlpha=1}}
 
 function imHideHud(){$('vitBar').hidden=true;$('imHud').hidden=true;$('feverBtn').hidden=true;$('antiBtn').hidden=true;$('imSheet').hidden=true;$('brushChip').hidden=true;$('tip').hidden=true;tipTimer=0}
