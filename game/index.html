@@ -8808,7 +8808,15 @@ function cbMove(dx){const p=CB.cur;if(!p||CB.phase!=='play')return;if(!cbCollide
 function cbRotate(){const p=CB.cur;if(!p||CB.phase!=='play'||p.bomb)return;const w=Math.max(...p.cells.map(c=>c[0])),h=Math.max(...p.cells.map(c=>c[1]));
   const rot=p.cells.map(([x,y])=>[h-y,x]);for(const k of [0,-1,1,-2,2]){if(!cbCollide(p,p.x+k,p.y,rot)){p.cells=rot;p.x+=k;sfx('tick');if(CB.lock>0&&CB.lockMoves<12){CB.lock=0;CB.lockMoves++}return}}}
 function cbSoft(){const p=CB.cur;if(!p||CB.phase!=='play')return;if(!cbCollide(p,p.x,p.y+1,p.cells)){p.y++;CB.score+=1;CB.drop=0}}
-function cbHard(){const p=CB.cur;if(!p||CB.phase!=='play')return;let d=0;while(!cbCollide(p,p.x,p.y+1,p.cells)){p.y++;d++}CB.score+=d*2;CB.shake=3;sfx('hit');cbLock()}
+/* a hard drop used to teleport the piece with a random 3px shake: the most frequent action of the mode had no motion at all. Now
+   each column of the piece leaves a streak of its gem colour from where it fell, the board is kicked down and springs back, and
+   sparks spray sideways from the landing edge; the longer the fall, the stronger all three */
+function cbHard(){const p=CB.cur;if(!p||CB.phase!=='play')return;const y0=p.y;let d=0;while(!cbCollide(p,p.x,p.y+1,p.cells)){p.y++;d++}CB.score+=d*2;
+  if(d>0){const cl={};for(let i=0;i<p.cells.length;i++){const [a,b]=p.cells[i];if(!cl[a])cl[a]={top:b,bot:b,i};cl[a].top=Math.min(cl[a].top,b);if(b>cl[a].bot){cl[a].bot=b;cl[a].i=i}}
+    const k=Math.min(1,.35+d/10);CB.trails=CB.trails||[];for(const a in cl){const q=cl[a],col=p.bomb?'#ffb070':(GEMS[p.cols[q.i]]||{c:'#ffffff'}).c;CB.trails.push({x:p.x+ +a,y0:y0+q.top,y1:p.y+q.top,col,life:.26,max:.26,k})}
+    CB.kick=1;CB.kickK=k;let lo=-1;for(const [,b] of p.cells)lo=Math.max(lo,b);const ly=p.y+lo+1;
+    for(const a in cl){if(cl[a].bot!==lo)continue;for(let j=0;j<(LOWFX?1:2);j++){const dir=j?1:-1;CB.parts.push({x:p.x+ +a+.5,y:ly-.05,vx:dir*rnd(2.5,5.5)*k,vy:-rnd(.6,2.2)*k,life:rnd(.22,.4),max:.4,spark:1,sz:rnd(.07,.12),rot:0})}}}
+  CB.shake=d>6?2:0;sfx('hit');vibe(d>6?18:10);cbLock()}
 function cbHold(){if(!CB.cur||!CB.canHold||CB.phase!=='play')return;const c=CB.cur;c.x=0;c.y=0;if(CB.hold){CB.cur=CB.hold;CB.hold=c;const p=CB.cur;p.x=Math.floor((CBW-cbWidth(p))/2);p.y=0;if(cbCollide(p,p.x,p.y,p.cells)){cbFinish();return}}else{CB.hold=c;cbSpawn()}CB.canHold=false;sfx('tick')}
 function cbGhostY(){const p=CB.cur;let y=p.y;while(!cbCollide(p,p.x,y+1,p.cells))y++;return y}
 function cbLock(){const p=CB.cur;if(!p)return;
@@ -8852,7 +8860,8 @@ function cbAfterClear(){
 function cbUpdate(dt){
   const C=CB;C.time+=dt;if(C.shake>0)C.shake=Math.max(0,C.shake-dt*30);if(C.pulse>0)C.pulse=Math.max(0,C.pulse-dt*1.6);if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
   for(const q of C.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.spark?1.5:11)*dt;q.vx*=1-dt*1.5;q.life-=dt;q.rot+=dt*(q.spin||6)}
-  if(C.rings){for(const r of C.rings)r.life-=dt;C.rings=C.rings.filter(r=>r.life>0)}C.parts=C.parts.filter(q=>q.life>0);
+  if(C.rings){for(const r of C.rings)r.life-=dt;C.rings=C.rings.filter(r=>r.life>0)}
+  if(C.trails&&C.trails.length){for(const r of C.trails)r.life-=dt;C.trails=C.trails.filter(r=>r.life>0)}if(C.kick>0)C.kick=Math.max(0,C.kick-dt*5.5);C.parts=C.parts.filter(q=>q.life>0);
   for(const t of C.texts){t.y-=dt*1.2;t.life-=dt}C.texts=C.texts.filter(t=>t.life>0);
   if(C.rep){C.rep.t-=dt;if(C.rep.t<=0){C.rep.t=C.rep.first?.16:.05;C.rep.first=false;C.rep.fn()}}
   if(C.phase==='clear'){C.phT-=dt;if(C.phT<=0){for(const k of C.marks){const y=Math.floor(k/CBW),x=k%CBW,c=C.grid[y][x];if(c){const G2=GEMS[c.c];if(G2)cbBurstCell(x,y,G2.c,7,[G2.l,G2.c,G2.c,G2.d]);else cbBurstCell(x,y,c.c===9?'#ffffff':'#9a94b8',6,c.c===9?['#ffffff','#ffb0f0','#b0f0ff']:['#c8c2dc','#8a849e','#5a5470']);C.grid[y][x]=null}}C.marks=null;
@@ -9178,7 +9187,7 @@ function cbBg(t){const pu=CB&&CB.pulse?CB.pulse:0;if(!cbBgC||cbBgC.w!==W||cbBgC.
   cx.globalCompositeOperation='lighter';for(let i=0;i<30;i++){const x=(i*97%100)/100*W+Math.sin(t*.7+i)*12,y=H-((i*53%100)/100*H+t*(8+i%5*4))%H,s=3+(i%4)*1.6,a=.18+.16*Math.sin(t*2.4+i*1.7);if(a<=0)continue;cx.globalAlpha=a;cx.drawImage(glow(crRGBA(GEMS[i%5].l,1)),x-s*3,y-s*3,s*6,s*6);cx.fillStyle='#ffffff';cx.globalAlpha=a*1.4;cx.fillRect(x-.8,y-.8,1.6,1.6)}cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
   if(pu>0){const L=cbLayout(),cx2=L.ox+L.bw/2,cy2=L.oy+L.bh*.7,R=Math.max(W,H)*(1.25-Math.min(1,pu*.5));cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.min(.55,pu*.35);cx.drawImage(glow(CB.pulseCol||'rgba(176,124,255,1)'),cx2-R,cy2-R,R*2,R*2);cx.globalAlpha=Math.min(.6,pu*.4);cx.strokeStyle=CB.pulseCol==='rgba(255,207,90,1)'?'#ffe9a8':'#d8c4ff';cx.lineWidth=3;cx.beginPath();cx.arc(cx2,cy2,(1-Math.min(1,pu*.6))*Math.max(W,H)*.7+30,0,TAU);cx.stroke();cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}}
 function cbRender(){
-  const C=CB;cx.setTransform(DPR,0,0,DPR,0,0);cbBg(C.time);const L=cbLayout(),cs=L.cs;const sh=shakeOn?C.shake:0,sx=sh?rnd(-sh,sh):0,sy=sh?rnd(-sh,sh):0;
+  const C=CB;cx.setTransform(DPR,0,0,DPR,0,0);cbBg(C.time);const L=cbLayout(),cs=L.cs;const sh=shakeOn?C.shake:0,kq=shakeOn&&C.kick>0?1-C.kick:1,kk=kq<1?Math.sin(kq*Math.PI*1.5)*(1-kq)*cs*.16*(C.kickK||1):0,sx=sh?rnd(-sh,sh):0,sy=(sh?rnd(-sh,sh):0)+kk;
   cx.save();cx.translate(sx,sy);
   // board frame
   {const k=[L.ox,L.oy,L.bw,L.bh,cs,DPR].join();if(!cbBoardC||cbBoardC.key!==k)cbBoardC=cbPaintBoard(L);const pd=cbBoardC.pad;cx.drawImage(cbBoardC.c,L.ox-pd,L.oy-pd,L.bw+pd*2,L.bh+pd*2)}
@@ -9194,6 +9203,11 @@ function cbRender(){
      if(c.zap)cbBolt(cx,X,Y,cs)}}
   {let top=CBH;for(let x=0;x<CBW;x++)top=Math.min(top,cbTopRow(x));if(top<5){const k=(5-top)/5,a=k*(.35+.25*Math.sin(C.time*6)),dg=cx.createLinearGradient(0,L.oy,0,L.oy+cs*4);dg.addColorStop(0,`rgba(255,60,80,${a})`);dg.addColorStop(1,'rgba(255,60,80,0)');cx.fillStyle=dg;cx.fillRect(L.ox,L.oy,L.bw,cs*4)}}
   if(C.marks&&C.clrRows&&C.clrRows.length){const u=1-clamp(C.phT/.28,0,1);cx.save();cx.beginPath();cx.rect(L.ox,L.oy,L.bw,L.bh);cx.clip();cx.globalCompositeOperation='lighter';for(const ry of C.clrRows){const Y=L.oy+(ry+.5)*cs,bx=L.ox-cs+(L.bw+cs*2)*u;/* a soft comet of light runs along the row */cx.globalAlpha=.75;cx.drawImage(glow('rgba(255,246,216,1)'),bx-cs*1.3,Y-cs*.75,cs*2.6,cs*1.5);cx.globalAlpha=.35;cx.drawImage(glow('rgba(255,246,216,1)'),bx-cs*3.2,Y-cs*.45,cs*2.8,cs*.9);cx.globalAlpha=1}cx.restore()}
+  if(C.trails&&C.trails.length){cx.save();cx.beginPath();cx.rect(L.ox,L.oy,L.bw,L.bh);cx.clip();cx.globalCompositeOperation='lighter';
+   for(const r of C.trails){const u=r.life/r.max,X=L.ox+r.x*cs,Yt=L.oy+r.y0*cs,Yb=L.oy+r.y1*cs+cs*.08,w=cs*(.35+.55*u),Yh=Yt+(Yb-Yt)*(1-u)*.65;if(Yb-Yh<2)continue;
+    const g=cx.createLinearGradient(0,Yh,0,Yb);g.addColorStop(0,crRGBA(r.col,0));g.addColorStop(.7,crRGBA(r.col,.38*u*r.k));g.addColorStop(1,crRGBA(r.col,.85*u*r.k));cx.fillStyle=g;cx.fillRect(X+(cs-w)/2,Yh,w,Yb-Yh);
+    const w2=cs*.12*u;const g2=cx.createLinearGradient(0,Yh,0,Yb);g2.addColorStop(0,'rgba(255,255,255,0)');g2.addColorStop(1,'rgba(255,255,255,'+(.8*u*r.k)+')');cx.fillStyle=g2;cx.fillRect(X+(cs-w2)/2,Yh,w2,Yb-Yh);
+    cx.globalAlpha=.7*u*r.k;cx.drawImage(glow(crRGBA(r.col,1)),X-cs*.1,Yb-cs*.4,cs*1.2,cs*.6);cx.globalAlpha=1}cx.restore()}
   // ghost + current piece
   const p=C.cur;if(p){const gy=cbGhostY(),pul=.5+.5*Math.sin(C.time*5);/* drop beam: a soft light column from each falling gem down to where it will land */if(gy>p.y){cx.save();cx.beginPath();cx.rect(L.ox,L.oy,L.bw,L.bh);cx.clip();cx.globalCompositeOperation='lighter';const bot={};for(let i=0;i<p.cells.length;i++){const [a,b]=p.cells[i];if(bot[a]===undefined||b>bot[a].b)bot[a]={b,i}}for(const a in bot){const {b,i}=bot[a],col=p.bomb?'#ffb070':(GEMS[p.cols[i]]||{c:'#ffffff'}).c,X=L.ox+(p.x+ +a)*cs,Y0=L.oy+(p.y+b+1)*cs,Y1=L.oy+(gy+b)*cs;if(Y1<=Y0)continue;const bg=cx.createLinearGradient(0,Y0,0,Y1);bg.addColorStop(0,crRGBA(col,.18));bg.addColorStop(1,crRGBA(col,.04));cx.fillStyle=bg;cx.fillRect(X+cs*.18,Y0,cs*.64,Y1-Y0)}cx.restore()}for(let i=0;i<p.cells.length;i++){const [a,b]=p.cells[i];if(gy+b<0)continue;const X=L.ox+(p.x+a)*cs,Y=L.oy+(gy+b)*cs,col=p.bomb?'#ffb070':(GEMS[p.cols[i]]||{c:'#ffffff'}).c;cx.globalAlpha=.3;cx.drawImage(gemSprite(p.cols[i],cs,p.bomb),X,Y,cs,cs);cx.globalAlpha=.16+.08*pul;cx.fillStyle=col;cx.beginPath();cx.roundRect(X+3,Y+3,cs-6,cs-6,cs*.18);cx.fill();cx.globalAlpha=.75+.25*pul;cx.shadowColor=col;cx.shadowBlur=cs*.35;cx.strokeStyle=col;cx.lineWidth=Math.max(2,cs*.07);cx.beginPath();cx.roundRect(X+3,Y+3,cs-6,cs-6,cs*.18);cx.stroke();cx.shadowBlur=0;cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1;cx.beginPath();cx.roundRect(X+cs*.14,Y+cs*.14,cs*.72,cs*.72,cs*.12);cx.stroke()}cx.globalAlpha=1;
     cx.save();cx.beginPath();cx.rect(L.ox,L.oy,L.bw,L.bh);cx.clip();cbDrawPiece(cx,p,L.ox+p.x*cs,L.oy+p.y*cs,cs,1);cx.restore();
