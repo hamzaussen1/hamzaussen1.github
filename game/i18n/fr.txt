@@ -1,0 +1,2206 @@
+0|Hauts-fonds
+1|En surface
+2|m
+3|s
+4|NIV
+5|sur
+6|cr
+7|Tout
+8|Quai
+9|Esprit
+10|FIÈVRE
+11|Fièvre
+12|Essaim
+13|ÉCHO
+14|Écho
+15|activé
+16|forêt
+17|45 s
+18|Dispersion
+19|CARGAISON
+20|Rage
+21|Cargaison
+22|MAX
+23|Mesure
+24|Bas-fond
+25|XP
+26|Horde
+27|Force
+28|Marais
+29|NOYAU
+30|désactivé
+31|cargaison
+32|anguille
+33|Boss :
+34|Blindage
+35|Au quai
+36|VAGUE
+37|Virus
+38|Vague
+39|Temps
+40|HÉROS
+41|CHAPITRE
+42|CHAPITRES
+43|Chapitres
+44|Tempête
+45|Fosse
+46|Salves
+47|Son :
+48|Sanglier
+49|Combo
+50|Retour
+51|Chasse
+52|BOUCLE
+53|Pause
+54|Boucles
+55|Boucle
+56|RUÉE
+57|Mode
+58|Ruines
+59|Ruée
+60|SONAR
+61|Sonar
+62|Membrane
+63|Gardien
+64|Éliminations
+65|Anguille
+66|Chance
+67|ÉCHO n°
+68|combo
+69|pièces
+70|nouveau
+71|pour
+72|· BLESSURES :
+73|· dégâts
+74|AUTEL
+75|Abysses
+76|Menu
+77|OK
+78|Champignon
+79|Suivant
+80|Jouer
+81|PINCES
+82|COMBO :
+83|COQUE
+84|Pinces
+85|Racine
+86|Coque
+87|PIÈCES
+88|Aimant
+89|Méduse
+90|Éclair
+91|Armes
+92|VICTOIRE
+93|ESPACE
+94|Mémoire
+95|Rare
+96|EFFACÉ
+97|COFFRE
+98|Projectile
+99|Hâte
+100|Sporelin
+101|NOYAU ·
+102|Frénésie
+103|accident
+104|méduse
+105|méduses
+106|boucles
+107|rare
+108|I · FORÊT
+109|· glucose
+110|Bouteilles
+111|Vague 1
+112|PROFONDEURS
+113|Profondeurs
+114|Rejouer
+115|Fermer
+116|Calme
+117|Doré
+118|CRÉDITS
+119|Ganglion
+120|Calmar
+121|Combo «
+122|Combo ·
+123|Forêt d'Écho
+124|Soin
+125|DÉFENSE
+126|Luciole
+127|Chasseur
+128|BOUCLE 1
+129|RÈGLES
+130|Parasite
+131|Ramasser
+132|Compris
+133|Record :
+134|Records
+135|Enregistré
+136|Cellule B
+137|Secousses :
+138|NIVEAU
+139|Niveau
+140|ÉNERGIE
+141|profondeur
+142|» : requiert
+143|AUTEL ×
+144|Bactérie
+145|REMONTÉ
+146|Déplacement
+147|Son activé
+148|Vie
+149|Agilité
+150|Maximum
+151|Dégâts
+152|Chasseurs
+153|Cause :
+154|Terminé
+155|Améliorations
+156|Coffre +
+157|Baudroie
+158|calmar
+159|crédits
+160|terminé
+161|s · dégâts
+162|e boucle.
+163|II · MARAIS
+164|· crédits
+165|Cellules T jusqu'à
+166|Survie
+167|Mitochondrie
+168|Portée
+169|Moteur
+170|Ténacité
+171|Pluie d'étoiles
+172|Son coupé
+173|Son : activé
+174|IMMUNITÉ
+175|Immunité
+176|Boucles 1–5
+177|Construit
+178|Construire
+179|Vendre ·
+180|Projecteur
+181|Solidité
+182|RECORD, M
+183|Record, m
+184|TON CHEMIN
+185|NIVEAU 2
+186|Boucle d'Écho
+187|NOYAU DÉTRUIT
+188|perles
+189|solidité
+190|baudroie
+191|(glucose ×2)
+192|· oxygène
+193|· terminé
+194|ANTIBIOTIQUE
+195|Antibiotique
+196|Œil de spores
+197|Profondeur, m
+198|Comment jouer
+199|Contrats :
+200|Esprit de la forêt
+201|Verrouillé
+202|PLONGÉE
+203|MALÉDICTION :
+204|Golem-souche
+205|Récupéré
+206|Macrophage
+207|Attraction
+208|Perforation
+209|Don rare
+210|GARDIEN DE LA FORÊT
+211|Réseau de rayons
+212|Force des copies
+213|Tête-de-spore
+214|Supervirus
+215|Détruits
+216|commence
+217|construits :
+218|% dans
+219|, perdu :
+220|III · RUINES
+221|Explosion des copies
+222|Vagues tenues
+223|Ralentisseur
+224|Rayons de lien
+225|Plonge jusqu'à
+226|Relancer
+227|Plongée
+228|CŒUR DE LA FORÊT
+229|Cœur de la forêt
+230|TA COLLECTION
+231|Secousses : activées
+232|· SUPERVIRUS
+233|ARTEFACT · +
+234|Plus de copies
+235|Tempête de lames
+236|Ralentit de
+237|Terrain de jeu
+238|Sentier d'épines
+239|Copie en plus
+240|Meilleure boucle
+241|NOUVEAU RECORD
+242|Rembobiner
+243|Vagues tenues :
+244|Hibou du temps
+245|Vaincu :
+246|Choc contre la roche
+247|Traînée d'épines
+248|XP doublée
+249|pas encore joué
+250|aucune plongée
+251|s · avant +
+252|+12 % de vitesse
+253|· coup de pince
+254|Infini
+255|PROFONDEURS · QUAI
+256|Jusqu'à l'écho
+257|Cerf ancestral
+258|PARTIE TERMINÉE
+259|Boucle dorée
+260|Copies solides
+261|Vague de givre
+262|Relancer ·
+263|Record : vague
+264|Record : boucle
+265|Événements de boucle
+266|Renforce les échos
+267|Éclair en chaîne
+268|QUOI RAMASSER
+269|s · projecteur
+270|· nouveau toutes les
+271|» tout de suite
+272|Infini :
+273|Onde de choc
+274|Attrape avec les pinces
+275|Boucle courte
+276|Soin complet
+277|Zone de minuit
+278|Dessine des membranes
+279|LE GARDIEN ENRAGE
+280|GARDIEN VAINCU
+281|Tu as survécu
+282|pièces · au quai
+283|+15 s d'oxygène
+284|+30 de solidité
+285|· un tir toutes les
+286|· héros débloqué :
+287|AUTEL : DÉFLAGRATION
+288|AUTEL : SOIN
+289|Tirs divisés
+290|JOURNAL DE L'AURORE
+291|Verrouillé · boucle
+292|Lames orbitales
+293|Débloque le combo «
+294|Étoiles filantes
+295|Dernière vague
+296|Mode Profondeurs
+297|LE CŒUR ENRAGE
+298|Héros suivant
+299|Zone crépusculaire
+300|Dernière boucle
+301|au niveau max
+302|AUTEL : BOUCLIERS D'ÉCHO
+303|BATHYSCAPHE PERDU
+304|VAGUE TENUE · +
+305|Remonter avec la cargaison
+306|Choisis une amélioration
+307|La défense est tombée
+308|Rester dans la boucle
+309|plus de Chasseurs
+310|La boucle s'est brisée
+311|Héros précédent
+312|Amélioration rare
+313|Cadence de tir
+314|vie · toutes les
+315|en cours · microbes :
+316|BOUCLE INFINIE
+317|TEMPS ARRÊTÉ
+318|Quitter et terminer
+319|Journal de l'Aurore ·
+320|CONTRAT REMPLI
+321|Plus d'oxygène
+322|Les rayons brûlent plus fort
+323|Défense du corps
+324|Passer · +3 ◆
+325|Mode Immunité
+326|La lumière porte 25 plus loin
+327|Enregistrement de l'écho…
+328|énergie par seconde
+329|+10 % de vitesse de course
+330|» : niveau max +
+331|Le plus d'éliminations
+332|Infection vaincue
+333|Passer · +20 ♥
+334|Autel : tiens-toi dedans
+335|Avale les microbes jusqu'à
+336|Pas encore d'améliorations.
+337|Attirer toute l'XP
+338|Cœur de la forêt détruit
+339|Impulsion plus large et plus fréquente
+340|ennemis 30 % plus robustes
+341|+8 % de dégâts par niveau
+342|Bathyscaphe « Plongeon »
+343|Plus de cibles et de dégâts
+344|Journal de l'Aurore · 0/
+345|Prof. max
+346|Nouvel écho dans 20 s
+347|LE CŒUR EST BRISÉ À NOUVEAU
+348|SUPERVIRUS DÉTRUIT
+349|Secondes avant le prochain écho
+350|Tu as échappé à la boucle
+351|Plus fréquent, plus large, plus fort
+352|les boss commencent enragés
+353|ennemis 15 % plus rapides
+354|30 % d'ennemis en plus
+355|AUTEL : NOUVEAU NIVEAU
+356|+1 relance par niveau
+357|. Malédictions cumulées :
+358|FIÈVRE : MICROBES RALENTIS
+359|Trouve un artefact ancien
+360|survie · plongée
+361|défense de base · 25 vagues
+362|+5 % de vitesse par niveau
+363|Contrats de plongée
+364|Les échos frappent 20 % plus fort
+365|+1 lame et plus de dégâts
+366|+1 projectile par salve
+367|Tu tires 14 % plus vite
+368|ne reste pas dans les cercles rouges
+369|+15 de vie par niveau
+370|Journaux de l'Aurore trouvés :
+371|Rien de construit pour l'instant.
+372|COFFRE : SOIN ET NIVEAU
+373|+1 coup et plus de portée
+374|Infini · malédictions :
+375|Le feu de l'Œil de spores se propage
+376|Se débloque en atteignant
+377|Première partie. Bonne chance dans la forêt.
+378|Mode membrane · dessine avec le doigt ·
+379|LUCIOLE : L'XP VOLE VERS TOI
+380|+15 % de rayon de ramassage par niveau
+381|TOUT AU MAX : SOIN COMPLET
+382|vagues tenues. Le corps est en bonne santé.
+383|peu d'ennemis, des autels sont apparus
+384|+25 de vie et soin de 40
+385|Ralentit les microbes autour.
+386|Au niveau max, débloque le combo «
+387|Les épines durent plus et brûlent plus
+388|Ouvre un coffre d'épave
+389|Première défense. Bonne chance, l'immunité.
+390|Les projectiles traversent un ennemi de plus
+391|Les échos frappent 8 % plus fort par niveau
+392|les échos marchent à reculons et tirent plus vite
+393|Il y a du glucose ici : énergie doublée.
+394|Un écho de plus peut exister en même temps
+395|deux fois plus d'ennemis, mais plus faibles
+396|tue l'ennemi doré, prends un coffre
+397|ANTIBIOTIQUE : INEFFICACE SUR LES VIRUS
+398|Remonte avec la coque au-dessus de 70 %
+399|+25 % de dégâts par tir et +3 % de coups critiques
+400|Produit de l'énergie. Deux fois plus sur du glucose.
+401|Première plongée. Garde la lumière devant.
+402|Cœur de la forêt détruit. Copies qui ont aidé :
+403|+50 de vie max et soin complet
+404|Chaque tir rebondit sur 2 ennemis de plus
+405|L'XP est attirée 40 % plus loin
+406|Une mitochondrie sur du glucose produit deux fois plus d'énergie.
+407|Des lames tournent autour de toi et de chaque écho
+408|Boucle 2 s plus courte, échos plus fréquents
+409|Les échos ont 5 boucliers au lieu de 3, tous restaurés
+410|tu tires deux fois plus vite, mais les ennemis aussi sont plus rapides
+411|ZQSD ou flèches pour courir. Le tir est automatique.
+412|Libère des cellules T. Elles retiennent les microbes et les attaquent.
+413|Chaque projectile se divise en deux à l'impact
+414|3 lames de plus, dégâts complets aussi pour les échos
+415|Toi et tes échos émettez des ondes de choc
+416|Avale un microbe entier. Blesse les forts et les boss.
+417|Des rayons te relient aux échos et brûlent les ennemis sur la ligne
+418|Équilibré. Les échos font 60 % de dégâts, jusqu'à 4 copies.
+419|Le Cœur est déjà brisé. Dans la boucle infinie, tu as été vaincu par :
+420|Un mur de membrane cellulaire. Les microbes le contournent ou le rongent. Dessine avec le doigt.
+421|Un coffre ! Ramasse-le pour choisir une amélioration rare.
+422|Peu d'oxygène ! Trouve une colonne de bulles ou remonte.
+423|Un éclair frappe toutes les 0,6 s et rebondit plus loin
+424|Les épines durent 3× plus, la ruée laisse un anneau d'épines
+425|ZQSD pour nager, F pinces, Espace sonar, E remonter.
+426|À la fin de chaque boucle, les échos explosent et frappent tout autour
+427|Toutes les 2 s une étoile tombe sur l'ennemi le plus fort
+428|Tire des anticorps. Les microbes marqués subissent +25 % de dégâts.
+429|Un ennemi doré porte un coffre avec une amélioration rare. Tue-le !
+430|Toutes les 2 s un éclair frappe un ennemi et saute sur ses voisins
+431|160 de vie, mais plus lent. Les échos ont 5 boucliers. Commence avec Onde de choc.
+432|Des rayons relient tous les échos entre eux et brûlent 1,6× plus fort
+433|Des spectres violets chassent tes échos. Chaque copie a 3 boucliers.
+434|Ta trace et celle des échos font pousser des épines qui blessent les ennemis
+435|. Mourir coûte 60 % de la cargaison, et les contrats ne comptent pas.
+436|Fais glisser ton doigt pour courir. Le tir est automatique.
+437|La ligne rouge est une ruée. Écarte-toi ou utilise ta ruée.
+438|Le sonar entend une respiration. Énorme et lente. Elle dort sous nous.
+439|Quelque part dans le canyon reposent des capsules avec les journaux d'une expédition disparue.
+440|Les bras mécaniques forcent un coffre. Reste près jusqu'à ce que le couvercle s'ouvre.
+441|Les malédictions compliquent la boucle et s'accumulent. La liste est dans le menu pause.
+442|Onde de choc plus large, plus forte et ralentit les ennemis de moitié pendant 2 s
+443|Chaque boucle change les règles : pluie d'étoiles, essaim, boucle dorée, etc.
+444|Un nouvel écho apparaît aussitôt, et un de plus peut exister en même temps
+445|Des anguilles percutent la coque. L'ingénieur Marc est sûr qu'elles gardent quelque chose au fond.
+446|Voici ton écho. Il répète ton chemin précédent et tire à tes côtés.
+447|Nous avons trouvé une porte. En pierre, sculptée. Bâtie bien avant les humains.
+448|Protège le noyau au centre : construis des membranes et des cellules défensives. Les microbes viennent de partout.
+449|Une colonne de bulles recharge l'oxygène. Reste dedans jusqu'à ce que la jauge soit pleine.
+450|Si tu lis ceci, ne le réveille pas. Remonte et ne reviens jamais. — L. O.
+451|Boucle de 16 s : les échos apparaissent plus souvent mais frappent moins fort. Jusqu'à 5 copies. Commence avec Éclair.
+452|Plonge dans un canyon sombre à la recherche de trésors. Remonte à temps pour garder ta cargaison.
+453|Le projecteur semble sombrer. Des méduses nagent à côté, comme pour montrer le chemin vers le bas.
+454|Astuce : déplace-toi en cercles. L'écho répète le chemin et te couvre de tous côtés.
+455|boucles. Astuce : prends « Rayons de lien » et les rayons entre toi et tes copies deviennent un mur.
+456|Les champignons rongent les murs plus vite. Touche une membrane pour l'améliorer.
+457|Un Chasseur violet poursuit tes copies. Tue-le avant qu'il ne retire leurs boucliers.
+458|Le bouton du haut appelle la vague plus tôt. Chaque seconde gagnée donne de l'énergie.
+459|Les parasites sautent par-dessus les murs. Il te faut des cellules B et T, pas seulement des membranes.
+460|Les Abysses : ici vivent les baudroies. Leur leurre ressemble à un butin. Ne nage pas vers les lumières isolées.
+461|La ruée te rend invulnérable un instant. Faufile-toi entre les ennemis.
+462|Les créatures étourdies par le sonar subissent deux fois plus de dégâts des pinces. Elles lâchent des échantillons précieux.
+463|Mode membrane : fais glisser ton doigt sur le terrain pour dessiner des membranes. Touche la barre du bas pour quitter.
+464|. Astuce : entoure le noyau de membranes, laisse un passage et places-y des cellules B et des ralentisseurs.
+465|Glisse le doigt ou ZQSD. Le tir est automatique. Ruée : bouton à droite ou Espace.
+466|Des yeux brillent dans la paroi : une anguille va traverser le canyon. Monte ou descends !
+467|Toutes les 20 secondes ton chemin devient une copie qui le répète et tire avec toi.
+468|Boss ! Garde tes distances et esquive les tirs roses. La flèche au bord indique où il est.
+469|Les bactéries se divisent si on les laisse vivre. Les antibiotiques les frappent, mais pas les virus.
+470|Autel : tiens-toi dans le cercle pour le charger. Les échos le chargent aussi si ton chemin y passait !
+471|Les microbes vont ramper vers le noyau de tous côtés. Touche une case : construis des membranes et des cellules défensives derrière.
+472|Jour 1. L'Aurore descend dans le canyon. Liaison avec la surface claire, équipage de bonne humeur. — Capitaine Lida Orlova
+473|Monte une arme au max et prends son amélioration associée. Elle devient une super-version. Les cartes indiquent les paires.
+474|Chaque partie rapporte des pièces. Dépense-les ici en améliorations valables pour toutes les parties futures.
+475|Glisse pour nager. Approche-toi du butin et les bras mécaniques l'attrapent. « Pinces » frappe les créatures. « Remonter » sauve la cargaison, mourir en coûte 60 %.
+476|Victoire enregistrée. Quitte la forêt ou reste dans la boucle infinie : les ennemis se renforcent, toutes les 5 boucles une malédiction s'ajoute, et ton record de boucles continue.
+477|Le noyau est au centre, les microbes sortent de blessures sur les bords. Touche une case : les membranes (dessine-les au doigt) dévient et retiennent les microbes, les cellules B tirent des anticorps, les ganglions libèrent des cellules T, les macrophages avalent, les ralentisseurs freinent, les mitochondries produisent de l'énergie (deux fois plus sur du glucose). Tiens 25 vagues.
+478|Guide le bathyscaphe au fond du canyon, ramasse cristaux, perles et artefacts, ouvre les coffres d'épaves. Les pinces frappent les créatures (deux fois plus si le sonar les a étourdies). Les colonnes de bulles rechargent l'oxygène. Remplis les contrats du quai et cherche les journaux de l'expédition disparue Aurore. « Remonter » sauve la cargaison, mourir en coûte 60 %.
+479|Paramètres
+480|OPTIONS
+481|Langue
+482|Musique
+483|Sons
+484|Vibration
+485|Secousses de l'écran
+486|Graphismes
+487|Beaux
+488|Économie de batterie
+489|Astuces
+490|Réafficher
+491|Effacer toute la progression
+492|Effacer records, pièces, améliorations et héros ? C'est irréversible.
+493|Annuler
+494|Effacer
+495|Politique de confidentialité
+496|Le jeu ne collecte ni n'envoie aucune donnée personnelle. Toute la progression reste uniquement sur ton appareil. Pas de pub, pas d'analyse, pas d'achats.
+497|Version 1.0
+498|Partager
+499|Les astuces s'afficheront à nouveau
+500|Résultat copié
+501|Partage impossible
+502|niv.
+503|Passer
+504|Améliorer ·
+505|Coffre
+506|ARTEFACT
+507|Suivant :
+508|Surface
+509|Crépuscule
+510|Minuit
+511|Forêt
+512|Étoile
+513|Infini ·
+514|Ouvre un coffre
+515|Ramasse 2 perles
+516|Ramasse 3 perles
+517|Ramasse 4 perles
+518|Attrape 3 méduses avec les pinces
+519|Nouvel écho dans
+520|Vaincs le boss
+521|Cascade
+522|CASCADE
+523|CASCADE ×
+524|Cascade ! Les cristaux tombés ont formé une nouvelle ligne ou un groupe. Chaque maillon de la chaîne augmente le score.
+525|PUZZLE
+526|Cascade de cristal
+527|puzzle · infini
+528|Efface des lignes et des groupes de 4 cristaux de même couleur. Les gemmes du haut déclenchent des cascades en chaîne.
+529|Ta première cascade. Assemble les couleurs.
+530|pts
+531|RÉSERVE
+532|SUIVANT
+533|LIGNES
+534|RECORD
+535|BOUM !
+536|FIN DE PARTIE
+537|Les cristaux ont atteint le plafond
+538|Score
+539|score
+540|Lignes
+541|Réserve
+542|Gauche
+543|Droite
+544|Bas
+545|Lâcher
+546|Tourner
+547|Dès le niveau 4, des rangées de pierre montent par le bas. Les pierres cassent à côté d'un groupe détruit, dans une ligne complète ou avec une bombe.
+548|Niveau 5 : une cinquième couleur de cristal apparaît. Les groupes sont plus durs à former.
+549|Un cristal-bombe fait exploser tout autour. Lâche-le là où la pile est la pire.
+550|Les pierres à côté d'un groupe détruit cassent aussi.
+551|4 cristaux identiques côte à côte se brisent, même si la ligne n'est pas complète.
+552|Glisse à gauche et à droite, touche pour tourner, glisse vers le bas pour lâcher. Efface des lignes et des groupes de 4 cristaux identiques.
+553|← → déplacer, ↑ tourner, ↓ descendre, Espace lâcher, C réserve. Efface des lignes et des groupes de 4 cristaux identiques.
+554|Astuce : laisse un puits sur le bord pour les longues pièces et empile les mêmes couleurs pour déclencher des cascades.
+555|Mode Cascade
+556|Des pièces de cristal tombent. Une ligne complète disparaît. 4 cristaux identiques ou plus côte à côte se brisent aussi, ce qui est au-dessus tombe et peut lancer une cascade en chaîne.
+557|Missions
+558|Missions du jour
+559|AUJOURD'HUI
+560|STATISTIQUES
+561|SUCCÈS
+562|PLATEAU VIDE
+563|Cuisine
+564|CUISINE
+565|LA BOUFFE CONTRE LES INSECTES
+566|Chaos en cuisine
+567|défense · 20 vagues
+568|Les insectes veulent le gâteau. Place grille-pains, gelées et bouilloires, garde du sucre et découvre des recettes.
+569|Premier service en cuisine. Protège le gâteau.
+570|Sucrier
+571|Grille-pain
+572|Gelée
+573|Piège à fromage
+574|Poivrier
+575|Glace
+576|Bouilloire
+577|Pop-corn
+578|donne du sucre toutes les 9 secondes
+579|tire des toasts dans la file
+580|un mur solide, les insectes s'y coincent
+581|s'arme en 8 secondes puis explose sous un insecte
+582|un nuage brûlant 3 cases devant, brûle les insectes
+583|des boules de glace qui ralentissent les insectes
+584|la vapeur frappe toute la file, même les volants
+585|explose et frappe tout dans une zone 3×3
+586|Fourmi
+587|Cafard
+588|Moustique
+589|Scarabée
+590|Guêpe
+591|Reine criquet
+592|Toast piquant
+593|Gelée sucrée
+594|Thé glacé
+595|le toast enflamme les insectes
+596|la gelée se soigne toute seule
+597|la vapeur ralentit les insectes
+598|Recette
+599|RECETTE
+600|Place ces objets côte à côte.
+601|Choisis un objet en bas, puis touche une case.
+602|Cette case est prise. Choisis-en une libre.
+603|Pas assez de sucre : il faut
+604|Cet objet se recharge encore.
+605|Spatule : touche un objet pour l'enlever et récupérer la moitié du sucre.
+606|Les insectes descendent vers le gâteau. Les premiers passent par la file du milieu : pose-y un grille-pain. Mets des sucriers près du gâteau et touche le sucre qui tombe pour l'attraper.
+607|Les cafards sont rapides. Place les grille-pains à l'avance.
+608|Les moustiques survolent les objets droit vers le gâteau. Abats-les avec grille-pains et bouilloires.
+609|Les scarabées sont très robustes. Retiens-les avec de la gelée et frappe de plusieurs côtés.
+610|Le fromage met 8 secondes à s'armer. D'ici là, les insectes le mangent.
+611|Les insectes mangent tes objets. Protège-les avec de la gelée devant.
+612|PRÉPARE-TOI
+613|vague tenue
+614|REINE CRIQUET !
+615|REINE VAINCUE
+616|UN INSECTE A ATTEINT LE GÂTEAU
+617|GÂTEAU MANGÉ
+618|NOUVEAU GÂTEAU CUIT
+619|part
+620|NOUVEL OBJET
+621|La cuisine est sauvée !
+622|Les insectes ont eu le gâteau
+623|Les 20 vagues tenues, le gâteau est intact.
+624|Astuce : dans les premières secondes, pose 2–3 sucriers près du gâteau et de la gelée devant les grille-pains pour qu'ils ne soient pas mangés.
+625|Insectes
+626|recette
+627|sucre
+628|vague
+629|Mode Cuisine
+630|Les insectes descendent vers le gâteau. Dépense du sucre pour placer des objets : les sucriers donnent du sucre, grille-pains et bouilloires frappent, la gelée retient. Certains objets côte à côte donnent un bonus de recette.
+631|Sucre
+632|Gâteau
+633|Vitesse
+634|Spatule
+635|Débloqué après la vague
+636|Glisse sur le plateau ou touche une case.
+637|Tourne ton téléphone
+638|La cuisine est en paysage, les objets et insectes paraissent plus grands.
+639|Jouer comme ça
+640|donne du sucre toutes les 10 secondes
+641|tire une rafale de toasts dans la file
+642|s'arme en 8 secondes puis claque sur un insecte
+643|un lance-flammes 3 cases devant, brûle les insectes
+644|des boules de neige qui ralentissent les insectes
+645|un jet de vapeur frappe toute la file, même les volants
+646|Escargot
+647|Bombardier
+648|GRANDE VAGUE
+649|CLAC !
+650|Les insectes arrivent de la droite vers le gâteau. Les premiers prennent la file du milieu : pose-y un grille-pain. Mets des sucriers près du gâteau et touche le sucre qui tombe pour l'attraper.
+651|Les moustiques survolent les objets vers le gâteau, et le toast égratigne à peine la coquille de l'escargot. Utilise bouilloires et poivre contre eux.
+652|Les bombardiers mordent fort et projettent de l'acide en mourant. Garde-les loin de tes grille-pains.
+653|Choisis une carte d'objet, puis touche une case.
+654|Astuces en jeu
+655|Tutoriel
+656|Le noyau est au centre, les microbes sortent de blessures sur les bords. Si le noyau tombe, c'est perdu. Tiens 25 vagues.
+657|Membranes
+658|Touche une case pour construire une membrane. Tu peux aussi les dessiner au doigt. Les membranes dévient et retiennent les microbes.
+659|Défenseurs
+660|Les cellules B tirent des anticorps, les ganglions libèrent des cellules T, les macrophages avalent, les ralentisseurs freinent.
+661|Énergie
+662|Les mitochondries produisent de l'énergie, deux fois plus sur du glucose. Le bouton de vague en haut appelle la vague plus tôt contre un bonus.
+663|Ennemis
+664|Les bactéries se divisent, les champignons rongent les murs, les parasites sautent par-dessus. Les antibiotiques frappent les bactéries, pas les virus.
+665|Guide le bathyscaphe au fond du canyon et ramasse cristaux, perles et artefacts.
+666|Oxygène et coque
+667|Les colonnes de bulles rechargent l'oxygène. Ne percute pas les rochers. Remonter sauve la cargaison, mourir en coûte 60 %.
+668|Les pinces saisissent les trouvailles et frappent les créatures toutes seules. Les coffres d'épaves s'ouvrent si tu restes près.
+669|Le sonar étourdit les créatures. Les pinces frappent les étourdies deux fois plus fort.
+670|Dépense tes crédits en améliorations, prends des contrats et lis les journaux de l'expédition disparue Aurore.
+671|Une ligne complète disparaît.
+672|Groupes de couleur
+673|4 cristaux identiques ou plus côte à côte se brisent, même si la ligne n'est pas complète.
+674|Cascades
+675|Après une casse, tout ce qui est au-dessus tombe et peut former une nouvelle ligne ou un groupe. Chaque maillon multiplie le score.
+676|Bombes et pierres
+677|Une bombe fait sauter un carré 3×3. Dès le niveau 4, des rangées de pierre montent.
+678|Commandes
+679|Glisse à gauche et à droite, touche pour tourner, glisse vers le bas pour lâcher. Sur PC : flèches, Espace et C pour la réserve.
+680|Les insectes arrivent de la droite vers le gâteau. Chacun qui arrive mange une part. 6 lieux de 12 niveaux, un mini-jeu au 6e et un boss au 12e.
+681|Les sucriers donnent du sucre, et des morceaux tombent aussi du haut. Touche pour les attraper.
+682|Objets
+683|Glisse une carte sur une case. Les grille-pains tirent, la gelée retient, bouilloires et poivre frappent toute la file, le pop-corn explose.
+684|Recettes
+685|Glisse un objet sur un identique pour les fusionner : grille-pain + grille-pain = double grille-pain. Les recettes de voisins marchent toujours : grille-pain près du poivre, gelée près du sucre.
+686|Moustiques et guêpes survolent les objets. Le toast blesse à peine les escargots. Les bombardiers projettent de l'acide.
+687|Chaudron
+688|SNACK
+689|FAST-FOOD ET ÉTOILES
+690|Ton propre snack
+691|cuisine · carrière
+692|Ouvrir
+693|Achète des ingrédients, prépare burgers, pizzas et kebabs, récolte avis et argent. Les étoiles Michelin débloquent des ingrédients premium.
+694|Ton premier service aux fourneaux.
+695|Étoiles Michelin
+696|argent
+697|Jour
+698|JOUR
+699|SNACK · MATIN
+700|Burgers
+701|Pizza
+702|Kebab
+703|Desserts
+704|Boissons
+705|Équipement
+706|Ouvrir le snack
+707|FIN DE JOURNÉE
+708|Journée terminée
+709|fermé
+710|Nouvelle étoile Michelin !
+711|De nouveaux ingrédients premium sont en boutique
+712|AVIS
+713|À la boutique
+714|Recette
+715|Servis
+716|Partis le ventre vide
+717|Note moyenne
+718|Trois étoiles Michelin ! Tu es au sommet.
+719|Un inspecteur Michelin viendra pendant l'un de tes services.
+720|Tu le reconnaîtras à son béret et son monocle. Sers-le pour 4,5 étoiles ou plus.
+721|Réputation
+722|avant la visite de l'inspecteur Michelin
+723|Personne n'est venu aujourd'hui.
+724|Achète des ingrédients et ouvre le snack. Les ingrédients chers augmentent notes et prix.
+725|Les meilleurs ingrédients sont utilisés en premier. Les premium se débloquent avec les étoiles Michelin.
+726|Achète d'abord
+727|dans l'onglet
+728|en stock
+729|il faut
+730|normal
+731|qualité
+732|tu as
+733|Tu as
+734|Jeter
+735|Au four
+736|Sortir
+737|PRÉPARE LA COMMANDE
+738|PRÊT
+739|argent
+740|Burger
+741|Dessert
+742|Boisson
+743|Pain
+744|Steak
+745|Fromage
+746|Salade
+747|Tomate
+748|Sauce
+749|Pâte
+750|Tomates
+751|Mozzarella
+752|Pepperoni
+753|Champignons
+754|Galette
+755|Viande
+756|Sauce blanche
+757|Cornet
+758|Chocolat
+759|Beignet
+760|Gobelet
+761|Cola
+762|Limonade
+763|Café
+764|Brioche
+765|Brioche au beurre
+766|Bœuf fermier
+767|Bœuf persillé
+768|Wagyu
+769|Cheddar
+770|Cheddar affiné
+771|Iceberg frais
+772|Jeunes pousses
+773|Tomate fermière
+774|Tomates cerises
+775|Sauce maison
+776|Sauce à la truffe
+777|Levain
+778|Pâte 72 heures
+779|Sauce tomate
+780|Sauce de tomates mûres
+781|Sauce San Marzano
+782|Fior di latte
+783|Mozzarella di bufala
+784|Salami piquant
+785|Jambon cru
+786|Champignons de Paris
+787|Pleurotes
+788|Cèpes
+789|Galette fine
+790|Pain tandoor
+791|Agneau
+792|Veau persillé
+793|Agneau à la braise
+794|Sauce à l'ail
+795|Sauce yaourt
+796|Sauce cumin-menthe
+797|Cornet gaufré
+798|Cornet artisanal
+799|Glace à la crème
+800|Gelato
+801|Vanille de Madagascar
+802|Glace au safran
+803|Chocolat belge
+804|Chocolat noir 70 %
+805|Beignet à la crème
+806|Beignet crème brûlée
+807|Cola artisanal
+808|Cola au sucre de canne
+809|Limonade maison
+810|Limonade au yuzu
+811|Arabica
+812|Geisha
+813|Jamaica Blue Mountain
+814|Four à pizza
+815|Débloque la pizza
+816|Broche à kebab
+817|Débloque le kebab
+818|Congélateur
+819|Débloque glaces et beignets
+820|Machine à café
+821|Débloque le café
+822|Deuxième grill
+823|Deux steaks à la fois
+824|Juke-box
+825|Les clients attendent plus longtemps
+826|ÉTOILE MICHELIN !
+827|L'INSPECTEUR EST MÉCONTENT
+828|L'INSPECTEUR EST PARTI
+829|Inspecteur Michelin
+830|Chaque client montre sa commande dans une bulle. Prépare le plat en touchant les ingrédients en bas, puis touche le client pour servir.
+831|La pizza cuit. Sors-la quand la croûte est dorée : touche le four.
+832|Pose d'abord un pain, puis mets le steak du grill sur le burger.
+833|Prépare d'abord la commande sur le comptoir, puis touche le client.
+834|J'avais commandé autre chose !
+835|Ce n'est pas ma commande.
+836|On s'est trompé de commande.
+837|Brûlé et amer.
+838|Du charbon au lieu du dîner.
+839|Ça sent le brûlé.
+840|Le steak est cru dedans !
+841|Pas assez cuit, ça fait peur.
+842|Pizza pâle et crue.
+843|La pâte n'est pas cuite.
+844|Il manque une partie de la commande.
+845|Où est ce que j'ai demandé ?
+846|Il manque quelque chose.
+847|J'ai attendu une éternité.
+848|Lent, mais bon.
+849|Service très lent.
+850|On a ajouté des choses que je n'ai pas demandées.
+851|Il y avait du rab, mais j'ai mangé.
+852|Digne d'un restaurant !
+853|On sent les ingrédients premium.
+854|Le meilleur repas de l'année !
+855|Chef, tu es un génie !
+856|Délicieux, je reviendrai !
+857|Parfait !
+858|Rapide et bon.
+859|Le meilleur snack du quartier !
+860|Pas mal.
+861|Bon, mais peut mieux faire.
+862|Un en-cas correct.
+863|Bof.
+864|Je n'ai pas aimé.
+865|Je ne reviendrai pas.
+866|Ma commande n'est jamais arrivée.
+867|Commandes
+868|Chaque client montre sa commande dans une bulle. Il attend jusqu'à ce que la barre du haut soit vide.
+869|Cuisiner
+870|Touche les ingrédients en bas. Grille les steaks et cuis la pizza, et sors-les tant que la barre est dans la zone verte.
+871|Servir
+872|Touche le client. Il note le plat, écrit un avis, paie et laisse un pourboire si c'est excellent.
+873|Ingrédients
+874|Le matin, achète ingrédients et équipement. Les ingrédients chers augmentent notes et prix.
+875|De bons avis attirent un inspecteur secret en béret. Sers-le pour 4,5+ et gagne une étoile qui débloque des ingrédients premium.
+876|Étoile Michelin
+877|Gagne ta première étoile Michelin
+878|Trois étoiles
+879|Gagne trois étoiles Michelin
+880|Cinq étoiles
+881|Termine un service avec une moyenne de 4,8+
+882|Joue aux 6 modes
+883|=
+884|=
+885|=
+886|=
+887|=
+888|=
+889|=
+890|=
+891|=
+892|=
+893|=
+894|=
+895|=
+896|=
+897|=
+898|=
+899|=
+900|=
+901|=
+902|=
+903|L'INSPECTEUR VEUT DE MEILLEURS INGRÉDIENTS
+904|Bon, mais une étoile exige des ingrédients de premier choix.
+905|=
+906|COMBO
+907|SERVICE
+908|Service
+909|Service terminé
+910|Objectif non atteint
+911|Réessayer
+912|Gagné
+913|Objectif
+914|gagné
+915|SNACK · AVANT LE SERVICE
+916|Commencer le service
+917|Compléter jusqu'à 20
+918|+ pain
+919|+ galette
+920|+ cornet
+921|touche : steak sur le grill
+922|Personne n'a commandé ça
+923|Grill
+924|2 steaks à la fois
+925|3 steaks à la fois
+926|4 steaks, plus vite
+927|Assiettes
+928|3 assiettes
+929|4 assiettes
+930|Distributeur de soda
+931|Sert du cola
+932|Sert plus vite
+933|Sert très vite
+934|Glacière à limonade
+935|Débloque la limonade
+936|Machine à glace
+937|Débloque les cornets
+938|2 cornets à la fois
+939|Cuit plus vite
+940|Salle cosy
+941|Patience +15 %
+942|Patience +30 %
+943|Patience +45 %
+944|Caisse
+945|Les pièces se ramassent seules
+946|Le stock est plein pour ton premier service. Touche un ingrédient pour en acheter 5 de cette qualité, et « Compléter » remet tout ce qu'il faut.
+947|Les meilleurs ingrédients sont utilisés en premier et augmentent prix et notes. Les premium se débloquent avec les étoiles Michelin.
+948|pour
+949|Cet ingrédient est épuisé. Réapprovisionne en boutique avant le service.
+950|Pose d'abord un pain sur une assiette : le steak va dessus.
+951|Mets sauce tomate et mozzarella sur la pâte, puis touche le four.
+952|Le client au béret et au monocle est un inspecteur Michelin ! Sers-le vite avec tes meilleurs ingrédients.
+953|Touche les caisses d'ingrédients pour composer un plat sur une assiette. Les steaks grillent seuls. Touche un plat prêt et il vole jusqu'à celui qui l'a commandé.
+954|Chaque client a une bulle de commande et des cœurs de patience. Chaque plat servi rend un cœur.
+955|Touche les caisses : les pains vont sur les assiettes, les steaks sur le grill, les garnitures sur le plat. Grill, four et distributeur fonctionnent seuls.
+956|Touche un plat prêt et il vole vers le client. Les séries rapides donnent des combos. Ramasse les pièces du comptoir, sinon la place reste prise.
+957|Avant chaque service, réapprovisionne et améliore la cuisine. Gagne assez pour 1 à 3 étoiles de service et débloque le suivant.
+958|Pas tout à fait…
+959|Mauvais ingrédients.
+960|Je voulais une autre garniture.
+961|Les garnitures ont été inversées.
+962|Mixeur
+963|fait tourner ses lames et hache les insectes des cases voisines
+964|Fait tourner ses lames et hache les insectes des cases voisines
+965|ÉCLAIR !
+966|Un cristal arc-en-ciel va avec toutes les couleurs et aide à former des groupes.
+967|Un cristal-éclair brûle toute sa rangée en se brisant.
+968|Frites
+969|Pomme de terre
+970|Pommes de terre
+971|Pommes de terre fermières
+972|Pommes de terre à la truffe
+973|Friteuse
+974|Débloque les frites
+975|Fait frire deux portions à la fois
+976|+ pomme de terre
+977|Chronique
+978|BOUCLE D'ÉCHO
+979|ÉCLATS DE MÉMOIRE
+980|l'histoire de la Boucle d'Écho et les éclats de mémoire
+981|Choisis un jeu
+982|📖 Histoire
+983|15 boucles, trois chapitres avec scènes et une fin. Récupère des éclats de mémoire.
+984|♾ Infini
+985|Sans histoire ni fin. Les boucles ne s'arrêtent pas, les ennemis se renforcent et toutes les 5 boucles une malédiction arrive.
+986|MODE INFINI
+987|Continuer
+988|Commencer
+989|Sauvegarder et quitter
+990|Progression sauvegardée
+991|REPRIS
+992|15 boucles, trois chapitres avec scènes et une fin. La progression est sauvegardée au début de chaque boucle.
+993|Glisse pour nager. Approche-toi du butin et le bathyscaphe le ramasse. Le bouton rouge attaque les créatures.
+994|Les créatures étourdies par le sonar subissent deux fois plus de dégâts et lâchent des échantillons précieux.
+995|CELLULES
+996|IMMUNITÉ · BRIEFING
+997|IMMUNITÉ · LABO
+998|Labo
+999|Aux maladies
+1000|Les étoiles des maladies débloquent des améliorations permanentes. Gratuit :
+1001|Quitter le jeu ?
+1002|Cette partie ne sera pas sauvegardée. Les étoiles et la progression gagnées restent.
+1003|Rester
+1004|Quitter
+1005|MONDES
+1006|DE POCHE
+1007|6 jeux · une luciole
+1008|Modes
+1009|Continuer ·
+1010|Choisis un jeu. Lum t'accueillera et te montrera tout.
+1011|Toutes les règles
+1012|=
+1013|IMMUNITÉ · MALADIES
+1014|Maladies
+1015|Du rhume à la pandémie. Chaque maladie est plus dure que la précédente.
+1016|Maladies vaincues :
+1017|Première maladie : un rhume. Bonne chance, l'immunité.
+1018|défense · 15 maladies
+1019|Protège le noyau des maladies, du rhume à la pandémie. Construis membranes et cellules défensives, prends des vitamines.
+1020|Vitamines
+1021|Pendant les vagues, des gélules flottent sur le terrain. Touche-les pour les ranger dans la trousse et prends-les quand ça chauffe. C accélère les attaques, D augmente les dégâts, B donne plus de cellules T, A répare les membranes, E réduit les dégâts, le zinc soigne le noyau et le fer donne de l'énergie mais nourrit les bactéries.
+1022|Niveaux terminés :
+1023|niveaux
+1024|Tout débloquer (comme si le jeu était fini)
+1025|CUISINE · CARTE
+1026|Au combat !
+1027|À la carte
+1028|défense · 6 lieux · 72 niveaux
+1029|Les insectes veulent le gâteau. Place de la nourriture, fusionne les objets identiques en plus forts, traverse les lieux et bats les boss.
+1030|Atelier
+1031|Chantier naval
+1032|Marché
+1033|+3 emplacements de pièces
+1034|La soute est vide. Les pièces sont au fond, dans les épaves et les coffres.
+1035|Mourir coûte 60 % de la cargaison et quelques pièces.
+1036|boucle
+1037|· projecteur
+1038|Neutrophile
+1039|Cellule NK
+1040|Lymphocyte T auxiliaire
+1041|Éosinophile
+1042|Cellule dendritique
+1043|Plasmocyte
+1044|Cellule mémoire
+1045|Cellule T
+1046|Cellules T
+1047|Lance un filet NET : piège tous les microbes autour, les ralentit et les blesse.
+1048|Tueuse naturelle. Frappe fort de loin, dégâts doublés sur les virus.
+1049|Commandant : les cellules voisines attaquent 30 % plus vite et 20 % plus fort.
+1050|Disperse des granules toxiques autour. Dégâts triples sur les parasites.
+1051|Éclaireuse : marque tous les microbes proches (+25 % de dégâts) et donne de l'énergie pour les éliminations proches.
+1052|Usine à anticorps : une salve sur plusieurs cibles à la fois.
+1053|Se souvient des maladies passées : toutes les cellules frappent 12 % plus fort (jusqu'à 3 cellules).
+1054|Rayon du filet
+1055|Renforce les cellules dans un rayon de
+1056|Rayon d'explosion
+1057|Rayon de marquage
+1058|par élimination proche
+1059|anticorps par salve
+1060|Toutes les cellules
+1061|dégâts
+1062|toutes les
+1063|CACHÉ
+1064|Guéri
+1065|Mondes de poche
+1066|Mondes
+1067|de poche
+1068|Accueil
+1069|Boutique
+1070|Aller
+1071|Succès
+1072|Chaudron magique
+1073|cuisine · 120 recettes
+1074|Jette des ingrédients dans le chaudron, surveille le feu et remue. Découvre des recettes du monde entier et décroche des plats rares.
+1075|Au chaudron
+1076|Le chaudron attend ses premiers ingrédients.
+1077|Descente en montagne
+1078|vélo · descente infinie
+1079|Dévale les montagnes : tremplins, gorges, ponts et boue. Améliore tes vélos, fais des saltos et remplis des tâches.
+1080|Rouler
+1081|C'est parti !
+1082|Le sentier attend ta première descente.
+1083|Record
+1084|record
+1085|étincelles
+1086|GARAGE
+1087|Vélos
+1088|Peinture
+1089|Pilote
+1090|OÙ ALLER
+1091|Retour au garage
+1092|Galets du ruisseau
+1093|zen · fusion · 12 pierres
+1094|Fusionne des galets identiques en gemmes rares. Ils récoltent de la rosée même jeu fermé. Écoute le ruisseau et attrape les poissons lumineux.
+1095|Au ruisseau
+1096|Livre
+1097|Sac
+1098|Cuisiner
+1099|Glisse pour nager. Approche-toi du butin et le bathyscaphe le ramasse. Le bouton rouge attaque les créatures. « Remonter » sauve la cargaison, mourir en coûte 60 %.
+1100|Sentier
+1101|Ruisseau
+1102|Cadeaux
+1103|niveau
+1104|se débloque à la boucle
+1105|Tenues pour Lum et ton héros. Les diamants viennent des missions, cadeaux et succès.
+1106|Niveaux terminés
+1107|Journal de l'Aurore
+1108|+15 de vie par rang
+1109|+8 % de dégâts par rang
+1110|Légèreté
+1111|+5 % de vitesse par rang
+1112|+1 relance par rang
+1113|Les échos frappent 8 % plus fort par rang
+1114|Attraction
+1115|+15 % de rayon de ramassage par rang
+1116|Toi
+1117|Gardien
+1118|Salut ! Je suis Lum, une luciole. Tu es un esprit de la forêt et tu viens de te réveiller.
+1119|Où suis-je ? Que se passe-t-il ?
+1120|Notre forêt est prise dans un piège temporel. Toutes les 20 secondes, le temps se rembobine. On appelle ça une boucle.
+1121|Mais tu ne repars pas de zéro ! Ton chemin précédent devient un écho, une copie de toi. Il court et tire avec toi.
+1122|Les Chasseurs violets brisent les échos. Protège tes copies et frappe les Chasseurs en premier.
+1123|Et comment je sors d'ici ?
+1124|Traverse 15 boucles et brise le Cœur de la boucle. Le Gardien le protège. Alors le temps repartira.
+1125|Nous voici au Marais. C'est la deuxième partie de la forêt, et les ennemis y sont plus forts.
+1126|Bizarre… J'ai l'impression d'être déjà venu ici.
+1127|C'est le cas. Nous sommes toi, de tentatives passées. Tu es passé ici de nombreuses fois.
+1128|Et pourquoi je ne me souviens de rien ?
+1129|La boucle efface la mémoire. Mais chaque nouvelle boucle en rend un morceau. Ce sont les éclats de mémoire.
+1130|Récupère-les ! Ils racontent qui a piégé la forêt et pourquoi. Tu peux les lire dans la Chronique.
+1131|Voici les Ruines, le cœur même de la forêt. Le Gardien est devant.
+1132|Halte, esprit. C'est moi qui ai enfermé la forêt dans la boucle.
+1133|La Pourriture approchait, une sombre maladie qui dévore les arbres. Tant que le temps est figé, elle ne peut pas approcher.
+1134|Mais dans la boucle, la forêt ne vit pas. Le matin ne vient jamais, les fleurs ne poussent jamais.
+1135|Si tu brises le Cœur de la boucle, le temps reprendra. Es-tu vraiment prêt ?
+1136|Je le suis. La forêt peut vaincre la Pourriture si nous sommes ensemble.
+1137|Le Cœur est brisé. La boucle est terminée.
+1138|Regarde, le soleil ! Le jour se lève pour la première fois depuis des siècles !
+1139|Et la Pourriture ?
+1140|Tes échos se sont enfoncés dans la terre et ont poussé en nouveaux arbres. Leur lumière chassera la Pourriture.
+1141|Merci, esprit. J'ai eu peur de demain trop longtemps.
+1142|TA DÉFENSE
+1143|CETTE PLONGÉE
+1144|CETTE PARTIE
+1145|CE SERVICE
+1146|TA CUISINE
+1147|CETTE DESCENTE
+1148|TON RUISSEAU
+1149|Pas encore d'améliorations
+1150|Ramasse des cristaux d'XP : à chaque niveau, tu choisis une nouvelle capacité.
+1151|Infini : boucle {0}
+1152|boucle {0}
+1153|meilleure vague
+1154|vague {0}
+1155|record de profondeur
+1156|meilleur score
+1157|niveaux terminés
+1158|meilleure descente
+1159|livre de recettes
+1160|meilleure pierre
+1161|Meilleure pierre : niveau
+1162|rosée
+1163|· cadeaux du ruisseau
+1164|Le ruisseau attend ses premiers galets.
+1165|ennemis
+1166|temps
+1167|Victoire enregistrée. Quitte la forêt ou reste dans la boucle infinie : ton record de boucles continue.
+1168|Les ennemis se renforcent, une malédiction toutes les 5 boucles
+1169|PERMANENT
+1170|Les gemmes viennent des parties, missions et cadeaux. Les améliorations achetées ici valent pour toutes les parties futures.
+1171|gemmes
+1172|Amélioré
+1173|il faut
+1174|Jouer !
+1175|Joueur
+1176|Nouveau monde :
+1177|Monde du jour :
+1178|Récupérer !
+1179|vagues
+1180|cellules max
+1181|types de cellules
+1182|Défi étoile :
+1183|Emmène {0} types de défenseurs. Les membranes sont toujours disponibles.
+1184|Se débloque après
+1185|Une gélule de vitamine passe ! Touche-la avant qu'elle ne se dissolve : elle ira dans la trousse en bas à gauche.
+1186|TROUSSE PLEINE
+1187|C'est une vitamine. Elle est allée dans la trousse en bas à gauche. Touche-la quand ça chauffe : elle renforce ta défense quelques secondes.
+1188|LIMITE DE CELLULES :
+1189|cellules
+1190|Améliorer
+1191|Niveau max
+1192|Dessiner
+1193|Vendre
+1194|Rien pour l'instant
+1195|Place des membranes et des cellules défensives : elles apparaîtront ici.
+1196|Victoire
+1197|Noyau au-dessus de 70 %
+1198|étoile gagnée
+1199|non rempli
+1200|nouvelle cellule débloquée
+1201|terminé
+1202|La défense est tombée
+1203|Niveau {0} : {1}. Astuce : entoure le noyau de membranes, laisse un passage et places-y des cellules B et des ralentisseurs.
+1204|Sans antibiotique
+1205|Sans fièvre
+1206|Prends {0} vitamine(s)
+1207|Au plus {0} cellules (les murs ne comptent pas)
+1208|Appelle une vague plus tôt {0} fois
+1209|Niv
+1210|Relique
+1211|Perle
+1212|Cristal
+1213|tout récupéré
+1214|une partie a été perdue
+1215|coulé
+1216|Construis des améliorations avec des pièces. Les modules passent sur n'importe quel bathyscaphe.
+1217|Bathyscaphes prêts à l'emploi. Achète une fois et choisis avec lequel plonger.
+1218|Vends les pièces en trop contre des crédits.
+1219|coque
+1220|vitesse
+1221|soute
+1222|À BORD
+1223|Choisir
+1224|Acheter
+1225|L'étal est vide
+1226|Les pièces sont au fond, dans les épaves et les coffres. Remonte-les et vends celles en trop.
+1227|Le marchand paie
+1228|Dans la soute
+1229|pcs
+1230|Valeur totale
+1231|cr l'unité
+1232|lumière
+1233|COUP
+1234|MORSURE
+1235|ROQUETTES
+1236|SALVE
+1237|Le bathyscaphe tire seul des roquettes sur les créatures proches. Le bouton rouge lance une salve en plus.
+1238|Une pièce ! Remonte pour la garder. Au quai, les pièces deviennent des améliorations.
+1239|Soute pleine
+1240|Soute pleine. Remonte pour décharger les pièces ou achète un bathyscaphe avec une plus grande soute.
+1241|Le drone assistant vole dans le canyon chercher des pièces et les rapporte.
+1242|Contrats
+1243|Aurore
+1244|Remonte ! Peu d'O₂
+1245|Soute pleine !
+1246|TOUT DÉBLOQUÉ
+1247|ÉCLAIR ×{0} !
+1248|GOLEM !
+1249|Un golem de pierre ! Il lance tes cristaux au hasard. Parfois le chaos forme une cascade.
+1250|Ta meilleure partie !
+1251|NIVEAU {0} · LIGNES {1}
+1252|vide
+1253|POINTS
+1254|LIGNES
+1255|Atteins la boucle {0} dans Écho
+1256|Vaincs {0} ennemis dans Écho
+1257|Tiens {0} vagues dans Immunité
+1258|Détruis {0} microbes
+1259|Plonge à {0} m dans Profondeurs
+1260|Remonte {0} crédits de cargaison
+1261|Marque {0} points dans Cascade
+1262|Efface {0} lignes dans Cascade
+1263|Fais une cascade ×{0}
+1264|Tiens {0} vagues d'insectes en Cuisine
+1265|Chasse {0} insectes
+1266|Cuisine {0} plats dans le Chaudron
+1267|Parcours {0} m sur le Sentier
+1268|Fais {0} saltos en une descente
+1269|Gagne {0} pièces en vendant des plats
+1270|Joue à {0} modes différents
+1271|Joue {0} minutes
+1272|mission accomplie
+1273|Mission accomplie
+1274|Toutes les missions du jour !
+1275|Bonus +{0} ◆ · série {1}
+1276|succès
+1277|pour missions et succès
+1278|Cadeau du jour
+1279|Récupérer
+1280|Reviens demain
+1281|n'importe quel mode
+1282|fait
+1283|Les trois : encore <b>+{0} ◆</b>. Série de jours : <b>{1}</b>. Nouvelles missions dans {2} h.
+1284|Maladies vaincues
+1285|Meilleure vague
+1286|Record de profondeur
+1287|Crédits
+1288|Meilleur score
+1289|Recettes trouvées
+1290|Meilleure descente
+1291|Meilleure pierre
+1292|Parties ici
+1293|min
+1294|Parties jouées
+1295|Temps de jeu
+1296|h
+1297|Séries quotidiennes
+1298|Dernier :
+1299|Rien pour l'instant : tout reste à faire
+1300|Commun
+1301|Légende
+1302|Ton look
+1303|Sans chapeau
+1304|Collection
+1305|Équipé
+1306|Équiper
+1307|De base
+1308|Retirer
+1309|Pas assez de gemmes
+1310|Fais des missions et ouvre des cadeaux
+1311|Acheté !
+1312|Nouveau niveau
+1313|Récompense de niveau
+1314|Niveau suivant
+1315|joue, fais des missions, gagne des succès
+1316|Reviens chaque jour : un gros cadeau le 7e jour
+1317|Reviens demain
+1318|Coffre de Lum
+1319|Lum ramasse des gemmes dans la forêt. Ouvre le coffre toutes les 4 heures
+1320|Récompenses de niveau
+1321|Joue {0} parties
+1322|Joue à {0} mondes différents
+1323|Termine toutes les missions du jour {0} fois
+1324|Missions de la semaine
+1325|réinitialisation dans
+1326|j
+1327|semaine
+1328|récupéré
+1329|Mission de la semaine
+1330|Graphismes simplifiés
+1331|Pour que le jeu reste fluide. Modifiable dans les Paramètres.
+1332|BOSS :
+1333|Les insectes arrivent de la droite vers le gâteau. Les premiers prennent la file du milieu : pose-y un grille-pain. Mets des sucriers près du gâteau et touche le sucre qui tombe.
+1334|· PRÉPARE-TOI
+1335|· dans
+1336|Première vague
+1337|Il en arrive encore
+1338|RECETTE :
+1339|MARMITE ÉQUIPÉE
+1340|FUSION :
+1341|BOSS !
+1342|DERNIÈRE VAGUE
+1343|+25 · vague tenue
+1344|Beurk !
+1345|Les insectes mangent les objets. Protège-les avec de la gelée devant.
+1346|LE GÂTEAU A ÉTÉ MANGÉ
+1347|VAINCU
+1348|CRAC !
+1349|CHARGE !
+1350|L'IMPÉRATRICE ENRAGE
+1351|Carapace !
+1352|NIVEAU TERMINÉ
+1353|Les insectes ont atteint le gâteau
+1354|nouvelle fusion
+1355|nouvel objet
+1356|Réessayer
+1357|insectes vaincus
+1358|gâteaux sauvés
+1359|Termine le lieu précédent pour ouvrir celui-ci.
+1360|Vagues :
+1361|, le boss arrive à la dernière.
+1362|ENNEMIS
+1363|Récompense :
+1364|Rejouer
+1365|Emporte jusqu'à 8 objets :
+1366|Fusions : glisse un objet sur un identique
+1367|Jette des ingrédients dans la marmite. Combine-les comme dans une vraie recette : betterave + chou + pomme de terre = bortsch.
+1368|recettes dans le livre
+1369|Pas d'ingrédients
+1370|Achète au marché ou prends un panier gratuit.
+1371|Panier dans
+1372|Prendre un panier
+1373|ajoute des ingrédients
+1374|ce n'est pas encore une recette
+1375|nouvelle recette ?
+1376|Panier du fermier
+1377|Garde le feu dans la zone verte : touche Bois. Et remue : dessine des cercles dans la marmite avec le doigt. Sans remuer, ça brûle !
+1378|Cuisson
+1379|Qualité
+1380|Remué
+1381|Brûlé
+1382|Remue !
+1383|Lent
+1384|Bien
+1385|Non
+1386|Un peu
+1387|Ça sent le brûlé
+1388|Ça brûle !
+1389|Parfait ! Continue
+1390|Feu faible : ajoute du bois
+1391|Trop chaud !
+1392|Remue ! Dessine des cercles dans la marmite
+1393|Ça brûle ! Remue plus vite !
+1394|RATÉ
+1395|La marmite a surchauffé sans être remuée. Garde le feu dans la zone et remue.
+1396|Cette recette n'existe pas. Essaie des combinaisons de vrais plats.
+1397|NOUVELLE RECETTE · +1 % DE CHANCE
+1398|RECORD
+1399|PARFAIT
+1400|Feu dans la zone
+1401|remué
+1402|inutile
+1403|chance
+1404|plats cuisinés
+1405|Nouveau chaudron !
+1406|· garde mieux la chaleur, +chance
+1407|Nouvel emplacement !
+1408|Inspiré !
+1409|chance pour
+1410|Plat doré !
+1411|· prix ×3, effet ×2
+1412|Chaudron en fonte
+1413|5e emplacement
+1414|Chaudron d'argent
+1415|6e emplacement
+1416|Chaudron d'or
+1417|Chaudron étoilé
+1418|plats trouvés
+1419|Chance du chef
+1420|effet
+1421|Chaque nouveau plat : +1 % de chance. Une version dorée : encore +2 %.
+1422|Touche un plat pour voir son record.
+1423|Indice :
+1424|et
+1425|de plus
+1426|cuisiné
+1427|Fusionne 3 ×
+1428|→ Plat doré : stats +10, prix ×3
+1429|Manger
+1430|Le sac est vide. Range ici des plats pour les vendre plus tard ou réunis-en 3 identiques pour une version dorée.
+1431|Prêt dans
+1432|Gratuit : 5–6 ingrédients
+1433|se débloque à
+1434|plats
+1435|Jette d'abord des ingrédients : touche-les en bas.
+1436|Salto arrière
+1437|Salto avant
+1438|{0} s en l'air en un saut
+1439|Ramasse {0} pièces
+1440|{0} m sans tomber
+1441|Wheelie {0} s
+1442|Atteins {0} km/h
+1443|Combo ×{0}
+1444|Saute {0} trous
+1445|{0} réceptions parfaites
+1446|Traverse la boue
+1447|TÂCHE ACCOMPLIE !
+1448|Gaz et frein à droite, inclinaison à gauche. Tu ne tombes que si le pilote touche le sol avec le corps ou la tête.
+1449|Tourne ton téléphone pour voir plus du sentier.
+1450|parcouru
+1451|SALTO ARRIÈRE
+1452|SALTO AVANT
+1453|· combo ×
+1454|AIR
+1455|AÏE !
+1456|WHEELIE
+1457|POINT DE CONTRÔLE
+1458|RÉESSAIE
+1459|vies :
+1460|TURBO !
+1461|Nouveau record !
+1462|Descente terminée
+1463|Distance
+1464|Saltos
+1465|Vitesse max
+1466|=
+1467|sentier
+1468|tâches
+1469|distance
+1470|Total
+1471|Nouveau sentier débloqué
+1472|Suspension magnétique avant et arrière
+1473|Amortisseurs avant et arrière
+1474|Fourche avant seulement
+1475|Sans amortisseurs
+1476|Tu roules avec
+1477|Rouler avec
+1478|Acheter pour
+1479|Il te faut encore
+1480|pièces : ramasse-les sur le sentier
+1481|▲ mieux, ▼ moins bien que ton vélo
+1482|Déblocage : meilleure descente
+1483|Record ici :
+1484|Pas encore parcouru : en route !
+1485|Choisi
+1486|Améliorations pour
+1487|Silhouette
+1488|Maillot
+1489|Casque
+1490|Essayage :
+1491|Ton vélo
+1492|dans «
+1493|Éclat de mémoire
+1494|Voir
+1495|pas encore débloqué
+1496|Recommencer
+1497|Continuer · boucle
+1498|Éclats {0}/15 · record : boucle {1}{2}
+1499|Record : boucle {0}
+1500|Pas encore joué
+1501|Continuer depuis la boucle
+1502|{0} h {1} min
+1503|{0} min
+1504|Glisse une pierre sur une identique pour créer une nouvelle gemme. Les pierres récoltent de la rosée même jeu fermé.
+1505|cadeaux du ruisseau
+1506|Pas de place : fusionne quelques pierres
+1507|Pas assez de rosée
+1508|CADEAU DU RUISSEAU
+1509|NOUVELLE PIERRE ·
+1510|Les améliorations accélèrent le ruisseau et ajoutent de l'éclat. Parfois un poisson lumineux passe : touche-le !
+1511|Fusionne des pierres : {0} sur {1}
+1512|Crée un {0}
+1513|Fais un combo ×{0}
+1514|Éclate des bulles : {0} sur {1}
+1515|Attrape des visiteurs : {0} sur {1}
+1516|COMBO ×
+1517|Des bulles montent du fond. Touche-les pour les éclater et gagner de la rosée !
+1518|Une grenouille s'est posée sur une pierre vide. Touche-la pour un cadeau !
+1519|Une libellule ! Touche-la avant qu'elle parte : rosée et vitesse.
+1520|PLUIE · PLUS DE GALETS
+1521|LIBELLULE · ×2 PENDANT 20 S
+1522|CADEAU DE LA GRENOUILLE ·
+1523|Objectif atteint
+1524|OBJECTIF
+1525|Un poisson lumineux ! Touche-le : un gros cadeau de rosée et ×2 pendant une demi-minute.
+1526|=
+1527|ROSÉE
+1528|LÂCHER UN GALET
+1529|le ruisseau en apporte un · {0}s
+1530|pas de place : fusionne des pierres
+1531|COLLECTION
+1532|Pas encore trouvé
+1533|PENDANT TON ABSENCE
+1534|le ruisseau a murmuré pendant {0} et récolté de la rosée
+1535|RÉCUPÉRER
+1536|POISSON LUMINEUX · ×2
+1537|Roguelite · boucles temporelles
+1538|Salut ! Je suis Lum, la luciole. Je vais tout te montrer. Voici la Boucle d'Écho.
+1539|Fais glisser ton doigt pour courir. Tu tires tout seul, éloigne-toi juste des ennemis.
+1540|Toutes les 20 secondes le temps se rembobine. Ton chemin précédent devient un écho : une copie qui court et tire à côté de toi.
+1541|Les Chasseurs violets brisent les échos. Frappe-les en premier pour garder tes alliés.
+1542|Ramasse des cristaux d'expérience. À chaque niveau, tu choisis une amélioration.
+1543|L'Histoire compte 15 boucles et une fin, l'Infini ne s'arrête jamais. Bonne chance !
+1544|Voici Immunité. Tu protèges le noyau au centre contre les microbes. On commence par un rhume.
+1545|Touche une case vide et un menu apparaît. Choisis quoi construire : une cellule B tire des anticorps.
+1546|Une mitochondrie produit de l'énergie. Pose-la sur le glucose jaune pour en avoir deux fois plus.
+1547|Les membranes sont des murs. Les microbes les contournent ou les rongent. Fais-leur faire un long détour devant tes défenseurs.
+1548|Pendant les vagues, des gélules de vitamines passent. Touche-les pour les ramasser et prends-en une quand ça chauffe.
+1549|Chaque maladie débloque de nouvelles cellules et étoiles. Avant un niveau, choisis qui t'accompagne.
+1550|Voici Profondeurs. Tu descends en bathyscaphe dans un canyon sombre à la recherche de trésors.
+1551|Glisse pour nager. Approche-toi du butin et le bathyscaphe le ramasse.
+1552|Surveille l'oxygène. Les colonnes de bulles le rechargent. Essaie de ne pas heurter les rochers.
+1553|Le sonar étourdit les créatures proches et le bouton rouge attaque.
+1554|Remonte à temps pour garder la cargaison et les pièces. Au quai, construis des améliorations avec les pièces et achète de nouveaux bathyscaphes.
+1555|Voici Cascade. Des pièces de cristal tombent du haut.
+1556|Glisse à gauche et à droite, touche pour tourner, glisse vers le bas pour lâcher.
+1557|Une rangée complète s'efface. Et 4 cristaux identiques côte à côte se brisent même sans rangée.
+1558|Après une casse, tout ce qui est au-dessus tombe. Les chaînes de cascades multiplient le score.
+1559|Une bombe fait sauter un carré 3×3, et dès le niveau 4 des pierres poussent par le bas. Ne les laisse pas atteindre le haut !
+1560|Voici Cuisine. Les insectes arrivent de la droite vers le gâteau, et tu le défends avec de la nourriture.
+1561|Les sucriers donnent du sucre et des morceaux tombent du haut. Touche-les pour les attraper : tout coûte du sucre.
+1562|Glisse une carte sur une case. Le grille-pain tire, la gelée retient, le poivre brûle.
+1563|Glisse un objet sur un identique pour les fusionner : deux grille-pains deviennent un double grille-pain.
+1564|La carte compte 6 lieux de 12 niveaux. Un mini-jeu au 6e et un boss au 12e. En avant, chef !
+1565|Voici le Sentier, une descente en montagne à travers prairies, forêts, canyons et neige.
+1566|Gaz et frein à droite, inclinaison à gauche. Garde l'équilibre sur le terrain accidenté.
+1567|Reçois-toi sur une pente avec les deux roues. Atterrir à plat de très haut, c'est la chute !
+1568|Les pièces et les tâches rapportent de l'argent. Achète vélos, améliorations et peinture au garage.
+1569|Les arches sont des points de contrôle. Tu as trois vies par descente.
+1570|Voici le Ruisseau. Ici, rien ne presse : écoute l'eau et ramasse des pierres.
+1571|Glisse une pierre sur une identique pour les fusionner en une plus rare et plus belle.
+1572|Il y a 12 pierres, du galet au Cœur du ruisseau. Les plus rares récoltent plus de rosée.
+1573|Parfois un poisson lumineux passe. Touche-le pour doubler la rosée un moment.
+1574|La rosée s'accumule même jeu fermé. Dépense-la en galets et améliorations.
+1575|Voici le Chaudron. De la vraie cuisine : combine les ingrédients comme dans la vie.
+1576|Jette des ingrédients. Betterave, chou et pomme de terre donnent un bortsch. Œuf et lait, une omelette. Découvre les recettes toi-même !
+1577|Pendant la cuisson, surveille le feu : touche Bois pour garder la chaleur dans la zone verte.
+1578|Et remue ! Dessine des cercles dans la marmite. Sans remuer, tout brûle.
+1579|Mieux tu cuisines, plus ton rang monte. Découvre des recettes dans le Livre pour gagner de la chance et de nouveaux chaudrons.
+1580|Roguelite : ton écho se bat à tes côtés
+1581|Défense : 15 maladies, du rhume à la pandémie
+1582|Plonge pour des trésors, construis des bathyscaphes
+1583|Puzzle de chaînes de cristaux
+1584|Défends le gâteau contre les insectes : 72 niveaux
+1585|Cuisine des plats magiques, collectionne les rares
+1586|Descente en montagne : figures et améliorations
+1587|Zen : fusionne des galets en gemmes
+1588|Salut ! On joue à quoi aujourd'hui ?
+1589|Bon retour ! Tu m'as manqué.
+1590|Touche Modes et choisis un jeu. Je te montre tout !
+1591|Une super journée pour un nouveau record !
+1592|Étoile montante
+1593|Atteins le niveau de joueur 5
+1594|Légende des mondes
+1595|Atteins le niveau de joueur 10
+1596|Première tenue
+1597|Achète quelque chose en boutique
+1598|Fashionista
+1599|Achète 6 articles en boutique
+1600|Chasseur de trésors
+1601|Ouvre 10 coffres de Lum
+1602|Semaine du héros
+1603|Termine toutes les missions de la semaine
+1604|Voyageur
+1605|Joue aux 8 mondes
+1606|Premier pas
+1607|Joue ta première partie
+1608|Touche-à-tout
+1609|Joue à 4 modes différents
+1610|Habitué
+1611|Joue 50 parties
+1612|Une heure entière
+1613|Joue 60 minutes
+1614|Discipline
+1615|Termine toutes les missions du jour 3 fois
+1616|Chapitre I
+1617|Atteins la boucle 5
+1618|Plus profond
+1619|Atteins la boucle 10
+1620|Boucle brisée
+1621|Termine la Boucle d'Écho
+1622|Vaincs 2000 ennemis dans Écho
+1623|Immunité solide
+1624|Tiens 10 vagues
+1625|En bonne santé !
+1626|Termine le niveau Immunité totale de 25 vagues
+1627|Nettoyeur
+1628|Détruis 1500 microbes
+1629|Plonge à 300 m
+1630|Les abysses
+1631|Plonge à 700 m
+1632|Pilote chevronné
+1633|Fais 15 plongées
+1634|Tailleur de gemmes
+1635|Marque 10 000 points dans Cascade
+1636|Réaction en chaîne
+1637|Fais une cascade ×4
+1638|Vitesse lumière
+1639|Atteins le niveau 8 dans Cascade
+1640|Plateau vide
+1641|Vide entièrement le plateau de Cascade
+1642|Chef
+1643|Termine 10 niveaux de Cuisine
+1644|Gâteau sauvé
+1645|Termine les 72 niveaux de Cuisine
+1646|Cuisinier
+1647|Trouve les 3 recettes en une partie
+1648|Plat épique
+1649|Cuisine un plat épique dans le Chaudron
+1650|Chef mythique
+1651|Cuisine un plat mythique
+1652|Rang S
+1653|Obtiens un plat de rang S
+1654|Un kilomètre
+1655|Parcours 1000 m en une descente
+1656|Triple salto
+1657|Fais un triple salto en un saut
+1658|Couronne
+1659|Chapeau de mage
+1660|Haut-de-forme
+1661|Couronne de fleurs
+1662|Bonnet gland
+1663|Nœud
+1664|Turquoise
+1665|Écarlate
+1666|Violet
+1667|Rose
+1668|Or
+1669|Nuit
+1670|Orange
+1671|Ciel
+1672|Herbe
+1673|Uni
+1674|Feuilles
+1675|Feu
+1676|Arc-en-ciel
+1677|Chapeaux de Lum
+1678|Écharpe de Lum
+1679|Écharpe du héros
+1680|Cadres
+1681|Bowling de boulettes
+1682|Tapis roulant
+1683|Tapette
+1684|Épique
+1685|Légendaire
+1686|Mythique
+1687|Carotte
+1688|Oignon
+1689|Ail
+1690|Chou
+1691|Betterave
+1692|Concombre
+1693|Poivron
+1694|Aubergine
+1695|Aneth
+1696|Persil
+1697|Ciboule
+1698|Basilic
+1699|Menthe
+1700|Champignon
+1701|Girolle
+1702|Truffe
+1703|Piment
+1704|Piment dragon
+1705|Farine
+1706|Riz
+1707|Pâtes
+1708|Nouilles
+1709|Œuf
+1710|Lait
+1711|Beurre
+1712|Crème
+1713|Poulet
+1714|Bœuf
+1715|Bacon
+1716|Poisson
+1717|Saumon
+1718|Crevette
+1719|Pomme
+1720|Citron
+1721|Myrtille
+1722|Fraise
+1723|Miel
+1724|Vanille
+1725|Safran
+1726|Fruit lunaire
+1727|Sel d'étoile
+1728|Œuf de phénix
+1729|Cristal prisme
+1730|Légumes
+1731|Herbes
+1732|Épices
+1733|Céréales
+1734|Produits laitiers
+1735|Fruits
+1736|Sucré
+1737|Magie
+1738|Breuvage étrange
+1739|Bouillie brûlée
+1740|Chaudron de cuivre
+1741|Goût
+1742|Satiété
+1743|Arôme
+1744|Dressage
+1745|Courgette
+1746|Citrouille
+1747|Maïs
+1748|Petits pois
+1749|Brocoli
+1750|Épinards
+1751|Radis
+1752|Patate douce
+1753|Coriandre
+1754|Gingembre
+1755|Pleurote
+1756|Shiitaké
+1757|Banane
+1758|Mangue
+1759|Cerise
+1760|Noix de coco
+1761|Ananas
+1762|Crème aigre
+1763|Fromage blanc
+1764|Porc
+1765|Saucisses
+1766|Crabe
+1767|Sarrasin
+1768|Flocons d'avoine
+1769|Pain
+1770|Noix
+1771|Cannelle
+1772|Sauce soja
+1773|Curry en poudre
+1774|Alpage
+1775|Pinède
+1776|Canyon rouge
+1777|Bosquet d'automne
+1778|Pente enneigée
+1779|Crête au couchant
+1780|Forêt nocturne
+1781|Volcan
+1782|Douces collines et tremplins. Tout le monde commence ici
+1783|Pins serrés : troncs en travers, racines et flaques
+1784|Falaises rouges, ravins et ponts au-dessus de la rivière
+1785|Bosquet doré : vallons et feuilles qui tombent
+1786|descentes raides
+1787|Piste de ski : descentes raides et portes de slalom
+1788|grands sauts
+1789|Crête au coucher du soleil : les plus longs sauts
+1790|Forêt nocturne : lucioles, champignons lumineux et un phare
+1791|Flanc de volcan : lave dans les trous et cendres dans l'air
+1792|Ville
+1793|Juste pour le plaisir
+1794|Gratuit, facile à piloter
+1795|Sans amortisseurs : tu sens chaque bosse
+1796|Semi-rigide
+1797|Pour débutants
+1798|Fourche et pneus accrocheurs
+1799|Arrière rigide, saltos lents
+1800|=
+1801|Pour la vitesse
+1802|Le plus rapide sur sentier lisse
+1803|Glisse sur la roche et la boue, rigide
+1804|=
+1805|Grimpeur léger
+1806|Accélère vite, souple à l'avant et à l'arrière
+1807|Peu de débattement : les grands sauts font mal
+1808|Polyvalent
+1809|Bon partout, les meilleurs saltos
+1810|Aucun point faible, mais aucun record
+1811|=
+1812|Pour les pierriers
+1813|Grand débattement qui avale pierres et racines
+1814|Plus lourd en montée
+1815|=
+1816|Pour les gros drops
+1817|Pardonne les pires réceptions
+1818|Lourd : lent en montée, saltos plus durs
+1819|Magnétique
+1820|Supervélo
+1821|Suspension auto-réglable, très rapide
+1822|Très cher
+1823|Vélo pliant de ville
+1824|Sans suspension : chaque bosse frappe le guidon. Petites roues, guidon haut, porte-bagages
+1825|Fourche avant, arrière rigide. Pneus à crampons et freins à disque
+1826|Vélo gravel
+1827|Cross-country
+1828|Tout-suspendu léger : rapide en montée, peu de débattement
+1829|Le polyvalent : sauts, racines et saltos
+1830|Grand débattement et pneus collants : il vole dans les pierriers
+1831|Fourche double té, débattement énorme : pardonne tout, lourd en montée
+1832|Prototype magnétique
+1833|La suspension magnétique s'adapte à chaque choc et ne talonne jamais
+1834|Vitesses
+1835|vitesse max
+1836|Pédales
+1837|Pneus
+1838|Amortisseurs
+1839|réceptions douces
+1840|D'origine
+1841|Rouge
+1842|Bleu
+1843|Citron vert
+1844|Noir mat
+1845|Blanc
+1846|Violet
+1847|Chrome
+1848|Jaune
+1849|Vert
+1850|Camouflage
+1851|Noir
+1852|Néon
+1853|Athlète
+1854|Débutant
+1855|Coursier
+1856|Vétéran
+1857|Cycliste urbain
+1858|Descendeur
+1859|Pilote de nuit
+1860|Champion
+1861|Freerider
+1862|Temps en l'air
+1863|Pièces
+1864|Sans chute
+1865|Wheelie
+1866|Trous
+1867|Réceptions
+1868|Boue
+1869|Chapitre I · La Forêt
+1870|Chapitre II · Le Marais
+1871|Chapitre III · Les Ruines
+1872|Finale · L'Aube
+1873|La forêt vivait une vie ordinaire : le soleil le jour, la lune la nuit.
+1874|Un jour arriva la Pourriture, une sombre maladie qui dévore les arbres.
+1875|Les Chasseurs servent la boucle. Ils effacent tout ce qui est en trop, même tes échos.
+1876|Lum la luciole était toujours à mes côtés, brillant dans le noir.
+1877|Le Gardien est l'ancien protecteur de la forêt. Il n'est pas méchant, juste très effrayé.
+1878|Le Marais est apparu là où la Pourriture a atteint l'eau.
+1879|Pour arrêter la Pourriture, le Gardien a enfermé toute la forêt dans une seule journée.
+1880|Dans la boucle, la Pourriture n'approche pas, mais la forêt ne pousse pas non plus.
+1881|Lum était autrefois un esprit comme moi. Il a essayé d'arrêter la Pourriture.
+1882|Les échos sont mes pas passés. La forêt se souvient de chacun d'eux.
+1883|Le Cœur de la boucle est caché dans les Ruines. Tant qu'il est intact, le temps ne bouge pas.
+1884|La Pourriture craint la lumière. Plus il y a de lumière dans la forêt, plus elle faiblit.
+1885|Si le Cœur se brise, les échos s'enfonceront dans la terre et deviendront de nouveaux arbres.
+1886|L'ennemi, c'est la boucle, pas le Gardien. Seul le Cœur doit être brisé.
+1887|Le matin viendra et la forêt continuera de vivre. Même si ça fait un peu peur.
+1888|C'est ton premier écho ! Il répète ta course de la dernière boucle.
+1889|Tu vois les violets ? Ce sont des Chasseurs. Ils brisent les échos : frappe-les en premier !
+1890|La prochaine boucle, c'est le combat contre le Gardien. Prends des améliorations !
+1891|Voilà le Gardien ! Bats-le et nous irons plus loin dans la forêt.
+1892|Nous sommes au Marais. Les ennemis sont plus forts, reste près de tes échos.
+1893|Chaque nouvelle boucle rend un éclat de mémoire. Lis-les dans la Chronique.
+1894|À mi-chemin ! Plus que 7 boucles.
+1895|Le Gardien revient bientôt. Vérifie tes améliorations.
+1896|Le Gardien est revenu plus fort. Ne t'arrête pas !
+1897|Les Ruines ! La dernière partie de la forêt.
+1898|Plus que 3 boucles avant le Cœur. Tu t'en sors super bien !
+1899|Je me suis souvenu : j'étais un esprit comme toi. La Pourriture m'a changé en luciole.
+1900|La prochaine boucle est la dernière. Le Cœur de la boucle y attend.
+1901|Voilà le Cœur de la boucle ! Brise-le et la forêt sera libre !
+1902|Galet
+1903|Caillou
+1904|Jaspe
+1905|Agate
+1906|Jade
+1907|Turquoise
+1908|Lapis-lazuli
+1909|Améthyste
+1910|Pierre de lune
+1911|Opale
+1912|Saphir étoilé
+1913|Cœur du ruisseau
+1914|Courant
+1915|Le ruisseau apporte des galets plus souvent
+1916|Éclat
+1917|Chaque pierre donne plus de rosée
+1918|Une pierre de gué de plus
+1919|Profondeur
+1920|Les pierres arrivent un niveau plus haut
+1921|Heure calme
+1922|Accumule plus de temps pendant ton absence
+1923|Immunité totale
+1924|L'épreuve classique de 25 vagues. Plus dure à chaque vague.
+1925|L'immunité apprend toute la vie : chaque victoire laisse des cellules mémoire.
+1926|=
+1927|Vitamine C
+1928|Les défenseurs attaquent 40 % plus vite
+1929|La vitamine C s'accumule dans les neutrophiles et les aide à trouver et avaler les microbes plus vite.
+1930|=
+1931|Vitamine D
+1932|+40 % de dégâts aux microbes
+1933|La vitamine D active la cathélicidine dans les macrophages, un antibiotique naturel contre bactéries et virus.
+1934|=
+1935|Vitamines B6 et B12
+1936|Les ganglions produisent des cellules T deux fois plus souvent, et plus nombreuses
+1937|B6 et B12 sont nécessaires à la division des cellules, donc sans elles il y a moins de lymphocytes.
+1938|=
+1939|Vitamine A
+1940|Les membranes se soignent et moins de microbes sortent des blessures
+1941|La vitamine A garde les muqueuses et la peau en bonne santé, le premier mur que rencontrent les microbes.
+1942|=
+1943|Vitamine E
+1944|Les cellules subissent deux fois moins de dégâts
+1945|La vitamine E est un antioxydant qui protège les membranes cellulaires des dommages.
+1946|=
+1947|Zinc
+1948|Le noyau se soigne et les cellules T deviennent plus robustes
+1949|Le thymus a besoin de zinc pour former des cellules T. Sans lui, l'immunité faiblit.
+1950|=
+1951|Fer
+1952|+60 d'énergie, mais les bactéries se divisent deux fois plus vite
+1953|Nos cellules ont besoin de fer, mais les bactéries s'en nourrissent aussi. C'est pourquoi le corps cache le fer pendant une infection.
+1954|Réserve d'énergie
+1955|+30 d'énergie de départ
+1956|Noyau robuste
+1957|+30 de vie du noyau
+1958|Anticorps puissants
+1959|Toutes les cellules +8 % de dégâts
+1960|Métabolisme rapide
+1961|Mitochondries +15 % d'énergie
+1962|Stock de vitamines
+1963|Les vitamines apparaissent 20 % plus souvent
+1964|Pharmacie
+1965|Antibiotique et fièvre se rechargent 15 % plus vite
+1966|Ferraille
+1967|Plaque de blindage
+1968|Valve
+1969|Servo
+1970|Lentille
+1971|Engrenage
+1972|Puce
+1973|Cœur de réacteur
+1974|Donne 25 de sucre toutes les 10 s
+1975|Tire des toasts, chaque 4e est doré et frappe 3×
+1976|Un mur solide où les insectes se coincent
+1977|Prêt tout de suite, attrape le premier insecte
+1978|L'insecte qui le mord change de file
+1979|Baguettes
+1980|Les baguettes se plantent dans les insectes et continuent de blesser
+1981|Moulin à poivre
+1982|Lance-flammes 4 cases devant
+1983|Poêle
+1984|Frappe un insecte proche, le repousse et l'étourdit
+1985|Fusée à soda
+1986|Pétille et file dans sa file, pousse les insectes et laisse de la mousse
+1987|Pot de miel
+1988|Donne 25 de sucre toutes les 12 s, celui qui le mord reste collé
+1989|Les boules ralentissent les insectes et laissent une flaque glacée
+1990|Tapette
+1991|Écrase les volants jusqu'à 3 cases devant
+1992|Ruban adhésif
+1993|Posé au sol : les insectes rampent lentement dessus
+1994|Salière
+1995|Laisse une tache de sel : escargots et limaces fondent
+1996|Un jet de vapeur ébouillante toute la file, même les volants
+1997|Râpe
+1998|Posée au sol, elle râpe ceux qui rampent
+1999|Catapulte-cuillère
+2000|Lance une boulette qui rebondit sur un deuxième insecte
+2001|Cafetière
+2002|Les objets voisins fonctionnent 1,4× plus vite
+2003|Hache les insectes des cases voisines
+2004|Beignet-appât
+2005|Les insectes des files voisines viennent vers lui
+2006|Marmite
+2007|Se pose sur n'importe quel objet comme armure
+2008|Explose et frappe une zone 3×3
+2009|Gaufrier
+2010|Cuit une gaufre chaude et la lâche sous un insecte : il reste coincé dans la grille
+2011|Micro-ondes
+2012|Se charge et électrocute une zone 3×3
+2013|Double grille-pain
+2014|Grille-pain + grille-pain : tire deux fois plus vite
+2015|Pot à sucre
+2016|Sucrier + sucrier : deux fois plus de sucre
+2017|Gâteau de gelée
+2018|Gelée + gelée : 3× plus robuste, se soigne seule
+2019|Moulin de feu
+2020|La flamme porte à 6 cases et brûle plus fort
+2021|Tapette à souris
+2022|Ne se fait pas manger et se réarme
+2023|Cornet glacé
+2024|Des éclats de glace gèlent les insectes
+2025|Tresse d'ail
+2026|Très robuste, repousse les insectes
+2027|Samovar
+2028|La vapeur frappe 3 files à la fois
+2029|Le jus pétillant transperce tout, les bulles sautent sur les files voisines
+2030|Salière géante
+2031|Lance 3 pincées de sel
+2032|Brochettes
+2033|Tire sur 3 files à la fois
+2034|Robot de cuisine
+2035|Lames deux fois plus fortes et de plus grande portée
+2036|Gaufrier glacé
+2037|Les gaufres glacées tombent sur 3 files et gèlent les insectes
+2038|Glaçon
+2039|Boulette
+2040|Bombe de viande
+2041|Cafard
+2042|Chenille
+2043|Grillon
+2044|Bombardier
+2045|Coccinelle
+2046|Limace
+2047|Termite
+2048|Petite araignée
+2049|Puce
+2050|Reine des fourmis
+2051|Scarabée rhinocéros
+2052|Mante
+2053|Tarentule
+2054|Papillon géant
+2055|Impératrice criquet
+2056|Planche à découper
+2057|Une cuisine ordinaire. Le sucre tombe du haut.
+2058|Cuisinière
+2059|Les feux s'allument et brûlent les insectes. On ne peut rien poser dessus.
+2060|Évier
+2061|Le robinet ramène parfois les insectes en arrière dans une file.
+2062|Frigo
+2063|Froid : insectes et objets sont plus lents. Glaçons sur le plateau.
+2064|Garde-manger
+2065|Obscurité : pas de sucre qui tombe, le fond est dans la brume.
+2066|Table du festin
+2067|Finale : feux, robinet et tous les insectes à la fois.
+2068|Toast chaud
+2069|Des boulettes arrivent sur un tapis. Lâche-les dans les 3 colonnes de gauche : elles roulent et rebondissent sur les insectes.
+2070|Pas de sucre. Les objets arrivent gratuitement sur un tapis, place-les tout de suite.
+2071|Pas d'objets. Touche les insectes pour les écraser.
+2072|force et prix de l'effet
+2073|durée de l'effet
+2074|bonus de prix
+2075|La marmite peut maintenant contenir
+2076|Le plus rapide sur sentier lisse, cintre route. Rigide ; les pneus fins glissent sur la roche et la boue
+2077|Terminer la boucle
+2078|Pommes de terre à l'aneth
+2079|Purée
+2080|Omelette
+2081|Œufs au plat
+2082|Œufs aux tomates
+2083|Riz au lait
+2084|Compote de fruits
+2085|Soupe de légumes
+2086|Champignons poêlés à l'oignon
+2087|Salade d'été
+2088|Macaronis au fromage
+2089|Bortsch
+2090|Chtchi
+2091|Oukha, soupe de poisson
+2092|Velouté de champignons
+2093|Goulasch
+2094|Crêpes
+2095|Chakchouka
+2096|Chili con carne
+2097|Fondue au fromage
+2098|Confiture de fraises
+2099|Soupe de poulet aux nouilles
+2100|Ratatouille
+2101|Risotto aux cèpes
+2102|Carbonara
+2103|Paella
+2104|Tom yum
+2105|Plov
+2106|Saumon à la crème
+2107|Fondue au chocolat
+2108|Gâteau au chocolat
+2109|Pâtes à la truffe
+2110|Bouillabaisse
+2111|Steak de dragon
+2112|Pudding lunaire
+2113|Ramen de lumière d'étoile
+2114|Festin du phénix
+2115|Gâteau arc-en-ciel
+2116|Nectar des dieux
+2117|Soupe cosmique
+2118|Légumes vapeur
+2119|Ragoût de légumes
+2120|Viande grillée
+2121|Poisson frit
+2122|Salade de fruits
+2123|Pomme au four
+2124|Œufs durs
+2125|Accompagnement de céréales
+2126|Caramel
+2127|Lait chaud au miel
+2128|Pommes de terre sautées
+2129|Sarrasin au beurre
+2130|Sarrasin aux champignons
+2131|Porridge
+2132|Œuf sur toast
+2133|Sandwich au fromage
+2134|Épi de maïs
+2135|Chocolat chaud
+2136|Saucisses-purée
+2137|Syrniki
+2138|Jus d'orange
+2139|Sauce verte aux herbes
+2140|Sauce à la crème
+2141|Douceur
+2142|Bouillon de champignons
+2143|Purée de fruits
+2144|Potion magique
+2145|Viande aux légumes
+2146|Poisson aux légumes
+2147|Céréales aux légumes
+2148|Viande et garniture
+2149|Yaourt aux fruits
+2150|Fruits au sirop
+2151|Velouté de potiron
+2152|Charlotka aux pommes
+2153|Salade vinegret
+2154|Okrochka
+2155|Pelmeni
+2156|Vareniki
+2157|Vareniki aux cerises
+2158|Chou farci
+2159|Bœuf Stroganoff
+2160|Poulet au curry
+2161|Soupe à l'oignon
+2162|Salade César au poulet
+2163|Salade grecque
+2164|Minestrone
+2165|Gyozas
+2166|Riz sauté à l'œuf
+2167|Poulet teriyaki
+2168|Smoothie bowl
+2169|Velouté de brocoli
+2170|Patate douce au miel
+2171|Julienne de champignons
+2172|Omelette aux épinards
+2173|Solianka
+2174|Bibimbap
+2175|Tonkatsu
+2176|Curry japonais
+2177|Tempura de crevettes
+2178|Rouleaux de printemps
+2179|Phở bò
+2180|Pad thaï
+2181|Lasagnes
+2182|Calamars frits
+2183|Poulet à l'ananas
+2184|Cheesecake
+2185|Riz gluant à la mangue
+2186|Ramen aux shiitakés
+2187|Risotto à la truffe
+2188|Crabe royal
+2189|Chili feu de dragon
+2190|Mochi lunaire
+2191|Curry doré
+2192|Bisque de crabe
+2193|Ramen flamme du phénix
+2194|Mochi arc-en-ciel
+2195|Crabe étoilé
+2196|Automatique
+2197|langue du téléphone
+2198|J'ai tenu {0} vagues dans Immunité !
+2199|J'ai dévalé le sentier forestier et fait un salto !
+2200|Mon chaudron cuisine des plats légendaires ! Viens goûter.
+2201|J'ai tenu {0} vagues d'insectes en Cuisine !
+2202|J'ai marqué {0} points dans Cascade !
+2203|Je suis descendu à {0} m dans Profondeurs !
+2204|J'ai atteint la boucle {0} dans la Boucle d'Écho !
+2205|Mondes|de poche
