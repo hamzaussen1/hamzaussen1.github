@@ -58,6 +58,17 @@ body #hud #bossLine i{z-index:1;border-radius:6px;background:linear-gradient(180
 body #hud #bossLine::after{display:block;content:"";position:absolute;inset:0;left:0;right:0;top:0;width:auto;height:auto;transform:none;border:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1.5px),rgba(30,6,8,.6) calc(25% - 1.5px) 25%)}
 body #hud #bossWrap.hit .bossIco{animation:bossHit .22s ease-out}
 @keyframes bossHit{0%{transform:scale(1.18);filter:brightness(1.6)}100%{transform:none;filter:none}}
+
+/* next-wave forecast under the wave button */
+#imFore{position:fixed;z-index:6;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px 10px 4px 9px;border-radius:999px;background:linear-gradient(180deg,#3a0f1c,#250812);border:1.5px solid #7a2a3c;box-shadow:0 3px 0 #14040a,0 6px 12px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap;font:800 11px/1 var(--display);color:#ffe6d6}
+#imFore[hidden]{display:none}
+#imFore b{font:800 9.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:#ffb347;margin-right:1px}
+#imFore .pgc{display:inline-flex;align-items:center;gap:1px;text-shadow:0 1px 0 #14040a}
+#imFore .pgc img{width:20px;height:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+#imFore .pgc.boss{color:#9dffb0}
+#imFore .pgc.boss img{width:24px;height:24px}
+#imFore .wo{display:inline-flex;align-items:center;gap:3px;margin-left:2px;padding-left:7px;border-left:1px solid #7a2a3c;color:#ffc46b}
+#imFore .wo i{width:11px;height:11px;border-radius:50%;border:2px dashed #ffb347;box-sizing:border-box}
 </style>
 <style>
 /* Layout: "Лес Петли" — forest scene on canvas, UI made only of circles and 1px lines; desktop = lore | dial | arc, phone = stacked; chapters strip at the bottom. Single committed night look. */
@@ -7089,12 +7100,28 @@ function imField(){
     return d};
   M.distW=mk(9);M.distP=mk(0.4);
 }
-function imWave(){
-  const M=IM;M.wave++;M.inWave=true;const n=M.wave,list=[];const add=(t,k)=>{for(let i=0;i<k;i++)list.push(t)};
-  const C=M.cfg;list.push(...imMix(C,n));const bossW=C.classic?n%5===0:(C.boss||[]).includes(n);
+/* the next wave is rolled while you build: its wounds pulse on the board and its microbes are listed under the wave button */
+function imPlan(M){const n=M.wave+1,C=M.cfg,list=[...imMix(C,n)];const bossW=C.classic?n%5===0:(C.boss||[]).includes(n);
   for(let i=list.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[list[i],list[j]]=[list[j],list[i]]}
   if(bossW)list.splice(Math.floor(list.length/3),0,'super');
-  const k=C.classic?Math.min(WOUNDS.length,1+Math.floor(n/4)):Math.round(C.k[0]+(C.k[1]-C.k[0])*(C.W>1?(n-1)/(C.W-1):1));const order=WOUNDS.map((w,i)=>i).sort(()=>Math.random()-.5);M.open=order.slice(0,k);
+  const k=C.classic?Math.min(WOUNDS.length,1+Math.floor(n/4)):Math.round(C.k[0]+(C.k[1]-C.k[0])*(C.W>1?(n-1)/(C.W-1):1));const order=WOUNDS.map((w,i)=>i).sort(()=>Math.random()-.5);
+  M.plan={n,list,bossW,open:order.slice(0,k)};return M.plan}
+const imIcoCache={};
+function imPgIco(t){if(imIcoCache[t])return imIcoCache[t];const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.translate(32,32);
+  const r=t==='super'?22:t==='fungus'?17:t==='bact'?15:t==='parasite'?15:14;
+  if(t==='super'||t==='virus')drawVirus(g,0,0,r,.7,t==='super');else if(t==='bact')drawBact(g,0,0,r,-.5,.7);else if(t==='parasite')drawParasite(g,0,0,r,-.6,.7);else drawFungus(g,0,0,r,.7);
+  return imIcoCache[t]=c.toDataURL()}
+function imFore(M){let el=$('imFore');const show=M&&M.mode==='play'&&!M.inWave&&M.wave<M.maxWave&&M.plan;
+  if(!el){if(!show)return;el=document.createElement('div');el.id='imFore';$('imHud').appendChild(el)}
+  if(!show){if(!el.hidden)el.hidden=true;hudCache.imFore='';return}
+  const cnt={};for(const t of M.plan.list)cnt[t]=(cnt[t]||0)+1;
+  const key=M.plan.n+'|'+JSON.stringify(cnt)+'|'+M.plan.open.length;
+  if(hudCache.imFore!==key){hudCache.imFore=key;
+    el.innerHTML=`<b>${L('Дальше','Next')}</b>`+['virus','bact','parasite','fungus','super'].filter(t=>cnt[t]).map(t=>`<span class="pgc${t==='super'?' boss':''}" title="${L(PG[t].name,EN_DICT[PG[t].name]||PG[t].name)}"><img src="${imPgIco(t)}" alt="">\u00d7${cnt[t]}</span>`).join('')+`<span class="wo"><i></i>${M.plan.open.length}</span>`}
+  el.hidden=false;const r=$('imWaveBtn').getBoundingClientRect();const st=el.style,top=Math.round(r.bottom+5)+'px',cx=Math.round(r.left+r.width/2)+'px';if(st.top!==top)st.top=top;if(st.left!==cx)st.left=cx}
+function imWave(){
+  const M=IM;if(!M.plan||M.plan.n!==M.wave+1)imPlan(M);const PL=M.plan;M.plan=null;M.wave++;M.inWave=true;const n=M.wave,list=PL.list;
+  const C=M.cfg,bossW=PL.bossW,k=PL.open.length;M.open=PL.open;
   M.spawning=list;M.spawnT=0;M.spawnGap=Math.max(.18,.55-(n+(C.classic?0:C.off))*.015)*(C.classic?1:n===1&&imLv<2?1.6:1);
   banner(bossW?`ВОЛНА ${n} · СУПЕРВИРУС`:`ВОЛНА ${n} · РАН: ${k}`,bossW);sfx(bossW?'boss':'tick');
   if(list.includes('bact'))imTip('im_bact','Бактерии делятся надвое, если их долго не убивать. Антибиотик бьёт их, но на вирусы не действует.');
@@ -7256,6 +7283,7 @@ function imHud(){const M=IM;const set=(id,t)=>{if(hudCache[id]!==t){hudCache[id]
   const wb=$('imWaveBtn'),left=M.spawning.length+M.pg.length,bonus=Math.round(M.next*2);
   const txt=M.inWave?`Волна ${M.wave} идёт · микробов: ${left}`:M.wave>=M.maxWave?'Последняя волна':bonus>=2?`Волна ${M.wave+1} через\u00a0${Math.ceil(M.next)}\u00a0с · раньше +${bonus}\u00a0⚡`:`Волна ${M.wave+1} начинается`;
   if(hudCache.wb!==txt){hudCache.wb=txt;wb.textContent=txt;wb.disabled=M.inWave}
+  if(!M.inWave&&M.wave<M.maxWave&&(!M.plan||M.plan.n!==M.wave+1))imPlan(M);imFore(M);
   for(const [id,v,mx] of [['feverBtn',M.feverCd,40],['antiBtn',M.antiCd,55]]){const cd=Math.round(360*(1-clamp(v/mx,0,1)));if(hudCache[id]!==cd){hudCache[id]=cd;const fb=$(id);fb.style.setProperty('--cd',cd+'deg');fb.classList.toggle('cool',cd<360)}}
   $('imHud').classList.toggle('low',M.coreHp<M.coreMax*.3);
 }
@@ -7763,7 +7791,13 @@ function imRender(){
     if(showGrid){cx.strokeStyle='rgba(180,255,210,.3)';cx.lineWidth=.8;cx.strokeRect(x-14,y-14,28,28)}else{cx.fillStyle='rgba(255,220,230,.22)';cx.fillRect(x-1,y-1,2,2)}}
   if(M.sel&&M.sel.b===undefined){const [x,y]=cellC(M.sel.c,M.sel.r);cx.strokeStyle='#ffd36b';cx.lineWidth=2;cx.strokeRect(x-14,y-14,28,28)}
   // wounds
+  const nxt=!M.inWave&&M.plan&&M.plan.n===M.wave+1?M.plan.open:null;
   for(let i=0;i<WOUNDS.length;i++){const w=WOUNDS[i],[x,y]=cellC(w.c,w.r),on=M.inWave&&M.open.includes(i);const px=x+w.dx*14,py=y+w.dy*14;
+    if(nxt&&nxt.includes(i)){const urg=M.next>0&&M.next<4,pu=.5+.5*Math.sin(M.time*(urg?9:4));
+      cx.globalCompositeOperation='lighter';cx.globalAlpha=.35+.35*pu;cx.drawImage(glow('rgba(255,170,60,1)'),px-30,py-30,60,60);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+      cx.strokeStyle='#ffb347';cx.lineWidth=2;cx.setLineDash([4,4]);cx.lineDashOffset=-M.time*12;cx.beginPath();cx.arc(px,py,15+pu*3,0,TAU);cx.stroke();cx.setLineDash([]);
+      cx.save();cx.translate(px,py);cx.rotate(Math.atan2(-w.dy,-w.dx));for(let j=0;j<3;j++){const f=(M.time*1.4+j/3)%1;cx.globalAlpha=Math.sin(f*Math.PI);const d=20+f*30;
+        cx.fillStyle='#ffc46b';cx.strokeStyle='#4a1a06';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(d+7,0);cx.lineTo(d-2,-6);cx.lineTo(d+1,0);cx.lineTo(d-2,6);cx.closePath();cx.fill();cx.stroke()}cx.restore();cx.globalAlpha=1}
     cx.globalAlpha=on?1:.35;if(on){cx.globalCompositeOperation='lighter';cx.drawImage(glow('rgba(255,90,70,1)'),px-26,py-26,52,52);cx.globalCompositeOperation='source-over'}
     cx.strokeStyle=on?'#ff6b5a':'rgba(255,120,100,.6)';cx.lineWidth=1.5;cx.beginPath();cx.arc(px,py,10,0,TAU);cx.stroke();
     cx.save();cx.translate(px,py);cx.rotate(M.time*(on?2:.4));cx.beginPath();for(let j=0;j<4;j++){const a=j*Math.PI/2;cx.moveTo(Math.cos(a)*13,Math.sin(a)*13);cx.arc(0,0,13,a,a+.6)}cx.stroke();cx.restore();
