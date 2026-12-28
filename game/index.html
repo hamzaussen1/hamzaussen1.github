@@ -2014,7 +2014,7 @@ body #bkTasks>div b:is(#_#_#_,b){font:900 10.5px Rubik,sans-serif}
 #bkSum .bkStats>div:is(#_#_#_,div) span,#bkSum .bkStats>div:is(#_#_#_,div) small{color:#f6d8a8!important}
 #bkSum .bkStats>div:is(#_#_#_,div) b{color:#ffe27a!important;text-shadow:0 2px 0 #2a1408!important}
 #bkSum .bkNote:is(#_#_#_,.bkNote){display:flex;flex-direction:column;gap:8px;align-items:stretch;font:700 12.5px Rubik,sans-serif;color:#f6e0b8}
-.bsCoins{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bsCoins{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px}.bsCoins .bsGem .gGem{width:21px;height:18px}.bsCoins .bsGem{background:linear-gradient(180deg,#f2fbff,#cfe9ff);box-shadow:0 0 0 2px #0a1f44,0 3px 0 #0a1f44,inset 0 -3px 0 #9cc6f0}#bkSum .bsCoins .bsGem b:is(#_#_#_,b){color:#0a2a7a!important}#bkSum .bsCoins .bsGem small:is(#_#_#_,small){color:#3a6aa0}.bsExtra .gGem.sm{display:inline-block;width:15px;height:13px;vertical-align:-2px;margin-right:3px}
 .bsCoins>span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 4px 6px;border-radius:12px;background:linear-gradient(180deg,#fffaf0,#f0dcb0);box-shadow:0 0 0 2px #2a1408,0 3px 0 #2a1408,inset 0 -3px 0 #d8b07a}
 .bsCoins .coin{width:18px;height:18px}
 #bkSum .bsCoins b:is(#_#_#_,b){font:900 17px Rubik,sans-serif;color:#5a2a10!important}
@@ -9489,7 +9489,8 @@ function toastNext(){if(!$('over').hidden||!$('bkSum').hidden||(S&&S.mode==='pla
   el.innerHTML=`<span class="medal" style="--ring:${t.ring||'#ffd77a'}"><svg viewBox="0 0 24 24">${t.ic||'<path d="M12 3l2.5 6 6.5.5-5 4.3 1.6 6.4L12 17l-5.6 3.2L8 13.8 3 9.5 9.5 9z"/>'}</svg></span><span class="tTx"><b>${t.title}</b><small>${sub}</small></span>${rm?`<span class="tRew">${rm[2].replace(/\s+/g,'')}</span>`:''}`;
   el.hidden=false;el.classList.remove('show');void el.offsetWidth;el.classList.add('show');sfx('level');vibe(30);setTimeout(()=>{el.classList.remove('show');setTimeout(()=>{el.hidden=true;toastNext()},350)},toastQ.length>1?1500:2600)}
 // called by every mode when a game ends; returns extra lines for the results screen
-function metaEnd(r){const m=metaLoad(),lines=[];let coins=0;
+let metaLast={gems:0,lines:[]};
+function metaEnd(r){const m=metaLoad(),lines=[];let coins=0;metaLast={gems:0,lines};
   m.games[r.mode]=(m.games[r.mode]||0)+1;m.time+=r.time||0;weekTrack(m,r);
   if(r.mode==='echo')m.tot.ekills=(m.tot.ekills||0)+(r.kills||0);
   if(r.mode==='immune')m.tot.ikills=(m.tot.ikills||0)+(r.kills||0);
@@ -9500,9 +9501,9 @@ function metaEnd(r){const m=metaLoad(),lines=[];let coins=0;
     if(s.p>=q.n){s.done=1;coins+=Q_REWARD;lines.push(L('задание выполнено','quest complete'));toast(L('Задание выполнено','Quest complete'),q.t(q.n)+' · +'+Q_REWARD+' ◆','#ffd77a','<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 13l3 3 5-6"/>')}}
   if(!D.all&&D.q.every(s=>s.done)){D.all=1;m.dailyDone++;weekGet(m).days++;m.streak=(m.streak||0)+1;coins+=Q_BONUS;toast(L('Все задания дня!','All daily quests!'),L(`Бонус +${Q_BONUS} ◆ · серия ${m.streak}`,`Bonus +${Q_BONUS} ◆ · streak ${m.streak}`),'#ffd77a')}
   for(const a of ACH){if(m.ach[a.id])continue;let ok=false;try{ok=!!a.c(m,r)}catch(_){}if(ok){m.ach[a.id]=Date.now();coins+=a.r;lines.push(L('достижение','achievement')+': '+L(...a.n));toast(L(...a.n),L(...a.d)+' · +'+a.r+' ◆',a.ring,a.ic)}}
-  if(coins)save('echoloop_shards',load('echoloop_shards',0)+coins);
+  if(coins)save('echoloop_shards',load('echoloop_shards',0)+coins);metaLast.gems=coins;
   save('echoloop_meta',m);refreshDailyBadge();
-  return coins?` · <b>+${coins}</b> ${L('за задания и достижения','from quests & achievements')}`:''}
+  return coins?` · <b>+${coins}</b> <span class="gIn">${GEMI}</span> ${L('за задания дня и достижения','from daily quests & achievements')}`:''}
 function refreshDailyBadge(){const m=metaLoad(),D=dailyGet(m),n=D.q.filter(s=>s.done).length;save('echoloop_meta',m);const b=$('qBadge');if(b){const gr=giftState(m).ready;b.textContent=gr?'!':n+'/3';b.classList.toggle('full',n===3&&!gr);b.classList.toggle('gift',gr)}}
 const GEMI='<svg class="gGem" viewBox="0 0 40 34"><path d="M8 2h24l7 10-19 21L1 12z" fill="url(#pwGemBody)"/><path d="M8 2h24l7 10H1z" fill="url(#pwGemTop)"/><path d="M8 2l6 10H1zM20 2l6 10H14zM32 2l7 10H26z" fill="#5ad4ff" opacity=".55"/><path d="M1 12h13l6 21z" fill="url(#pwGemDk)" opacity=".75"/><path d="M26 12h13L20 33z" fill="url(#pwGemDk)"/><path d="M14 12h12l-6 21z" fill="#9aeaff" opacity=".6"/><path d="M8 2h24l7 10-19 21L1 12z" fill="none" stroke="#0a2a7a" stroke-width="2.2" stroke-linejoin="round"/><path d="M1 12h38M8 2l6 10 6-10 6 10 6-10M14 12l6 21 6-21" fill="none" stroke="#0a2a7a" stroke-width="1" stroke-linejoin="round" opacity=".45"/><path d="M10 4.5h7l-3.4 5.6z" fill="#fff" opacity=".85"/><path d="M5 14l5 0 3 7z" fill="#fff" opacity=".35"/><path d="M34 1l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff"/></svg>';
 const GIFTS=[20,30,40,50,60,80,150];
@@ -14679,7 +14680,7 @@ function bkEnd(){const D=BK;D.mode='over';for(const k in D.inp)D.inp[k]=0;const 
   const extra=metaEnd({mode:'bike',dist,flips:D.flips,bestFlip:D.bestFlip,score:D.score,time:D.t});
   $('bkSumT').textContent=nb?L('Новый рекорд!','New record!'):L('Заезд окончен','Run over');
   $('bkSumStats').innerHTML=`<div><span>${L('Проехал','Distance')}</span><b>${dist} ${L('м','m')}</b></div><div><span>${L('Очки','Score')}</span><b>${D.score}</b></div><div><span>${L('Сальто','Flips')}</span><b>${D.flips}</b></div><div><span>${L('Макс. скорость','Top speed')}</span><b>${Math.round(D.maxSpd)} ${L('км/ч','km/h')}</b></div>`;
-  $('bkSumNote').innerHTML=`<span class="bsCoins"><span><i class="coin"></i><b>+${D.coins-D.taskCoins}</b><small>${L('трасса','trail')}</small></span><span><i class="coin"></i><b>+${D.taskCoins}</b><small>${L('задания','tasks')}</small></span><span><i class="coin"></i><b>+${distC}</b><small>${L('дистанция','distance')}</small></span></span><span class="bsTot">${L('В копилке','Total')} <i class="coin"></i><b>${sv.coins}</b> · ${L('рекорд','best')} <b>${sv.best} ${L('м','m')}</b></span>`+(newL.length?`<b class="bkNewLoc">${L('Открыта новая трасса','New trail unlocked')}: ${newL.map(l=>L(...TR_BIOMES[l.b].n)).join(', ')}!</b>`:'')+(extra?`<span class="bsExtra">${extra.replace(/^\s*·\s*/,'')}</span>`:'');showOnly('bkSum');sfx(nb?'level':'click');refreshBest()}
+  $('bkSumNote').innerHTML=`<span class="bsCoins"><span><i class="coin"></i><b>+${D.coins-D.taskCoins}</b><small>${L('трасса','trail')}</small></span><span><i class="coin"></i><b>+${D.taskCoins}</b><small>${L('задачи','goals')}</small></span><span><i class="coin"></i><b>+${distC}</b><small>${L('дистанция','distance')}</small></span>${metaLast.gems?`<span class="bsGem">${GEMI}<b>+${metaLast.gems}</b><small>${L('кристаллы','gems')}</small></span>`:''}</span><span class="bsTot">${L('В копилке','Total')} <i class="coin"></i><b>${sv.coins}</b> · ${L('рекорд','best')} <b>${sv.best} ${L('м','m')}</b></span>`+(newL.length?`<b class="bkNewLoc">${L('Открыта новая трасса','New trail unlocked')}: ${newL.map(l=>L(...TR_BIOMES[l.b].n)).join(', ')}!</b>`:'')+(metaLast.gems?`<span class="bsExtra">${GEMI.replace('class="gGem"','class="gGem sm"')} ${metaLast.lines.map(x=>x[0].toUpperCase()+x.slice(1)).join(' · ')}</span>`:'');showOnly('bkSum');sfx(nb?'level':'click');refreshBest()}
 /* ---------- garage: bikes, upgrades, paint, rider ---------- */
 let trGView=null;
 const TR_SK=[['spd','Скорость','Speed'],['pow','Разгон','Acceleration'],['grip','Сцепление','Grip'],['susp','Мягкость','Comfort'],['flip','Сальто','Flips'],['land','Прочность','Toughness']];
