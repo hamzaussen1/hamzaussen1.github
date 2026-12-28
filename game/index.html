@@ -13244,7 +13244,11 @@ function crOpenShop(){const sv=DN.sv,lv=crLv(sv),mx=CR_SHOPT[lv];$('crShopCoins'
 /* ---------- input: tap the pot to start, then stir it with your finger ---------- */
 function crWorld(e){const D=DN,c=D.cam||{z:1,fx:W/2,fy:H/2,ax:W/2,ay:H/2};return[(e.clientX-c.ax)/c.z+c.fx,(e.clientY-c.ay)/c.z+c.fy]}
 function crStirAt(wx,wy,first){const D=DN,L2=crLayout(),k2=D.cam?D.cam.k:.5,lr=L2.cs*.45,lry=L2.cs*.5*k2*.9,ly=L2.rimY+L2.cs*.5*k2*.28;let dx=(wx-L2.cx)/lr,dy=(wy-ly)/lry;const d=Math.hypot(dx,dy);if(d>.85){dx*=.85/d;dy*=.85/d}
-  D.stick={x:L2.cx+dx*lr,y:ly+dy*lry};const ang=Math.atan2(dy,dx);if(!first&&D.stirA!==undefined&&Math.hypot(dx,dy)>.15){let da=ang-D.stirA;while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;D.S=Math.min(1,D.S+Math.abs(da)*.075);D.spin=clamp(D.spin+da*.7,-4,4);if(Math.abs(da)>.05&&Math.random()<.15)sfx('tick')}D.stirA=ang}
+  D.stick={x:L2.cx+dx*lr,y:ly+dy*lry};
+  /* the circle is measured around the middle of the finger's own recent path, so circling the pot's belly, its side or the floor below stirs as well as circling the soup */
+  const P=D.stirPts=first?[]:(D.stirPts||[]);P.push([wx,wy]);if(P.length>28)P.shift();let gx=L2.cx,gy=ly,gr=lr;
+  if(P.length>=6){let sx=0,sy=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const q of P){sx+=q[0];sy+=q[1];x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}const span=Math.max(x1-x0,y1-y0);if(span>L2.cs*.12){gx=sx/P.length;gy=sy/P.length;gr=span*.5}}
+  const ang=Math.atan2(wy-gy,wx-gx);if(!first&&D.stirA!==undefined&&Math.hypot(wx-gx,wy-gy)>gr*.18){let da=ang-D.stirA;while(da>Math.PI)da-=TAU;while(da<-Math.PI)da+=TAU;da=clamp(da,-.7,.7);D.S=Math.min(1,D.S+Math.abs(da)*.075);D.spin=clamp(D.spin+da*.7,-4,4);if(Math.abs(da)>.05&&Math.random()<.15)sfx('tick')}D.stirA=ang}
 cv.addEventListener('pointerdown',e=>{const D=DN;if(!D||D.mode!=='play')return;initAudio();const L2=crLayout(),[wx,wy]=crWorld(e);
   if(D.ph==='cook'){D.stirOn=1;D.stirA=undefined;crStirAt(wx,wy,1);try{cv.setPointerCapture(e.pointerId)}catch(_){}return}
   if(D.ph==='idle'&&Math.abs(wx-L2.cx)<L2.cs*.6&&wy>L2.rimY-L2.cs*.3&&wy<L2.floorY){if(D.sel.length)crBrew();else{sfx('bubble');dnTip(null,L('Сначала брось продукты в котёл: нажимай на них внизу.','Drop ingredients in first: tap them below.'))}}});
