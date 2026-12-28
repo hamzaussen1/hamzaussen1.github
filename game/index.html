@@ -456,6 +456,7 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .imStat.heart b{color:#5cff9d;text-shadow:0 0 12px #5cff9d88}.imStat.atp b{color:#ffd36b;text-shadow:0 0 12px #ffd36b66}
 #imHud.low .imStat.heart b{color:#ff6b6b}
 #imHud.low .imStat.heart b{animation:beat .85s ease-in-out infinite;display:inline-block}
+.imStat.heart.hit{animation:imCoreHitK .45s ease-out}@keyframes imCoreHitK{0%{transform:scale(1.12);box-shadow:0 0 0 2px #ff5a74,0 0 22px #ff2a50;background-color:#5a0f1f}100%{transform:scale(1)}}
 #imPause{pointer-events:auto;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px #2f8a62,0 0 14px #5cff9d33;display:grid;place-items:center;flex:none;background:#03140ecc}
 #imPause svg{width:12px;height:12px;fill:#c8ffe0}
 .imWaveBtn{pointer-events:auto;width:min(100%,520px);padding:11px 14px;font:600 12px/1.2 var(--body);letter-spacing:.06em;color:#03140e;background:linear-gradient(90deg,#5cff9d,#3fd6c0 60%,#ffd36b);
@@ -3161,6 +3162,7 @@ body:is([data-m=immune],[data-m=deep],[data-m=cascade],[data-m=diner],[data-m=bi
 body:is([data-m=immune],[data-m=deep],[data-m=cascade],[data-m=diner],[data-m=bike],[data-m=zen]) #banner.show:not(.kt)::before,body:is([data-m=immune],[data-m=deep],[data-m=cascade],[data-m=diner],[data-m=bike],[data-m=zen]) #banner.show:not(.kt)::after{content:none}
 body[data-m=immune] #banner{--br:999px;--rib:radial-gradient(circle at 12% 30%,#ffd0da55 0 7px,transparent 8px),radial-gradient(circle at 88% 70%,#ffd0da44 0 9px,transparent 10px),linear-gradient(#f2607e,#c8324e 55%,#8e1a36);--rsh:inset 0 2px 0 #ffc0cc,inset 0 -3px 0 #5a0a20,0 0 0 3px #fff1e2,0 0 0 5.5px #7a1430,0 10px 22px #0009;--rc:#fff6ea;--rts:0 2px 0 #6a0a24,0 -1px 0 #6a0a24,1.5px 0 0 #6a0a24,-1.5px 0 0 #6a0a24,0 4px 0 #3a0414}
 body[data-m=immune] #banner.warn{--rib:radial-gradient(circle at 12% 30%,#d8ffb055 0 7px,transparent 8px),linear-gradient(#7ab83a,#4a8a1e 55%,#2a5a0c);--rsh:inset 0 2px 0 #c8f08a,inset 0 -3px 0 #1a3a06,0 0 0 3px #f4ffd8,0 0 0 5.5px #1e4008,0 10px 22px #0009;--rts:0 2px 0 #1a3a06,0 -1px 0 #1a3a06,1.5px 0 0 #1a3a06,-1.5px 0 0 #1a3a06,0 4px 0 #0c2002}
+body[data-m=immune] #banner.warn.alarm{--rib:radial-gradient(circle at 12% 30%,#ffd0d855 0 7px,transparent 8px),linear-gradient(#e2486a,#b0203f 55%,#72081f);--rsh:inset 0 2px 0 #ff9ab0,inset 0 -3px 0 #4a0414,0 0 0 3px #ffe6ec,0 0 0 5.5px #5a0618,0 10px 22px #0009;--rts:0 2px 0 #4a0414,0 -1px 0 #4a0414,1.5px 0 0 #4a0414,-1.5px 0 0 #4a0414}
 body[data-m=deep] #banner{--rib:radial-gradient(circle at 10px 50%,#f4d488 0 2.5px,#6a4410 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 10px) 50%,#f4d488 0 2.5px,#6a4410 3px,transparent 3.5px),linear-gradient(100deg,transparent 30%,#9fe8ff22 30% 38%,transparent 38% 60%,#9fe8ff18 60% 66%,transparent 66%),linear-gradient(#1e7a9a,#0e4a6c 55%,#072a44);--rsh:inset 0 2px 0 #8fe4ffaa,inset 0 -3px 0 #031426,0 0 0 2px #2a1a08,0 0 0 4.5px #d6a44a,0 0 0 6.5px #6a4410,0 10px 22px #0009;--rc:#fff0c0;--rts:0 2px 0 #062036,0 -1px 0 #062036,1.5px 0 0 #062036,-1.5px 0 0 #062036,0 4px 0 #021020}
 body[data-m=deep] #banner.warn{--rib:radial-gradient(circle at 10px 50%,#f4d488 0 2.5px,#6a4410 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 10px) 50%,#f4d488 0 2.5px,#6a4410 3px,transparent 3.5px),linear-gradient(#d24a32,#9a2618 55%,#5e1008);--rc:#fff0e0}
 body[data-m=cascade] #banner{--br:10px;--rib:linear-gradient(150deg,#ffffff1c 0 16%,transparent 16% 38%,#ffffff12 38% 50%,transparent 50% 78%,#ffffff10 78%),linear-gradient(#6a38c0,#44208e 55%,#260e5a);--rsh:inset 0 0 0 1.5px #fff0a855,inset 0 -3px 0 #14063a,0 0 0 2.5px #2a0a5a,0 0 0 5px #ffd36a,0 0 0 7px #5a2a00,0 0 18px #b07cff66,0 10px 22px #0009;--rc:#ffe9a8;--rts:0 2px 0 #2a0a5a,0 -1px 0 #2a0a5a,1.5px 0 0 #2a0a5a,-1.5px 0 0 #2a0a5a,0 4px 0 #14043a}
@@ -5078,7 +5080,7 @@ function dnumPush(list,x,y,v,col,big){if(!list||list.length>70)return;list.push(
 function dnumTick(list,dt){if(!list)return list;for(const n of list)n.a+=dt;return list.filter(n=>n.a<.75)}
 function dnumDraw(list,sc){if(!list||!list.length)return;cx.save();cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';
   for(const n of list){const k=n.a/.75,pop=n.a<.1?.6+n.a*6:1.2-k*.3;const fs=(n.big?20:14)*(sc||1)*pop;cx.font=`900 ${fs}px Commissioner,sans-serif`;cx.globalAlpha=k<.6?1:1-(k-.6)/.4;const yy=n.y-k*26*(sc||1);
-    const t=String(Math.max(1,Math.round(n.v)));cx.lineWidth=3.5*(sc||1);cx.strokeStyle='rgba(0,0,0,.75)';cx.strokeText(t,n.x,yy);cx.fillStyle=n.col;cx.fillText(t,n.x,yy)}
+    const t=(n.neg?'−':'')+String(Math.max(1,Math.round(n.v)));cx.lineWidth=3.5*(sc||1);cx.strokeStyle='rgba(0,0,0,.75)';cx.strokeText(t,n.x,yy);cx.fillStyle=n.col;cx.fillText(t,n.x,yy)}
   cx.restore()}
 function damage(e,amt,kx,ky){
   if(e.dead)return;e.hp-=amt;e.fl=.08;
@@ -5297,7 +5299,7 @@ $('rerollBtn').onclick=()=>{if(!S||S.mode!=='levelup'||S.rerolls<=0)return;S.rer
 $('skipBtn').onclick=()=>{if(!S||S.mode!=='levelup')return;if(S.p.hp>=S.p.maxHp){S.bonusShards=(S.bonusShards||0)+3}else S.p.hp=Math.min(S.p.maxHp,S.p.hp+20);S.pending--;afterPick()};
 
 /* ---------- flow ---------- */
-function banner(txt,warn){if(!txt)return;banner.t0=performance.now();const b=$('banner');b.textContent=txt;b.classList.toggle('warn',!!warn);b.classList.toggle('im',!!IM);b.classList.toggle('dp',!!(typeof DP!=='undefined'&&DP));b.classList.toggle('cb',!!(typeof CB!=='undefined'&&CB));b.classList.toggle('kt',!!(typeof KT!=='undefined'&&KT));b.classList.toggle('dn',!!(typeof DN!=='undefined'&&DN));b.classList.remove('show');b.style.removeProperty('top');void b.offsetWidth;b.classList.add('show');/* Zen on a sideways screen: the pond is the left part and the upgrade panel the right, so a screen-centred banner sat on the panel; centre it over the pond instead */
+function banner(txt,warn){if(!txt)return;banner.t0=performance.now();const b=$('banner');b.classList.remove('alarm');b.textContent=txt;b.classList.toggle('warn',!!warn);b.classList.toggle('im',!!IM);b.classList.toggle('dp',!!(typeof DP!=='undefined'&&DP));b.classList.toggle('cb',!!(typeof CB!=='undefined'&&CB));b.classList.toggle('kt',!!(typeof KT!=='undefined'&&KT));b.classList.toggle('dn',!!(typeof DN!=='undefined'&&DN));b.classList.remove('show');b.style.removeProperty('top');void b.offsetWidth;b.classList.add('show');/* Zen on a sideways screen: the pond is the left part and the upgrade panel the right, so a screen-centred banner sat on the panel; centre it over the pond instead */
   if(typeof ZN!=='undefined'&&ZN&&ZN.lay&&ZN.lay.land&&document.body.dataset.m==='zen'){const B=ZN.lay.B;b.style.setProperty('left',Math.round(B.x+B.w/2)+'px','important');b.style.setProperty('max-width',Math.round(B.w-12)+'px','important')}else{b.style.removeProperty('left');b.style.removeProperty('max-width')}
   banAvoid();clearTimeout(banner.t);banner.t=setTimeout(()=>b.style.removeProperty('top'),2800)}
 // the wave/boss banner and an in-level tip often fire together and used to stack in the same band: keep the banner clear of the tip
@@ -7154,8 +7156,15 @@ function imCallWave(){if(!IM||IM.mode!=='play'||IM.inWave||IM.wave>=IM.maxWave)r
 function destroyB(b){const M=IM;M.grid[b.c][b.r].b=null;M.bld=M.bld.filter(x=>x!==b);for(const u of M.units)if(u.home===b){u.dead=true;if(u.tgt&&u.tgt.engaged===u)u.tgt.engaged=null}
   if(M.sel&&M.sel.b===b){M.sel=null;$('imSheet').hidden=true}imBurst(b.x,b.y,BLD[b.type].col,12,110);sfx('erase');imField()}
 
+/* Core hit feedback: red edge flash, damage number over the core, HUD pulse, warnings at half and quarter health */
+function imCoreHit(M,p,dmg,hp0){M.coreFl=Math.min(1,(M.coreFl||0)+.55+dmg/40);
+  {const dl=M.dn||(M.dn=[]),n0=dl.length;dnumPush(dl,ICORE.x,ICORE.y-ICORE.r-8,Math.round(dmg),'#ff5a74',true);if(dl.length>n0)dl[dl.length-1].neg=1}
+  M.rings.push({x:ICORE.x,y:ICORE.y,r:ICORE.r,max:ICORE.r+46,life:.35,col:'#ff5a74',w:3});
+  const h=$('imHud').querySelector('.imStat.heart');if(h){h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit')}
+  const mx=M.coreMax;for(const [f,ru,en] of [[.5,'Ядро ранено! Закрой проходы мембранами','Core wounded! Seal the gaps with membranes'],[.25,'Ядро слабеет! Жми «Жар» или антибиотик','Core failing! Use Fever or the antibiotic']])
+    if(hp0>mx*f&&M.coreHp<=mx*f&&M.coreHp>0){banner(L(ru,en),true);$('banner').classList.add('alarm');break}}
 function imUpdate(dt){
-  const M=IM;M.time+=dt;for(const k of ['feverCd','antiCd'])if(M[k]>0)M[k]-=dt;if(M.fever>0)M.fever-=dt;if(M.shake>0)M.shake=Math.max(0,M.shake-dt*30);
+  const M=IM;M.time+=dt;for(const k of ['feverCd','antiCd'])if(M[k]>0)M[k]-=dt;if(M.fever>0)M.fever-=dt;if(M.shake>0)M.shake=Math.max(0,M.shake-dt*30);if(M.coreFl>0)M.coreFl=Math.max(0,M.coreFl-dt*1.8);
   if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
   vitUpdate(M,dt);imCellsTick(M,dt);
   for(const b of M.bld)if(b.type==='mito')M.atp+=BLD.mito.st(b.lvl).atp*(b.glu?2:1)*dt*(1+.15*(M.labMito||0));
@@ -7170,7 +7179,7 @@ function imUpdate(dt){
     let sl=0;for(const m of masts){const s=BLD.mast.st(m.lvl);if(Math.hypot(p.x-m.x,p.y-m.y)<s.range)sl=Math.max(sl,s.slow)}
     if(p.net>0)sl=Math.max(sl,.7);const spd=p.spd*(1-sl)*(M.fever>0?.5:1);p.atk=null;
     if(p.engaged&&!p.engaged.dead&&!PG[p.type].boss)continue;
-    if(Math.hypot(p.x-ICORE.x,p.y-ICORE.y)<ICORE.r+p.r){M.coreHp-=PG[p.type].hit;p.dead=true;M.shake=Math.max(M.shake,PG[p.type].boss?14:5);sfx('hurt');vibe(30);imBurst(p.x,p.y,'#ff6b8a',10,110);
+    if(Math.hypot(p.x-ICORE.x,p.y-ICORE.y)<ICORE.r+p.r){const hp0=M.coreHp,dmg=PG[p.type].hit;M.coreHp-=dmg;p.dead=true;M.shake=Math.max(M.shake,PG[p.type].boss?14:5);sfx('hurt');vibe(30);imBurst(p.x,p.y,'#ff6b8a',10,110);imCoreHit(M,p,dmg,hp0);
       if(M.coreHp<=0){M.coreHp=0;imFinish(false);return}continue}
     let c=Math.floor(p.x/CS),r=Math.floor(p.y/CS);let tx,ty;
     if(!inG(c,r)){c=clamp(c,0,GW-1);r=clamp(r,0,GH-1);[tx,ty]=cellC(c,r)}
@@ -7831,7 +7840,8 @@ function imRender(){
   for(const q of M.parts){cx.globalAlpha=clamp(q.life/q.max,0,1);cx.fillStyle=q.col;if(q.rd){cx.beginPath();cx.arc(q.x,q.y,q.sz/2*(.5+.5*q.life/q.max),0,TAU);cx.fill()}else cx.fillRect(q.x-q.sz/2,q.y-q.sz/2,q.sz,q.sz)}cx.globalAlpha=1;
   cx.restore();
   if(M.fever>0){cx.fillStyle=`rgba(255,120,60,${.1+Math.sin(M.time*6)*.04})`;cx.fillRect(0,0,W,H)}
-  if(false){const g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,60,80,0)');g.addColorStop(1,`rgba(255,60,80,${.2+Math.sin(M.time*6)*.08})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+  {const low=M.coreHp<M.coreMax*.3&&M.mode==='play',beat=low?Math.pow(Math.max(0,Math.sin(M.time*7.4)),6)*.16+.06:0,a=Math.min(.7,(M.coreFl||0)*.75)+beat;
+   if(a>.01){const g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(255,40,70,0)');g.addColorStop(.7,`rgba(255,40,70,${a*.35})`);g.addColorStop(1,`rgba(190,0,40,${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}}
   imHud();
 }
 /* =====================================================================
