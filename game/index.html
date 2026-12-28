@@ -41,6 +41,23 @@
 #bkTasks.trFold>div:is(#_#_#_,div):not(.peek):not(.done)::before{display:none}
 #bkTasks>div.peek:is(#_#_#_,div){animation:trPeek .45s ease-out}
 @keyframes trPeek{0%{transform:scale(.96)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* boss bar: a carved plaque like the player's health row, not a bare line over the field */
+body #hud #bossWrap{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:8px;row-gap:4px;width:min(440px,calc(100% - 8px));max-width:min(440px,calc(100% - 8px));justify-self:center;align-self:center;margin:4px auto 0;padding:5px 12px 7px 7px;border-radius:12px;background:linear-gradient(180deg,#5c2a24,#3b1612);border:2px solid #1e0a07;box-shadow:inset 0 1px 0 rgba(255,190,170,.25),0 3px 0 #170705,0 6px 10px rgba(0,0,0,.35)}
+body #hud #bossWrap[hidden]{display:none}
+body #hud #bossWrap .bossIco{grid-row:1/3;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,#7a2c3c,#2a0c12);border:2px solid #1e0a07;box-shadow:0 0 8px #ff3d6e66}
+body #hud #bossWrap .bossIco svg{width:24px;height:24px;fill:#ffb08a;stroke:#3a120c;stroke-width:1.3;stroke-linejoin:round}
+body #hud #bossWrap .bossIco svg path:first-child{fill:#e9a86a}
+body #hud #bossWrap .bossIco svg .e{fill:#2a0a10;stroke:none}
+body #hud #bossWrap .bossIco svg .m{fill:none;stroke:#3a120c;stroke-width:1.6;stroke-linecap:round}
+body #hud #bossName{grid-column:2;grid-row:1;justify-self:start;font:800 11px/1 var(--display);letter-spacing:.16em;color:#ffd9c8;text-shadow:0 2px 0 #1a0806}
+body #hud #bossPct{grid-column:3;grid-row:1;font:800 12px/1 var(--display);color:#fff3d6;text-shadow:0 2px 0 #1a0806}
+body #hud #bossLine{grid-column:2/4;grid-row:2;width:auto;margin:0;height:11px;border-radius:7px;background:linear-gradient(180deg,#1a0a0a,#2c1214);border:1.5px solid #120505;box-shadow:inset 0 2px 3px rgba(0,0,0,.6);overflow:hidden}
+body #hud #bossLine::before{display:block;content:"";position:absolute;inset:0 auto 0 0;left:0;top:0;transform:none;border:0;height:auto;width:var(--w,100%);background:linear-gradient(180deg,#fff0d0,#ffc0a0);opacity:.8;border-radius:6px;transition:width .6s cubic-bezier(.5,0,.5,1) .2s}
+body #hud #bossLine i{z-index:1;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.4) 0 2px,transparent 2px 45%,rgba(0,0,0,.2) 100%),linear-gradient(180deg,#ff9fbf 0%,#ff3d6e 45%,#c11a4c 80%,#8a0f36);box-shadow:inset -2px 0 0 #ffd6e0,0 0 8px rgba(255,61,110,.55)}
+body #hud #bossLine::after{display:block;content:"";position:absolute;inset:0;left:0;right:0;top:0;width:auto;height:auto;transform:none;border:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1.5px),rgba(30,6,8,.6) calc(25% - 1.5px) 25%)}
+body #hud #bossWrap.hit .bossIco{animation:bossHit .22s ease-out}
+@keyframes bossHit{0%{transform:scale(1.18);filter:brightness(1.6)}100%{transform:none;filter:none}}
 </style>
 <style>
 /* Layout: "Лес Петли" — forest scene on canvas, UI made only of circles and 1px lines; desktop = lore | dial | arc, phone = stacked; chapters strip at the bottom. Single committed night look. */
@@ -4118,7 +4135,7 @@ body[data-m="echo"]:is(#_#_#_#_#_#_#_,body) #over>.panel .stats>div>b{font-size:
     <button id="pauseBtn" aria-label="Пауза"><svg viewBox="0 0 12 12"><rect x="1" y="0" width="3.5" height="12"/><rect x="7.5" y="0" width="3.5" height="12"/></svg></button>
   </div>
   <div class="hpRow" title="Здоровье"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11.5A4.5 4.5 0 0112 6.6a4.5 4.5 0 018 2.9C20 16 12 21 12 21z"/></svg><div class="line" id="hpLine"><i></i></div><span id="hpNum">100</span></div>
-  <div id="bossWrap" hidden><span class="lbl" id="bossName" data-echo="СТРАЖ ЛЕСА">СТРАЖ ЛЕСА</span><div class="line" id="bossLine"><i></i></div></div>
+  <div id="bossWrap" hidden><i class="bossIco" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 13c-3-2-5-6-4-10 2 2 3 4 5 5-1-3 0-6 2-7 0 3 1 5 3 6 1-1 2-1 2-1s1 0 2 1c2-1 3-3 3-6 2 1 3 4 2 7 2-1 3-3 5-5 1 4-1 8-4 10"/><path d="M16 10c-6 0-9 5-9 10s4 9 9 9 9-4 9-9-3-10-9-10z"/><ellipse cx="12.3" cy="19.5" rx="2.3" ry="1.8" class="e"/><ellipse cx="19.7" cy="19.5" rx="2.3" ry="1.8" class="e"/><path d="M12.5 25h7" class="m"/></svg></i><span class="lbl" id="bossName" data-echo="СТРАЖ ЛЕСА">СТРАЖ ЛЕСА</span><b id="bossPct">100%</b><div class="line" id="bossLine"><i></i></div></div>
   <div class="evChip" id="evChip" hidden><i id="evDot"></i><b id="evName"></b><span id="evDesc"></span></div>
 </div>
 <button id="dashBtn" hidden aria-label="Рывок"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h9M2 8h7M4 16h7M13 6l7 6-7 6"/></svg><span id="dashKey">РЫВОК</span></button>
@@ -5940,7 +5957,7 @@ function hud(){
   if(hudCache.dots!==S.st.echoCap+':'+S.echoes.length)buildDots();
   const ec=$('evChip');if(S.event){if(hudCache.ev!==S.event.id){hudCache.ev=S.event.id;ec.hidden=false;ec.style.setProperty('--evc',S.event.col);$('evDot').innerHTML=EV_IC[S.event.id]||'';$('evName').textContent=S.event.name;$('evDesc').textContent=S.event.desc;ec.classList.remove('evIn');void ec.offsetWidth;ec.classList.add('evIn')}}else if(hudCache.ev){hudCache.ev=null;ec.hidden=true}
   const cdDeg=Math.round(360*(1-clamp(S.p.dashCd/2.2,0,1)));if(hudCache.cd!==cdDeg){hudCache.cd=cdDeg;const db=$('dashBtn');db.style.setProperty('--cd',cdDeg+'deg');db.classList.toggle('cool',cdDeg<360)}
-  const bw=$('bossWrap');if(S.boss&&S.mode==='play'){bw.hidden=false;setW('bossLine',S.boss.hp/S.boss.maxHp)}else if(!bw.hidden)bw.hidden=true;
+  const bw=$('bossWrap');if(S.boss&&S.mode==='play'){bw.hidden=false;const bf=S.boss.hp/S.boss.maxHp;setW('bossLine',bf);const bp=Math.max(bf>0?1:0,Math.ceil(bf*100))+'%';if(hudCache.bossPct!==bp){hudCache.bossPct=bp;$('bossPct').textContent=bp;bw.classList.remove('hit');void bw.offsetWidth;bw.classList.add('hit')}}else if(!bw.hidden)bw.hidden=true;
 }
 
 /* ---------- art: glow sprites ---------- */
