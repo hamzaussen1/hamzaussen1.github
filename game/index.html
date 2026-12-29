@@ -14055,7 +14055,7 @@ function trEnv(T,x,r){let best=Infinity;const i0=Math.max(0,Math.floor((x-r)/TR_
    const fx=x-m*r/nl;if(fx>=vx&&fx<=vx+TR_DX){const yy=a+m*(x-vx)-r*nl;if(yy<best)best=yy}}
   return best===Infinity?NaN:best}
 function trEnvN(T,x,r){const a=trEnv(T,x-2.5,r),b=trEnv(T,x+2.5,r);if(isNaN(a)||isNaN(b))return{nx:0,ny:-1};const m=(b-a)/5,l=Math.sqrt(1+m*m);return{nx:m/l,ny:-1/l}}
-function trCrash(D,why){if(D.crash)return;D.crash=1;D.crashT=0;D.combo=0;D.boostT=0;D.why=why;sfx('hurt');D.shake=12;D.lives--;D.noCrash=0;
+function trCrash(D,why){if(D.crash)return;D.crash=1;D.crashT=0;D.combo=0;D.boostT=0;D.why=why;sfx('hurt');D.shake=12;D.lives--;D.noCrash=0;D.ncMax=null;/* a crash ends the no-crash streak: the task card drops back to 0 at once instead of showing the old count frozen (it used to keep the best streak and sit at e.g. 141/400 m for the next 141 m) */for(const t2 of D.tasks)if(t2.k==='clean'&&!t2.done)t2.p=0;trTasksDraw();
   const C=D.C,G=D.G,pts=[['head',G.head.x,G.head.y+6],['chest',G.head.x+4,G.head.y+24],['hip',G.seat.x,G.seat.y-2],['knee',G.seat.x+16,G.seat.y+14],['foot',G.bb.x+6,G.bb.y+2],['hand',G.bar.x,G.bar.y]];
   D.rag={p:pts.map(([k,lx,ly])=>{const p=trLocal(C,lx,ly),rx=p.x-C.x,ry=p.y-C.y;return{k,x:p.x,y:p.y,px:p.x,py:p.y,vx:C.vx-C.w*ry+rnd(-40,40),vy:C.vy+C.w*rx-rnd(60,160)}}),l:[[0,1,18],[1,2,26],[2,3,20],[3,4,20],[1,5,24],[0,2,42]]};
   for(let i=0;i<18;i++)trPart(D,{x:C.x,y:C.y,vx:rnd(-180,180),vy:rnd(-260,-60),g:700,life:.9,max:.9,sz:rnd(2,5),k:'dust'});trHud();if(navigator.vibrate)try{navigator.vibrate(80)}catch(_){}}
@@ -14834,13 +14834,13 @@ function bkUpdate(dt0){const D=BK;if(!D||D.mode!=='play')return;let dt=dt0;if(D.
   if(!D.crash){const onG=D.Wh[0].cont||D.Wh[1].cont;let da=C.a-D.lastA;D.lastA=C.a;
    if(!onG){if(D.air===0)D.bott=0;D.air+=dt;D.airRot+=da}else{const w=D.Wh[0].cont||D.Wh[1].cont;if(D.air>.3)trLand(D,w.nx,w.ny);else{D.air=0;D.airRot=0}}
    if(D.Wh[0].cont&&!D.Wh[1].cont&&D.Wh[0].w>2){D.wheelie+=dt;if(D.wheelie>1&&Math.floor(D.wheelie*2)!==Math.floor((D.wheelie-dt)*2)){D.score+=15;D.boost=Math.min(1,D.boost+.03)}trTaskProg(D,'wheelie',+D.wheelie.toFixed(1),1)}else{if(D.wheelie>1.2)trPop(D,L('ВИЛИ ','WHEELIE ')+D.wheelie.toFixed(1)+L(' с',' s'),'+'+Math.round(D.wheelie*15),'#ffb060');D.wheelie=0}
-   D.maxX=Math.max(D.maxX,C.x);const nd=(D.maxX-D.startX)/TR_PX;D.noCrash+=nd-D.dist;D.dist=nd;trTaskProg(D,'clean',Math.floor(D.noCrash),1);trTaskProg(D,'speed',Math.round(kmh),1);
+   D.maxX=Math.max(D.maxX,C.x);const nd=(D.maxX-D.startX)/TR_PX;D.dist=nd;/* the no-crash streak counts ground actually ridden since the last respawn: it used to grow only past the best distance of the run, so after a crash and a respawn at the checkpoint behind it the streak stood still until the old spot was passed again */if(D.ncMax==null)D.ncMax=C.x;if(C.x>D.ncMax){D.noCrash+=(C.x-D.ncMax)/TR_PX;D.ncMax=C.x}trTaskProg(D,'clean',Math.floor(D.noCrash),1);trTaskProg(D,'speed',Math.round(kmh),1);
    if(D.Wh[0].cont&&D.Wh[0].cont.s===3){D.inMud=1;if(Math.random()<dt*sp/30)trPart(D,{x:D.Wh[0].x,y:D.Wh[0].y+D.spec.r-2,vx:-C.vx*.25+rnd(-40,40),vy:rnd(-220,-80),g:900,life:.7,max:.7,sz:rnd(2,4),k:'mud'})}else if(D.inMud){D.inMud=0;trTaskProg(D,'mud',1)}
    if(C.x>=D.checkX+TR_CP&&!D.overGap){D.checkX=Math.floor(C.x/TR_CP)*TR_CP;sfx('pop');trPop(D,L('КОНТРОЛЬНАЯ ТОЧКА','CHECKPOINT'),Math.round(D.checkX/TR_PX)+L(' м',' m'),'#8ff5a0')}
    const bi=Math.max(0,Math.floor(C.x/TR_BIOME_LEN));if(D.loc==null&&bi!==D.biome){if(D.biome!==undefined)banner(L(...TR_BIOMES[bi%TR_BIOMES.length].n).toUpperCase());D.biome=bi}
    if(D.Wh[0].cont&&sp>200&&Math.random()<dt*sp/50)trPart(D,{x:D.Wh[0].x-6,y:D.Wh[0].y+D.spec.r-3,vx:-C.vx*.15+rnd(-30,30),vy:rnd(-90,-20),g:150,life:.8,max:.8,sz:rnd(3,7),k:'dust'});
    if(C.y>D.lowY+520)trCrash(D,'fall')}
-  else{D.crashT+=dt;if(D.crashT>2){if(D.lives<=0){bkEnd();return}trSpawn(D,D.checkX);D.lowY=D.C.y;D.cam=null;trHY=null;D.fadeIn=.45;D.noCrash=0;trPop(D,L('ЕЩЁ ПОПЫТКА','TRY AGAIN'),L('жизней: ','lives: ')+D.lives,'#ffb060')}}
+  else{D.crashT+=dt;if(D.crashT>2){if(D.lives<=0){bkEnd();return}trSpawn(D,D.checkX);D.lowY=D.C.y;D.cam=null;trHY=null;D.fadeIn=.45;D.noCrash=0;D.ncMax=null;trPop(D,L('ЕЩЁ ПОПЫТКА','TRY AGAIN'),L('жизней: ','lives: ')+D.lives,'#ffb060')}}
   D.maxSpd=Math.max(D.maxSpd,kmh);
   for(const cn of D.T.coins){if(cn.got||Math.abs(cn.x-C.x)>120||D.crash)continue;if(Math.hypot(cn.x-C.x,cn.y-(C.y-20))<34||Math.hypot(cn.x-D.Wh[1].x,cn.y-D.Wh[1].y)<24){cn.got=1;D.coins++;D.score+=5;sfx('coin');trTaskProg(D,'coins',1);for(let i=0;i<6;i++)trPart(D,{x:cn.x,y:cn.y,vx:rnd(-90,90),vy:rnd(-90,90),g:0,life:.4,max:.4,sz:rnd(1.5,3),k:'spark'})}}
   if(D.comboT>0)D.comboT-=dt;for(const p of D.parts){p.life-=dt;p.vy+=(p.g||0)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}D.parts=D.parts.filter(p=>p.life>0);for(const p of D.pops)p.t+=dt0;D.pops=D.pops.filter(p=>p.t<1.8);if(D.shake>0)D.shake=Math.max(0,D.shake-dt*25);
