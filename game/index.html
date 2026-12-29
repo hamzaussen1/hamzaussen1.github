@@ -9173,7 +9173,8 @@ function cbFilled(){const out=[];for(let y=0;y<CBH;y++)for(let x=0;x<CBW;x++)if(
 // decide whether an event replaces the next spawn
 function cbEventCheck(){const C=CB;if(C.evAt==null)C.evAt=14+Math.floor(Math.random()*5);if(C.pieces<C.evAt)return false;C.evAt=C.pieces+14+Math.floor(Math.random()*9);
  const f=cbFilled();if(f.length<6)return false;let top=CBH;for(let x=0;x<CBW;x++)top=Math.min(top,cbTopRow(x));const high=1-top/CBH;
- if(Math.random()<.32+high*.45)cbSnakeStart();else cbGorStart();return true}
+ /* the first event of a run, and every event on level 1, is the helper snake: a new player used to meet the golem about 25 s in (68% on a low board), which threw their first neat rows around before they knew what events were */
+ C.evN=(C.evN||0)+1;if(C.evN===1||C.level<2||Math.random()<.32+high*.45)cbSnakeStart();else cbGorStart();return true}
 function cbGorStart(){const C=CB;let bx=1,bt=CBH;for(let x=1;x<CBW-1;x++){const t=Math.min(cbTopRow(x-1),cbTopRow(x),cbTopRow(x+1));if(t<bt||(t===bt&&Math.random()<.4)){bt=t;bx=x}}
  C.ev={k:'gor',st:'warn',t:0,x:bx+.5,y:-4,vy:0,ty:bt,n:3+Math.min(5,C.level),fly:[],tn:0,arm:0,pose:'fall'};C.phase='event';banner(kTr('ГОЛЕМ!','GOLEM!'));sfx('boss');vibe(30);
  cbTip('cb_gor',kTr('Каменный голем! Он раскидывает твои кристаллы как попало. Иногда из этого хаоса складывается каскад.','A stone golem! It flings your crystals around at random. Sometimes the chaos lines up a cascade.'))}
