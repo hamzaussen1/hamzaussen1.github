@@ -7025,7 +7025,7 @@ function imMix(C,n){if(C.classic){const list=[],add=(t,k)=>{for(let i=0;i<k;i++)
   const total=Math.round(4+(n-1)*(1.8+C.off*.08)+C.off*.5+(n===C.W?3:0)),list=[];let ws=0;for(const t in C.w)ws+=C.w[t];
   for(const t in C.w){const k=Math.max(t==='virus'?1:0,Math.round(total*C.w[t]/ws*(t==='fungus'?.55:t==='parasite'?.7:t==='bact'?.75:1)));for(let i=0;i<k;i++)list.push(t)}return list}
 
-function imTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.add('im');el.style.visibility='visible';tipTimer=6;}
+function imTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);if(el._imAv){el.style.removeProperty('top');el.style.removeProperty('bottom');el._imAv=0}el.textContent=text;el.hidden=false;el.classList.add('im');el.style.visibility='visible';tipTimer=6;}
 function imStart(lv,deck){lv=lv||0;imLv=lv;const C=IMLV[lv];deck=deck||imDeckFor(lv);imSetOrient(W>H,true);
   if(CB){CB=null;cbHideHud()}if(KT){KT=null;ktHideHud()}if(DN){DN=null;dnHideHud()}if(BK){BK=null;bkHideHud()}
   S=null;lastMode='immune';hideHud();if(DP){DP=null;dHideHud()}
@@ -7071,14 +7071,22 @@ function drawVit(g,k,x,y,r,ang,t){const V=VIT[k];g.save();g.translate(x,y);g.rot
   g.fillStyle='rgba(255,255,255,.55)';g.fillRect(-w/2,-h/2+h*.12,w,h*.16);g.restore();
   g.strokeStyle='rgba(20,30,40,.55)';g.lineWidth=Math.max(1,r*.08);g.beginPath();g.moveTo(-w/2+h/2,-h/2);g.lineTo(w/2-h/2,-h/2);g.arc(w/2-h/2,0,h/2,-Math.PI/2,Math.PI/2);g.lineTo(-w/2+h/2,h/2);g.arc(-w/2+h/2,0,h/2,Math.PI/2,Math.PI*1.5);g.closePath();g.stroke();
   g.rotate(-ang);g.fillStyle='#ffffff';g.strokeStyle='rgba(20,30,40,.7)';g.lineWidth=Math.max(1.5,r*.12);g.font=`900 ${Math.round(r*(V.l.length>1?.72:.9))}px Commissioner,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.strokeText(V.l,-w*.22,1);g.fillText(V.l,-w*.22,1);g.restore()}
-function vitSpawn(M){let w=0;for(const k of VKEYS)w+=VIT[k].w;let x=Math.random()*w,k='C';for(const kk of VKEYS){x-=VIT[kk].w;if(x<=0){k=kk;break}}
+function vitSpawn(M){if(!seenTips.im_vitsee&&SET.tips!==0&&SET.tips!==false)imTip('im_vitsee',kTr('Плывёт капсула витамина! Тапни её, пока не растворилась: она ляжет в аптечку слева внизу.','A vitamin capsule is floating by! Tap it before it dissolves: it goes to the kit at the bottom left.'));let w=0;for(const k of VKEYS)w+=VIT[k].w;let x=Math.random()*w,k='C';for(const kk of VKEYS){x-=VIT[kk].w;if(x<=0){k=kk;break}}
   for(let tries=0;tries<20;tries++){const c=1+Math.floor(Math.random()*(GW-2)),r=1+Math.floor(Math.random()*(GH-2));const g=M.grid[c][r];if(g.block||g.b)continue;const [px,py]=cellC(c,r);if(Math.hypot(px-ICORE.x,py-ICORE.y)<70)continue;if(vitUnderHud(px,py)&&tries<19)continue;
     M.caps.push({k,x:px,y:py-40,ty:py,life:12,ph:rnd(0,TAU),born:M.time});sfx('bubble');
     imTip('im_vitsee',kTr('Плывёт капсула витамина! Тапни её, пока не растворилась: она ляжет в аптечку слева внизу.','A vitamin capsule is floating by! Tap it before it dissolves: it goes to the kit at the bottom left.'));return}}
 /* a capsule that lands under the kit, the antibiotic/fever buttons or the top bar cannot be seen or tapped, so such cells are skipped */
 function vitUnderHud(px,py){const M=IM,sx=px*M.k+M.ox,sy=py*M.k+M.oy,m=34;if(sx<m||sy<m||sx>innerWidth-m||sy>innerHeight-m)return true;
-  for(const id of ['vitBar','antiBtn','feverBtn','imHud']){const e=$(id);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(!r.width)continue;if(sx>r.left-m&&sx<r.right+m&&sy>r.top-m&&sy<r.bottom+m)return true}return false}
-function vitUpdate(M,dt){for(const k in M.buff)if(M.buff[k]>0)M.buff[k]-=dt;
+  for(const id of ['vitBar','antiBtn','feverBtn','imHud','tip']){const e=$(id);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(!r.width)continue;if(sx>r.left-m&&sx<r.right+m&&sy>r.top-m&&sy<r.bottom+m)return true}return false}
+/* a tip (often the one that says "tap the capsule") used to sit right on the capsule it talks about, on tall phones at the top of the field where
+   capsules float. Each few frames, if a live capsule is under the tip, the tip moves to the free strip above or below the capsules */
+function imTipAvoid(M){const el=$('tip');if(!el||el.hidden||document.body.dataset.m!=='immune')return;const st=el.style;
+  const caps=M.caps.filter(c=>c.fly===undefined).map(c=>[c.x*M.k+M.ox,c.y*M.k+M.oy]);if(!caps.length)return;
+  const r=el.getBoundingClientRect(),pad=34,hit=t=>caps.some(([x,y])=>x>r.left-pad&&x<r.right+pad&&y>t-pad&&y<t+r.height+pad);if(!hit(r.top))return;
+  const hb=$('imHud'),top0=hb&&!hb.hidden?hb.getBoundingClientRect().bottom+6:8;let bot0=innerHeight-8;for(const id of ['vitBar','antiBtn','feverBtn']){const e=$(id);if(!e||e.hidden)continue;const q=e.getBoundingClientRect();if(q.width&&q.left<r.right&&q.right>r.left)bot0=Math.min(bot0,q.top-6)}
+  let best=null,bd=1e9;for(let t=top0;t+r.height<=bot0;t+=6){if(hit(t))continue;const d=Math.abs(t-r.top);if(d<bd){bd=d;best=t}}
+  if(best==null)return;st.setProperty('bottom','auto','important');st.setProperty('top',Math.round(best)+'px','important');st.transition='top .3s ease';el._imAv=1}
+function vitUpdate(M,dt){if((M.tipAvF=(M.tipAvF||0)+1)%6===0)imTipAvoid(M);for(const k in M.buff)if(M.buff[k]>0)M.buff[k]-=dt;
   if(M.inWave){M.vitT-=dt;if(M.vitT<=0){M.vitT=rnd(12,17)*(1-.2*(M.labVit||0));vitSpawn(M)}}
   for(const c of M.caps){c.life-=dt;c.y+=(c.ty-c.y)*Math.min(1,dt*3);if(c.fly!==undefined)c.fly+=dt*2.6}
   M.caps=M.caps.filter(c=>c.fly!==undefined?c.fly<1:c.life>0);
@@ -8038,7 +8046,7 @@ function dStart(){
 function dTip(key,text,force){if(!force&&seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.remove('im');el.classList.add('dp');el.style.visibility='visible';tipTimer=force?8:6.5;dTipPlace(el)}
 const tipLand=()=>innerWidth>innerHeight&&innerHeight<=620;
 function tipBox(el,l,r,b){const st=el.style;el.classList.add('tipSide');[['left',l+'px'],['right','auto'],['transform','none'],['width',Math.round(r-l)+'px'],['max-width','none'],['top','auto'],['bottom',Math.round(b)+'px']].forEach(([k,v])=>st.setProperty(k,v,'important'))}
-function tipBoxClear(el){el.style.removeProperty('transition');if(!el.classList.contains('tipSide'))return;['left','right','transform','width','max-width','top','bottom'].forEach(k=>el.style.removeProperty(k));el.classList.remove('tipSide')}
+function tipBoxClear(el){el.style.removeProperty('transition');if(el._imAv){el.style.removeProperty('top');el.style.removeProperty('bottom');el._imAv=0}if(!el.classList.contains('tipSide'))return;['left','right','transform','width','max-width','top','bottom'].forEach(k=>el.style.removeProperty(k));el.classList.remove('tipSide')}
 function dTipPlace(el){el.style.top='';el.style.bottom='';if(tipLand()){const sf=$('dpSurface'),rs=['dpClaw','dpSonar'].map($).filter(b=>b&&!b.hidden&&b.offsetHeight).map(b=>b.getBoundingClientRect().left);const l=sf&&!sf.hidden&&sf.offsetHeight?sf.getBoundingClientRect().right+10:Math.max(12,innerWidth*.2),r=(rs.length?Math.min(...rs):innerWidth-12)-10;if(r-l>=220){tipBox(el,Math.round(l),Math.round(r),8);return}}if(innerHeight>innerWidth){let bt=innerHeight;for(const id of ['dpClaw','dpSonar','dpSurface']){const b=$(id);if(b&&!b.hidden&&b.offsetHeight)bt=Math.min(bt,b.getBoundingClientRect().top)}if(bt<innerHeight){el.style.top='auto';el.style.bottom=Math.round(innerHeight-bt+8)+'px';return}}const dc=$('dpContracts');if(!dc||dc.hidden||!dc.offsetHeight)return;const r=dc.getBoundingClientRect(),t=el.getBoundingClientRect();if(t.top<r.bottom+6&&t.bottom>r.top-6)el.style.top=Math.round(r.bottom+8)+'px'}
 function dHideHud(){for(const id of ['dpHud','dpSonar','dpSurface','dpClaw'])$(id).hidden=true;$('tip').hidden=true;$('tip').classList.remove('dp');tipTimer=0}
 function genChunk(i){
