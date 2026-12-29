@@ -913,6 +913,7 @@ body.inGame #bkHud{padding-left:54px!important}body.inGame #imHud{padding-left:c
 #dpPause{pointer-events:auto;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px #b08a4a,inset 0 0 8px #000;display:grid;place-items:center;flex:none;background:#0b1a24}
 #dpPause svg{width:12px;height:12px;fill:#ffb347}
 .dpBars{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+.dpBar.hull.hit{animation:dpHullHitK .5s ease-out}@keyframes dpHullHitK{0%{transform:scale(1.08);box-shadow:0 0 0 2px #ff6a5a,0 0 22px #ff3a20;filter:brightness(1.4)}100%{transform:scale(1)}}
 .dpBar{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:#b08a4a;min-width:0}
 .tube{position:relative;flex:1;height:9px;border-radius:5px;background:#060e14;box-shadow:inset 0 0 0 1px #b08a4a99;overflow:hidden;min-width:0}
 .tube i{position:absolute;inset:1px auto 1px 1px;width:100%;border-radius:4px;transition:width .15s}
@@ -8045,7 +8046,18 @@ function genChunk(i){
   if(dm>=400&&R()<.6)spawn('angler',1);
   if(dm>=760&&R()<.3)spawn('squid',1);
 }
-function dHurt(d,why){const s=DP.sub;if(s.inv>0||DP.mode!=='play')return;s.hull-=d;s.inv=.7;DP.shake=9;sfx('hurt');vibe(40);dBurst(s.x,s.y,'#ffb08a',12,160);DP.killer=why;if(s.hull<=0){s.hull=0;DP.mode='dead';DP.deadT=1.3;sfx('boss');dBurst(s.x,s.y,'#ffe0a0',40,260)}}
+function dHurt(d,why){const s=DP.sub;if(s.inv>0||DP.mode!=='play')return;const h0=s.hull;s.hull-=d;s.inv=.7;DP.shake=9;sfx('hurt');vibe(40);dBurst(s.x,s.y,'#ffb08a',12,160);DP.killer=why;dHullHit(DP,s,d,h0);if(s.hull<=0){s.hull=0;DP.mode='dead';DP.deadT=1.3;sfx('boss');dBurst(s.x,s.y,'#ffe0a0',40,260)}}
+/* Hull hit feedback: red flash at the screen edge, a −N number over the sub, the hull gauge pulses,
+   the porthole glass cracks a little more with every loss, and a warning at a third of the hull */
+function dHullHit(D,s,d,h0){D.hurtFl=Math.min(1,(D.hurtFl||0)+.6+d/60);D.texts.push({x:s.x,y:s.y-34,txt:'−'+Math.max(1,Math.round(d)),life:1.1,col:'#ff6a5a'});
+  D.crackT=.35;const b=document.querySelector('#dpHud .dpBar.hull');if(b){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}
+  const mx=D.st.hull;if(h0>mx/3&&s.hull<=mx/3&&s.hull>0)banner(L('Корпус трещит! Всплывай или ищи ремкомплект','Hull cracking! Surface or find a repair kit'),true)}
+/* porthole cracks: fixed fan of jagged lines from each corner, revealed in step with lost hull */
+function dCracks(D,W,H,dmg){if(dmg<.08)return;if(!D.crk){const R=dRng(77);D.crk=[];for(let c=0;c<4;c++)for(let i=0;i<5;i++){const cxx=c%2?W:0,cyy=c<2?0:H,base=(c===0?0:c===1?Math.PI/2:c===2?-Math.PI/2:Math.PI)+(.15+R()*1.25),pts=[[0,0]];let a=base,x=0,y=0;const L0=.18+R()*.22;for(let k=0;k<6;k++){a+=(R()-.5)*.7;x+=Math.cos(a)*L0/6;y+=Math.sin(a)*L0/6;pts.push([x,y])}D.crk.push({c,o:i/5+R()*.12,pts,br:R()<.6?2+Math.floor(R()*3):-1})}}
+  const m=Math.max(W,H),sh=(D.crackT||0)>0?D.crackT*1.6:0;cx.save();cx.lineCap='round';cx.lineJoin='round';
+  for(const k of D.crk){const show=clamp((dmg-k.o*.85)*4,0,1);if(show<=0)continue;const ox=k.c%2?W:0,oy=k.c<2?0:H,n=Math.max(1,Math.round(k.pts.length*show));
+    for(const [lw,col] of [[4.5,'rgba(4,16,24,.6)'],[2,`rgba(225,250,255,${.7+sh*.3})`],[.8,'rgba(255,255,255,.9)']]){cx.lineWidth=lw;cx.strokeStyle=col;cx.beginPath();for(let i=0;i<n;i++){const p=k.pts[i];i?cx.lineTo(ox+p[0]*m,oy+p[1]*m):cx.moveTo(ox+p[0]*m,oy+p[1]*m)}cx.stroke()}}
+  cx.restore()}
 function dBurst(x,y,col,n,sp){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(DP.parts.length>420)DP.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;DP.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,col,sz:rnd(1.5,3.5)})}}
 function dSonar(){if(!DP||DP.mode!=='play'||DP.sonarCd>0)return;DP.sonarCd=DP.st.sonarCd;DP.reveal=1.8;DP.rings.push({x:DP.sub.x,y:DP.sub.y,r:10,max:DP.st.sonarR,life:.8});sfx('nova');
   for(const m of DP.mobs)if(Math.hypot(m.x-DP.sub.x,m.y-DP.sub.y)<DP.st.sonarR){m.stun=2.6;if(m.type==='squid'&&!m.inked){m.inked=1;DP.ink=2.5}}
@@ -8147,7 +8159,7 @@ function dContractsHud(){const D=DP;if(!D)return;const C=D.contracts,el=$('dpCon
 $('dpContracts').addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(!DP||DP.mode!=='play')return;initAudio();DP.ctrPin=!(DP.ctrPin||DP.ctrT>0);DP.ctrT=0;sfx('tick');dContractsHud()});
 function dUpdate(dt){
   const D=DP,s=D.sub;D.t+=dt;if(D.ctrT>0&&D.mode==='play'){D.ctrT-=dt;if(D.ctrT<=0)dContractsHud()}else if(D.ctrT<=0&&hudCache.ctr&&hudCache.ctr.includes(' bump'))dContractsHud();if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
-  if(D.shake>0)D.shake=Math.max(0,D.shake-dt*30);if(D.reveal>0)D.reveal-=dt;if(D.ink>0)D.ink-=dt;if(D.sonarCd>0)D.sonarCd-=dt;if(s.inv>0)s.inv-=dt;if(s.claw>0)s.claw-=dt;if(s.clawCd>0)s.clawCd-=dt;
+  if(D.shake>0)D.shake=Math.max(0,D.shake-dt*30);if(D.hurtFl>0)D.hurtFl=Math.max(0,D.hurtFl-dt*1.7);if(D.crackT>0)D.crackT-=dt;if(D.reveal>0)D.reveal-=dt;if(D.ink>0)D.ink-=dt;if(D.sonarCd>0)D.sonarCd-=dt;if(s.inv>0)s.inv-=dt;if(s.claw>0)s.claw-=dt;if(s.clawCd>0)s.clawCd-=dt;
   if(D.mode==='ascend'){D.asc-=dt;s.vy=-420;s.y+=s.vy*dt;D.camY+=(s.y-D.camY)*.2;if(D.asc<=0)dFinish(true);return}
   if(D.mode==='dead'){D.deadT-=dt;for(const q of D.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.life-=dt}D.parts=D.parts.filter(q=>q.life>0);if(D.deadT<=0)dFinish(false);return}
   let mx=0,my=0;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;
@@ -8858,6 +8870,9 @@ function dRender(){
   cx.globalCompositeOperation='source-over';
   cx.fillStyle='rgba(220,250,245,.35)';for(const p of D.snow){p.y-=.0006*p.v+(s.vy/H)*.002;p.x+=Math.sin(D.t+p.y*10)*.0003;if(p.y<0)p.y=1;if(p.y>1)p.y=0;cx.fillRect(p.x*W,p.y*H,p.s,p.s)}
   for(const t of D.texts){const [x,y]=P(t.x,t.y),a=t.a||0,sc=a<.12?.55+a/.12*.65:1.2-Math.min(.2,(a-.12)*.9),num=/^[+\-−]\d/.test(t.txt);cx.save();cx.globalAlpha=clamp(t.life*1.5,0,1);cx.translate(x,y);cx.scale(sc,sc);cx.font='900 '+(num?18:14)+'px Rubik,Commissioner,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.lineJoin='round';cx.lineWidth=num?5:4.5;cx.strokeStyle='#03162a';cx.strokeText(t.txt,0,1.5);cx.strokeText(t.txt,0,0);cx.fillStyle=t.col;cx.fillText(t.txt,0,0);cx.restore()}cx.globalAlpha=1;
+  {const fl=Math.min(.75,(D.hurtFl||0)*.9),low=s.hull<D.st.hull/3&&D.mode==='play'?Math.pow(Math.max(0,Math.sin(D.t*6.5)),6)*.14+.05:0,a=fl+low;
+   if(a>.01){const g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.hypot(W,H)*.56);g.addColorStop(0,'rgba(255,60,40,0)');g.addColorStop(.7,`rgba(255,60,40,${a*.3})`);g.addColorStop(1,`rgba(170,10,0,${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+   dCracks(D,W,H,1-clamp(s.hull/D.st.hull,0,1))}
   if(D.mode==='ascend'){cx.fillStyle=`rgba(200,240,240,${clamp(1-D.asc/1.4,0,1)})`;cx.fillRect(0,0,W,H)}
   if(D.joy&&D.mode==='play')drawJoy(D.joy.ox,D.joy.oy,D.joy.x,D.joy.y,'111,214,192');
   dHud();
