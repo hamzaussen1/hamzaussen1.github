@@ -3700,9 +3700,11 @@ body[data-m="echo"] #tip:not(.tipSide):is(#_#_#_,#tip){top:auto!important;bottom
 /* Immune results on short portrait phones (360x640): the window was 804px tall, so 'Ещё раз' sat below the screen edge.
    Stats go into one row of four, coins and tasks share a line, goals get tighter, and the buttons stick to the bottom
    on a band of the paper colour: 'Ещё раз' full width, 'Поделиться' and 'В меню' side by side. */
-@media (orientation:portrait) and (max-height:760px){
+/* the compact result sheet (one row of stats, buttons pinned to the bottom) was only for screens under 760 px; on a common 390x844 phone the sheet ran past the screen and «В меню» had to be scrolled to */
+@media (orientation:portrait) and (max-height:960px){
 body[data-m="immune"] #over:is(#_#_#_,#over) .stats{grid-template-columns:repeat(4,1fr)!important;gap:5px!important}
 body[data-m="immune"] #over:is(#_#_#_,#over) .stats>div{padding:6px 6px 5px!important;min-height:0!important}
+body[data-m="immune"] #over:is(#_#_#_,#over) .stats>div>span{white-space:nowrap!important;letter-spacing:0!important}
 body[data-m="immune"] #over:is(#_#_#_,#over) .stats>div>b{font-size:17px!important;line-height:1.1!important;margin-top:2px!important}
 body[data-m="immune"] #over:is(#_#_#_,#over) #shardLine{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px!important;margin-block:8px!important}
 body[data-m="immune"] #over:is(#_#_#_,#over) #shardLine>.sc{margin:0!important;font-size:11px!important;padding-block:4px!important}
