@@ -6896,7 +6896,11 @@ function render(){
   let g;{const k=W+'x'+H+'x'+DPR;if(!ECV||ECV.k!==k){ECV=document.createElement('canvas');ECV.width=Math.ceil(W*DPR);ECV.height=Math.ceil(H*DPR);ECV.k=k;const q=ECV.getContext('2d');q.setTransform(DPR,0,0,DPR,0,0);const vg=q.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.8);vg.addColorStop(0,'rgba(2,10,14,0)');vg.addColorStop(1,'rgba(2,10,14,.35)');q.fillStyle=vg;q.fillRect(0,0,W,H)}
     cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(ECV,0,0);cx.restore()}
   if(S.rewind>0){cx.fillStyle=`rgba(143,245,227,${S.rewind*.3})`;cx.fillRect(0,0,W,H)}
-  if(S.hurt>0||S.p.hp/S.p.maxHp<.3){const a=S.hurt>0?S.hurt*1.1:.18+Math.sin(S.time*6)*.08;g=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.max(W,H)*.75);g.addColorStop(0,'rgba(255,90,80,0)');g.addColorStop(1,`rgba(255,90,80,${a})`);cx.fillStyle=g;cx.fillRect(0,0,W,H)}
+  /* danger edge: on a tall phone the old round glow (sized by the short side, faded out by 3/4 of the long one) left the left and right edges clear,
+     so at 12 hp the screen looked exactly like at 100. It is now an oval fitted to the screen, so every edge reddens; it deepens as hp drops below 30%
+     and thumps with the heartbeat sound, and a hit flashes the whole rim */
+  {const f=S.p.hp/S.p.maxHp,d=f<.3?clamp(1-f/.3,0,1):0,ht=S.hurt>0?S.hurt/.35:0;if(d>0||ht>0){const ph=d>0&&S.beat!=null?clamp((.85-S.beat)/.85,0,1):1,thump=d>0?Math.exp(-ph*7):0,
+    a=Math.min(.85,(d>0?.36+.24*d+.2*thump:0)+ht*.5);cx.save();cx.translate(W/2,H/2);cx.scale(W/2,H/2);g=cx.createRadialGradient(0,0,.36-.06*d-.08*thump,0,0,1.42);g.addColorStop(0,'rgba(190,20,32,0)');g.addColorStop(.42,`rgba(200,26,36,${a*.42})`);g.addColorStop(.62,`rgba(170,14,28,${a*.88})`);g.addColorStop(1,`rgba(120,6,18,${a})`);cx.fillStyle=g;cx.fillRect(-1.1,-1.1,2.2,2.2);cx.restore()}}
   if(joy&&S.mode==='play')drawJoy(joy.ox,joy.oy,joy.x,joy.y,'143,245,227');
   hud();
 }
