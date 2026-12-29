@@ -9168,7 +9168,7 @@ function cbEventUpdate(dt){const C=CB,e=C.ev;e.t+=dt;
  else{// snake
   if(e.st==='warn'){if(e.t>.6){e.st='go';e.t=0;e.step=0}return}
   const stepT=e.st==='leave'?.06:.11;e.step+=dt;while(e.step>=stepT){e.step-=stepT;const h=e.body[0];let nx,ny;
-   if(e.st==='go'){const tgt=e.path[e.pi];if(!tgt){e.st='leave';continue}if(h[1]<tgt[1]-1&&h[0]===tgt[0]){nx=h[0];ny=h[1]+1}else{nx=tgt[0];ny=tgt[1];e.pi++;const c=C.grid[ny][nx];if(c){C.grid[ny][nx]=null;e.ate++;e.chT=C.time;const pts=25*C.level;C.score+=pts;cbBurstCell(nx,ny,GEMS[c.c]?GEMS[c.c].c:'#9a94b8',6);sfx('gem');C.texts.push({x:nx,y:ny,txt:'+'+pts,life:.7,col:'#8ff58a'});if(e.ate%2)e.body.push(e.body[e.body.length-1].slice())}}}
+   if(e.st==='go'){const tgt=e.path[e.pi];if(!tgt){e.st='leave';continue}if(h[1]<tgt[1]-1&&h[0]===tgt[0]){nx=h[0];ny=h[1]+1}else{nx=tgt[0];ny=tgt[1];e.pi++;const c=C.grid[ny][nx];if(c){C.grid[ny][nx]=null;e.ate++;e.chT=C.time;const pts=25*C.level;C.score+=pts;cbBurstCell(nx,ny,GEMS[c.c]?GEMS[c.c].c:'#9a94b8',6);sfx('gem');/* one running total that follows the head instead of a pile of identical +N pops */if(e.pop&&e.pop.life>.15&&C.texts.includes(e.pop)){e.psum+=pts;e.pn++;Object.assign(e.pop,{x:nx,y:ny-1.4,txt:'+'+e.psum+' ×'+e.pn,life:.95,l0:null,sdy:0})}else{e.psum=pts;e.pn=1;e.pop={x:nx,y:ny-1.4,txt:'+'+pts,life:.95,col:'#8ff58a',top:1};C.texts.push(e.pop)}if(e.ate%2)e.body.push(e.body[e.body.length-1].slice())}}}
    else{nx=h[0];ny=h[1]-1}
    e.body.unshift([nx,ny]);e.body.pop();if(e.st==='leave'&&e.body.every(p=>p[1]<-1)){C.ev=null;cbAfterClear();return}}}}
 function cbEventDraw(L){const C=CB,e=C.ev;if(!e)return;const cs=L.cs,t=C.time;
@@ -9472,7 +9472,7 @@ function cbRender(){
    for(let i=C.texts.length-1;i>=0;i--){const t=C.texts[i];if(t.tw==null||t.tcs!==cs){t.tw=cx.measureText(t.txt).width/cs*1.25+.5;t.tcs=cs}
      const tx=clamp(t.x+.5,2.2,CBW-2.2);let ty=t.y,moved=true,n=0;while(moved&&n++<12){moved=false;for(const p of placed)if(Math.abs(tx-p.x)<(t.tw+p.w)/2&&Math.abs(ty-p.y)<1.05){ty=p.y-1.05;moved=true}}
      placed.push({x:tx,y:ty,w:t.tw});const dy=ty-t.y;t.sdy=t.sdy==null?dy:t.sdy+(dy-t.sdy)*.25}}
-  for(const t of C.texts){if(t.l0==null)t.l0=t.life;const ag=t.l0-t.life,sc=ag<.12?.4+ag/.12*.85:1.25-Math.min(.25,(ag-.12)*1.4),big=t.call||/КАСКАД|CASCADE|ЧИСТАЯ|БУМ|МОЛНИЯ/.test(t.txt)||t.col!=='#ffffff';
+  /* pops marked top (the helper snake's running total) are drawn after the event, so its body never hides them */const cbTxt=list=>{for(const t of list){if(t.l0==null)t.l0=t.life;const ag=t.l0-t.life,sc=ag<.12?.4+ag/.12*.85:1.25-Math.min(.25,(ag-.12)*1.4),big=t.call||/КАСКАД|CASCADE|ЧИСТАЯ|БУМ|МОЛНИЯ/.test(t.txt)||t.col!=='#ffffff';
    /* pops stay fully opaque and fade only in their last quarter second: a long half-transparent fade turned the white fill and the dark outline into a muddy grey ghost over the gems */
    cx.globalAlpha=clamp(t.life*4,0,1);const x=clamp(L.ox+(t.x+.5)*cs,L.ox+cs*2.2,L.ox+L.bw-cs*2.2),y=L.oy+(t.y+(t.sdy||0)+.5)*cs;cx.save();cx.translate(x,y);cx.scale(sc,sc);const fs=Math.round(cs*(t.call?.78:big?.7:.6));cx.font='900 '+fs+'px Rubik, Commissioner, sans-serif';
    if(big){/* a coloured halo, a dark outline and a fill that runs from white to the pop's colour: callouts read as glowing gem text */
@@ -9481,10 +9481,10 @@ function cbRender(){
      const gr=cx.createLinearGradient(0,-fs*.45,0,fs*.45);gr.addColorStop(0,'#ffffff');gr.addColorStop(.48,t.col);gr.addColorStop(1,t.call?'#3a9ad8':t.col);cx.fillStyle=gr;cx.fillText(t.txt,0,0);
      cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(-t.tw*cs*.32,-fs*.36,t.tw*cs*.12,Math.max(1,fs*.06))}
    else{cx.lineWidth=Math.max(3,cs*.2);cx.strokeStyle='#120a2a';cx.strokeText(t.txt,0,cs*.04);cx.fillStyle=t.col;cx.fillText(t.txt,0,0)}
-   cx.restore()}cx.globalAlpha=1;
+   cx.restore()}cx.globalAlpha=1};cbTxt(C.texts.filter(t=>!t.top));
   cx.restore();
   // top panel: hold, score, next
-  if(L.land){cbSidePanels(L,C);cbEventDraw(L);return}
+  if(L.land){cbSidePanels(L,C);cbEventDraw(L);cbTxt(C.texts.filter(t=>t.top));return}
   const ps=Math.max(9,Math.min(Math.round(cs*.38),Math.floor(L.bw/14))),ty=L.oy-ps*3.6-12;
   // on narrow phones the bar was squeezed into the board's width and the score text spilled out: let it use the empty cave on both sides
   const ex=Math.max(0,Math.min(44,(W-L.bw)/2-12)),lx0=L.ox-ex,rx0=L.ox+L.bw+ex;
@@ -9506,7 +9506,7 @@ function cbRender(){
   cx.textAlign='center';cx.font='800 '+Math.round(ps*1.5)+'px Commissioner, sans-serif';cx.fillStyle='#1a0c30';cx.fillText(String(C.score),pcx,ty+ps*1.85+2);cx.fillStyle='#fff3d6';cx.fillText(String(C.score),pcx,ty+ps*1.85);
   cx.fillStyle='#c8b8ff';{const lt=kTr(`УРОВЕНЬ ${C.level} · РЯДЫ ${C.lines}`,`LEVEL ${C.level} · ROWS ${C.lines}`),mw=Math.max(40,cbSW-18);let fz=9;cx.font=`800 ${fz}px Commissioner, sans-serif`;while(fz>6.5&&cx.measureText(lt).width>mw){fz-=.5;cx.font=`800 ${fz}px Commissioner, sans-serif`}cx.fillText(lt,pcx,ty+ps*2.85)}
   cx.fillStyle='#ffcf5a';{const bt=kTr('РЕКОРД ','BEST ')+Math.max(C.best,C.score);let fz=9;cx.font=`800 ${fz}px Commissioner, sans-serif`;while(fz>6.5&&cx.measureText(bt).width>cbSW-14){fz-=.5;cx.font=`800 ${fz}px Commissioner, sans-serif`}cx.fillText(bt,pcx,ty+1)}
-  cbEventDraw(L);
+  cbEventDraw(L);cbTxt(C.texts.filter(t=>t.top));
 }
 function cbEmptyHold(x0,y0,bw2,bh2,ps){const fs=Math.max(7,Math.round(ps*.55)),tyB=y0+bh2-8-fs*.5,av=Math.max(8,tyB-fs*.6-3-(y0+7)),z=Math.min(av/1.85,bw2*.15),mx=x0+bw2/2,my=y0+7+av/2+z*.1,pu=.5+.5*Math.sin((CB&&CB.time||0)*2);cx.save();
    cx.setLineDash([3,3]);cx.strokeStyle=`rgba(200,180,255,${.22+pu*.18})`;cx.lineWidth=1;rr(cx,x0+5,y0+5,bw2-10,bh2-10,6);cx.stroke();cx.setLineDash([]);
