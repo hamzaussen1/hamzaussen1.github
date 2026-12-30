@@ -3060,6 +3060,10 @@ body:is(#_#_#_,body) #tree .perk .trBuy{display:flex;flex-direction:column;align
 body:is(#_#_#_,body) #tree .perk .trBuy .gGem{width:18px;height:16px}body:is(#_#_#_,body) #tree .perk .trBuy svg{width:16px;height:16px;flex:none}
 body:is(#_#_#_,body) #tree .perk .trBuy small{flex-basis:100%;text-align:center;font:700 9.5px Rubik,sans-serif!important;color:#7fb8ac!important}
 body:is(#_#_#_,body) #tree .perk .trBuy.max{background:linear-gradient(#fff2b0,#ffc93a)!important;color:#4a2a00!important;box-shadow:inset 0 -3px 0 #c4880a,0 0 0 1.5px #02110f,0 0 10px #ffd86a66!important;font-size:12px!important;letter-spacing:.06em}
+/* Echo upgrades on wide screens: the perk cards sit in two columns whenever the panel is wide enough, and a short sideways phone gets a
+   tighter title and intro, so all six upgrades fit on one screen instead of one and a half. */
+#tree .perks{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));align-items:stretch}
+@media (orientation:landscape) and (max-height:520px){body:is(#_#_#_#_#_#_#_,body) #tree .panel>h2{font-size:22px!important;margin:0!important;line-height:1.1!important}body:is(#_#_#_#_#_#_#_,body) #tree .panel>.rule{display:none!important}body:is(#_#_#_#_#_#_#_,body) #tree .panel>.lead{font-size:12px!important;line-height:1.35!important;margin:2px 0 6px!important}body:is(#_#_#_#_#_#_#_,body) #tree .perks{gap:8px!important}body:is(#_#_#_#_#_#_#_,body) #tree .perk{padding:6px 10px!important}body:is(#_#_#_#_#_#_#_,body) #tree .panel{row-gap:6px!important;gap:6px!important}}
 body[data-m=echo]:is(#_#_#_,body) #tree>.panel .perk .trBuy.poor:disabled{color:#bfe8e0!important}
 
 /* v331 modes sheet: title no longer runs into the gem counter, NEW badge clear of the arrow */
