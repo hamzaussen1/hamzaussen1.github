@@ -1471,6 +1471,11 @@ body :is(#crBook,#crBag,#crShop) .crCell.unk{background:radial-gradient(circle a
 body :is(#crBook,#crBag,#crShop) .crCell.unk b{color:#9a7a54}body :is(#crBook,#crBag,#crShop) .crCell.sel{box-shadow:inset 0 0 0 2.5px var(--rc),0 0 0 2px #fff6dc,0 0 14px var(--rc)}
 body :is(#crBook,#crBag,#crShop) .crInfo{background:linear-gradient(180deg,#fffaf0,#f3e2c0);box-shadow:inset 0 0 0 1.5px var(--rc),0 3px 0 rgba(120,70,30,.3)}body :is(#crBook,#crBag,#crShop) .crInfo p{color:var(--ink2)}
 body :is(#crBook,#crBag,#crShop) .crRow{background:linear-gradient(180deg,rgba(255,252,242,.85),rgba(246,230,198,.85));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc,#a07040) 45%,#b08a5a),0 2px 0 rgba(120,70,30,.28)}
+/* Diner market and bag on wide screens (phone turned sideways, tablets): the product rows sit in two columns instead of one 760 px
+   strip whenever the list is wide enough for two, so a sideways phone shows six products at once instead of one and a half; section labels and the basket keep the full width. */
+#crShopList,#crBagList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:10px;align-items:start}
+#crShopList>:is(.crSec,.crBasket),#crBagList>:is(.crMerge,.crHint){grid-column:1/-1}
+@media (orientation:landscape) and (max-height:520px){#crShop .crShopTop h2,#crBag .crShopTop h2{font-size:24px!important;line-height:1.1}#crShop .crBasket{padding:5px 12px;margin:0}#crShop .crBasket img{width:30px;height:30px}#crShop .crSec{margin:8px 0 5px}#crShopList .crRow,#crBagList .crRow{padding:3px 8px;margin-bottom:4px}#crShopList .crRow>img,#crBagList .crRow>img{width:40px;height:40px}}
 body :is(#crBook,#crBag,#crShop) .crRow>img{filter:drop-shadow(0 3px 2px rgba(80,40,10,.35))}
 body :is(#crBook,#crBag,#crShop) .crRow .nm b{color:var(--ink)}body :is(#crBook,#crBag,#crShop) .crRow .nm small{color:var(--ink2)}
 body :is(#crBook,#crBag,#crShop) .crRow .act button{background:linear-gradient(#fffaf0,#f0dcb0);color:#5a3010;box-shadow:inset 0 0 0 1.5px #b88a4a,0 2px 0 #9a6a34}
