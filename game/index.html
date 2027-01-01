@@ -13172,6 +13172,16 @@ function crCauldron(g,x,y,s,o){if(g!==cx||!(s>0))return crCauldronRaw(g,x,y,s,o)
   g.strokeStyle=`rgba(255,160,70,${.35+.2*Math.sin(t*7)})`;g.lineWidth=s*.01;g.beginPath();g.ellipse(0,s*.02,rx*1.02,ry*1.05,0,.2,Math.PI-.2);g.stroke();
   g.restore()}
 
+function crFireFront(g,x,y,s,t,h){h=clamp(h,0,1);if(h<.02)return;g.save();g.translate(x,y);g.globalCompositeOperation='lighter';
+  const hot=h>.8,a0=.35+.65*h;crGlow(g,hot?'#ff5a1a':'#ff8a2a',0,-s*.12,s*(.35+.45*h),.35+.45*h);
+  const n=LOWFX?7:11;for(let i=0;i<n;i++){const f=i/(n-1)-.5,ph=t*(6+i*.9)+i*2.3,edge=1-Math.abs(f)*1.5,hh=s*(.08+.42*h)*(.55+.45*edge)*(.8+.25*Math.sin(ph)+.1*Math.sin(ph*2.7)),w=s*(.05+.025*edge),ox=f*s*.78+Math.sin(ph*.7)*s*.01;
+   const c=i%3===1?'255,170,60':hot&&i%2?'255,70,30':'255,110,30';const fg=g.createLinearGradient(0,0,0,-hh);fg.addColorStop(0,`rgba(${c},${.9*a0})`);fg.addColorStop(.55,`rgba(${c},${.5*a0})`);fg.addColorStop(1,`rgba(${c},0)`);g.fillStyle=fg;
+   g.beginPath();g.moveTo(ox-w,0);g.bezierCurveTo(ox-w,-hh*.45,ox+Math.sin(ph)*w*.7-w*.3,-hh*.75,ox+Math.sin(ph*1.3)*w*.6,-hh);g.bezierCurveTo(ox+w*.4,-hh*.6,ox+w,-hh*.4,ox+w,0);g.quadraticCurveTo(ox,w*.8,ox-w,0);g.fill()}
+  // white-hot cores
+  for(let i=0;i<3;i++){const ox=(i-1)*s*.16,ph=t*9+i*1.9,hh=s*(.05+.18*h)*(.85+.2*Math.sin(ph)),w=s*.03;const fg=g.createLinearGradient(0,0,0,-hh);fg.addColorStop(0,`rgba(255,245,200,${.85*a0})`);fg.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=fg;g.beginPath();g.ellipse(ox,-hh*.45,w,hh*.55,0,0,TAU);g.fill()}
+  // embers rising past the pot
+  const ne=Math.round((LOWFX?4:8)*(.3+h));for(let i=0;i<ne;i++){const ph=(t*(.9+h*.6)+i/ne)%1;g.fillStyle=`rgba(255,${200-ph*110|0},70,${(1-ph)*a0})`;g.beginPath();g.arc(Math.sin(i*2.7+t*1.3)*s*.4*(1+ph*.4),-ph*s*(.5+.4*h),s*.01*(1-ph*.5)+.6,0,TAU);g.fill()}
+  g.restore()}
 function crFire(g,x,y,s,t,int){g.save();g.translate(x,y);int=int===undefined?1:int;
   for(const [a,c] of[[.25,'#5a3418'],[-.25,'#6a3e1e']]){g.save();g.rotate(a);g.beginPath();rr(g,-s*.42,-s*.045,s*.84,s*.09,s*.045);const lg=g.createLinearGradient(0,-s*.045,0,s*.045);lg.addColorStop(0,crShade(c,.25));lg.addColorStop(1,crShade(c,-.5));g.fillStyle=lg;g.fill();g.fillStyle='#c89060';g.beginPath();g.ellipse(s*.42,0,s*.02,s*.045,0,0,TAU);g.fill();g.strokeStyle='#8a5a30';g.lineWidth=s*.004;g.beginPath();g.ellipse(s*.42,0,s*.01,s*.025,0,0,TAU);g.stroke();
    g.fillStyle=`rgba(255,120,30,${.5+.3*Math.sin(t*5+a*9)})`;for(let i=0;i<5;i++){g.fillRect(-s*.3+i*s*.13,s*.02,s*.05,s*.012)}g.restore()}
@@ -13558,6 +13568,8 @@ function crSceneLive(g,L2,t,D,k){const cs=L2.cs,lv=crLv(D.sv),ph=D.ph,cx0=L2.cx,
    for(const r of D.ripples||[]){const a=r.t/.9;g2.strokeStyle=`rgba(255,255,255,${.6*(1-a)})`;g2.lineWidth=cs*.008*(1-a);g2.beginPath();g2.ellipse(r.x-cx0,r.y-L2.rimY,cs*(.04+a*.18),cs*(.04+a*.18)*k2,0,0,TAU);g2.stroke()}
    if(D.stick&&cook){const sx=D.stick.x-cx0,sy=D.stick.y-L2.rimY;g2.strokeStyle='rgba(255,255,255,.5)';g2.lineWidth=cs*.006;for(let i=0;i<2;i++){const ph2=(t*2+i*.5)%1;g2.beginPath();g2.ellipse(sx,sy,cs*(.05+ph2*.1),cs*(.05+ph2*.1)*k2,0,0,TAU);g2.stroke()}}};
   crCauldron(g,cx0+shake,L2.rimY,cs,{t,k:k2,lv,liq,glow:glowA,glowC,spin:cook?.4+Math.abs(D.spin)*.8+D.H:.4+Math.abs(D.spin||0)*.6,inside});
+  // the fire in front: the back fire is hidden by the pot, so these tongues lick its bottom and grow with the heat
+  crFireFront(g,cx0+shake,L2.floorY-cs*.02,cs*.72,t,cook?D.H:.45);
   // ingredients still falling in from above
   for(const p of pot){if(p.y>=-1&&!p.out)continue;const [x,y]=pos(p);g.save();g.translate(x,y+p.y);g.rotate(p.rot);crIng(g,p.k,0,0,cs*.3,t,{ns:1});g.restore()}
   // the stirring paddle: follows your finger, otherwise leans on the rim
