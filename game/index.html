@@ -15839,10 +15839,14 @@ function znRender(){const Z=ZN,sv=Z.sv,t=Z.t,g=cx;g.setTransform(DPR,0,0,DPR,0,0
   const D=Z.drag;let tgt=-1;if(D&&D.moved){tgt=znSlotAt(D.x,D.y,.6);if(tgt===D.i)tgt=-1}
   if(tgt>=0&&!Z.res[tgt]){const s=L.sl[tgt],same=sv.s[tgt]===sv.s[D.i];g.save();g.strokeStyle=same?'#8ff5e3':'rgba(220,255,245,.45)';g.lineWidth=same?2.4:1.2;g.setLineDash(same?[]:[4,5]);g.globalAlpha=same?.6+.4*Math.sin(t*10):1;g.beginPath();g.ellipse(s.x,s.y,s.pr*1.05,s.pr*.6,0,0,TAU);g.stroke();
     if(same){g.globalCompositeOperation='lighter';g.globalAlpha=.35;g.drawImage(glow('rgba(143,245,227,1)'),s.x-s.pr*1.4,s.y-s.pr,s.pr*2.8,s.pr*2)}g.restore()}
+  /* while a stone is dragged, every stone it can merge with breathes with a teal halo and lifts a little, and the rest dim, so the pairs on a full board are found at a glance */
+  const dl=D&&D.moved?sv.s[D.i]:0;if(dl){Z.hintK=Math.min(1,(Z.hintK||0)+.12)}else Z.hintK=Math.max(0,(Z.hintK||0)-.15);const hk=Z.hintK||0,hl=dl||Z.hintL||0;if(dl)Z.hintL=dl;
+  if(hk>0)for(let j=0;j<sv.s.length;j++){if(j===(D&&D.i)||sv.s[j]!==hl||Z.res[j])continue;const s=L.sl[j],p=znStonePos(L,j),pu=.5+.5*Math.sin(t*6+j);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=hk*(.32+.2*pu);g.drawImage(glow('rgba(143,245,227,1)'),s.x-s.pr*1.5,s.y-s.pr*1.05,s.pr*3,s.pr*2.1);g.globalCompositeOperation='source-over';g.globalAlpha=hk*(.55+.35*pu);g.strokeStyle='#aefcef';g.lineWidth=2;g.beginPath();g.ellipse(s.x,s.y,s.pr*(.98+.06*pu),s.pr*(.56+.035*pu),0,0,TAU);g.stroke();
+    const cy=p.y-L.R*(1.55+.12*pu);g.globalAlpha=hk*.9;g.fillStyle='#d8fff7';g.beginPath();g.moveTo(p.x-L.R*.22,cy-L.R*.14);g.lineTo(p.x+L.R*.22,cy-L.R*.14);g.lineTo(p.x,cy+L.R*.12);g.closePath();g.fill();g.restore()}
   // stones
-  for(let i=0;i<sv.s.length;i++){const l=sv.s[i];if(!l||(D&&D.i===i&&D.moved))continue;const a=Z.an[i],p=znStonePos(L,i),pop=znEl(a.pop),bob=Math.sin(t*1.1+i*1.7)*.8;
-    const x=p.x+a.ox,y=p.y+a.oy+bob;g.save();g.globalAlpha=.4*pop;g.fillStyle='#061412';g.beginPath();g.ellipse(p.x+L.R*.12,p.y+L.R*.5,L.R*.95,L.R*.32,0,0,TAU);g.fill();g.restore();
-    znDrawStone(g,l,x,y,L.R,t,i*1.37,Math.max(.05,pop)*(a.tc>0?1+a.tc*.3:1))}
+  for(let i=0;i<sv.s.length;i++){const l=sv.s[i];if(!l||(D&&D.i===i&&D.moved))continue;const a=Z.an[i],p=znStonePos(L,i),pop=znEl(a.pop),bob=Math.sin(t*1.1+i*1.7)*.8,mt=hk>0&&l===hl,lift=mt?hk*L.R*(.12+.06*Math.sin(t*6+i)):0,dim=hk>0&&!mt?1-hk*.5:1;
+    const x=p.x+a.ox,y=p.y+a.oy+bob-lift;g.save();g.globalAlpha=.4*pop*dim;g.fillStyle='#061412';g.beginPath();g.ellipse(p.x+L.R*.12,p.y+L.R*.5,L.R*.95*(1-lift/L.R*.6),L.R*.32,0,0,TAU);g.fill();g.restore();
+    if(dim<1){g.save();if('filter' in g)g.filter=`brightness(${(.45+.55*dim).toFixed(2)}) saturate(${(.5+.5*dim).toFixed(2)})`;else g.globalAlpha=.6+.4*dim}znDrawStone(g,l,x,y,L.R,t,i*1.37,Math.max(.05,pop)*(a.tc>0?1+a.tc*.3:1));if(dim<1)g.restore()}
   // pebbles on their way
   for(const f of Z.fly){const p=znStonePos(L,f.i),k=clamp(f.t/f.dur,0,1);let x,y,sc=1,al=1;
     if(f.type==='stream'){const x0=-L.R*2,y0=p.y+Math.sin(f.ph)*30,e=1-Math.pow(1-k,2);x=x0+(p.x-x0)*e;y=y0+(p.y-y0)*e+Math.sin(k*12+f.ph)*3*(1-k);if(k<.85){al=.55+k*.4;g.save();g.globalAlpha=.4;g.strokeStyle='#bfffee';g.lineWidth=1;g.beginPath();g.ellipse(x,y+L.R*.5,L.R*1.2,L.R*.35,0,0,TAU);g.stroke();g.restore()}}
