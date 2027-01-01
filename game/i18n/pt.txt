@@ -2204,3 +2204,6 @@
 2203|Desci a {0} m em Profundezas!
 2204|Cheguei ao loop {0} no Loop do Eco!
 2205|Mundos de|Bolso
+2206|Dobre com um vídeo
+2207|Recompensa dobrada
+2208|Sem vídeo agora, tente mais tarde

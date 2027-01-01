@@ -8,7 +8,7 @@ Pocket Worlds: 8 Games in One
 Short: Pocket Worlds
 
 ## Short description (search and preview, about 150 characters)
-Eight games in one: kitchen defense, mountain downhill, crystals, magic cooking, a bathyscaphe dive and a calm stream. Free, no ads.
+Eight games in one: kitchen defense, mountain downhill, crystals, magic cooking, a bathyscaphe dive and a calm stream. Free to play.
 
 ## About the game
 Eight different games in one. Each has its own world, rules and upgrades, and your progress is saved to your Yandex account.
@@ -22,7 +22,7 @@ Eight different games in one. Each has its own world, rules and upgrades, and yo
 ★ Trail — ride a bike down the mountains, pull flips and unlock new worlds.
 ★ Stream — merge pebbles into rare gems to the sound of a stream.
 
-No ads, no purchases.
+No purchases.
 
 ## How to play
 - Pick a game on the home screen and press Play. Each game starts with a short hint.

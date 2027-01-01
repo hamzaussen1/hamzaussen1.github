@@ -2204,3 +2204,6 @@
 2203|Sono sceso a {0} m in Abissi!
 2204|Ho raggiunto il ciclo {0} nel Ciclo dell'Eco!
 2205|Mondi|tascabili
+2206|Raddoppia con un video
+2207|Ricompensa raddoppiata
+2208|Nessun video ora, riprova più tardi

@@ -5,6 +5,7 @@
 //  - прогресс (ключи echoloop_* в localStorage) копируется в данные игрока (player.setData) и при запуске
 //    берётся оттуда, если облачная копия новее; без SDK или без сети игра работает на localStorage;
 //  - при сворачивании вкладки и по событию game_api_pause игра ставится на паузу и звук выключается;
+//  - реклама: window.__yaAds (полноэкранная между забегами и видео за награду) для рекламного слоя игры AD;
 //  - нет контекстного меню, выделения текста и прокрутки страницы; тестовая кнопка «Открыть всё» скрыта.
 // Запуск: node tools/build-yandex.js
 const fs = require('fs');
@@ -55,6 +56,10 @@ function flush(now){timer=null;if(!player)return;lastSave=Date.now();try{player.
 function queue(){if(!player||timer)return;timer=setTimeout(flush,Math.max(1500,5000-(Date.now()-lastSave)))}
 /* the game's own detectLang() reads window.__ylang first; a language the player picked by hand in the settings still wins */
 function setLang(){if(!ysdk)return;try{var lang=ysdk.environment.i18n.lang||'';if(lang)window.__ylang=String(lang).toLowerCase()}catch(e){}}
+/* ads for the game's AD layer: a fullscreen ad between runs and a rewarded video; the game mutes itself while one plays */
+function setAds(){if(!ysdk||!ysdk.adv)return;window.__yaAds={
+ inter:function(){return new Promise(function(res){var open=false;try{ysdk.adv.showFullscreenAdv({callbacks:{onOpen:function(){open=true},onClose:function(w){res(open||!!w)},onError:function(){res(false)},onOffline:function(){res(false)}}})}catch(e){res(false)}})},
+ reward:function(){return new Promise(function(res){var got=false;try{ysdk.adv.showRewardedVideo({callbacks:{onRewarded:function(){got=true},onClose:function(){res(got)},onError:function(){res(false)}}})}catch(e){res(false)}})}}}
 function sendReady(){if(readySent||!booted||!ysdk)return;readySent=true;try{ysdk.features.LoadingAPI.ready()}catch(e){}}
 function boot(){if(booted)return;booted=true;var s=document.createElement('script');s.textContent=document.getElementById('yaGame').textContent;document.body.appendChild(s);
  requestAnimationFrame(function(){requestAnimationFrame(sendReady)});setInterval(tick,500)}
@@ -67,7 +72,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden&&play
 document.addEventListener('contextmenu',function(e){e.preventDefault()});
 var fallback=setTimeout(boot,5000);
 function start(){clearTimeout(fallback);boot()}
-if(window.YaGames&&YaGames.init){YaGames.init().then(function(s){ysdk=s;setLang();sendReady();
+if(window.YaGames&&YaGames.init){YaGames.init().then(function(s){ysdk=s;setLang();sendReady();setAds();
   try{s.on('game_api_pause',pauseAll);s.on('game_api_resume',function(){mute(false)})}catch(e){}
   return s.getPlayer({scopes:false}).then(function(p){player=p;return p.getData()}).then(function(d){if(!booted)applyCloud(d);if(booted)queue()})})
  .catch(function(){}).then(start)}else start();

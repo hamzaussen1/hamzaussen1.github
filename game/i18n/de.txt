@@ -2204,3 +2204,6 @@
 2203|Ich bin in Tiefe auf {0} m getaucht!
 2204|Ich habe Schleife {0} in der Echo-Schleife erreicht!
 2205|Taschen-|welten
+2206|Mit Video verdoppeln
+2207|Belohnung verdoppelt
+2208|Gerade kein Video, versuch es später

@@ -2204,3 +2204,6 @@
 2203|Je suis descendu à {0} m dans Profondeurs !
 2204|J'ai atteint la boucle {0} dans la Boucle d'Écho !
 2205|Mondes|de poche
+2206|Double avec une vidéo
+2207|Récompense doublée
+2208|Pas de vidéo pour l’instant, réessaie plus tard

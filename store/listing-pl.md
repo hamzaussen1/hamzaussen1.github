@@ -6,12 +6,12 @@ Kieszonkowe Światy: 8 gier
 Wariant zapasowy: Kieszonkowe Światy
 
 ## Krótki opis (do 80 znaków)
-8 gier w jednej: obrona, zjazd, łamigłówki i gotowanie. Offline, bez reklam.
+8 gier w jednej: obrona, zjazd, łamigłówki i gotowanie. Działa też offline.
 
 ## Pełny opis (do 4000 znaków)
 Osiem różnych gier w jednej aplikacji, każda z własnym światem, zasadami i ulepszeniami. Wybierz według nastroju: pięć minut w autobusie albo cały wieczór.
 
-Wszystko działa bez internetu. Bez reklam, zakupów i zbierania danych: twoje postępy są zapisane tylko na telefonie.
+Wszystko działa też bez internetu. Bez zakupów i rejestracji: twoje postępy są zapisane na telefonie.
 
 ★ ECHO — biegnij, strzelaj i nagrywaj siebie
 Co 20 sekund czas się cofa, a twoja trasa staje się echem: kopią, która powtarza twoje ruchy i walczy obok ciebie. Planuj trasę, łącz ulepszenia i przetrwaj 15 pętli.
@@ -47,4 +47,4 @@ A TAKŻE
 Pobierz raz i graj wszędzie: w drodze, w samolocie, na działce.
 
 ## Co nowego (do 500 znaków)
-Pierwsze wydanie Kieszonkowych Światów: osiem trybów, offline, bez reklam.
+Pierwsze wydanie Kieszonkowych Światów: osiem trybów, działa też offline.

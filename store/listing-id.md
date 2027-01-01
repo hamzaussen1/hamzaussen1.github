@@ -6,12 +6,12 @@ Dunia Saku: 8 Game Offline
 Cadangan: Dunia Saku
 
 ## Deskripsi singkat (maks. 80 karakter)
-8 game dalam 1: pertahanan, turunan, puzzle, memasak. Offline, tanpa iklan.
+8 game dalam 1: pertahanan, turunan, puzzle, memasak. Bisa dimainkan offline.
 
 ## Deskripsi lengkap (maks. 4000 karakter)
 Delapan game berbeda dalam satu aplikasi, masing-masing dengan dunia, aturan, dan peningkatannya sendiri. Pilih sesuai suasana hati: lima menit di bus atau semalaman.
 
-Semuanya berjalan tanpa internet. Tanpa iklan, tanpa pembelian, tanpa pengumpulan data: progresmu hanya tersimpan di ponselmu.
+Semuanya juga berjalan tanpa internet. Tanpa pembelian dan tanpa daftar akun: progresmu tersimpan di ponselmu.
 
 ★ GEMA — lari, tembak, dan rekam dirimu
 Setiap 20 detik waktu berputar mundur, dan jalurmu menjadi gema: salinan yang mengulang gerakanmu dan bertarung di sisimu. Rencanakan rute, gabungkan peningkatan, dan bertahanlah 15 putaran.
@@ -47,4 +47,4 @@ SELAIN ITU
 Unduh sekali dan main di mana saja: di jalan, di pesawat, di kampung halaman.
 
 ## Yang baru (maks. 500 karakter)
-Rilis pertama Dunia Saku: delapan mode, offline, tanpa iklan.
+Rilis pertama Dunia Saku: delapan mode, bisa dimainkan offline.

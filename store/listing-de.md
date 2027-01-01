@@ -6,12 +6,12 @@ Taschenwelten: 8 Spiele
 Alternative: Taschenwelten
 
 ## Kurzbeschreibung (bis 80 Zeichen)
-8 Spiele in 1: Verteidigung, Abfahrt, Rätsel, Kochen. Offline, ohne Werbung.
+8 Spiele in 1: Verteidigung, Abfahrt, Rätsel, Kochen. Auch offline spielbar.
 
 ## Vollständige Beschreibung (bis 4000 Zeichen)
 Acht verschiedene Spiele in einer App, jedes mit eigener Welt, eigenen Regeln und Upgrades. Wähle nach Laune: fünf Minuten im Bus oder einen ganzen Abend.
 
-Alles funktioniert offline. Keine Werbung, keine Käufe, keine Datensammlung: Dein Fortschritt bleibt nur auf deinem Handy.
+Alles funktioniert auch offline. Keine Käufe und keine Anmeldung: Dein Fortschritt bleibt auf deinem Handy.
 
 ★ ECHO — lauf, schieß und nimm dich selbst auf
 Alle 20 Sekunden spult die Zeit zurück, und dein Weg wird zum Echo: einer Kopie, die deine Bewegungen wiederholt und an deiner Seite kämpft. Plane deine Route, kombiniere Upgrades und überstehe 15 Schleifen.
@@ -47,4 +47,4 @@ AUSSERDEM
 Einmal herunterladen und überall spielen: unterwegs, im Flugzeug, im Garten.
 
 ## Neuerungen (bis 500 Zeichen)
-Die erste Version von Taschenwelten: acht Modi, offline, ohne Werbung.
+Die erste Version von Taschenwelten: acht Modi, auch offline spielbar.

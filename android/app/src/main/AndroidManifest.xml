@@ -37,5 +37,6 @@
         </provider>
     </application>
 
-    <!-- No permissions: the game is packaged inside the app and runs fully offline. -->
+    <!-- The game itself runs fully offline. INTERNET, ACCESS_NETWORK_STATE and AD_ID come from the Yandex Mobile Ads library:
+         it needs the network only to load ads, and without a network the game simply shows none. -->
 </manifest>

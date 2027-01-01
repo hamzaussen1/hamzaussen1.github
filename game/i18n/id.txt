@@ -2204,3 +2204,6 @@
 2203|Aku menyelam sampai {0} m di Kedalaman!
 2204|Aku mencapai putaran {0} di Putaran Gema!
 2205|Dunia|Saku
+2206|Gandakan dengan video
+2207|Hadiah digandakan
+2208|Belum ada video, coba lagi nanti

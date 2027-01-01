@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ID рекламных блоков Рекламной сети Яндекса (partner.yandex.ru → Мобильные приложения).
+         Сейчас стоят тестовые ID Яндекса: реклама показывается, но денег не приносит.
+         После регистрации приложения в РСЯ замени их на свои R-M-…-… и пересобери приложение. -->
+    <string name="pw_ad_inter" translatable="false">demo-interstitial-yandex</string>
+    <string name="pw_ad_reward" translatable="false">demo-rewarded-yandex</string>
+</resources>

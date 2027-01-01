@@ -6,12 +6,12 @@ Mundos de Bolso: 8 jogos
 Alternativa: Mundos de Bolso
 
 ## Descrição curta (até 80 caracteres)
-8 jogos em 1: defesa, descida, quebra-cabeça e culinária. Offline, sem anúncios.
+8 jogos em 1: defesa, descida, quebra-cabeça e culinária. Também offline.
 
 ## Descrição completa (até 4000 caracteres)
 Oito jogos diferentes em um só app, cada um com seu mundo, regras e melhorias. Escolha conforme o humor: cinco minutos no ônibus ou uma noite inteira.
 
-Tudo funciona offline. Sem anúncios, sem compras e sem coleta de dados: seu progresso fica salvo só no seu celular.
+Tudo funciona também offline. Sem compras e sem cadastro: seu progresso fica salvo no seu celular.
 
 ★ ECO — corra, atire e grave a si mesmo
 A cada 20 segundos o tempo volta, e seu caminho vira um eco: uma cópia que repete seus movimentos e luta ao seu lado. Planeje a rota, monte combos de melhorias e sobreviva a 15 ciclos.
@@ -47,4 +47,4 @@ E MAIS
 Baixe uma vez e jogue em qualquer lugar: na estrada, no avião, no sítio.
 
 ## Novidades (até 500 caracteres)
-Primeira versão de Mundos de Bolso: oito modos, offline e sem anúncios.
+Primeira versão de Mundos de Bolso: oito modos, jogável também offline.

@@ -2204,3 +2204,6 @@
 2203|Zanurzyłem się na {0} m w Głębi!
 2204|Doszedłem do pętli {0} w Pętli Echa!
 2205|Kieszonkowe|Światy
+2206|Podwój z filmem
+2207|Nagroda podwojona
+2208|Teraz brak filmu, spróbuj później

@@ -2204,3 +2204,6 @@
 2203|Derinlik'te {0} m'ye indim!
 2204|Yankı Döngüsü'nde {0}. döngüye ulaştım!
 2205|Cep|Dünyaları
+2206|Videoyla ikiye katla
+2207|Ödül ikiye katlandı
+2208|Şu an video yok, sonra tekrar dene

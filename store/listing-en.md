@@ -6,12 +6,12 @@ Pocket Worlds: 8 Offline Games
 Fallback: Pocket Worlds
 
 ## Short description (up to 80 characters)
-8 games in one: defense, downhill, puzzles and cooking. Offline, no ads.
+8 games in one: defense, downhill, puzzles and cooking. Plays offline.
 
 ## Full description (up to 4000 characters)
 Eight different games in one app, each with its own world, rules and upgrades. Pick one to suit your mood: five minutes on the bus or a whole evening.
 
-Everything works offline. No ads, no purchases, no data collection: your progress is stored only on your phone.
+Everything works offline too. No purchases and no sign-up: your progress is stored on your phone.
 
 ★ ECHO — run, shoot and record yourself
 Every 20 seconds time rewinds, and your path becomes an echo: a copy that repeats your moves and fights beside you. Plan your route, build upgrade combos and survive 15 loops.
@@ -47,7 +47,7 @@ ALSO
 Download once and play anywhere: on the road, on a plane, in the countryside.
 
 ## What's new (up to 500 characters)
-The first release of Pocket Worlds: eight modes, offline, no ads.
+The first release of Pocket Worlds: eight modes, playable offline.
 
 ## Category and tags
 Category: Games → Casual (fallback: Arcade).

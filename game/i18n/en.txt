@@ -2204,3 +2204,6 @@ I scored {0} in Cascade!
 I dove to {0} m in Depths!
 I reached loop {0} in Echo Loop!
 Pocket|Worlds
+Double it with a video
+Reward doubled
+No video right now, try again later

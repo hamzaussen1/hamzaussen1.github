@@ -2204,3 +2204,6 @@
 2203|¡Bajé a {0} m en Profundidad!
 2204|¡Llegué al bucle {0} en el Bucle del Eco!
 2205|Mundos de|Bolsillo
+2206|Duplícalo con un vídeo
+2207|Recompensa duplicada
+2208|No hay vídeo ahora, inténtalo más tarde

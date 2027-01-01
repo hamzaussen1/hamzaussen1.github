@@ -6,12 +6,12 @@ Mondes de poche : 8 jeux
 Variante: Mondes de poche
 
 ## Description courte (80 caractères max.)
-8 jeux en un : défense, descente, puzzles et cuisine. Hors ligne, sans pub.
+8 jeux en un : défense, descente, puzzles et cuisine. Jouable hors ligne.
 
 ## Description complète (4000 caractères max.)
 Huit jeux différents dans une seule appli, chacun avec son monde, ses règles et ses améliorations. Choisis selon ton humeur : cinq minutes dans le bus ou toute une soirée.
 
-Tout fonctionne hors ligne. Pas de pub, pas d’achats, aucune collecte de données : ta progression reste uniquement sur ton téléphone.
+Tout fonctionne aussi hors ligne. Pas d’achats, pas d’inscription : ta progression reste sur ton téléphone.
 
 ★ ÉCHO — cours, tire et enregistre-toi
 Toutes les 20 secondes, le temps revient en arrière et ton trajet devient un écho : une copie qui répète tes gestes et se bat à tes côtés. Prépare ton itinéraire, combine les améliorations et survis à 15 boucles.
@@ -47,4 +47,4 @@ ET AUSSI
 Télécharge une fois et joue partout : en voyage, en avion, à la campagne.
 
 ## Nouveautés (500 caractères max.)
-Première version de Mondes de poche : huit modes, hors ligne, sans pub.
+Première version de Mondes de poche : huit modes, jouable hors ligne.

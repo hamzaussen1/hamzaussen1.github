@@ -6,12 +6,12 @@ Cep Dünyaları: 8 Oyun
 Yedek: Cep Dünyaları
 
 ## Kısa açıklama (en fazla 80 karakter)
-8 oyun bir arada: savunma, iniş, bulmaca ve yemek. Çevrimdışı, reklamsız.
+8 oyun bir arada: savunma, iniş, bulmaca ve yemek. Çevrimdışı da oynanır.
 
 ## Tam açıklama (en fazla 4000 karakter)
 Tek uygulamada sekiz farklı oyun; her birinin kendi dünyası, kuralları ve geliştirmeleri var. Ruh haline göre seç: otobüste beş dakika ya da bütün bir akşam.
 
-Her şey internetsiz çalışır. Reklam yok, satın alma yok, veri toplama yok: ilerlemen yalnızca telefonunda saklanır.
+Her şey internetsiz de çalışır. Satın alma yok, kayıt yok: ilerlemen telefonunda saklanır.
 
 ★ YANKI — koş, ateş et ve kendini kaydet
 Her 20 saniyede zaman geri sarılır ve yolun bir yankıya dönüşür: hareketlerini tekrarlayan ve yanında savaşan bir kopya. Rotanı planla, geliştirme kombinasyonları kur ve 15 döngüyü atlat.
@@ -47,4 +47,4 @@ AYRICA
 Bir kez indir, her yerde oyna: yolda, uçakta, yazlıkta.
 
 ## Yenilikler (en fazla 500 karakter)
-Cep Dünyaları’nın ilk sürümü: sekiz mod, çevrimdışı, reklamsız.
+Cep Dünyaları’nın ilk sürümü: sekiz mod, çevrimdışı da oynanır.

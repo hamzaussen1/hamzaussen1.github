@@ -6,12 +6,12 @@ Mondi tascabili: 8 giochi
 Alternativa: Mondi tascabili
 
 ## Descrizione breve (fino a 80 caratteri)
-8 giochi in uno: difesa, discesa, puzzle e cucina. Offline, senza pubblicità.
+8 giochi in uno: difesa, discesa, puzzle e cucina. Si gioca anche offline.
 
 ## Descrizione completa (fino a 4000 caratteri)
 Otto giochi diversi in un’unica app, ognuno con il suo mondo, le sue regole e i suoi potenziamenti. Scegli in base all’umore: cinque minuti in autobus o una serata intera.
 
-Funziona tutto offline. Niente pubblicità, niente acquisti, nessuna raccolta di dati: i tuoi progressi restano solo sul telefono.
+Funziona tutto anche offline. Niente acquisti e nessuna registrazione: i tuoi progressi restano sul telefono.
 
 ★ ECO — corri, spara e registra te stesso
 Ogni 20 secondi il tempo torna indietro e il tuo percorso diventa un’eco: una copia che ripete le tue mosse e combatte al tuo fianco. Pianifica il percorso, combina i potenziamenti e supera 15 cicli.
@@ -47,4 +47,4 @@ E INOLTRE
 Scaricalo una volta e gioca ovunque: in viaggio, in aereo, in campagna.
 
 ## Novità (fino a 500 caratteri)
-La prima versione di Mondi tascabili: otto modalità, offline, senza pubblicità.
+La prima versione di Mondi tascabili: otto modalità, giocabile anche offline.

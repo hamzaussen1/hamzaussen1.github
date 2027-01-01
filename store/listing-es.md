@@ -6,12 +6,12 @@ Mundos de Bolsillo: 8 juegos
 Alternativa: Mundos de Bolsillo
 
 ## Descripción breve (hasta 80 caracteres)
-8 juegos en uno: defensa, descenso, puzles y cocina. Sin conexión ni anuncios.
+8 juegos en uno: defensa, descenso, puzles y cocina. También sin conexión.
 
 ## Descripción completa (hasta 4000 caracteres)
 Ocho juegos distintos en una sola app, cada uno con su propio mundo, reglas y mejoras. Elige según tu humor: cinco minutos en el autobús o una tarde entera.
 
-Todo funciona sin conexión. Sin anuncios, sin compras y sin recopilar datos: tu progreso se guarda solo en tu teléfono.
+Todo funciona también sin conexión. Sin compras y sin registro: tu progreso se guarda en tu teléfono.
 
 ★ ECO — corre, dispara y grábate
 Cada 20 segundos el tiempo retrocede y tu recorrido se convierte en un eco: una copia que repite tus movimientos y lucha a tu lado. Planea tu ruta, combina mejoras y supera 15 bucles.
@@ -47,4 +47,4 @@ ADEMÁS
 Descárgalo una vez y juega donde quieras: de viaje, en el avión o en el campo.
 
 ## Novedades (hasta 500 caracteres)
-Primera versión de Mundos de Bolsillo: ocho modos, sin conexión y sin anuncios.
+Primera versión de Mundos de Bolsillo: ocho modos, también sin conexión.
