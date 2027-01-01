@@ -7,8 +7,8 @@ Pocket Worlds: 8 Games in One
 
 Short: Pocket Worlds
 
-## Short description (search and preview, about 150 characters)
-Eight games in one: kitchen defense, mountain downhill, crystals, magic cooking, a bathyscaphe dive and a calm stream. Free to play.
+## Short description (up to 70 characters)
+8 games in one: kitchen defense, bike, blocks, cooking and a dive
 
 ## About the game
 Eight different games in one. Each has its own world, rules and upgrades, and your progress is saved to your Yandex account.
@@ -16,7 +16,7 @@ Eight different games in one. Each has its own world, rules and upgrades, and yo
 ★ Echo — run and shoot. Every 20 seconds time rewinds and your path becomes an echo, a copy that fights beside you.
 ★ Immunity — defend the body from microbes with cells and membranes. 15 diseases, from a cold to a pandemic.
 ★ Depths — dive in a bathyscaphe for pearls and shipwreck treasure, and surface in time.
-★ Cascade — clear rows and groups of crystals. Falling stones set off chain cascades.
+★ Cascade — clear rows of crystals and build combos.
 ★ Kitchen — bugs crawl toward the cake! Place food, merge matching items and beat the bosses. 72 levels.
 ★ Cauldron — toss ingredients into a magic cauldron and discover 120 recipes from around the world.
 ★ Trail — ride a bike down the mountains, pull flips and unlock new worlds.
@@ -28,6 +28,9 @@ No purchases.
 - Pick a game on the home screen and press Play. Each game starts with a short hint.
 - On a phone: taps and swipes. On a computer: the mouse, plus arrows or WASD in Echo and Trail.
 - Pause is the button in the top right corner. Progress saves by itself.
+
+## Keywords (up to 100 characters)
+game collection, mini games, puzzle, blocks, tower defense, cooking, bike, relax, offline
 
 ## Categories
 Main: Casual. Also: Puzzle, Strategy (defense), Racing.
