@@ -1,0 +1,16 @@
+{
+  "name": "karmannye-miry",
+  "productName": "Карманные миры",
+  "version": "1.0.0",
+  "description": "Карманные миры — 8 игр в одной",
+  "main": "main.js",
+  "author": "Pocket Worlds",
+  "scripts": {
+    "start": "electron .",
+    "pack-win": "electron-packager . Karmannye-Miry --platform=win32 --arch=x64 --asar --out=../release/windows --overwrite --ignore=^/node_modules"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "45.8.3"
+  }
+}
