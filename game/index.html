@@ -8992,7 +8992,11 @@ function dRender(){
   for(const q of D.missiles){const [x,y]=P(q.x,q.y);cx.globalAlpha=.85;cx.drawImage(glow('rgba(255,170,80,1)'),x-12*k,y-12*k,24*k,24*k)}
   if(D.drone){const [x,y]=P(D.drone.x+D.drone.face*6,D.drone.y);cx.globalAlpha=.8;cx.drawImage(glow('rgba(255,180,90,1)'),x-14*k,y-14*k,28*k,28*k)}
   {const [gx,gy]=P(...lampSphere(s)),oc=orbCol(s),big=s.kind==='crab'||!s.kind;cx.globalAlpha=.95;cx.drawImage(glow(oc),gx-(big?34:20)*k,gy-(big?34:20)*k,(big?68:40)*k,(big?68:40)*k);cx.globalAlpha=1;cx.fillStyle=big?'#d8fff6':'rgba(255,250,230,.9)';cx.beginPath();cx.arc(gx,gy,(big?4.5:2)*k,0,TAU);cx.fill()
-    const [lx,ly]=P(...lampPos(s));const bg=cx.createLinearGradient(lx,ly,lx+s.face*170*k,ly+70*k);bg.addColorStop(0,'rgba(255,250,210,.28)');bg.addColorStop(1,'rgba(255,250,210,0)');cx.fillStyle=bg;cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(lx+s.face*190*k,ly+20*k);cx.lineTo(lx+s.face*170*k,ly+95*k);cx.closePath();cx.fill();
+    const [lwx,lwy]=lampPos(s),[lx,ly]=P(lwx,lwy);
+    /* the spotlight stops at the rock: it used to shine straight through the canyon wall and lit up the inside of the stone. The cone is a fan of rays, each cut where it meets a wall (cheap: no canvas clip), and where the axis meets the wall a soft pool of light lands on the stone */
+    {const N=9,pts=[];let hit=null;for(let i=0;i<N;i++){const f=i/(N-1),ex=s.face*(190-20*f),ey=20+75*f,L=Math.hypot(ex,ey);let t=1;for(let q=1;q<=24;q++){const u=q/24,wx=lwx+ex*u,wy=lwy+ey*u;if(wx<=wallL(wy)||wx>=wallR(wy)){t=(q-.5)/24;if(i===N>>1)hit={wx,wy,t};break}}pts.push(P(lwx+ex*t,lwy+ey*t))}
+     const bg=cx.createLinearGradient(lx,ly,lx+s.face*170*k,ly+70*k);bg.addColorStop(0,'rgba(255,250,210,.28)');bg.addColorStop(1,'rgba(255,250,210,0)');cx.fillStyle=bg;cx.beginPath();cx.moveTo(lx,ly);for(const [x,y] of pts)cx.lineTo(x,y);cx.closePath();cx.fill();
+     if(hit){const f=1-hit.t,[hx,hy]=P(hit.wx,hit.wy),r=(16+20*hit.t)*k;cx.globalAlpha=.18+.32*f;cx.drawImage(glow('rgba(255,244,200,1)'),hx-r,hy-r,r*2,r*2);cx.globalAlpha=1}}
     const [dx2,dy2]=P(s.x+s.face*8*SUBSC,s.y);cx.globalAlpha=.45;cx.drawImage(glow('rgba(120,255,190,1)'),dx2-20*k,dy2-20*k,40*k,40*k);cx.globalAlpha=1}
   dWallRim(D,dm,k,P,top,bot);
   for(const d of D.decor){if(d.kind!=='glow')continue;const [x,y]=P(d.x+(d.side?4:-4),d.y);if(y<-30||y>H+30)continue;cx.globalAlpha=.5+Math.sin(D.t*2+d.ph)*.25;cx.drawImage(glow(d.h<.5?'rgba(111,255,224,1)':'rgba(170,120,255,1)'),x-10*k,y-10*k,20*k,20*k)}
