@@ -696,6 +696,7 @@ body.ktLand.kt2 #ktCards{grid-template-columns:repeat(2,var(--ktCw));grid-auto-r
 body:not(.ktLand).kt2 #ktCards{grid-template-columns:repeat(var(--ktPer),var(--ktCw));grid-auto-rows:var(--ktCh);justify-content:center}
 body.kt2 .ktCard{width:var(--ktCw)!important;height:var(--ktCh)!important}
 body.kt2 .ktCard img{width:var(--ktImg)!important;height:var(--ktImg)!important;left:calc(50% - var(--ktImg)/2)!important;top:1px!important}
+/* portrait, one row: ktBarFit sizes the cards to the width there is */body:not(.ktLand):not(.kt2) .ktCard{width:var(--ktCw,56px);height:var(--ktCh,76px)}body:not(.ktLand):not(.kt2) .ktCard img{width:var(--ktImg,50px);height:var(--ktImg,50px);left:calc(50% - var(--ktImg,50px)/2);top:3px}
 body.kt2 .ktCard span{font-size:11px;padding:0 5px}
 body.ktLand.kt2 #ktShovel{width:auto;margin:4px 0 0}
 body.ktLand #ktShovel{width:66px;height:48px;margin:4px 4px 0;flex:none}
@@ -10095,8 +10096,8 @@ function ktBarFit(){const K=KT,B=document.body,st=B.style;if(!K){B.classList.rem
   if(land){const avail=H-124-sa('--sat'),fit1=Math.max(1,Math.floor((avail+6)/68));two=n>fit1;
     if(two){const rows=Math.ceil(n/2);ch=Math.max(44,Math.min(62,Math.floor((avail-(rows-1)*6)/rows)));cw=Math.min(62,Math.max(52,Math.round(ch*1.05)));barW=cw*2+6+12}else{cw=66;ch=62}}
   else{const avail=W-16-52-6,fit1=Math.max(1,Math.floor((avail+6)/62));two=n>fit1;
-    if(two){per=Math.ceil(n/2);cw=Math.max(48,Math.min(66,Math.floor((avail-(per-1)*6)/per)));ch=66;barH=8+ch*2+6+10}else{cw=56;ch=76}}
-  B.classList.toggle('kt2',two);st.setProperty('--ktCw',cw+'px');st.setProperty('--ktCh',ch+'px');st.setProperty('--ktPer',per||4);st.setProperty('--ktImg',Math.round(Math.min(cw-8,ch-(land?16:24),50))+'px');
+    if(two){per=Math.ceil(n/2);cw=Math.max(48,Math.min(66,Math.floor((avail-(per-1)*6)/per)));ch=66;barH=8+ch*2+6+10}else{/* one row of cards used to stay 56x76 whatever the width, so with the usual 2-4 cards a wide strip of the screen under the board stood empty and the pictures were small to read and to hit; the cards now share the row, up to 84 wide */cw=Math.max(56,Math.min(84,Math.floor((avail-(Math.max(1,n)-1)*6)/Math.max(1,n))));ch=Math.min(Math.round(cw*1.28),Math.max(76,Math.round(H*.13)));if(ch<76){cw=56;ch=76}barH=ch>76?8+ch+10:94}}
+  B.classList.toggle('kt2',two);st.setProperty('--ktCw',cw+'px');st.setProperty('--ktCh',ch+'px');st.setProperty('--ktPer',per||4);st.setProperty('--ktImg',Math.round(Math.min(cw-8,ch-(land?16:24),land||two?50:68))+'px');
   st.setProperty('--ktBarW',barW+'px');K.barW=barW;K.barH=barH}
 function ktOrient(){const land=ktLand();document.body.classList.toggle('ktLand',!!KT&&land);ktBarFit();$('ktRotate').hidden=!KT||land||KT.rotOk||SET.ktUpright||KT.mode!=='play'}
 /* «play upright» is remembered: the card used to come back at the start of every one of the 72 levels */$('ktRotOk').onclick=()=>{if(KT){KT.rotOk=1;SET.ktUpright=1;saveSet();ktOrient()}};
