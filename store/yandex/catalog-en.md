@@ -3,9 +3,9 @@
 Yandex sometimes changes field limits; the console highlights text that is too long. Everything below leaves room.
 
 ## Title
-Pocket Worlds: 8 Games in One
+Pocket Worlds
 
-Short: Pocket Worlds
+Exactly this, with nothing added: the cover says "Pocket Worlds", and Yandex requires the title on an image to match the game title exactly.
 
 ## Short description (up to 70 characters)
 8 games in one: kitchen defense, bike, blocks, cooking and a dive
