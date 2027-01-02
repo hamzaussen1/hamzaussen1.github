@@ -544,7 +544,8 @@ body.inGame #hud,body.inGame #imHud,body.inGame #dpHud,body.inGame #ktHud,body.i
 .imsBtns .strip:disabled{opacity:.4}
 #banner.im:not(.warn){color:#b8ffd6;text-shadow:0 0 16px #5cff9d99}
 #tip.im:is(#_#_#_#_,#tip){transition:opacity .3s ease}
-#tip.im.thru:is(#_#_#_#_,#tip){opacity:.2!important;pointer-events:none!important}
+#tip.im.thru:is(#_#_#_#_,#tip),#tip.cb.thru:is(#_#_#_#_,#tip){opacity:.2!important;pointer-events:none!important}
+#tip.cb:is(#_#_#_#_,#tip){transition:opacity .25s ease}
 #tip.im{background:linear-gradient(90deg,transparent,#06261bf0 12%,#06261bf0 88%,transparent);box-shadow:inset 0 1px 0 #2f8a62,inset 0 -1px 0 #2f8a62}
 .playBtn.im{background:linear-gradient(180deg,#eafff3,#5cff9d 45%,#2fae6a);color:#03140e;filter:drop-shadow(0 0 18px #5cff9d88)}
 @keyframes pulseIm{50%{filter:drop-shadow(0 0 30px #5cff9dcc)}}
@@ -9144,7 +9145,10 @@ function cbStart(){
   showOnly(null);$('cbHud').hidden=false;$('cbCtl').hidden=false;banner('КАСКАД');sfx('level');
   cbTip('cb_start',isTouch?'Веди пальцем влево и вправо, тап поворачивает, свайп вниз бросает. Собирай ряды и группы из 4 одинаковых кристаллов.':'← → двигать, ↑ повернуть, ↓ ускорить, пробел бросить, C запас. Собирай ряды и группы из 4 одинаковых кристаллов.');
 }
-function cbTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.remove('im','dp');el.classList.add('cb');el.style.visibility='visible';cbTipPlace(el);tipTimer=6.5}
+function cbTip(key,text){if(seenTips[key])return;seenTips[key]=1;save('echoloop_tips',seenTips);const el=$('tip');tipBoxClear(el);el.textContent=text;el.hidden=false;el.classList.remove('im','dp','thru');el.classList.add('cb');el.style.visibility='visible';cbTipPlace(el);tipTimer=6.5;if(CB)CB.tipHold=0}
+/* the bee's hint sits over the board on phones: while the falling piece is under it, the hint fades to a faint outline and lets taps through, then comes back to be read (its timer waits, up to 6 s) */
+function cbTipThru(C){const el=$('tip');if(!el)return false;let u=false;if(!el.hidden&&el.classList.contains('cb')&&C.mode==='play'&&C.cur&&C.cur.cells){const q=el.getBoundingClientRect(),Ly=cbLayout(),p=C.cur,pd=Ly.cs*.35;for(const [a,b] of p.cells){const x=Ly.ox+(p.x+a)*Ly.cs,y=Ly.oy+(p.y+b)*Ly.cs;if(x+Ly.cs>q.left-pd&&x<q.right+pd&&y+Ly.cs>q.top-pd&&y<q.bottom+pd){u=true;break}}}
+  if(u!==el.classList.contains('thru'))el.classList.toggle('thru',u);return u}
 function cbTipPlace(el){el.style.top='';el.style.bottom='';if(innerHeight<=innerWidth){if(tipLand()){try{const Ly=cbLayout();const l=Math.max(12,parseInt(getComputedStyle(document.body).paddingLeft)||0),ps=Math.max(10,Math.round(Ly.cs*.62)),r=Ly.ox-14-ps*4.4-10;/* stop left of the hold/score panels, not at the board */let bb=10;const cc=$('cbCtl');if(cc&&!cc.hidden&&cc.offsetHeight){let t=innerHeight;for(const k of cc.children){const q=k.getBoundingClientRect();if(q.width&&q.left<r)t=Math.min(t,q.top)}bb=Math.max(10,innerHeight-t+8)}/* sit above the touch buttons, not on them */if(r-l>=130)tipBox(el,l,r,bb)}catch(e){}}return}const c=$('cbCtl');if(!c||c.hidden||!c.offsetHeight)return;const r=c.getBoundingClientRect();if(r.top<innerHeight*.5)return;el.style.top='auto';el.style.bottom=Math.round(innerHeight-r.top+10)+'px'}
 function cbHideHud(){$('cbHud').hidden=true;$('cbCtl').hidden=true;$('tip').hidden=true;$('tip').classList.remove('cb');tipTimer=0}
 function cbLevelUp(){const nl=1+Math.floor(CB.pieces/35);if(nl>CB.level){CB.level=nl;banner(`УРОВЕНЬ ${nl}`);sfx('level');if(nl===4)cbTip('cb_stone','С 4-го уровня снизу поднимаются каменные ряды. Камни разбиваются рядом с расколотой группой, в полном ряду или от бомбы.');if(nl===5)cbTip('cb_color','Уровень 5: появился пятый цвет кристаллов. Группы собирать сложнее.')}}
@@ -9213,7 +9217,7 @@ function cbAfterClear(rows){
   CB.phase='fall';CB.phT=moved?.18:0;
 }
 function cbUpdate(dt){
-  const C=CB;C.time+=dt;if(C.shake>0)C.shake=Math.max(0,C.shake-dt*30);if(C.pulse>0)C.pulse=Math.max(0,C.pulse-dt*1.6);if(tipTimer>0){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}
+  const C=CB;C.time+=dt;if(C.shake>0)C.shake=Math.max(0,C.shake-dt*30);if(C.pulse>0)C.pulse=Math.max(0,C.pulse-dt*1.6);{const thru=cbTipThru(C);if(tipTimer>0&&!(thru&&(C.tipHold=(C.tipHold||0)+dt)<6)){tipTimer-=dt;if(tipTimer<=0)$('tip').hidden=true}}
   for(const q of C.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.spark?1.5:11)*dt;q.vx*=1-dt*1.5;q.life-=dt;q.rot+=dt*(q.spin||6)}
   if(C.rings){for(const r of C.rings)r.life-=dt;C.rings=C.rings.filter(r=>r.life>0)}
   if(C.trails&&C.trails.length){for(const r of C.trails)r.life-=dt;C.trails=C.trails.filter(r=>r.life>0)}if(C.kick>0)C.kick=Math.max(0,C.kick-dt*5.5);C.parts=C.parts.filter(q=>q.life>0);
