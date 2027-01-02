@@ -5408,7 +5408,9 @@ function banner(txt,warn){if(!txt)return;banner.t0=performance.now();const b=$('
   if(typeof ZN!=='undefined'&&ZN&&ZN.lay&&ZN.lay.land&&document.body.dataset.m==='zen'){const B=ZN.lay.B;b.style.setProperty('left',Math.round(B.x+B.w/2)+'px','important');b.style.setProperty('max-width',Math.round(B.w-12)+'px','important')}else{b.style.removeProperty('left');b.style.removeProperty('max-width')}
   banAvoid();clearTimeout(banner.t);banner.t=setTimeout(()=>b.style.removeProperty('top'),2800)}
 // the wave/boss banner and an in-level tip often fire together and used to stack in the same band: keep the banner clear of the tip
-function banAvoid(){const b=$('banner');if(!b.classList.contains('show'))return;b.style.removeProperty('top');const H=innerHeight,gap=10,hud=Math.min(64,H*.12),bh=b.offsetHeight;
+function banAvoid(){const b=$('banner');if(!b.classList.contains('show'))return;b.style.removeProperty('top');const H=innerHeight,gap=16,bh=b.offsetHeight;let hud=Math.min(64,H*.12);
+  /* the Immune wave strip ("Волна 1 через 12 с · раньше +22") hangs under the top counters: the level banner used to be pushed up over it by the tip and hid the early-start bonus right when it matters. Any such strip under the banner's column raises the top limit */
+  {const br=b.getBoundingClientRect();for(const id of ['imWaveBtn']){const e=$(id);if(!e||e.hidden||!e.offsetParent)continue;const r=e.getBoundingClientRect();if(r.height>0&&r.bottom<H*.4&&r.right>br.left&&r.left<br.right)hud=Math.max(hud,r.bottom+6)}}
   /* keep the banner off the tip card and off Lum's speech box (both can appear the moment a loop starts) */
   const obs=[$('tip'),$('lumTalk')].filter(t=>t&&!t.hidden&&t.style.visibility!=='hidden').map(t=>{const r=t.getBoundingClientRect();return{top:r.top,bottom:r.bottom,height:r.height,dn:t.id==='lumTalk'}}).filter(r=>r.height>0);
   let bt=b.offsetTop;for(let k=0;k<2;k++){const tr=obs.find(r=>!(bt+bh<=r.top-4||bt>=r.bottom+4));if(!tr)break;let y=tr.dn?tr.bottom+gap:tr.top-bh-gap;if(tr.dn?y+bh>H-8:y<hud){y=tr.dn?tr.top-bh-gap:tr.bottom+gap;if(y<hud||y+bh>H-8)y=Math.max(hud,tr.top-bh-gap)}bt=Math.round(y)}
