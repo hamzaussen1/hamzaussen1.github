@@ -8171,12 +8171,31 @@ function dHurt(d,why){const s=DP.sub;if(s.inv>0||DP.mode!=='play')return;const h
 function dHullHit(D,s,d,h0){D.hurtFl=Math.min(1,(D.hurtFl||0)+.6+d/60);D.texts.push({x:s.x,y:s.y-34,txt:'−'+Math.max(1,Math.round(d)),life:1.1,col:'#ff6a5a'});
   D.crackT=.35;const b=document.querySelector('#dpHud .dpBar.hull');if(b){b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit')}
   const mx=D.st.hull;if(h0>mx/3&&s.hull<=mx/3&&s.hull>0)banner(L('Корпус трещит! Всплывай или ищи ремкомплект','Hull cracking! Surface or find a repair kit'),true)}
-/* porthole cracks: fixed fan of jagged lines from each corner, revealed in step with lost hull */
-function dCracks(D,W,H,dmg){if(dmg<.08)return;if(!D.crk){const R=dRng(77);D.crk=[];for(let c=0;c<4;c++)for(let i=0;i<5;i++){const cxx=c%2?W:0,cyy=c<2?0:H,base=(c===0?0:c===1?Math.PI/2:c===2?-Math.PI/2:Math.PI)+(.15+R()*1.25),pts=[[0,0]];let a=base,x=0,y=0;const L0=.18+R()*.22;for(let k=0;k<6;k++){a+=(R()-.5)*.7;x+=Math.cos(a)*L0/6;y+=Math.sin(a)*L0/6;pts.push([x,y])}D.crk.push({c,o:i/5+R()*.12,pts,br:R()<.6?2+Math.floor(R()*3):-1})}}
-  const m=Math.max(W,H),sh=(D.crackT||0)>0?D.crackT*1.6:0;cx.save();cx.lineCap='round';cx.lineJoin='round';
-  for(const k of D.crk){const show=clamp((dmg-k.o*.85)*4,0,1);if(show<=0)continue;const ox=k.c%2?W:0,oy=k.c<2?0:H,n=Math.max(1,Math.round(k.pts.length*show));
-    for(const [lw,col] of [[4.5,'rgba(4,16,24,.6)'],[2,`rgba(225,250,255,${.7+sh*.3})`],[.8,'rgba(255,255,255,.9)']]){cx.lineWidth=lw;cx.strokeStyle=col;cx.beginPath();for(let i=0;i<n;i++){const p=k.pts[i];i?cx.lineTo(ox+p[0]*m,oy+p[1]*m):cx.moveTo(ox+p[0]*m,oy+p[1]*m)}cx.stroke()}}
-  cx.restore()}
+/* porthole cracks: an impact star near each corner (jagged radial cracks that taper, side branches, spider-web rings, a frosted chip at the centre), revealed corner by corner as the hull is lost. Drawn once into an offscreen layer and only redrawn when the damage step or screen size changes */
+function dCrackGen(W,H){const R=dRng(77),m=Math.max(W,H),out=[];
+  const order=[0,3,1,2];for(let q=0;q<4;q++){const c=order[q],sx=c%2?-1:1,sy=c<2?1:-1,ix=(c%2?W:0)+sx*m*(.025+R()*.05),iy=(c<2?0:H)+sy*m*(.025+R()*.05);
+    const a0=Math.atan2(sy,sx),rays=[],nr=7+Math.floor(R()*3);
+    for(let r=0;r<nr;r++){let a=a0+(r/(nr-1)-.5)*Math.PI*1.35+(R()-.5)*.25;const L=m*(.07+R()*.14)*(Math.abs(r/(nr-1)-.5)<.3?1:.7),st=12,pts=[[ix,iy]];let x=ix,y=iy;
+      for(let k=0;k<st;k++){a+=(R()-.5)*.8;const sl=L/st*(.6+R()*.8);x+=Math.cos(a)*sl;y+=Math.sin(a)*sl;pts.push([x,y])}
+      const br=[];for(let b=0;b<2;b++)if(R()<.7){const at=3+Math.floor(R()*6),[bx,by]=pts[at];let ba=a0+(r/(nr-1)-.5)*Math.PI*1.35+(R()<.5?-1:1)*(.45+R()*.5),qx=bx,qy=by;const bp=[[bx,by]];for(let k=0;k<4;k++){ba+=(R()-.5)*.5;const sl=L/st*(.5+R()*.6);qx+=Math.cos(ba)*sl;qy+=Math.sin(ba)*sl;bp.push([qx,qy])}br.push({at,pts:bp})}
+      rays.push({pts,br,o:R()})}
+    rays.sort((a,b)=>Math.atan2(a.pts[3][1]-iy,a.pts[3][0]-ix)-Math.atan2(b.pts[3][1]-iy,b.pts[3][0]-ix));
+    out.push({q,ix,iy,rays,ring:[2+Math.floor(R()*2),5+Math.floor(R()*2)]})}
+  return out}
+function dCrackPath(g,pts,n){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<=n&&i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1])}
+function dCrackDraw(g,S,dmg){g.lineCap='round';g.lineJoin='round';
+  for(const st of S){const sv=clamp((dmg-.08-st.q*.2)/.3,0,1);if(sv<=0)continue;const {ix,iy}=st;
+    /* frosted chip */const fr=g.createRadialGradient(ix,iy,0,ix,iy,26+40*sv);fr.addColorStop(0,`rgba(235,252,255,${.32*sv})`);fr.addColorStop(.35,`rgba(200,235,245,${.12*sv})`);fr.addColorStop(1,'rgba(200,235,245,0)');g.fillStyle=fr;g.beginPath();g.arc(ix,iy,26+40*sv,0,TAU);g.fill();
+    const lines=[];for(const r of st.rays){const show=clamp(sv*1.6-r.o*.6,0,1);if(show<=0)continue;const n=Math.max(1,Math.round((r.pts.length-1)*show));lines.push([r.pts,n]);for(const b of r.br)if(n>b.at+1)lines.push([b.pts,Math.min(b.pts.length-1,n-b.at-1)])}
+    /* spider-web rings between neighbouring rays */const webs=[];for(const ri of st.ring){const seg=[];for(const r of st.rays){const show=clamp(sv*1.6-r.o*.6,0,1);if((r.pts.length-1)*show>ri)seg.push(r.pts[ri]);else if(seg.length){webs.push(seg.slice());seg.length=0}}if(seg.length>1)webs.push(seg)}
+    for(const [lw,col,taper] of [[5,'rgba(3,14,22,.55)',1],[2.2,'rgba(210,245,255,.75)',1],[.9,'rgba(255,255,255,.95)',0]]){g.strokeStyle=col;
+      for(const [pts,n] of lines){/* taper: thick near the impact, thin at the tip */const h=Math.ceil(n/2);g.lineWidth=lw;dCrackPath(g,pts,h);g.stroke();if(n>h){g.lineWidth=lw*(taper?.55:.7);g.beginPath();g.moveTo(pts[h][0],pts[h][1]);for(let i=h+1;i<=n;i++)g.lineTo(pts[i][0],pts[i][1]);g.stroke()}}
+      g.lineWidth=lw*.6;for(const w of webs){if(w.length<2)continue;g.beginPath();g.moveTo(w[0][0],w[0][1]);for(let i=1;i<w.length;i++){const a=w[i-1],b=w[i];g.quadraticCurveTo((a[0]+b[0])/2+(ix-(a[0]+b[0])/2)*.12,(a[1]+b[1])/2+(iy-(a[1]+b[1])/2)*.12,b[0],b[1])}g.stroke()}}
+    /* glints */g.fillStyle=`rgba(255,255,255,${.85*sv})`;g.beginPath();g.arc(ix,iy,2.2,0,TAU);g.fill()}}
+function dCracks(D,W,H,dmg){if(dmg<.08)return;const step=Math.round(dmg*40),key=W+'x'+H+':'+step+':'+DPR;
+  if(!D.crkC||D.crkK!==key){if(!D.crkS||D.crkW!==W+'x'+H){D.crkS=dCrackGen(W,H);D.crkW=W+'x'+H}
+    const c=D.crkC||(D.crkC=document.createElement('canvas'));c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);const g=c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);dCrackDraw(g,D.crkS,step/40);D.crkK=key}
+  const sh=(D.crackT||0)>0?D.crackT*1.6:0;cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(D.crkC,0,0);if(sh>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=Math.min(1,sh*.6);cx.drawImage(D.crkC,0,0)}cx.restore()}
 function dBurst(x,y,col,n,sp){if(LOWFX)n=Math.ceil(n/2);for(let i=0;i<n;i++){if(DP.parts.length>420)DP.parts.shift();const a=rnd(0,TAU),s=rnd(.2,1)*sp;DP.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.3,.7),max:.7,col,sz:rnd(1.5,3.5)})}}
 function dSonar(){if(!DP||DP.mode!=='play'||DP.sonarCd>0)return;DP.sonarCd=DP.st.sonarCd;DP.reveal=1.8;DP.rings.push({x:DP.sub.x,y:DP.sub.y,r:10,max:DP.st.sonarR,life:.8});sfx('nova');
   for(const m of DP.mobs)if(Math.hypot(m.x-DP.sub.x,m.y-DP.sub.y)<DP.st.sonarR){m.stun=2.6;if(m.type==='squid'&&!m.inked){m.inked=1;DP.ink=2.5}}
